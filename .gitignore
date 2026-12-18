@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 临时/中间产物
+tools/sim/out/_prelim_design.json
+*.tmp
+*.log
+
+# 平台/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.workbuddy/
+
+# 大文件（二进制工程/视频按需单独管理）
+*.mp4
+*.zip
+*.7z
