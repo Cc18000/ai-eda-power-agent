@@ -3,7 +3,7 @@
 tools/test/test_pcb_probe.py — v1.6 PCB 前置探针产物校验（真实 EDA CLI 建板：网表导入 / 板框 / 4 层 / 1:1 粗摆）
 
 只读文件（由 tools/eda/main_power/pcb_probe.py 真实跑 EDA CLI 生成）：
-  hardware/eda/main_power_pcb/{01_link_import_report,02_place_report,03_check_report,probe_summary}.json
+  hardware/eda/main_power_pcb/{01_link_import_report,02_place_report,02b_mech_report,03_check_report,probe_summary}.json
   hardware/eda/main_power_pcb/MainPower_PCB_probe/（工程副本）
   hardware/pcb/placement_v16.json、hardware/eda/main_power/verify_main.json
 校验点：
@@ -12,6 +12,9 @@ tools/test/test_pcb_probe.py — v1.6 PCB 前置探针产物校验（真实 EDA 
   C. 板框：板框层(11) 仅 1 条闭合折线，宽 10 mil，包围盒 180×120 mm
   D. 粗摆：139 件全部按 placement_v16.json 占位框中心落位（X=cx·K，Y=(H−cy)·K，误差 <0.01 mil），旋转一致，全在板框内
   E. 边界：未产 Gerber；已签核 v1.6 工程副本未被本探针改动（主工程 PCB1.epcb2 仍为空占位）；PCB 级 DRC 未通过（未布线，预期）
+  F. 机械要素（Step 2.5）：4×M3 非金属化孔（MULTI Ø3.2mm，孔心 (6,6)(174,6)(6,114)(174,114)）、
+     4 个孔禁布圆 r=4.6mm、隔离带禁布 50..56×全高（MULTI 规则 [2,5,6,7,8]）、铣槽引导线 52..54×全高（机械层 14）；
+     回读一致；DRC 仅把骑跨件 T1/U4/PS1 标为禁止区域器件（ECO-008 E8-04 例外未加）
 """
 import glob
 import io
@@ -43,6 +46,7 @@ class TestPcbProbe(unittest.TestCase):
         cls.summary = load(os.path.join(OUT, 'probe_summary.json'))
         cls.rep1 = load(os.path.join(OUT, '01_link_import_report.json'))
         cls.rep2 = load(os.path.join(OUT, '02_place_report.json'))
+        cls.rep25 = load(os.path.join(OUT, '02b_mech_report.json'))
         cls.rep3 = load(os.path.join(OUT, '03_check_report.json'))
         cls.place = load(os.path.join(ROOT, 'hardware', 'pcb', 'placement_v16.json'))
         cls.verify = load(os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'verify_main.json'))
@@ -164,6 +168,123 @@ class TestPcbProbe(unittest.TestCase):
         self.assertTrue(os.path.isfile(probe_pcb))
         self.assertGreater(os.path.getsize(probe_pcb), 10000, '副本 PCB 应已写入器件/板框数据')
         self.assertTrue(glob.glob(os.path.join(PROJ_DIR, 'sch', 'Schematic_main_power', '*.esch2')))
+
+    # ---------------- F. 机械要素（Step 2.5） ----------------
+    def test_f1_mech_holes_nonplated_3p2mm(self):
+        rep = self.rep25
+        self.assertTrue(rep.get('pcbReady'))
+        self.assertTrue(rep.get('saved'))
+        holes = rep.get('holes') or []
+        self.assertEqual(len(holes), 4)
+        got = set()
+        for h in holes:
+            self.assertNotIn('error', h)
+            self.assertEqual(h['layer'], 12, '安装孔应为 MULTI(12) 独立焊盘')
+            self.assertIs(h['metallization'], False, '安装孔应为非金属化孔壁')
+            self.assertEqual(h['net'], '')
+            self.assertEqual(h['hole'][0], 'ROUND')
+            self.assertAlmostEqual(h['hole'][1], 3.2 * K, delta=0.01, msg='孔 Ø3.2mm')
+            self.assertEqual(h['pad'][0], 'ELLIPSE')
+            self.assertAlmostEqual(h['pad'][1], 3.2 * K, delta=0.01)
+            # EDA 坐标：X = x·K，Y = (H − y)·K（设计原点左下 y 向上 → EDA y 翻转）
+            self.assertAlmostEqual(h['x_mil'], h['x_mm'] * K, delta=0.01)
+            self.assertAlmostEqual(h['y_mil'], (self.summary['board']['h_mm'] - h['y_mm']) * K, delta=0.01)
+            got.add((h['x_mm'], h['y_mm']))
+        self.assertEqual(got, {(6.0, 6.0), (174.0, 6.0), (6.0, 114.0), (174.0, 114.0)})
+
+    def test_f2_hole_keepout_circles_r4p6(self):
+        kos = self.rep25.get('keepouts') or []
+        self.assertEqual(len(kos), 4)
+        for k in kos:
+            self.assertNotIn('error', k)
+            self.assertTrue(k.get('id'))
+            self.assertEqual(k['layer'], 12)
+            self.assertEqual(set(k['ruleType']), {2, 5, 6, 7, 8})
+            self.assertEqual(k['src'][0], 'CIRCLE')
+            self.assertAlmostEqual(k['src'][3], 4.6 * K, delta=0.01, msg='禁布圆半径 r=4.6mm')
+            self.assertAlmostEqual(k['lineWidth'], 10, delta=0.01)
+
+    def test_f3_band_keepout_rect_50_56_full_height(self):
+        br = self.rep25.get('bandRegion') or {}
+        self.assertNotIn('error', br)
+        self.assertTrue(br.get('id'))
+        self.assertEqual(br['layer'], 12)
+        self.assertEqual(set(br['ruleType']), {2, 5, 6, 7, 8})
+        src = br['src']
+        self.assertEqual(src[0], 'R')
+        self.assertAlmostEqual(src[1] / K, 50.0, delta=0.01)
+        self.assertAlmostEqual(src[2] / K, 120.0, delta=0.01)
+        self.assertAlmostEqual(src[3] / K, 6.0, delta=0.01)
+        self.assertAlmostEqual(src[4] / K, 120.0, delta=0.01)
+
+    def test_f4_slot_polyline_layer14_52_54(self):
+        slot = self.rep25.get('slot') or {}
+        self.assertNotIn('error', slot)
+        self.assertTrue(slot.get('id'))
+        self.assertEqual(slot['layer'], 14, '铣槽引导线应在机械层(14)')
+        self.assertEqual(slot['lineWidth'], 10)
+        pts = parse_pts(slot['points'])
+        self.assertGreaterEqual(len(pts), 4)
+        self.assertAlmostEqual(pts[0][0], pts[-1][0], places=2)
+        self.assertAlmostEqual(pts[0][1], pts[-1][1], places=2)
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        self.assertAlmostEqual(min(xs) / K, 52.0, delta=0.01)
+        self.assertAlmostEqual(max(xs) / K, 54.0, delta=0.01)
+        self.assertAlmostEqual(min(ys) / K, 0.0, delta=0.01)
+        self.assertAlmostEqual(max(ys) / K, 120.0, delta=0.01)
+
+    def test_f5_readback_mech_pads_regions_polylines(self):
+        pads = self.rep3.get('mechPads') or []
+        self.assertEqual(len(pads), 4)
+        exp = [(x * K, (self.summary['board']['h_mm'] - y) * K) for x, y in
+               ((6.0, 6.0), (174.0, 6.0), (6.0, 114.0), (174.0, 114.0))]
+        for p in pads:
+            self.assertEqual(p['layer'], 12)
+            self.assertIs(p['metallization'], False)
+            self.assertEqual(p['number'], '')
+            self.assertEqual(p['net'], '')
+            self.assertEqual(p['hole'][0], 'ROUND')
+            self.assertAlmostEqual(p['hole'][1], 3.2 * K, delta=0.1)
+            self.assertEqual(p['pad'][0], 'ELLIPSE')
+            self.assertAlmostEqual(p['pad'][1], 3.2 * K, delta=0.1)
+            self.assertTrue(any(abs(p['x'] - ex) <= 0.1 and abs(p['y'] - ey) <= 0.1 for ex, ey in exp),
+                            '回读安装孔位置 (%.2f, %.2f) 不在四角孔位' % (p['x'], p['y']))
+        regs = self.rep3.get('regions') or []
+        self.assertEqual(len(regs), 5, '4 个孔禁布圆 + 1 个隔离带矩形')
+        circles = [r for r in regs if r['src'][0] == 'CIRCLE']
+        rects = [r for r in regs if r['src'][0] == 'R']
+        self.assertEqual(len(circles), 4)
+        self.assertEqual(len(rects), 1)
+        for c in circles:
+            self.assertAlmostEqual(c['src'][3], 4.6 * K, delta=0.05)
+        self.assertAlmostEqual(rects[0]['src'][1] / K, 50.0, delta=0.01)
+        self.assertAlmostEqual(rects[0]['src'][3] / K, 6.0, delta=0.01)
+        for r in regs:
+            self.assertEqual(r['layer'], 12)
+            self.assertEqual(set(r['ruleType']), {2, 5, 6, 7, 8})
+        mpl = self.rep3.get('mechPolylines') or []
+        self.assertEqual(len(mpl), 1)
+        self.assertEqual(mpl[0]['layer'], 14)
+        self.assertEqual(mpl[0]['lineWidth'], 10)
+        pts = parse_pts(mpl[0]['points'])
+        xs = [p[0] for p in pts]
+        self.assertAlmostEqual(min(xs) / K, 52.0, delta=0.01)
+        self.assertAlmostEqual(max(xs) / K, 54.0, delta=0.01)
+
+    def test_f6_drc_flags_only_straddle_parts(self):
+        # 隔离带禁布含 NO_COMPONENTS → 只应标记 3 个跨带件（ECO-008 E8-04 的“仅 T1/U4/PS1 例外”依据）
+        self.assertEqual(sorted(d['device'] for d in (self.rep3.get('drcProhibitedDevices') or [])),
+                         ['PS1', 'T1', 'U4'])
+        self.assertEqual((self.rep3.get('drcObjTypes') or {}).get('Device to Prohibited Region'), 3)
+        self.assertEqual(sorted(self.summary['drc']['prohibited_devices'][i]['device'] for i in range(3)),
+                         ['PS1', 'T1', 'U4'])
+        # 机械要素汇总计数
+        self.assertEqual(self.summary['mech']['hole_count'], 4)
+        self.assertEqual(self.summary['mech']['hole_keepout_circles'], 4)
+        self.assertEqual(self.summary['mech']['slot_layer'], 14)
+        self.assertEqual(self.summary['counts']['check_mech_pads'], 4)
+        self.assertEqual(self.summary['counts']['check_regions'], 5)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 // tools/eda/main_power/pcb_30_check.js — PCB 探针 Step 3/3：回读 PCB 副本状态供 python 断言
-// 读出：叠层/铜层、器件坐标与旋转、板框层(11)折线、网络列表、PCB 网表、PCB 级 DRC（未布线预期不通过）
+// 读出：叠层/铜层、器件坐标与旋转、板框层(11)折线、机械层(14)槽线、MULTI(12)安装孔焊盘与禁止区域、网络列表、PCB 网表、PCB 级 DRC（未布线预期不通过）
 // 调用：lceda-pro invoke --session <sid> --code-file tools/eda/main_power/pcb_30_check.js --timeout 300000
 const out = { step: 'check' };
 await eda.dmt_Project.waitForReady(undefined, 30000).catch(() => null);
@@ -25,7 +25,29 @@ try {
   const pids = (await eda.pcb_PrimitivePolyline.getAllPrimitiveId()) || [];
   const pls = pids.length ? ((await eda.pcb_PrimitivePolyline.get(pids)) || []) : [];
   out.outlines = pls.filter(p => p.getState_Layer() === 11).map(p => ({ primitiveId: p.getState_PrimitiveId(), layer: p.getState_Layer(), lineWidth: p.getState_LineWidth(), points: p.getState_Polygon().getSource() }));
+  out.mechPolylines = pls.filter(p => p.getState_Layer() === 14).map(p => ({ primitiveId: p.getState_PrimitiveId(), layer: p.getState_Layer(), lineWidth: p.getState_LineWidth(), points: p.getState_Polygon().getSource() }));
 } catch (e) { out.outlineErr = String(e && e.message || e); }
+// 机械要素回读：MULTI(12) 上的独立焊盘（安装孔）与禁止区域（孔禁布圆 + 隔离带）
+try {
+  const pads = (await eda.pcb_PrimitivePad.getAllPrimitiveId()) || [];
+  const all = pads.length ? ((await eda.pcb_PrimitivePad.get(pads)) || []) : [];
+  out.mechPads = all.filter(p => p.getState_Layer() === 12 && p.getState_PadNumber() === '').map(p => ({
+    id: p.getState_PrimitiveId(), layer: p.getState_Layer(), number: p.getState_PadNumber(),
+    x: p.getState_X(), y: p.getState_Y(), pad: p.getState_Pad(), hole: p.getState_Hole(),
+    metallization: p.getState_Metallization(), net: p.getState_Net(), padType: p.getState_PadType()
+  }));
+  out.nPadsLayer12 = all.filter(p => p.getState_Layer() === 12).length; // 含 THT 器件多层焊盘
+  out.nAllPads = all.length;
+} catch (e) { out.padsErr = String(e && e.message || e); }
+try {
+  const rids = (await eda.pcb_PrimitiveRegion.getAllPrimitiveId()) || [];
+  const all = rids.length ? ((await eda.pcb_PrimitiveRegion.get(rids)) || []) : [];
+  out.regions = all.map(r => ({
+    id: r.getState_PrimitiveId(), layer: r.getState_Layer(),
+    ruleType: r.getState_RuleType(), lineWidth: r.getState_LineWidth(),
+    src: r.getState_ComplexPolygon && r.getState_ComplexPolygon().getSource()
+  }));
+} catch (e) { out.regionsErr = String(e && e.message || e); }
 try {
   const nets = (await eda.pcb_Net.getAllNetsName()) || [];
   out.nNets = nets.length;
@@ -52,5 +74,24 @@ try {
   out.drcMs2 = Date.now() - t1;
   out.drcViolationGroups = Array.isArray(d) ? d.length : null;
   out.drcSample = Array.isArray(d) ? d.slice(0, 2).map(x => (typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 260)) : null;
+  // 紧凑违规摘要：按 errorObjType 计数 + 被禁止区域拦截的器件位号（Device to Prohibited Region 的 obj2）
+  const types = {};
+  const prohibited = [];
+  const walk = node => {
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (!node || typeof node !== 'object') return;
+    if (node.errorObjType) {
+      types[node.errorObjType] = (types[node.errorObjType] || 0) + 1;
+      if (node.errorObjType === 'Device to Prohibited Region') {
+        const suf = v => String((v && (v.suffix || v.name)) || '').replace(/^:\s*/, '');
+        prohibited.push({ region: suf(node.obj1), device: suf(node.obj2) });
+      }
+    }
+    if (node.list) walk(node.list);
+  };
+  walk(d);
+  out.drcObjTypes = types;
+  out.drcProhibitedDevices = prohibited;
+  out.drcTopGroups = Array.isArray(d) ? d.map(x => x && x.name) : null;
 } catch (e) { out.drcDetailErr = String(e && e.message || e); }
 return out;

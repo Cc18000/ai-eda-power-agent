@@ -13,6 +13,52 @@
  },
  "project_dir": "hardware/eda/main_power_pcb/MainPower_PCB_probe",
  "source_placement": "hardware/pcb/placement_v16.json",
+ "mech": {
+  "hole_d_mm": 3.2,
+  "hole_count": 4,
+  "holes_mm": [
+   {
+    "x": 6,
+    "y": 6
+   },
+   {
+    "x": 174,
+    "y": 6
+   },
+   {
+    "x": 6,
+    "y": 114
+   },
+   {
+    "x": 174,
+    "y": 114
+   }
+  ],
+  "hole_metallization": false,
+  "hole_keepout_r_mm": 4.6,
+  "hole_keepout_circles": 4,
+  "band_mm": [
+   50.0,
+   56.0,
+   0.0,
+   120.0
+  ],
+  "region_rules": [
+   2,
+   5,
+   6,
+   7,
+   8
+  ],
+  "slot_mm": [
+   52.0,
+   54.0,
+   0.0,
+   120.0
+  ],
+  "slot_layer": 14,
+  "slot_width_mil": 10
+ },
  "counts": {
   "placement_items": 139,
   "pcb_components_before": 0,
@@ -20,8 +66,14 @@
   "nets_after_import": 74,
   "placed": 139,
   "missing": [],
+  "mech_holes": 4,
+  "mech_keepout_regions": 5,
+  "mech_slot_polylines": 1,
   "check_components": 139,
   "check_nets": 74,
+  "check_mech_pads": 4,
+  "check_regions": 5,
+  "check_mech_polylines_layer14": 1,
   "pcb_netlist_components": 139,
   "pcb_netlist_nets": 74,
   "outline_polylines_layer11": 1
@@ -29,13 +81,33 @@
  "drc": {
   "pcb_drc_pass": false,
   "violation_groups": 2,
-  "note": "PCB 未布线/未铺铜，PCB 级 DRC 不通过属预期；本探针不产出 Gerber/不打板"
+  "obj_types": {
+   "Device to Prohibited Region": 3,
+   "Board Outline to SMD Pad": 2,
+   "SMD Pad": 256,
+   "TH Pad": 105
+  },
+  "prohibited_devices": [
+   {
+    "region": "e4",
+    "device": "U4"
+   },
+   {
+    "region": "e4",
+    "device": "T1"
+   },
+   {
+    "region": "e4",
+    "device": "PS1"
+   }
+  ],
+  "note": "PCB 未布线/未铺铜，PCB 级 DRC 不通过属预期；隔离带禁止区域按 docs/21 §3.3 全规则 [2,5,6,7,8] 会把骑跨件 T1/U4/PS1 标为 Device to Prohibited Region（与 ECO-008 E8-04 需“仅这 3 件例外”一致；探针未加例外）；本探针不产出 Gerber/不打板"
  },
  "gerber_generated": false,
  "notes": [
-  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心），非最终电气布局",
-  "板框 180x120 为 docs/ECO/ECO-008-草案.md 推荐方案，签核前不代表 v1.6 已生效数值",
-  "未做：隔离带 keepout/开槽、过孔/走线/铺铜、PCB DRC 清零、DFM、Gerber"
+  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线），非最终电气布局",
+  "板框 180x120 与安装孔/隔离带/槽坐标取 docs/ECO/ECO-008-草案.md 方案 A2 与 docs/21 §3，签核前不代表 v1.6 已生效数值",
+  "未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、过孔/走线/铺铜、PCB DRC 清零、DFM、Gerber"
  ],
- "executed_at": "2026-12-19 05:50:39"
+ "executed_at": "2026-12-19 07:46:36"
 }
