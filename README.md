@@ -46,6 +46,7 @@
 | **硬件详细设计计算书（逐模块公式/数值/选型理由/损耗，v1.6）** | [docs/14-硬件详细设计计算书.md](docs/14-硬件详细设计计算书.md) |
 | **控制与固件详细设计（时序/换算/状态机/环路/保护/协议，v1.6）** | [docs/15-控制与固件详细设计.md](docs/15-控制与固件详细设计.md)（实施现状以 [firmware/README.md](firmware/README.md) 为准） |
 | **PCB 布局约束与器件摆放计划（160×110mm 4 层，v1.6 对齐）** | [docs/19-PCB布局约束与器件摆放计划.md](docs/19-PCB布局约束与器件摆放计划.md) |
+| **PCB 摆位与封装锁实（1:1 courtyard 核算 / 隔离带骑跨 / 限高，v1.6；门禁结论 → ECO-008 草案）** | [docs/21-PCB摆位与封装锁实.md](docs/21-PCB摆位与封装锁实.md) · 数据 `hardware/pcb/`（probe / lock / place_check / placement）· `tools/pcb/` · 测试 `tools/test/test_pcb_place.py`（14 项） |
 | 项目执行总纲（授权/迭代环/验证判据/回退阶梯） | [docs/16-项目执行总纲与设计迭代框架.md](docs/16-项目执行总纲与设计迭代框架.md) |
 | v1 小模型定义 / 方案定稿 / 60V 量程与升降压分析 | [docs/07](docs/07-v1小模型定义.md) · [docs/08](docs/08-v1方案定稿.md) · [docs/06](docs/06-输出量程扩展到60V与升降压方案分析.md)（历史稿，已被 ECO-001/003/005/006/007 取代） |
 | **BOM v1.6（下单前权威版）** | [BOM_v1.6_summary.md](hardware/bom/BOM_v1.6_summary.md) · [BOM_v1.6.csv](hardware/bom/BOM_v1.6.csv) · 自检 [bom_v1.6_check.json](hardware/bom/bom_v1.6_check.json)（43/43） |
@@ -116,7 +117,7 @@ S0 立项(G0 12/21) → S1 方案冻结(G1 12/28) → S2 详细设计+投板批�
 - [x] （历史）**Round 2 独立复审（新 MAJOR 3+3+4）→ ECO-006 生效（v1.5，`06e23b8`）→ 集成回归 ALL_PASS**：TVS6 齐纳、LOFC 0x0C（当时 5ms）、RUN 无限 slew（eco006 修复后 4/4 PASS）、EDA↔BOM LCSC 137/137、BOM v1.5（79 行/211 件，34/34，¥257.61–441.23）、板框 150×100、固件 368 项、verify 63/63、DRC 0 error/5 warn（TVS6/F2/LOFC/板框已由 ECO-007 更新）
 - [x] **Round 3 终审（R3-1 REJECT：TVS6 1SMA4752A 动态电阻钳位失效 R3-1-01、F2 环内 LOFC 5ms 窗口过压 R3-1-02、R1-13 未决；R3-2 SIGN-OFF WITH CONDITIONS 文档勘误；R3-3 器件 CONDITIONAL/PCB NO：面积账/F2 降额/C_DC Irms）→ ECO-007 生效（v1.6）→ 实施（EDA/FW/SIM/BOM）→ 集成回归 ALL_PASS**：TVS6 SMAJ26A（≤32.68V）、F2 回退反馈点后 + 固件 0.10Ω 补偿、LOFC 0.2ms/0.25×、硬件 Vout OVP 0x0D（57.9V）、CV 过冲封波 300/100mV（E7-10，§1.2 判据修订）、板框 160×110、BOM v1.6（81 行/213 件，43/43，¥259.59–446.35）、EDA 139 器件/74 网/361 连接（verify 64/64，DRC 0 error/5 warn）、固件 431 项、Skill v0.5
 - [x] **Round 4 独立终审（已完成）→ 条件签核**：R4-1/R4-2 `SIGN-OFF WITH CONDITIONS`、R4-3 器件 CONDITIONAL / PCB NO；条件项已闭环于 POLISH 批次（文档/BOM 文案勘误与记录，不改电路/逻辑/参数值）；tag `order-ready-v1.6` 由负责人打（仅代表器件可条件下单 + 设计可进 PCB 阶段）
-- [ ] **4 层 PCB 布局布线/DRC/Gerber/DFM**（板框 **160×110mm**；先 1:1 实封 courtyard 摆位，次级区占用率门禁 ≤85% 不含走线通道；封装锁实后按 `docs/19` 执行）——打板需负责人/甲方确认（PCB 打板仍 NO，R-07）
+- [ ] **4 层 PCB 布局布线/DRC/Gerber/DFM**——**1:1 封装锁实/courtyard 核算已完成（docs/21）**：160×110 平面摆位次级区 **95.09% > 85% 门禁（FAIL）**；跨带 U4/PS1 铜距实测 3.46/3.28 mm（D-01/D-02）；OLED 立柱干涉（H-01）；**建议 ECO-008 草案：板框 180×120 → 72.79%（PASS）**，待签核；生效前不启动 EDA PCB 布局；打板需负责人/甲方确认（PCB 打板仍 NO，R-07）
 - [ ] **固件 ARM 编译**（安装 `arm-none-eabi-gcc` + STM32CubeF1 HAL，真 HAL 下核对 API 名并上板）
 - [ ] 打样焊接、分级上电、实测记录（`hardware/test/`；含 ISR ≤35µs、ADC 相位校准、Rsh Kelvin 四线、T1/L1–L3 LCR/偏置、TVS6/R9 缓升过压 26.4→45.4V、硬件 OVP 注入 58V、F2 热脱扣/开路/复位、PTC 补偿 J2 端校准、1.2W 静区与 F2 恢复阶跃录波）
 - [ ] 多模型对比（需 API key）、演示视频、Skill/参赛材料终稿

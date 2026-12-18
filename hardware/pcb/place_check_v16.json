@@ -1,0 +1,514 @@
+{
+ "version": "v1.6",
+ "generated_by": "tools/pcb/place_check.py",
+ "lock": "hardware/pcb/footprint_lock_v16.json",
+ "gate": {
+  "metric": "次级区占用率 = 次级区包络需求 / 次级区可用面积",
+  "limit": 0.85,
+  "scope": "L0 板面；不含走线通道；OLED 架高不计"
+ },
+ "straddle_audit": {
+  "U4": {
+   "footprint": "SOIC-8",
+   "pin_rows_mm": [
+    -2.7051,
+    2.7051
+   ],
+   "cu_gap_mm": 3.46,
+   "body_width_mm": 4.0,
+   "note": "ADuM1200ARZ SOIC-8N（库件）；行距 ±2.705、焊盘长 1.95 → 两侧铜边净距 3.46mm < 6.0mm 隔离带规则",
+   "rule_mm": 6.0,
+   "meets_6mm_rule": false
+  },
+  "PS1": {
+   "footprint": "PWRM-TH_BXXXXS-2WR3",
+   "pins_mm": {
+    "1": -6.35,
+    "2": -3.81,
+    "4": 1.27,
+    "6": 6.35
+   },
+   "cu_gap_mm": 3.28,
+   "body_len_mm": 19.65,
+   "note": "B2412S-2WR3 SIP；pin2(−3.81) 与 pin4(+1.27) 中心距 5.08、焊盘宽 1.8 → 铜边净距 3.28mm < 6.0mm",
+   "rule_mm": 6.0,
+   "meets_6mm_rule": false
+  },
+  "T1": {
+   "footprint": "EE30 卧式 5+5（自绕，待骨架实测）",
+   "pin_rows_mm": [
+    -12.5,
+    12.5
+   ],
+   "cu_gap_mm": null,
+   "note": "两排引脚行距 25.0mm（ORDER_CHECKLIST §B）→ 骑带时两侧焊盘铜距可按 ≥6mm 实现；以实测骨架为准",
+   "rule_mm": 6.0,
+   "meets_6mm_rule": false
+  }
+ },
+ "scenarios": [
+  {
+   "scenario": "S0_flat_160x110",
+   "title": "v1.6 现状 160×110，平面摆位（全部落板面，仅 OLED 架高）",
+   "board": [
+    160,
+    110
+   ],
+   "A_zone": {
+    "PRI": 5262.5,
+    "SEC": 11148.5,
+    "BAND": 660.0
+   },
+   "demand": {
+    "PRI": 3350.6,
+    "SEC": 10601.4,
+    "BAND": 243.4
+   },
+   "occupancy": {
+    "PRI": 0.63669,
+    "SEC": 0.95093
+   },
+   "gate_sec_le_85": false,
+   "margin_sec_mm2": -1125.2,
+   "free_sec_mm2_after_gate": 547.1,
+   "straddle": [
+    {
+     "des": "T1",
+     "rect": [
+      35.5,
+      70.5,
+      70.5,
+      97.5
+     ],
+     "area": 945.0,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 391.5,
+      "SEC": 391.5,
+      "BAND": 162.0
+     }
+    },
+    {
+     "des": "U4",
+     "rect": [
+      49.06,
+      53.23,
+      56.94,
+      58.98
+     ],
+     "area": 45.3,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 5.4,
+      "SEC": 5.4,
+      "BAND": 34.5
+     }
+    },
+    {
+     "des": "PS1",
+     "rect": [
+      45.33,
+      23.47,
+      65.74,
+      31.28
+     ],
+     "area": 159.4,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 36.5,
+      "SEC": 76.1,
+      "BAND": 46.9
+     }
+    }
+   ],
+   "l1_items": [],
+   "l1_area_mm2": 0,
+   "l1_capacity_mm2": null,
+   "packing": {
+    "n_placed": 139,
+    "n_unplaced": 0,
+    "unplaced_area_mm2": 0,
+    "packing_fraction_of_l0_demand": 1.0,
+    "unplaced": [],
+    "violations": [],
+    "violations_total": 0
+   },
+   "packing_pass": true
+  },
+  {
+   "scenario": "S1_stack_160x110",
+   "title": "160×110 + 方案 C 核心板下叠装 18 颗 0805（不改 BOM）",
+   "board": [
+    160,
+    110
+   ],
+   "A_zone": {
+    "PRI": 5262.5,
+    "SEC": 11148.5,
+    "BAND": 660.0
+   },
+   "demand": {
+    "PRI": 3350.6,
+    "SEC": 9453.5,
+    "BAND": 243.4
+   },
+   "occupancy": {
+    "PRI": 0.63669,
+    "SEC": 0.84796
+   },
+   "gate_sec_le_85": true,
+   "margin_sec_mm2": 22.7,
+   "free_sec_mm2_after_gate": 1695.0,
+   "straddle": [
+    {
+     "des": "T1",
+     "rect": [
+      35.5,
+      70.5,
+      70.5,
+      97.5
+     ],
+     "area": 945.0,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 391.5,
+      "SEC": 391.5,
+      "BAND": 162.0
+     }
+    },
+    {
+     "des": "U4",
+     "rect": [
+      49.06,
+      53.23,
+      56.94,
+      58.98
+     ],
+     "area": 45.3,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 5.4,
+      "SEC": 5.4,
+      "BAND": 34.5
+     }
+    },
+    {
+     "des": "PS1",
+     "rect": [
+      45.33,
+      23.47,
+      65.74,
+      31.28
+     ],
+     "area": 159.4,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 36.5,
+      "SEC": 76.1,
+      "BAND": 46.9
+     }
+    }
+   ],
+   "l1_items": [
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C_D1",
+    "C_D2",
+    "C_D3",
+    "R1",
+    "R2",
+    "R3",
+    "R6",
+    "R7",
+    "R8",
+    "RS1",
+    "RS2",
+    "RS3",
+    "RS4"
+   ],
+   "l1_area_mm2": 182.7,
+   "l1_capacity_mm2": 645.2,
+   "packing": {
+    "n_placed": 123,
+    "n_unplaced": 0,
+    "unplaced_area_mm2": 0,
+    "packing_fraction_of_l0_demand": 1.0,
+    "unplaced": [],
+    "violations": [],
+    "violations_total": 0
+   },
+   "packing_pass": true
+  },
+  {
+   "scenario": "S2_board_175x115",
+   "title": "ECO-008 草案 A1：板框 175×115，平面摆位",
+   "board": [
+    175,
+    115
+   ],
+   "A_zone": {
+    "PRI": 5510.0,
+    "SEC": 13376.0,
+    "BAND": 690.0
+   },
+   "demand": {
+    "PRI": 3350.6,
+    "SEC": 10601.4,
+    "BAND": 243.4
+   },
+   "occupancy": {
+    "PRI": 0.60809,
+    "SEC": 0.79257
+   },
+   "gate_sec_le_85": true,
+   "margin_sec_mm2": 768.2,
+   "free_sec_mm2_after_gate": 2774.6,
+   "straddle": [
+    {
+     "des": "T1",
+     "rect": [
+      35.5,
+      75.5,
+      70.5,
+      102.5
+     ],
+     "area": 945.0,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 391.5,
+      "SEC": 391.5,
+      "BAND": 162.0
+     }
+    },
+    {
+     "des": "U4",
+     "rect": [
+      49.06,
+      55.73,
+      56.94,
+      61.48
+     ],
+     "area": 45.3,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 5.4,
+      "SEC": 5.4,
+      "BAND": 34.5
+     }
+    },
+    {
+     "des": "PS1",
+     "rect": [
+      45.33,
+      24.87,
+      65.74,
+      32.68
+     ],
+     "area": 159.4,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 36.5,
+      "SEC": 76.1,
+      "BAND": 46.9
+     }
+    }
+   ],
+   "l1_items": [],
+   "l1_area_mm2": 0,
+   "l1_capacity_mm2": null,
+   "packing": {
+    "n_placed": 139,
+    "n_unplaced": 0,
+    "unplaced_area_mm2": 0,
+    "packing_fraction_of_l0_demand": 1.0,
+    "unplaced": [],
+    "violations": [],
+    "violations_total": 0
+   },
+   "packing_pass": true
+  },
+  {
+   "scenario": "S3_board_180x120",
+   "title": "ECO-008 草案 A2：板框 180×120，平面摆位（推荐）",
+   "board": [
+    180,
+    120
+   ],
+   "A_zone": {
+    "PRI": 5757.5,
+    "SEC": 14563.5,
+    "BAND": 720.0
+   },
+   "demand": {
+    "PRI": 3350.6,
+    "SEC": 10601.4,
+    "BAND": 243.4
+   },
+   "occupancy": {
+    "PRI": 0.58195,
+    "SEC": 0.72794
+   },
+   "gate_sec_le_85": true,
+   "margin_sec_mm2": 1777.6,
+   "free_sec_mm2_after_gate": 3962.1,
+   "straddle": [
+    {
+     "des": "T1",
+     "rect": [
+      35.5,
+      80.5,
+      70.5,
+      107.5
+     ],
+     "area": 945.0,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 391.5,
+      "SEC": 391.5,
+      "BAND": 162.0
+     }
+    },
+    {
+     "des": "U4",
+     "rect": [
+      49.06,
+      58.33,
+      56.94,
+      64.08
+     ],
+     "area": 45.3,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 5.4,
+      "SEC": 5.4,
+      "BAND": 34.5
+     }
+    },
+    {
+     "des": "PS1",
+     "rect": [
+      45.33,
+      26.27,
+      65.74,
+      34.08
+     ],
+     "area": 159.4,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 36.5,
+      "SEC": 76.1,
+      "BAND": 46.9
+     }
+    }
+   ],
+   "l1_items": [],
+   "l1_area_mm2": 0,
+   "l1_capacity_mm2": null,
+   "packing": {
+    "n_placed": 139,
+    "n_unplaced": 0,
+    "unplaced_area_mm2": 0,
+    "packing_fraction_of_l0_demand": 1.0,
+    "unplaced": [],
+    "violations": [],
+    "violations_total": 0
+   },
+   "packing_pass": true
+  },
+  {
+   "scenario": "S4_vert_160x110",
+   "title": "160×110 + L2/L3 立式磁环（顶高 ≈46–49mm）",
+   "board": [
+    160,
+    110
+   ],
+   "A_zone": {
+    "PRI": 5262.5,
+    "SEC": 11148.5,
+    "BAND": 660.0
+   },
+   "demand": {
+    "PRI": 3350.6,
+    "SEC": 7878.4,
+    "BAND": 243.4
+   },
+   "occupancy": {
+    "PRI": 0.63669,
+    "SEC": 0.70668
+   },
+   "gate_sec_le_85": true,
+   "margin_sec_mm2": 1597.8,
+   "free_sec_mm2_after_gate": 3270.1,
+   "straddle": [
+    {
+     "des": "T1",
+     "rect": [
+      35.5,
+      70.5,
+      70.5,
+      97.5
+     ],
+     "area": 945.0,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 391.5,
+      "SEC": 391.5,
+      "BAND": 162.0
+     }
+    },
+    {
+     "des": "U4",
+     "rect": [
+      49.06,
+      53.23,
+      56.94,
+      58.98
+     ],
+     "area": 45.3,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 5.4,
+      "SEC": 5.4,
+      "BAND": 34.5
+     }
+    },
+    {
+     "des": "PS1",
+     "rect": [
+      45.33,
+      23.47,
+      65.74,
+      31.28
+     ],
+     "area": 159.4,
+     "in_volume": 0.0,
+     "split": {
+      "PRI": 36.5,
+      "SEC": 76.1,
+      "BAND": 46.9
+     }
+    }
+   ],
+   "l1_items": [],
+   "l1_area_mm2": 0,
+   "l1_capacity_mm2": null,
+   "packing": {
+    "n_placed": 139,
+    "n_unplaced": 0,
+    "unplaced_area_mm2": 0,
+    "packing_fraction_of_l0_demand": 1.0,
+    "unplaced": [],
+    "violations": [],
+    "violations_total": 0
+   },
+   "packing_pass": true
+  }
+ ],
+ "verdict": {
+  "flat_160x110": "FAIL",
+  "recommended": "S3_board_180x120",
+  "recommended_reason": "平面摆位、不改电路；次级区 72.8%（≤85% 门禁，余量 1778 mm²；装箱 139/139 件，违规 0）"
+ }
+}

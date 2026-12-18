@@ -68,6 +68,12 @@ if [ -f tools/test/syntax_check.sh ]; then
   bash tools/test/syntax_check.sh || { echo "FAILED: syntax_check"; FAIL=1; }
 fi
 
+if [ -f tools/test/test_pcb_place.py ]; then
+  echo "=== pcb 前置（封装锁实表重建 + 占位核算/摆位/骑跨审计校验） ==="
+  run "$PY" tools/pcb/build_lock.py
+  run "$PY" -m unittest discover -s tools/test -p "test_pcb_place.py"
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

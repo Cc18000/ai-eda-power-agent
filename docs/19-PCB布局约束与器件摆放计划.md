@@ -3,6 +3,8 @@
 > 版本：**v1.6**（2026-12-19）｜基线：**v1.6**（ECO-001/002/003/004/005/006/007 生效）｜**状态：计划/约束文档——PCB 尚未布局、未出 Gerber**。  
 > 本文只给"可执行的布局约束 + 摆放计划 + 下单前 checklist"，**不改电路、不改网表、不改 BOM/器件**；任何新增/改动（测试点、RC 吸收位、环路注入电阻、封装替换）须走 ECO（ECO-005/006/007 已登记 DNP 预留位与封装待办）。  
 > 依据：`docs/10-乙方总体设计方案.md` §5（叠层/布局/隔离规则，历史稿）、`docs/14-硬件详细设计计算书.md`（v1.6）、`docs/ECO/ECO-001/003/005/006/007.md`、`hardware/eda/main_power/README.md`（v1.6 实测）、`hardware/eda/main_power/Netlist_main_power.net`、`hardware/eda/main_power/verify_main.json`、`hardware/bom/BOM_v1.6.csv`、`hardware/bom/LCSC_MAP_v1.6.json`、`hardware/bom/ORDER_CHECKLIST_v1.6.md`（§B 封装回填清单/§C 自绕工艺卡）。  
+> **1:1 courtyard 复核注（2026-12-19，见 `docs/21-PCB摆位与封装锁实.md`）**：按嘉立创 EDA 客户端库真实封装几何 + 成品包络（L2/L3 绕线后外径、Q1–Q6 含散热片、C_DC/C2/C3 成品、U1 含 H1/H2）复算：**160×110 次级区占用率 95.09% > 85% 门禁（FAIL，超 1125.2 mm²）**；跨带 U4/PS1 焊盘铜距实测 **3.46 / 3.28 mm**（<6.0 mm，D-01/D-02）；OLED 11 mm 架高与核心板顶面干涉（H-01）。处置见 `docs/ECO/ECO-008-草案.md`（草案：板框 180×120 → 72.79%，ST5–8 改 16 mm，偏差签字；**未生效前本文数值与 v1.6 全部已签核项不变**）。
+
 > 网络名与引脚对应：全部从 `hardware/eda/main_power/verify_main.json` 的 `nets`（**74 网，139 器件，361 引脚连接**）逐条核对（v1.5→v1.6 语义网表 diff pass / `eco007_connectivity_proof=true`），本文出现的网络名均为真实网络名。
 
 ## 0. 设计输入快照（先核对，再布局）
