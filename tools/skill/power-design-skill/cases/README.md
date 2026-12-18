@@ -1,6 +1,6 @@
 # power-design-skill 案例说明（案例 1 / 2 / 3）
 
-> 对应基线：**v1.6**（ECO-001/002/003/004/005/006/007 生效；**ECO-007 见 `docs/ECO/ECO-007.md`（含 §1.1 追加 E7-10 / §1.2 负责人裁定）**）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比、**Round 4 终审（待做/进行中）**）明确标"未做"。  
+> 对应基线：**v1.6**（ECO-001/002/003/004/005/006/007 生效；**ECO-007 见 `docs/ECO/ECO-007.md`（含 §1.1 追加 E7-10 / §1.2 负责人裁定）**）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比、**Round 4 终审已完成（R4-1/R4-2 条件签核；R4-3 器件条件/PCB NO；条件项已闭环于 POLISH 批次）**）明确标"未做"。  
 > 通用前置：仓库根 `<repo>`（本机示例 `D:/work/AI_EDA`）；`python` 为 Python 3.13（calc/skill/bom 脚本纯标准库）；`tools/sim/*` 需 numpy/scipy/matplotlib；EDA 操作需本机 `D:/tool/soft/lceda/lceda-pro/lceda-pro.exe`（本机示例；JLCEDA Pro 4.1.128，`HALF_OFFLINE`）。
 
 ## 总览
@@ -8,7 +8,7 @@
 | 案例 | 类型 | 输入 | 核心输出 | 状态 |
 | --- | --- | --- | --- | --- |
 | 1 · 555 呼吸灯 | EDA CLI 能力基线 | "锂电供电 555 呼吸灯，Type-C 充电" | 可编辑 `.eprj3` + 网表/SVG/BOM/校验 JSON | ✅ 已跑（原理图级；无 PCB/Gerber） |
-| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑→ECO-007 修复） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、65+13 环路工况、ECO-003 D1–D4 + ECO-005 Vbus 复核 + ECO-006 切换复核（`eco006_report.md`）+ **ECO-007 复算（`eco007_report.md`）**、4 页原理图 `.eprj3`、BOM v1.6、固件参数头（77 宏）与主机测试 **431 项** | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做；⬜ Round 4 终审待做/进行中 |
+| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑→ECO-007 修复） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、65+13 环路工况、ECO-003 D1–D4 + ECO-005 Vbus 复核 + ECO-006 切换复核（`eco006_report.md`）+ **ECO-007 复算（`eco007_report.md`）**、4 页原理图 `.eprj3`、BOM v1.6、固件参数头（77 宏）与主机测试 **431 项** | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做；✅ Round 4 条件签核（条件项已闭环于 POLISH 批次；tag 由负责人打）进行中 |
 | 3 · 改规格增量改版 | 依赖图影响面 + 规则回归 + ECO 草案 | 案例 2 基线上 `Iout_max 1.0→0.5A` 或 `Vout_max 55→36V` | `impact.json` + `impact.md`（受影响节点、规则回归结果、必须改/可选优化/不受影响、包络表、ECO 草案、复验清单） | ✅ 两个变体已跑并入库（vout 规则 23/23；iout 规则 22/23，OCP 失败须修复或 ECO 豁免） |
 
 ---
@@ -106,7 +106,7 @@ bash tools/test/run_all.sh
 | BOM | `hardware/bom/BOM_v1.6.csv`（**81 行/213 件**；自检 `bom_v1.6_check.json` **43/43 PASS**）、`BOM_v1.6_summary.md`、`LCSC_MAP_v1.6.json`（139 位号）、`ORDER_CHECKLIST_v1.6.md`；`BOM_v1.2/v1.3/v1.4/v1.5` 保留（逐字节不变） | EDA 139/139 覆盖；LCSC 真实编号 68 行 + 13 行外购/自绕/DNP；C99=0；DNP 4 行/30 位；预算 **¥259.59–446.35** ≤¥500（余量 ¥53.65；含 MOQ 溢出+备件 ¥307.59–534.35；全口径含 PCB/运费 ¥429.59–721.35）；板框 **160×110mm**（PCB 5 片/套估 ¥130–200 另计）；ECO-007 变更：TVS6 SMAJ26A C283898、R10 1.74k C17395 / R11 10k C17414（硬件 Vout OVP 57.9V）、F2 回退反馈点之后（`VOUT`→F2→`VOUT_TERM`）+ 降额四档 25/60/70/85℃=2.0/1.32/1.16/0.90A、BASE1 160×110×3mm、ENCL1 适配 160×110 |
 | 固件主机测试 | `tools/test/test_app_logic.c`、`test_ps_ctrl_core.c`、`test_bsp_logic.c`；日志 `tools/test/last_run.log`（已入库） | core **25** + app_logic **318** + bsp_logic **88** = **431 checks**（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 失败）；`syntax_check.sh`（hal_stub 非真实 HAL）PASS；ECO-007 新断言：`test_ptc_comp`、LOFC 更新（16+21 条，第 1/2 tick 与 0.25×Vref 边界）、`test_hw_ovp_bkin` 21 条、`test_overshoot_guard` 29 条 |
 
-**未做/边界（不夸大）**：PCB 布局布线/Gerber、打样焊接实测、固件 ARM 工具链编译均未完成；EDA 原理图含 **9 位占位符号**（F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3/T1 自绕；LCSC/属性已按 MAP 对齐，封装待 PCB 锁实；TVS6/R10/R11 已为真实库件）；已知限制/残余风险 R-01…R-14 见 `tools/skill/power-design-skill/SKILL.md` §已知限制 与 `docs/验收表.md` §5；**Round 4 终审待做/进行中**。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（v1.6，160×110mm 4 层，尚未布局）。
+**未做/边界（不夸大）**：PCB 布局布线/Gerber、打样焊接实测、固件 ARM 工具链编译均未完成；EDA 原理图含 **9 位占位符号**（F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3/T1 自绕；LCSC/属性已按 MAP 对齐，封装待 PCB 锁实；TVS6/R10/R11 已为真实库件）；已知限制/残余风险 R-01…R-14 见 `tools/skill/power-design-skill/SKILL.md` §已知限制 与 `docs/验收表.md` §5；**Round 4 条件签核（条件项已闭环于 POLISH 批次；tag 由负责人打）**。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（v1.6，160×110mm 4 层，尚未布局）。
 
 ---
 

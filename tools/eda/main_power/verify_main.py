@@ -34,7 +34,7 @@ PAGES = ["01_Input_Inv_T1", "02_Rect_Boost_Buck_Out", "03_Aux_Isolated_Power", "
 # ---------------------------------------------------------------------------
 # Hand-written key-net expectations (pin numbers verified against symbol pin
 # names from sch_SourcePin.getGeometry and the design in docs/14 + ECO-001/002).
-# 42 critical nets; each must be EXACTLY the listed pin set in the real netlist.
+# 64 critical nets (KEY_NETS) / 74 total nets; each must be EXACTLY the listed pin set in the real netlist.
 # ---------------------------------------------------------------------------
 KEY_NETS: dict[str, set[str]] = {
     # ---- input protection / reverse polarity ----

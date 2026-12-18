@@ -55,7 +55,7 @@ rule_check: 23/23 PASS
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/skill/power-design-skill/tests -p test_*.py ===
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.015s
+Ran 8 tests in 0.013s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/bom/gen_bom.py ===

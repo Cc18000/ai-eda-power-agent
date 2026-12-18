@@ -2038,7 +2038,7 @@ def rows_v16():
         "MPN": "SMAJ26A（DOWO 东沃）", "LCSC": "C283898",
         "Footprint": "SMA_L4.4-W2.6-LS5.0-RD（SMA，与 TVS2–TVS5 同焊盘）",
         "Function": "U9 输入局部钳位（VIN_U9→PGND；经 R9 22Ω/1W 与 VIN_PROT 隔离；阴极 K→VIN_U9、阳极 A→PGND，引脚号以 EDA 符号/封装为准）",
-        "Rating_Derating_Notes": "ECO-007 E7-01（R3-1-01）：TVS6 由 1SMA4752A 33V/1W 齐纳（Zzt 45Ω，45.4V 浪涌下 VIN_U9≈40.4–41.5V 超 78M12 绝对最大 35V）改为低钳位单向 TVS SMAJ26A（SMA/DO-214AC，400W）：Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（页面值；ECO 文本 9.8A），Ipp 9.5A@10/1000µs，Ir 1µA；自洽钳位计算：I=(45.4−V)/22、V=Vbr+Rd·I（Rd≈1.35Ω）→ VIN_U9,max≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲（10/1000µs 量级）；正常 26V 输入 VIN_U9≈25.6V < Vrwm=26V 不导通；持续过压故障见 R-09（瞬态设计）；R9 22Ω/1W 与 C_A1 100nF 保留",
+        "Rating_Derating_Notes": "ECO-007 E7-01（R3-1-01）：TVS6 由 1SMA4752A 33V/1W 齐纳（Zzt 45Ω，45.4V 浪涌下 VIN_U9≈40.4–41.5V 超 78M12 绝对最大 35V）改为低钳位单向 TVS SMAJ26A（SMA/DO-214AC，400W）：Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（页面值；ECO 文本 9.8A 已于 Round 4 勘误为 9.5A），Ipp 9.5A@10/1000µs，Ir 1µA；自洽钳位计算：I=(45.4−V)/22、V=Vbr+Rd·I（Rd≈1.35Ω）→ VIN_U9,max≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲（10/1000µs 量级）；正常 26V 输入 VIN_U9≈25.6V < Vrwm=26V 不导通；持续过压故障见 R-09（瞬态设计）；R9 22Ω/1W 与 C_A1 100nF 保留",
         "Order_Note": "立创 C283898（DOWO 东沃 SMAJ26A，SMA，26V，400W，库存 2459，以下单页为准）；备选 晶导微 C383018（库存 18K+）/ ElecSuper C5334021（库存 685）/ MSKSEMI C5189781（库存 41）/ HXY（库存 220，¥0.0933 起）；SMBJ26A 记录为备选（更大封装，SMB）；极性：阴极 K→VIN_U9、阳极 A→PGND；可备 1–2 只",
         "Source": "ECO-007 E7-01 + 2026-12-19 WebSearch（C283898 库存 2459；C383018/C5334021/C5189781 备选）",
     })
@@ -2082,9 +2082,9 @@ def rows_v16():
     # --- 5) F2：回退到电压反馈点之后（E7-02/E7-04）；降额四档修正（E7-07） ---
     r = _find_row(R, "F2")
     r.update({
-        "Function": "输出过流自恢复保护（VOUT→F2→VOUT_TERM，位于电压反馈点之后；反馈环不含 F2，脱扣不破坏环路；PTC 压降在环外由固件 0.10Ω 补偿，残差 ±0.05V@1A）",
+        "Function": "输出过流自恢复保护（VOUT→F2→VOUT_TERM，位于电压反馈点之后；反馈环不含 F2，脱扣不破坏环路；PTC 压降在环外由固件补偿，PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）",
         "Rating_Derating_Notes": "ECO-005 E5-08 + 负责人拍板 #1 + ECO-007 E7-02/E7-04/E7-07：Vmax 60V；Ihold 2.0A@25℃；Itrip 4A；Imax 40A；Pd 2W；Rmin 20mΩ；R1max 120mΩ；动作 4.5s；−40~+85℃。"
-                                  "位置（E7-02，恢复 v1.3 位置）：电压反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；F2 位于 VOUT→F2→VOUT_TERM（VOUT 含 F2-1；VOUT_TERM={F2-2,J2-1}）→ 脱扣时反馈环仍闭合（Buck 继续把 VOUT 稳在设定、J2 被隔离），PTC 复位即恢复、无过压台阶；PTC 压降在环外由固件补偿：vref_comp=vref+min(Iout×0.10Ω,150mV)，残差 ±0.05V@1A（R-14）。"
+                                  "位置（E7-02，恢复 v1.3 位置）：电压反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；F2 位于 VOUT→F2→VOUT_TERM（VOUT 含 F2-1；VOUT_TERM={F2-2,J2-1}）→ 脱扣时反馈环仍闭合（Buck 继续把 VOUT 稳在设定、J2 被隔离），PTC 复位即恢复、无过压台阶；PTC 压降在环外由固件补偿：vref_comp=vref+min(Iout×0.10Ω,150mV)，PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)（R-14）。"
                                   "降额（Littelfuse 2920L200 表；E7-07）：25℃ 2.0A、40℃ 1.66A、50℃ 1.50A、60℃ 1.32A、70℃ 1.16A、85℃ 0.90A（≤60℃ 环温；连续 1A 注意，R-10）；OCP 1.16A 先动作；LOFC 后备（E7-04）2 tick=0.2ms（duty≥0.90 && vout<0.25×vref）→ FAULT 0x0C；1A 正常压降 20mV（max 0.12V）",
         "Order_Note": "首选 C49326266（库存 12,073，¥1.0764@1+，50+ ¥0.846）；备选 SMD200L-60V C50766776（2A/4A/100A/Rmin 90mΩ，MOQ 5）；仅当 2A 档无货才退回 60V/1.5A C50766775（60℃ ≈0.94A，须显著标注）；ECO-007：料号不变，位置回退反馈点之后（E7-02）、降额统一 25/60/70/85℃=2.0/1.32/1.16/0.90A（E7-07）；封装 SMD 2920（EDA 已换 F2920）",
         "Source": "ECO-006 E6-02/E6-05 + ECO-007 E7-02/E7-04/E7-07 + 2026-12-19（Littelfuse 2920L200 降额表：60℃ 1.32 / 70℃ 1.16 / 85℃ 0.90A）",
@@ -2294,7 +2294,7 @@ def check_v16(R):
         "R11 备注含 OVP_REF / 2.811V / 0x0D HW_OVP；U8 行含硬件 Vout OVP（2IN+ VOUT_ADC、2IN− OVP_REF、2OUT、线与、57.9V）": all(x in r11t for x in ("OVP_REF", "2.811V", "0x0D"))
             and all(x in u8t for x in ("硬件 Vout OVP", "VOUT_ADC", "OVP_REF", "2OUT", "线与", "57.9V", "0x0D HW_OVP")),
         "10k 组仍 18 只（不含 R11）；100k 组 5 只": R_("R7")["Qty"] == 18 and R_("R7")["Designator"].endswith("R_OCP") and "R11" not in R_("R7")["Designator"] and "不含 R11" in R_("R7")["Order_Note"] and R_("R1")["Qty"] == 5,
-        "F2 = C49326266；位置回退反馈点之后（VOUT→F2→VOUT_TERM；反馈环不含 F2；0.10Ω 补偿；残差 ±0.05V@1A）": bool(f2) and f2["LCSC"] == "C49326266" and all(x in f2t for x in ("VOUT→F2→VOUT_TERM", "电压反馈点之后", "反馈环不含 F2", "0.10Ω", "±0.05V@1A", "VOUT_TERM={F2-2,J2-1}")),
+        "F2 = C49326266；位置回退反馈点之后（VOUT→F2→VOUT_TERM；反馈环不含 F2；0.10Ω 补偿；残差 1A +80/−20 mV / 0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）": bool(f2) and f2["LCSC"] == "C49326266" and all(x in f2t for x in ("VOUT→F2→VOUT_TERM", "电压反馈点之后", "反馈环不含 F2", "0.10Ω", "PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)", "VOUT_TERM={F2-2,J2-1}")) and "±0.05V" not in f2t,
         "F2 降额四档：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；不含旧“85℃ 约 1.1A”）": all(x in f2t for x in ("25℃ 2.0A", "60℃ 1.32A", "70℃ 1.16A", "85℃ 0.90A", "≤60℃", "R-10")) and "85℃ 约 1.1A" not in f2t and "85℃≈1.1A" not in f2t,
         "F2 LOFC 后备 2 tick=0.2ms（duty≥0.90 && vout<0.25×vref）→ 0x0C；R-14 在列": all(x in f2t for x in ("0.2ms", "0.25×vref", "0x0C", "R-14")),
         "F1 = C142702（5×20 慢断 2A/250V，I²t 14.45）+ 座 F1-SOCKET = C206887": bool(f1) and f1["LCSC"] == "C142702" and "14.45" in T("F1") and bool(f1s) and f1s["LCSC"] == "C206887" and "5×20" in f1s["Value_or_Spec"],
@@ -2346,7 +2346,7 @@ def check_v16(R):
         warnings.append(f"外购/自绕/非 LCSC 行: {d}")
     warnings.append("DNP 预留行（Qty=0，不买）：TP1–TP20（20 位）、SNBR1–4、SNBC1–4、INJ_VOUT/INJ_VBOOST（共 30 个预留位号）")
     warnings.append("PCB 待办（ECO-007 更新）：板框 160×110mm；F1 5×20 座、F2 2920 贴片、C0 Ø10×12.5、C1 Ø10×13、C2/C3 D16×20、C8 1206、C_DC KEMET R60 P=22.5（L26.5×W7.0×H16）、L4 5×5、L1 T106 / L2,L3 T157 插件磁环、T1 EE30 卧式骨架、TVS6 复用 SMA 焊盘（SMAJ26A）、J1/J2 C430457 Ø1.7 孔、K1/K2 6×6 SMD、R10/R11 R0805、HS/TPAD/ST/BASE1（160×110）结构件")
-    warnings.append("F2（E7-02/E7-07）：回退至电压反馈点之后（VOUT→F2→VOUT_TERM；脱扣不破坏环路）；降额 25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意，R-10）；固件 0.10Ω 补偿，残差 ±0.05V@1A（R-14）；LOFC 后备 0.2ms（0x0C）")
+    warnings.append("F2（E7-02/E7-07）：回退至电压反馈点之后（VOUT→F2→VOUT_TERM；脱扣不破坏环路）；降额 25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意，R-10）；固件 0.10Ω 补偿（PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）（R-14）；LOFC 后备 0.2ms（0x0C）")
     warnings.append("TVS6（E7-01）：SMAJ26A 低钳位 TVS（C283898）；自洽钳位 VIN_U9≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲；正常 26V 输入 VIN_U9≈25.6V<Vrwm 不导通；持续过压故障 R-09")
     warnings.append("R10/R11（E7-05）：1.74k（C17395）/10k（C17414）1% 0805 → OVP_REF=2.811V → Vout 阈值 57.9V（最坏 56.8–59.1V）；U8 second comparator 2IN+/2IN−/2OUT→BKIN 线与；固件 0x0D HW_OVP；若 1.74k 无货改 1.80k C139934（阈值 57.65V，报告写明）")
     warnings.append("C_DC Irms：下单前规格书截图核对（每只 0.74A rms@50kHz，KEMET R60 Maximum RMS current 表）；C0/C2/C3 库存以商城页为准（C2/C3 约 200–500 只→尽快；C970829 32、C541639 230 尽快）；C430457/C430453/C3775356/C89632 库存以下单页为准")
@@ -2393,7 +2393,7 @@ def summary_v16(R, chk):
         f"- LCSC：真实立创编号行 **{chk['lcsc_filled_rows']}**；外购/自绕/立创FA/DNP 行 **{chk['external_rows']}**；**C99 前缀 = {chk['c99_count']}（清零）**",
         f"- LCSC_MAP v1.6：**{'一致（139/139）' if chk['map']['ok'] else '不一致'}**（`hardware/bom/LCSC_MAP_v1.6.json`，供 EDA 同步）",
         f"- 预算（受 ¥500 约束：不含 PCB/运费/已有件/选配外壳）：**¥{b['total_low']:.2f}–{b['total_high']:.2f}** ≤ ¥{b['cap']} → **{'满足' if b['within_cap'] else '超出'}**（余量 ¥{b['cap'] - b['total_high']:.2f}）",
-        "- ECO-007 变更：**TVS6 → SMAJ26A（C283898，DOWO，26V/400W，Vc 42.1V；自洽钳位 VIN_U9≈32.6V ≤35V）**；**新增 R10 1.74kΩ ±1% 0805（C17395）/ R11 10kΩ ±1% 0805（C17414）硬件 Vout OVP（OVP_REF=2.811V→57.9V，最坏 56.8–59.1V）**；**F2 回退反馈点之后（VOUT→F2→VOUT_TERM）+ 降额四档 25/60/70/85℃=2.0/1.32/1.16/0.90A + 固件 0.10Ω 补偿（残差 ±0.05V@1A）+ LOFC 0.2ms**；**板框 160×110mm（PCB 5 片/套 ¥130–200）**；勘误 TVS1 C178227、C0/C2C3 库存以商城页为准、C_DC Irms 下单前截图核对。",
+        "- ECO-007 变更：**TVS6 → SMAJ26A（C283898，DOWO，26V/400W，Vc 42.1V；自洽钳位 VIN_U9≈32.6V ≤35V）**；**新增 R10 1.74kΩ ±1% 0805（C17395）/ R11 10kΩ ±1% 0805（C17414）硬件 Vout OVP（OVP_REF=2.811V→57.9V，最坏 56.8–59.1V）**；**F2 回退反馈点之后（VOUT→F2→VOUT_TERM）+ 降额四档 25/60/70/85℃=2.0/1.32/1.16/0.90A + 固件 0.10Ω 补偿（PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）+ LOFC 0.2ms**；**板框 160×110mm（PCB 5 片/套 ¥130–200）**；勘误 TVS1 C178227、C0/C2C3 库存以商城页为准、C_DC Irms 下单前截图核对。",
         "- 未改 EDA/固件/其它脚本；v1.2–v1.5 输出逐字节不变（见 §5）。",
         "",
         "## 1. 类别统计",
@@ -2417,7 +2417,7 @@ def summary_v16(R, chk):
           "| R10 | 无 | **新增：1.74kΩ ±1% 0805 C17395**（UNI-ROYAL 0805W8F1741T5E）；OVP 分压上臂（3V3→R10→OVP_REF→R11→GND；U8-6 2IN−）；备选 C482980/C304822；1.80k 替代 C139934（→57.65V） | E7-05（R1-13）|",
           "| R11 | 无 | **新增：10kΩ ±1% 0805 C17414**（与 10k 组同料，独立行）；OVP 分压下臂；OVP_REF=2.811V → Vout 阈值 57.9V（最坏 56.8–59.1V） | E7-05 |",
           "| U8 | 仅过流比较器 | 第二路做硬件 Vout OVP：2IN+=VOUT_ADC（U8-5）、2IN−=OVP_REF（U8-6）、2OUT（U8-7）与 1OUT 线与→BKIN；固件 vout>56V→0x0D HW_OVP，否则 0x01 HW_OCP | E7-05 |",
-          "| F2 | 反馈环内（VOUT_PRE→F2→VOUT_F）；60℃ 1.32A、85℃≈1.1A | 料号仍 C49326266；**回退至电压反馈点之后：VOUT→F2→VOUT_TERM（VOUT_TERM={F2-2,J2-1}；反馈环不含 F2；脱扣不破坏环路）**；固件 0.10Ω 补偿（残差 ±0.05V@1A，R-14）；**降额 25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A**（≤60℃ 环温；R-10）；LOFC 后备 2 tick=0.2ms（R-13/0x0C） | E7-02/E7-04/E7-07 |",
+          "| F2 | 反馈环内（VOUT_PRE→F2→VOUT_F）；60℃ 1.32A、85℃≈1.1A | 料号仍 C49326266；**回退至电压反馈点之后：VOUT→F2→VOUT_TERM（VOUT_TERM={F2-2,J2-1}；反馈环不含 F2；脱扣不破坏环路）**；固件 0.10Ω 补偿（PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)；R-14）；**降额 25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A**（≤60℃ 环温；R-10）；LOFC 后备 2 tick=0.2ms（R-13/0x0C） | E7-02/E7-04/E7-07 |",
           "| TVS1 备注 | 含“或 EDA C356769” | **C178227（Littelfuse SMBJ28A）已同步**；不再引用 C356769 | E7-08 勘误 |",
           "| C0 库存口径 | “库存 15,390；¥2.2019@1+” | **“库存以商城页为准（不写死）；¥2.2019@1+（以下单页为准）”** | E7-09 |",
           "| C2/C3 库存口径 | “库存约 196” | **“库存以商城页为准（约 200–500 只，够 2 只）→ 尽快”**；备选 C150382/C430202/C1597294 | E7-09 |",

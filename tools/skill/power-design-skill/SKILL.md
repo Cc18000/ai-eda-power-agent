@@ -13,7 +13,7 @@ version: "0.5.0"
 > 版本说明：**v0.5**（ECO-007 同步，2026-12-19）；前版 Skill（v0.4）（ECO-006 同步）、Skill（v0.3）（ECO-005 同步）。frontmatter `version: "0.5.0"` 与标题/正文/测试断言（`tests/test_skill.py`）一致。
 > 对应赛项：嘉立创 EDA「AI 驱动硬件开发工具生态热身赛」· AI Agent 赛道。
 > 基线：**v1.6**（ECO-001/002/003/004/005/006/007 均已生效；**ECO-007 见 `docs/ECO/ECO-007.md`（v1.5→v1.6 权威，含 §1.1 追加 E7-10 / §1.2 负责人裁定）**；前版 `ECO-006.md`（v1.4→v1.5）、`ECO-005.md`；评审关闭与下单前状态见 `docs/20-v1.4评审关闭与下单前状态.md`（v1.6 内容）；BOM v1.6 见 `hardware/bom/`）。
-> 验收口径：`docs/验收表.md`（v1.6）——本文件所有"已通过/已完成"均可在其中找到证据路径；未完成项在 §已知限制 如实列出。**Round 4 终审待做/进行中**（不得预写“已签核”或 `order-ready-v1.6` 已打 tag）。
+> 验收口径：`docs/验收表.md`（v1.6）——本文件所有"已通过/已完成"均可在其中找到证据路径；未完成项在 §已知限制 如实列出。**Round 4 条件签核**（R4-1/R4-2 SIGN-OFF WITH CONDITIONS；R4-3 器件 CONDITIONAL/PCB NO；条件项已闭环于 POLISH 批次；tag `order-ready-v1.6` 由负责人打）。
 
 ## v0.5 变更（ECO-007 同步，2026-12-19）
 
@@ -43,7 +43,7 @@ version: "0.5.0"
 3. **改规格先锁约束**：改 `spec` 后先跑 `change_spec.py` 出依赖图影响面与 ECO 草案；**“约束校验 PASS”只表示规格范围/联锁合法，是否可放行以 `rule_check.run_rules` 对变更后 spec 的规则回归为准**（`rule_failures` 必须修复或经 ECO 豁免），再动工程/BOM。
 4. **风险如实标注**：§已知限制 中的条目（12V/1.0A 冷启不支持、Buck 8 容差角 `pass_fc460` 豁免、Boost 25W 均值 −0.22V、**R-12 Boost 1.0–1.5W 静区**、**R-13 反馈极端单点开路峰流**、**R-14 PTC 补偿残差**、案例 3 iout 变体 OCP 规则失败、HAL 未 ARM 编译、EDA 9 位占位符号、R-09/R-10/R-11）不得声称已解决；改参数/策略一律走 ECO。
 5. 下单/付款/打板由人确认；Skill 只生成清单与检查（当前**无 PCB 布局/Gerber**，只有 `docs/19` 摆放约束；板框已定 **160×110mm**）。
-6. **不编造实测/对比结果**：打样实测、多模型对比未运行前，只能写"未运行/待做"（见 `docs/多模型对比模板.md`）；**Round 4 终审待做/进行中，不得预写已签核或 `order-ready-v1.6` 已打 tag**。
+6. **不编造实测/对比结果**：打样实测、多模型对比未运行前，只能写"未运行/待做"（见 `docs/多模型对比模板.md`）；**Round 4 条件签核（条件项已闭环于 POLISH 批次，tag 由负责人打）；未实测/对比项仍只能写未运行/待做**。
 
 ## 环境
 
@@ -161,7 +161,7 @@ python tools/eda/main_power/diff_eco007.py 06e23b8  # → netlist_diff_v15_v16.j
 bash tools/test/run_all.sh
 ```
 
-主电源已交付证据（`hardware/eda/main_power/`）：4 页原理图 `.eprj3`（`Input_Inv_T1`/`Rect_Boost_Buck_Out`/`Aux_Isolated_Power`/`Sense_Protect_MCU`）、**139 器件 / 74 网络 / 361 引脚连接**、`verify_main.json` pass（**64/64** 关键网精确匹配，意图 74 网 0 差异，problems=[]）、DRC **0 error / 5 warn**（v1.6：ATTRMATCHCODE 4 组 30+30+30+6=**96 件**、CHECKFLOATPIN 1 组 **28 脚** [NC：T1-2/5、U5/U6/U7 未用脚 8、U1 未用 IO 16、J3-1/J3-2]，NETOBJECTONGRID=0、SHOWDANDLING=0；0 单脚网）；`BOM_main_power.csv` ↔ `BOM_v1.6.csv` LCSC **139/139** 一致（`lcsc_sync_report.json`：matched 114 / replaced_from_lib 16 / placeholder 9；占位 9 位 = F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3/T1 自绕，属性/LCSC 已按 MAP 对齐但封装待 PCB 锁实；TVS6 已为真实库件 `SMAJ26A_C283898`）；4 个独立 SVG（`Schematic_main_power_*.svg`，zip 已删除）；v1.5→v1.6 语义网表 diff pass（`netlist_diff_v15_v16.json`：+R10/+R11、−`VOUT_PRE`、+`OVP_REF`、+`VOUT_TERM`，`eco007_connectivity_proof=true`）。**BOM v1.6**：81 行/213 件（EDA 139/139 覆盖；LCSC 真实编号 68 行 + 13 行外购/自绕/DNP；C99=0；DNP 4 行/30 位；自检 **43/43 PASS**；预算 **¥259.59–446.35** ≤¥500，余量 ¥53.65；含 MOQ/备件 ¥307.59–534.35；全口径含 PCB（160×110 ¥130–200）/运费（¥40–75）¥429.59–721.35；`ORDER_CHECKLIST_v1.6.md` §A 可先购 177 件 ¥116.99–190.15 / §B 25 件 ¥17.60–44.20 / §C 自绕 ¥125–212（整包明细 ¥144–227））。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（**160×110mm 4 层，尚未布局/未出 Gerber**；面积账全板 70%/次级区 86%）。固件主机测试 **431 项**（core 25 + app_logic 318 + bsp_logic 88；`tools/test/last_run.log` 已入库）。
+主电源已交付证据（`hardware/eda/main_power/`）：4 页原理图 `.eprj3`（`Input_Inv_T1`/`Rect_Boost_Buck_Out`/`Aux_Isolated_Power`/`Sense_Protect_MCU`）、**139 器件 / 74 网络 / 361 引脚连接**、`verify_main.json` pass（**64/64** 关键网精确匹配，意图 74 网 0 差异，problems=[]）、DRC **0 error / 5 warn**（v1.6：ATTRMATCHCODE 4 组 30+30+30+6=**96 件**、CHECKFLOATPIN 1 组 **28 脚** [NC：T1-2/5、U5/U6/U7 未用脚 8、U1 未用 IO 16、J3-1/J3-2]，NETOBJECTONGRID=0、SHOWDANDLING=0；0 单脚网）；`BOM_main_power.csv` ↔ `BOM_v1.6.csv` LCSC **139/139** 一致（`lcsc_sync_report.json`：matched 114 / replaced_from_lib 16 / placeholder 9；占位 9 位 = F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3/T1 自绕，属性/LCSC 已按 MAP 对齐但封装待 PCB 锁实；TVS6 已为真实库件 `SMAJ26A_C283898`）；4 个独立 SVG（`Schematic_main_power_*.svg`，zip 已删除）；v1.5→v1.6 语义网表 diff pass（`netlist_diff_v15_v16.json`：+R10/+R11、−`VOUT_PRE`、+`OVP_REF`、+`VOUT_TERM`，`eco007_connectivity_proof=true`）。**BOM v1.6**：81 行/213 件（EDA 139/139 覆盖；LCSC 真实编号 68 行 + 13 行外购/自绕/DNP；C99=0；DNP 4 行/30 位；自检 **43/43 PASS**；预算 **¥259.59–446.35** ≤¥500，余量 ¥53.65；含 MOQ/备件 ¥307.59–534.35；全口径含 PCB（160×110 ¥130–200）/运费（¥40–75）¥429.59–721.35；`ORDER_CHECKLIST_v1.6.md` §A 可先购 177 件 ¥116.99–190.15 / §B 25 件 ¥17.60–44.20 / §C 自绕 ¥125–212（整包明细 ¥144–227））。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（**160×110mm 4 层，尚未布局/未出 Gerber**；面积账全板 70%/次级区 ≈86%（≤85% 门禁边缘，PCB 阶段需 1:1 courtyard 复核））。固件主机测试 **431 项**（core 25 + app_logic 318 + bsp_logic 88；`tools/test/last_run.log` 已入库）。
 
 ### 案例 3：改规格增量改版（已跑）
 
@@ -202,6 +202,6 @@ power-design-skill/
 8. **固件 HAL/BSP 未在 ARM 工具链编译（R-06）**：缺 `arm-none-eabi-gcc` 与 STM32CubeF1 HAL；已通过的是 PC gcc 主机测试（`app_logic` **318 项** + `core` **25 项** + `bsp_logic` **88 项** = **431**）与临时 HAL 桩语法检查（不等价于真实编译）；真实 HAL 字段/API 名需上板前核对；`SAVE` 未实现（`ERR NOT_SUPPORTED`）；ISR 估算 25–55µs（约 6–8 次 64 位除法，按 6–8 次约 30–70µs 上修，R-05；ECO-007 新增 PTC 补偿/LOFC/过冲封波/HW OVP 判定为乘加比较无除法，增量很小）未经 ARM 实测。
 9. **案例 3 iout 0.5A 变体规则未闭环**：规则回归 22/23，`OCP in [1.05,1.35]*Iout` 失败（1.16A vs [0.525,0.675]A）；须重定 RP1/Rsh/INA240 增益或经 ECO 豁免，当前**不得**作为“规则通过”的已交付变体。
 10. **EDA 为原理图级，9 位占位符号**：F1（5×20 座 C206887）、C_DC1/C_DC2（KEMET R60 P=22.5mm，符号仍 TDK P=15 占位）、C2/C3（D16×20 P=7.5，符号占位 C150382）、L1（T106-26 49T/0.8mm）、L2/L3（T157-26 98T/145T 1.2mm）、T1（EE30/PC40 20:20 0.6mm，EE19 符号占位）——**严禁按占位符号/料号采购，采购唯一依据为 BOM v1.6 + ORDER_CHECKLIST_v1.6**；`BOM_main_power.csv` 中 4 自绕行标“自绕（外购磁材）”；TVS6/R10/R11 已为真实库件。
-11. **无 PCB / 无 Gerber / 未打样实测**：PCB 只有约束与摆放计划（`docs/19` v1.6，板框 **160×110mm** 4 层；面积账全板 70%/次级区 86%，PCB 阶段 1:1 实封摆位门禁）；BOM v1.6 可先购子集（§A 177 件 ¥116.99–190.15 / §C 自绕 ¥125–212）带 §E 条件（库存/MOQ、C_DC Irms 规格书截图、R10 无货改 1.80k C139934→57.65V、TVS6 SMAJ26A 极性、J1/J2 同品牌试插、T1 Lm 口径、F2 四档限环温）；**Round 4 终审待做/进行中**。
+11. **无 PCB / 无 Gerber / 未打样实测**：PCB 只有约束与摆放计划（`docs/19` v1.6，板框 **160×110mm** 4 层；面积账全板 70%/次级区 ≈86%（≤85% 门禁边缘，PCB 阶段需 1:1 courtyard 复核），PCB 阶段 1:1 实封摆位门禁）；BOM v1.6 可先购子集（§A 177 件 ¥116.99–190.15 / §C 自绕 ¥125–212）带 §E 条件（库存/MOQ、C_DC Irms 规格书截图、R10 无货改 1.80k C139934→57.65V、TVS6 SMAJ26A 极性、J1/J2 同品牌试插、T1 Lm 口径、F2 四档限环温；R10/R11 MOQ 100、C8 MOQ 5）；**Round 4 条件签核（条件项已闭环于 POLISH 批次；tag 由负责人打）**。
 12. **多模型对比、演示视频未做**：无 API key，不预填/不编造结果；`export_*.js` 仍含本机示例路径（R2R-09 MINOR 未修）；`ECO-006` 宣称的 `export AI_EDA_BASE` / `sourcing_v1.5` 未交付（E7-08 已从文档删除该宣称，sourcing 以 v1.4 为准）。
 13. 本 Skill 版本 **v0.5**（ECO-007 同步，夜间任务产出），负责人：项目组（Cc18000）。

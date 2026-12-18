@@ -10,7 +10,7 @@
 
 > 版本链：v1.0 → v1.1（ECO-001）→ v1.2（ECO-002）→ v1.3（ECO-003）→ v1.3+ECO-004（BOM v1.3 对账）→ v1.4（ECO-005，Round 1 评审闭环）→ v1.5（ECO-006，Round 2 复审闭环）→ **v1.6（ECO-007，Round 3 终审问题闭环）**。
 > 变更权威：[docs/ECO/ECO-007.md](docs/ECO/ECO-007.md)（E7-01…E7-10 + 残余风险 R-13/R-14；含 §1.1 追加 E7-10/§1.2 负责人裁定）；ECO-006 未被 ECO-007 修改的条目继续有效（[docs/ECO/ECO-006.md](docs/ECO/ECO-006.md)）；重叠见 [docs/20-v1.4评审关闭与下单前状态.md](docs/20-v1.4评审关闭与下单前状态.md)（已更新为 v1.6 内容，文件名沿用历史链接）。
-> **Round 4 独立终审待执行**（尚未签核；不得预写“已通过”/`order-ready-v1.6` 已打 tag）。
+> **Round 4 条件签核已完成**（R4-1/R4-2 `SIGN-OFF WITH CONDITIONS`；R4-3 器件 CONDITIONAL/PCB NO；条件项已闭环于 POLISH 批次，不改电路/逻辑/参数值；tag `order-ready-v1.6` 由负责人打；详见 docs/20 当前状态）。
 
 | 项 | 定稿内容（v1.6） |
 | --- | --- |
@@ -26,7 +26,7 @@
 | 控制（固件 v1.6） | TIM1 4 路 50kHz；TIM2 10kHz 控制中断；ADC 触发口径 **TIM1_CC1≈100kHz（CNT=360 固定相位，非中点）/5 组 50µs 窗** + DMA（`__HAL_LINKDMA` 已补）；Buck/Boost Type III + 增益调度（ECO-003 系数沿用，ECO-007 不改）。Buck 轻载纯固件 burst（HYS=33mV，`i_load_est` EMA τ=5ms，Iout<40mA 进/>60mA 出，自适应脉冲 `dp=sqrt(i_tgt/kc)`）；Buck 软启 `Ilim=min(Iset,0.8A,25W/Vout)`、0.5V/ms；Boost 软启 **K×18（冻结 65V 参考）** + 守卫（基准 `max(Vbref,Vbset)`+1.5V，回差 0.2V，72V 锁存）+ 交接 `<300mV` 连续 10ms → K_nom、再 `Vboost≥Vset−1.5V` 稳定 10ms 进 BUCK_SOFT；Boost 轻载 burst ±300mV（`p_est` EMA τ=2ms，1.0/1.5W 回差）；**slew 仅软启期、RUN 直通**；**PTC 补偿 0.10Ω/150mV**；**CV 过冲封波 300/100mV**；**故障码 0x00–0x08、0x0B、0x0C `LOOP_OPEN`、0x0D `HW_OVP`**；`SAVE`→`ERR NOT_SUPPORTED`（Flash 未实现）；`app_ctrl_params.h` **77 宏**（旧 75 值不变） |
 | 验证状态 | 计算 7/7；`sim_loops` Bode **65/65** + 时域 **13/13**；ECO-003 D1–D4 + ECO-005 Vbus 复核 + ECO-006 切换复核（核心 4/4 PASS、反事实 2/4 FAIL、静区 R-12）数值 **IDENTICAL**；容差 Buck **48/48**（8 角 `pass_fc460`；PMmin 40.6°/GMmin 12.53dB）、Boost **192/192**（PMmin 41.9°/GMmin 9.61dB）；**ECO-007 仿真（`eco007_report.md`）**：TVS6 钳位复算 **PASS**（自洽 max 32.679V ≤35V，余量 2.32V；旧 1SMA4752A 40.38–41.46V FAIL 对照）；F2 开路安全目标 **PASS**（12V/1A 峰 12.758V/+0.758V、55V/0.45A 峰 55.426V/+0.426V，不触 OVP/FAULT/LOFC，duty max 0.1954/0.8836，iL 1.045/0.483A，C3 12.758/55.426V；旧拓扑 5ms 反事实 101.8V/15.1A）；E7-10 目标（严格 ≤+0.6V）**12V FAIL（+0.758V）→ 负责人 §1.2 裁定改为 ≤Vset+0.8V 判据**；恢复 F2（0→1A 满阶跃）跌落 1.559V/12V、1.182V/55V（既有带宽限制，记录不入判据）；固件主机测试 core 25 + app_logic **318** + bsp_logic 88 = **431 项全过**（`tools/test/last_run.log`）；EDA 主电源 **139 器件 / 74 网 / 361 引脚连接**，`verify_main.json` **64/64** 关键网 pass，DRC **0 error / 5 warn**（ATTRMATCHCODE 4 组 30+30+30+6=96 件、CHECKFLOATPIN 1 组 28 脚 [NC]；NETOBJECTONGRID=0，0 单脚网）；`BOM_main_power.csv` ↔ `BOM_v1.6.csv` LCSC **139/139** 一致（135 exact + 4 自绕占位；`lcsc_sync` 114/16/9）；`run_all.sh` → **ALL_PASS** |
 | 采购/BOM | **BOM v1.6**：**81 行 / 213 件**（含 PCB 5 片、选配外壳 1；DNP 4 行/30 预留位号）；EDA 139/139 覆盖；LCSC 真实编号 **68** 行 + 13 行外购/自绕/DNP；C99=0；自检 **43/43** PASS；预算（受约束：不含 PCB/运费/已有件/选配外壳）**¥259.59–446.35** ≤ ¥500（余量 ¥53.65）；含 MOQ 溢出/备件约 ¥307.59–534.35（高值略超，需控备件）；全口径含 PCB（160×110 5 片/套 **¥130–200**）+运费（¥40–75）**¥429.59–721.35**（外壳选配 +¥15–35 → ¥444.59–756.35）；`ORDER_CHECKLIST_v1.6.md`：§A 可先购 177 件 **¥116.99–190.15**、§B 25 件 ¥17.60–44.20、§C 自绕（分摊 ¥125–212；整包明细 ¥144–227，差 +14–19 已在 §D.2 列明） |
-| **限制（如实）** | 12V/1.0A 冷启动不支持（R-03）；Buck 8 角 fc 455–460Hz `pass_fc460`（R-04）；Boost 25W 均值 −0.22V + 26V/30V/25W 观察项；**R-12 Boost 1.0–1.5W 静区（CV/DCM）**；**R-13 反馈极端单点开路（Rsh 断）0.2ms LOFC 内 L3 峰流 5.3A（12V/1A；5V 5.9A、0.5V 6.3A），双故障、EVT 不主动注入**；**R-14 F2 环外压降补偿残差 +80/−20mV@1A、+36/−9mV@0.45A**；**无 PCB 布局布线/Gerber/DFM**（板框 **160×110mm** 4 层，R-07）；**HAL 未经 ARM 工具链编译**（R-06）；**未打样、未实测**；多模型对比未运行（无 API key）；演示视频未做；案例 3 `Iout 0.5A` 规则回归 **22/23**（OCP 1.16A 不在 [1.05,1.35]×0.5A 窗口，须重定 RP1/Rsh/INA240 或 ECO 豁免）；**Round 4 终审待做** |
+| **限制（如实）** | 12V/1.0A 冷启动不支持（R-03）；Buck 8 角 fc 455–460Hz `pass_fc460`（R-04）；Boost 25W 均值 −0.22V + 26V/30V/25W 观察项；**R-12 Boost 1.0–1.5W 静区（CV/DCM；仅影响 Vboost 母线，Vout 由 Buck 维持，除非 Vout≥48V 且从静区直接阶跃到重载）**；**R-13 反馈极端单点开路（Rsh 断）0.2ms LOFC 内 L3 峰流 5.3A（12V/1A；5V 5.9A、0.5V 6.3A），双故障、EVT 不主动注入**；**R-14 F2 环外压降补偿残差 +80/−20mV@1A、+36/−9mV@0.45A**；**无 PCB 布局布线/Gerber/DFM**（板框 **160×110mm** 4 层，R-07）；**HAL 未经 ARM 工具链编译**（R-06）；**未打样、未实测**；多模型对比未运行（无 API key）；演示视频未做；案例 3 `Iout 0.5A` 规则回归 **22/23**（OCP 1.16A 不在 [1.05,1.35]×0.5A 窗口，须重定 RP1/Rsh/INA240 或 ECO 豁免）；**Round 4 条件签核（条件项已闭环于 POLISH 批次；tag 由负责人打）** |
 
 > **口径说明**：`docs/01–06` 为归档初稿（0–30V/60W 两级/分析稿）；`docs/07–11` 为 v1.0/v1.1 立项文件，与 [docs/14](docs/14-硬件详细设计计算书.md)、[docs/15](docs/15-控制与固件详细设计.md)、[docs/ECO/ECO-007.md](docs/ECO/ECO-007.md) 冲突处以后者为准；`docs/13` 立项申报稿已同步到 v1.6；`docs/18` 为 v1.3 时点历史交付记录。来源文件为 `sourcing_v1.4.*`（无 v1.5/v1.6 寻源文件；ECO-006/007 的检索依据与库存/MOQ 口径在 BOM 摘要与清单 §E）。
 
@@ -34,7 +34,7 @@
 
 | 想了解 | 看这里 |
 | --- | --- |
-| **v1.6 评审关闭与下单前状态（Round 1→ECO-005→Round 2→ECO-006→Round 3→ECO-007→回归；Round 4 待做）** | [docs/20-v1.4评审关闭与下单前状态.md](docs/20-v1.4评审关闭与下单前状态.md)（已更新为 v1.6 内容） |
+| **v1.6 评审关闭与下单前状态（Round 1→ECO-005→Round 2→ECO-006→Round 3→ECO-007→回归；Round 4 条件签核，条件项闭环于 POLISH 批次）** | [docs/20-v1.4评审关闭与下单前状态.md](docs/20-v1.4评审关闭与下单前状态.md)（已更新为 v1.6 内容） |
 | 独立评审报告（Round 1 / Round 2 / Round 3） | [Round 1 汇总](docs/review/round1_SUMMARY.md) · [R1](docs/review/round1-R1.md) · [R2](docs/review/round1-R2.md) · [R3](docs/review/round1-R3.md) · [Round 2 R1](docs/review/round2-R1.md) · [R2](docs/review/round2-R2.md) · [R3](docs/review/round2-R3.md) · **[Round 3 R1](docs/review/round3-R1.md) · [R2](docs/review/round3-R2.md) · [R3](docs/review/round3-R3.md)** |
 | 变更记录（**ECO-007 为 v1.6 变更权威**） | **[ECO-007](docs/ECO/ECO-007.md)（v1.5→v1.6）** · [ECO-006](docs/ECO/ECO-006.md)（v1.4→v1.5）· [ECO-005](docs/ECO/ECO-005.md) · [ECO-004](docs/ECO/ECO-004.md) · [ECO-003](docs/ECO/ECO-003.md) · [ECO-002](docs/ECO/ECO-002.md) · [ECO-001](docs/ECO/ECO-001.md) |
 | 赛事解读与作品定位（为什么不是只交一块板） | [docs/00-赛事解读与参赛定位.md](docs/00-赛事解读与参赛定位.md) |
@@ -95,7 +95,7 @@ AI_EDA/
 | # | 案例 | 考什么 | 状态（v1.6） |
 | --- | --- | --- | --- |
 | 1 | 555 呼吸灯 | 打通嘉立创 EDA CLI 全链路（原理图/网表/ERC/DRC/SVG/BOM） | ✅ 原理图/网表/DRC/SVG/BOM 已跑通（`hardware/eda/case1_555/`；11 器件/8 网/28 引脚一致，DRC 0 error/1 warn） |
-| 2 | **24V 隔离宽输出数控电源（主案例）** | 全工作流：计算→选型→EDA 生成→校验→固件→实测回流 | ✅ 计算 7/7、仿真（Bode 65/65 + 时域 13/13 + D1–D4 + Vbus 复核 + ECO-006 切换复核 + ECO-007 复核）、规则 23/23、BOM v1.6、主电源 `.eprj3`（4 页/139 器件/74 网/361 连接，verify 64/64 pass，DRC 0 error/5 warn，EDA↔BOM LCSC 139/139）、固件主机测试 431 项；🟡 设计满足待实测；⬜ **PCB 布局（160×110）/ARM 编译/打样实测待做**；**Round 4 终审待做** |
+| 2 | **24V 隔离宽输出数控电源（主案例）** | 全工作流：计算→选型→EDA 生成→校验→固件→实测回流 | ✅ 计算 7/7、仿真（Bode 65/65 + 时域 13/13 + D1–D4 + Vbus 复核 + ECO-006 切换复核 + ECO-007 复核）、规则 23/23、BOM v1.6、主电源 `.eprj3`（4 页/139 器件/74 网/361 连接，verify 64/64 pass，DRC 0 error/5 warn，EDA↔BOM LCSC 139/139）、固件主机测试 431 项；🟡 设计满足待实测；⬜ **PCB 布局（160×110）/ARM 编译/打样实测待做**；**Round 4 条件签核（条件项已闭环于 POLISH 批次；tag 由负责人打）** |
 | 3 | 改规格增量改版 | 锁约束、依赖图增量重算、只改受影响子图/BOM、规则回归并输出 ECO | ✅ 影响面/规则回归已跑：`Vout 55→36V` **23/23**；`Iout 1.0→0.5A` **22/23**（`OCP in [1.05,1.35]*Iout: 1.16A` FAIL → 须重定 RP1/Rsh/INA240 或 ECO 豁免）；⬜ EDA 子图增量改版待办 |
 
 ## 里程碑（详见 docs/12）
@@ -115,7 +115,7 @@ S0 立项(G0 12/21) → S1 方案冻结(G1 12/28) → S2 详细设计+投板批�
 - [x] （历史）**Round 1 独立评审（3 份报告，NOT READY）→ ECO-005 生效（v1.4）→ 集成回归（`d1d6fd1`）**：EDA 137 器件/73 网/356 连接（当时 verify 61/61，DRC 0 error/4 warn）；BOM v1.4（78 行/211 件，C99=0，35/35）；固件 321 项；Skill v0.3（均已被 ECO-006/007 更新）
 - [x] （历史）**Round 2 独立复审（新 MAJOR 3+3+4）→ ECO-006 生效（v1.5，`06e23b8`）→ 集成回归 ALL_PASS**：TVS6 齐纳、LOFC 0x0C（当时 5ms）、RUN 无限 slew（eco006 修复后 4/4 PASS）、EDA↔BOM LCSC 137/137、BOM v1.5（79 行/211 件，34/34，¥257.61–441.23）、板框 150×100、固件 368 项、verify 63/63、DRC 0 error/5 warn（TVS6/F2/LOFC/板框已由 ECO-007 更新）
 - [x] **Round 3 终审（R3-1 REJECT：TVS6 1SMA4752A 动态电阻钳位失效 R3-1-01、F2 环内 LOFC 5ms 窗口过压 R3-1-02、R1-13 未决；R3-2 SIGN-OFF WITH CONDITIONS 文档勘误；R3-3 器件 CONDITIONAL/PCB NO：面积账/F2 降额/C_DC Irms）→ ECO-007 生效（v1.6）→ 实施（EDA/FW/SIM/BOM）→ 集成回归 ALL_PASS**：TVS6 SMAJ26A（≤32.68V）、F2 回退反馈点后 + 固件 0.10Ω 补偿、LOFC 0.2ms/0.25×、硬件 Vout OVP 0x0D（57.9V）、CV 过冲封波 300/100mV（E7-10，§1.2 判据修订）、板框 160×110、BOM v1.6（81 行/213 件，43/43，¥259.59–446.35）、EDA 139 器件/74 网/361 连接（verify 64/64，DRC 0 error/5 warn）、固件 431 项、Skill v0.5
-- [ ] **Round 4 独立终审**（待做/进行中）→ 通过后 tag `order-ready-v1.6`（仅代表器件可条件下单 + 设计可进 PCB 阶段）
+- [x] **Round 4 独立终审（已完成）→ 条件签核**：R4-1/R4-2 `SIGN-OFF WITH CONDITIONS`、R4-3 器件 CONDITIONAL / PCB NO；条件项已闭环于 POLISH 批次（文档/BOM 文案勘误与记录，不改电路/逻辑/参数值）；tag `order-ready-v1.6` 由负责人打（仅代表器件可条件下单 + 设计可进 PCB 阶段）
 - [ ] **4 层 PCB 布局布线/DRC/Gerber/DFM**（板框 **160×110mm**；先 1:1 实封 courtyard 摆位，次级区占用率门禁 ≤85% 不含走线通道；封装锁实后按 `docs/19` 执行）——打板需负责人/甲方确认（PCB 打板仍 NO，R-07）
 - [ ] **固件 ARM 编译**（安装 `arm-none-eabi-gcc` + STM32CubeF1 HAL，真 HAL 下核对 API 名并上板）
 - [ ] 打样焊接、分级上电、实测记录（`hardware/test/`；含 ISR ≤35µs、ADC 相位校准、Rsh Kelvin 四线、T1/L1–L3 LCR/偏置、TVS6/R9 缓升过压 26.4→45.4V、硬件 OVP 注入 58V、F2 热脱扣/开路/复位、PTC 补偿 J2 端校准、1.2W 静区与 F2 恢复阶跃录波）
@@ -137,7 +137,7 @@ S0 立项(G0 12/21) → S1 方案冻结(G1 12/28) → S2 详细设计+投板批�
 | R-09 | TVS6/R9 持续过压故障（非瞬态）过应力；瞬态浪涌按 SMAJ26A 自洽钳位 ≤32.68V（≤35V） | 输入故障工况；EVT 限流源 26.4→45.4V 缓升测 VIN_U9/电流；SMAJ26A 400W 脉冲对照（P_TVS6 18.9–21.1W、P_R9 7.36–10.99W） |
 | R-10 | F2 60V/2.0A PTC 高温降额：**25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A** | ≤60℃ 环温、远离热源 ≥8mm；OCP 1.16A 先动作；EVT 测温升；>55℃ 且需 ≥1.4A 回负责人改 2.5A 档 |
 | R-11 | L2 Isat≈2.5A、L3≈1.55–1.6A 临界（自绕磁环，AL ±8% 可能下移） | 逐只 LCR/直流偏置抽测筛选；不达标改 T184-26 或回 ECO，不得擅自改电感量 |
-| R-12 | Boost 1.0–1.5W 静区（CV/DCM）：1.2W→25W 最低 51.19V/iL 2.203A/恢复 43.9ms；25W→1.2W 恢复 430.7ms | v1.6 不改（与 slew/封波无关）；操作限制“避免 1.0–1.5W 长时间稳态后直接 ≥5W 阶跃”；EVT 录波；需 v1.7 无扰复位或 ECO 决策 |
+| R-12 | Boost 1.0–1.5W 静区（CV/DCM）：1.2W→25W 最低 51.19V/iL 2.203A/恢复 43.9ms；25W→1.2W 恢复 430.7ms；**仅影响 Vboost 母线，Vout 由 Buck 维持，除非 Vout≥48V 且从静区直接阶跃到重载** | v1.6 不改（与 slew/封波无关）；操作限制“避免 1.0–1.5W 长时间稳态后直接 ≥5W 阶跃”；EVT 录波；需 v1.7 无扰复位或 ECO 决策 |
 | **R-13** | 反馈极端单点开路（Rsh 断/分压断线）0.2ms LOFC 内 L3 峰流：12V/1A **5.3A**（0.3ms 含 1 拍 7.3A）、5V/1A 5.9A、0.5V/1A 6.3A、55V/0.45A 1.0A（超 L3 Isat 短暂） | 双故障（反馈断 + 保护窗）；EVT 不主动注入；F2 脱扣不触发 LOFC（环外） |
 | **R-14** | F2 环外压降补偿残差（固件 0.10Ω/150mV）：实阻 0.02–0.12Ω → 1A **+80/−20mV**（0.45A +36/−9mV） | 精度口径 J2 端 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)；EVT 实测校准 `BUCK_PTC_COMP_MOHM`（偏正可选 0.07Ω） |
 

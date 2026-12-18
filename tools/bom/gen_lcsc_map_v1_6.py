@@ -39,7 +39,7 @@ SELF_WIND = {
 OVERRIDES = {
     "TVS6": dict(final_lcsc="C283898", mpn="SMAJ26A（DOWO 东沃）", value="SMAJ26A（单向 TVS，26V 截止，SMA，400W）",
                  footprint_bom="SMA_L4.4-W2.6-LS5.0-RD",
-                 ec7_changes="E7-01: TVS6 由 1SMA4752A 齐纳（C49242706）改为低钳位单向 TVS SMAJ26A（C283898，SMA/DO-214214? 见 note）；Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（ECO 文本 9.8A），400W；R9 22Ω/1W + C_A1 100nF 保留".replace("SMA/DO-214214? 见 note", "SMA/DO-214AC"),
+                 ec7_changes="E7-01: TVS6 由 1SMA4752A 齐纳（C49242706）改为低钳位单向 TVS SMAJ26A（C283898，SMA/DO-214214? 见 note）；Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（页面值；ECO 文本 9.8A 已于 Round 4 勘误为 9.5A），400W；R9 22Ω/1W + C_A1 100nF 保留".replace("SMA/DO-214214? 见 note", "SMA/DO-214AC"),
                  note="钳位自洽计算：I=(45.4−V)/22、V=Vbr+Rd·I（Rd≈1.35Ω）→ VIN_U9,max≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲（10/1000µs 量级）；正常 26V 输入 VIN_U9≈25.6V<Vrwm=26V 不导通；持续过压故障见 R-09（瞬态设计）；立创库存 2459；备选 C383018（晶导微，库存 18K+）/ C5334021（ElecSuper，库存 685）/ C5189781（MSKSEMI，库存 41）；SMBJ26A 记录为备选；阴极（K）→VIN_U9，阳极（A）→PGND"),
     "R10": dict(final_lcsc="C17395", mpn="0805W8F1741T5E（UNI-ROYAL 厚声）", value="1.74kΩ ±1% 0805（OVP 分压上臂）",
                 footprint_bom="R0805",
@@ -51,7 +51,7 @@ OVERRIDES = {
                 note="10kΩ ±1% 0805（0805W8F1002T5E，同 10k 组 C17414）；OVP_REF=3V3×10k/(R10+10k)=2.811V（R10=1.74k）；U8-5(2IN+)=VOUT_ADC、U8-6(2IN−)=OVP_REF、U8-7(2OUT) 与 U8-1(1OUT) 线与→BKIN；固件读 BKIN：vout>56V 报 0x0D HW_OVP，否则 0x01 HW_OCP"),
     "F2": dict(final_lcsc="C49326266", mpn="2920L200/60GR（LUTE 陆特）", value="2920L200/60GR（60V/2.0A/4A trip，2920）",
                footprint_bom="F2920",
-               ec7_changes="E7-02/E7-07: F2 回退到电压反馈点之后（VOUT→F2→VOUT_TERM；反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；脱扣不破坏环路；PTC 压降由固件 0.10Ω 补偿，残差 ±0.05V@1A）；降额数字更正：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意）；LOFC 后备 2 tick=0.2ms（E7-04）；料号仍 C49326266",
+               ec7_changes="E7-02/E7-07: F2 回退到电压反馈点之后（VOUT→F2→VOUT_TERM；反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；脱扣不破坏环路；PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）；降额数字更正：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意）；LOFC 后备 2 tick=0.2ms（E7-04）；料号仍 C49326266",
                note="60V/2.0A hold/4A trip/40A/Pd 2W/Rmin 20mΩ/R1max 120mΩ/2920；立创库存 12,073，¥1.0764@1+；OCP 1.16A 先动作；LOFC 后备 2 tick=0.2ms（E7-04）；备选 C50766776（SMD200L-60V，MOQ 5）"),
     "TVS1": dict(final_lcsc="C178227", mpn="SMBJ28A（Littelfuse）", value="SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）",
                  footprint_bom="SMB_L4.6-W3.6-LS5.3-RD",

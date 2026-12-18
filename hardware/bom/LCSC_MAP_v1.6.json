@@ -541,7 +541,7 @@
       "mpn": "2920L200/60GR（LUTE 陆特）",
       "value": "2920L200/60GR（60V/2.0A/4A trip，2920）",
       "footprint_bom": "F2920",
-      "ec7_changes": "E7-02/E7-07: F2 回退到电压反馈点之后（VOUT→F2→VOUT_TERM；反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；脱扣不破坏环路；PTC 压降由固件 0.10Ω 补偿，残差 ±0.05V@1A）；降额数字更正：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意）；LOFC 后备 2 tick=0.2ms（E7-04）；料号仍 C49326266",
+      "ec7_changes": "E7-02/E7-07: F2 回退到电压反馈点之后（VOUT→F2→VOUT_TERM；反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；脱扣不破坏环路；PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）；降额数字更正：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意）；LOFC 后备 2 tick=0.2ms（E7-04）；料号仍 C49326266",
       "note": "60V/2.0A hold/4A trip/40A/Pd 2W/Rmin 20mΩ/R1max 120mΩ/2920；立创库存 12,073，¥1.0764@1+；OCP 1.16A 先动作；LOFC 后备 2 tick=0.2ms（E7-04）；备选 C50766776（SMD200L-60V，MOQ 5）"
     },
     {
@@ -750,6 +750,24 @@
       "footprint_bom": "R0805",
       "ec7_changes": "",
       "note": "100k 0805（分压上臂；C149504 组）"
+    },
+    {
+      "designator": "R10",
+      "final_lcsc": "C17395",
+      "mpn": "0805W8F1741T5E（UNI-ROYAL 厚声）",
+      "value": "1.74kΩ ±1% 0805（OVP 分压上臂）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压上臂 R10（OVP_REF=3V3×R11/(R10+R11)；U8-6=2IN−）",
+      "note": "1.74kΩ ±1% 125mW 0805（厚膜，UNI-ROYAL 0805W8F 系列同现有电阻）；OVP_REF=3V3×10k/(1.74k+10k)=2.811V → Vout 阈值 57.9V（±1% 最坏 56.8–59.1V，高于 55V 额定 ≥1.8V、低于 65V Vbus）；库存以下单页为准；备选 YAGEO C482980（RC0805FR-071K74L）/ FH C304822（RS-05K1741FT）；若 1.74k 无货改 1.80k C139934（FH，现货 12,200，MOQ 100）→ 2.797V/57.65V 并在报告写明"
+    },
+    {
+      "designator": "R11",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E（UNI-ROYAL 厚声）",
+      "value": "10kΩ ±1% 0805（OVP 分压下臂）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压下臂 R11（OVP_REF；U8-6=2IN−）；与 10k 组同料 C17414，独立位号行",
+      "note": "10kΩ ±1% 0805（0805W8F1002T5E，同 10k 组 C17414）；OVP_REF=3V3×10k/(R10+10k)=2.811V（R10=1.74k）；U8-5(2IN+)=VOUT_ADC、U8-6(2IN−)=OVP_REF、U8-7(2OUT) 与 U8-1(1OUT) 线与→BKIN；固件读 BKIN：vout>56V 报 0x0D HW_OVP，否则 0x01 HW_OCP"
     },
     {
       "designator": "R2",
@@ -1180,7 +1198,7 @@
       "mpn": "SMAJ26A（DOWO 东沃）",
       "value": "SMAJ26A（单向 TVS，26V 截止，SMA，400W）",
       "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
-      "ec7_changes": "E7-01: TVS6 由 1SMA4752A 齐纳（C49242706）改为低钳位单向 TVS SMAJ26A（C283898，SMA/DO-214AC）；Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（ECO 文本 9.8A），400W；R9 22Ω/1W + C_A1 100nF 保留",
+      "ec7_changes": "E7-01: TVS6 由 1SMA4752A 齐纳（C49242706）改为低钳位单向 TVS SMAJ26A（C283898，SMA/DO-214AC）；Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（页面值；ECO 文本 9.8A 已于 Round 4 勘误为 9.5A），400W；R9 22Ω/1W + C_A1 100nF 保留",
       "note": "钳位自洽计算：I=(45.4−V)/22、V=Vbr+Rd·I（Rd≈1.35Ω）→ VIN_U9,max≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲（10/1000µs 量级）；正常 26V 输入 VIN_U9≈25.6V<Vrwm=26V 不导通；持续过压故障见 R-09（瞬态设计）；立创库存 2459；备选 C383018（晶导微，库存 18K+）/ C5334021（ElecSuper，库存 685）/ C5189781（MSKSEMI，库存 41）；SMBJ26A 记录为备选；阴极（K）→VIN_U9，阳极（A）→PGND；SMA 封装：EDA 现 1SMA4752A 符号为 SMA_L4.3-W2.6-LS5.0-RD，与 TVS2–TVS5 的 SMA_L4.4-W2.6-LS5.0-RD 均为 SMA（DO-214AC）2 焊盘；PCB 阶段统一以 SMAJ26A 库封装/焊盘为准"
     },
     {
@@ -1281,24 +1299,6 @@
       "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
       "ec7_changes": "",
       "note": ""
-    },
-    {
-      "designator": "R10",
-      "final_lcsc": "C17395",
-      "mpn": "0805W8F1741T5E（UNI-ROYAL 厚声）",
-      "value": "1.74kΩ ±1% 0805（OVP 分压上臂）",
-      "footprint_bom": "R0805",
-      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压上臂 R10（OVP_REF=3V3×R11/(R10+R11)；U8-6=2IN−）",
-      "note": "1.74kΩ ±1% 125mW 0805（厚膜，UNI-ROYAL 0805W8F 系列同现有电阻）；OVP_REF=3V3×10k/(1.74k+10k)=2.811V → Vout 阈值 57.9V（±1% 最坏 56.8–59.1V，高于 55V 额定 ≥1.8V、低于 65V Vbus）；库存以下单页为准；备选 YAGEO C482980（RC0805FR-071K74L）/ FH C304822（RS-05K1741FT）；若 1.74k 无货改 1.80k C139934（FH，现货 12,200，MOQ 100）→ 2.797V/57.65V 并在报告写明"
-    },
-    {
-      "designator": "R11",
-      "final_lcsc": "C17414",
-      "mpn": "0805W8F1002T5E（UNI-ROYAL 厚声）",
-      "value": "10kΩ ±1% 0805（OVP 分压下臂）",
-      "footprint_bom": "R0805",
-      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压下臂 R11（OVP_REF；U8-6=2IN−）；与 10k 组同料 C17414，独立位号行",
-      "note": "10kΩ ±1% 0805（0805W8F1002T5E，同 10k 组 C17414）；OVP_REF=3V3×10k/(R10+10k)=2.811V（R10=1.74k）；U8-5(2IN+)=VOUT_ADC、U8-6(2IN−)=OVP_REF、U8-7(2OUT) 与 U8-1(1OUT) 线与→BKIN；固件读 BKIN：vout>56V 报 0x0D HW_OVP，否则 0x01 HW_OCP"
     }
   ]
 }

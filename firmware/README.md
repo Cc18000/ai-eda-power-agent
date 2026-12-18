@@ -102,7 +102,7 @@ bash tools/test/syntax_check.sh
 
 补充说明：
 - `app_logic.c` `i_load_est` 用固件可测的 `Iout` 采样做 τ=5 ms EMA（sim 的 `i_est−C·(vc−vo_f)/τ` 是其对负载电流的估计；固件有 INA240 直测 Iout，故等价为对实测 Iout 做同 τ 滤波）。
-- Boost `p_inst ≈ Vboost²/22 kΩ + Vout×Iout`（mW）为可测量近似：Buck 效率按 ≈1、不含 Buck 损耗与 Vout 10 k 预负载约 0.02 W；与 sim `vo²/rtot` 的差异列为 EVT 复核项。
+- Boost `p_inst ≈ Vboost²/22 kΩ + Vout×Iout`（mW）为可测量近似：Buck 效率按 ≈1、已含 R4 泄放 0.19 W 与采样输出功率 Vout×Iout（Vout 10 k 预负载经 Vout×Iout 已计入）；与 sim `vo²/rtot` 差 = `P_R5 − P_buck_loss ≈ −0.02 W@12 V…+0.26 W@55 V`（1.0/1.5 W 阈值相对偏移 −1%…+17%，不改 D4 结论；EVT 复核）。
 - **E7-03 PTC 残差**：实阻 0.02–0.12 Ω 相对补偿 0.10 Ω → 1 A 时误差 +80/−20 mV（0.45 A +36/−9 mV）；精度口径（J2 端）≥5 V 档 ±(1%+80 mV)、0.5–5 V 档 ±(1%+100 mV)；EVT 可实测校准 `R_PTC_COMP`（若偏正可选 0.07 Ω）。
 - **F2 位置语义（E7-02）**：F2 在电压反馈点之后（`VOUT`={Rsh-2,U7-1,R1-1,R5-1,F2-1}，`VOUT_TERM`={F2-2,J2-1}），PTC 脱扣仅隔离 J2，反馈环仍闭合、Buck 维持 VOUT 设定、无高压台阶；LOFC 仅作 Rsh/反馈分压开路后备（非 F2 脱扣保护）。
 - RUN 中下调 VBset（如 65→60 V）且轻载时：Vboost 只能经 R4 22 k×230 µF（τ≈5 s）物理泄放，不跟随 0.1 V/ms 斜坡；守卫按 `max(Vbref,Vbset)` 封波使 Vboost 缓慢下降，Vboost OVP 相对阈值用 τ=3.2 s 衰减包络避免误锁存（绝对 72 V 仍 300 µs）；期望行为为**状态保持 RUN、无 OVP 误报**，守卫约 0.3 s 后解除（测试 `test_downward_vbset_physical_bleed`）。界面短时 Vboost>设定属正常物理现象。
@@ -173,7 +173,7 @@ PB0/PB1 = 按键（上拉，低=按下）。
   （`ps_ilimit_ma`、`ps_buck_k_q16`、`ps_boost_k_q16` 3 次、前馈 2 次、`loop_open_cond` 无除法（仅乘加比较）；
   Boost/Buck burst 用移位与 `isqrt_u64` 避免除法；`app_control_tick_10k` 等辅助路径另计；
   Cortex-M3 无硬件除法，libgcc `__aeabi_uldivmod` 约 200–500 周期/次），加两路 Q31 biquad（各 7 次 64 位乘加）
-  与逻辑，估算 **25–55 µs**，可能超过 **≤35 µs（72 MHz 下 2520 周期）**目标；未经 ARM 实测。生成头中未引用的宏（32 个，LUT 优化备用）为信息性保留。
+  与逻辑，估算 **25–55 µs**（按 6–8 次约 30–70 µs 上修），可能超过 **≤35 µs（72 MHz 下 2520 周期）**目标；未经 ARM 实测。生成头中未被 `firmware/` 引用的保留宏（LUT 优化备用）为信息性保留。
 - **EVT 必测**：进入/退出 `app_control_tick_10k` 处 GPIO 置高/低，示波器测脉宽；同时核对 `state_ms`
   与 `HAL_GetTick()` 无丢 tick。若 >35 µs，按以下顺序优化（不需改控制策略）：
   1. 增益调度 `ps_buck_k_q16`/`ps_boost_k_q16` 改为 32 位定点（Q16 乘法 + 常数倒数或分段查表），
@@ -225,7 +225,7 @@ PB0/PB1 = 按键（上拉，低=按下）。
 - [ ] 硬件 Vout OVP（E7-05）：注入 Vout 58 V 经 U8-7 拉低 BKIN → `FAULT 0D HW_OVP`、PB14=0；Vout<56 V BKIN 仍报 0x01 HW_OCP
 - [ ] 过冲封波（E7-10）：12 V/1 A 稳态断开 F2/突卸负载（仅 9.1 kΩ 预负载）录 Vout 峰、L3 电流、duty=0 封波，确认 Vout 峰 <14 V 不触 OVP/FAULT
 - [ ] slew（E6-03）：录 RUN 轻载→6.5 W/25 W 阶跃 Vboost 谷值与 iL 峰（目标与 sim 一致：25 W iLpk<2.5 A、无 guard/OVP 误越），确认 BOOST_SOFT 软启斜率仍受 0.005/tick 限制
-- [ ] CC 环路增益/无扰切换、Vout/Vboost OVP 包络时间常数（≈0.2–0.3 s，绝对 58 V/72 V 仍 300 µs）、Vbus 保护 1 ms 实测
+- [ ] CC 环路增益/无扰切换、Vout/Vboost OVP 包络时间常数（Vout 卡高约 0.28 s 锁存、Vboost 约 0.15 s；绝对 58 V/72 V 仍 300 µs）、Vbus 保护 1 ms 实测
 - [ ] 下调 VBset 65→60 V 轻载波形：Vboost 物理泄放（τ≈5 s）、守卫/ burst `max(vbref,vbset)`、无 OVP 误报
 - [ ] ISR 时间预算：GPIO 翻转测 `app_control_tick_10k` 脉宽 ≤35 µs（否则按 §7 优化）
 - [ ] 串口全命令 + CSV 10/100 Hz、OLED 5 Hz、IWDG 200 ms 喂狗与复位
@@ -233,10 +233,10 @@ PB0/PB1 = 按键（上拉，低=按下）。
 
 ## 9. 设计说明 / 已知限制
 
-1. **Vout OVP 相对阈值衰减包络**（`APP_VOUT_OVP_DECAY_RC_TICKS=32000`≈3.2 s）：RUN 下调 Vset 时输出电容经负载/10 k 预负载缓慢泄放（τ≈2.4 s），避免下调即误报；稳态包络=Vset（判据与 docs/15 一致）；下调后输出卡高约 0.2–0.3 s 锁存；绝对 58 V 仍 200 µs。改变 10 k/输出电容需重算该常数。
-2. **Vboost OVP 相对阈值**：`min(72 V, env+3 V)`，`env=max(Vbref,Vbset)` 且以 τ≈3.2 s 衰减（仅下调设定时 `env` 高于新基准；上升/稳态 env=基准）。用于避免下调 VBset 后 Vboost 物理泄放期间 0.3 ms 误锁存；卡高故障约 0.2–0.3 s 锁存；绝对 72 V 仍 3 次（300 µs）。
+1. **Vout OVP 相对阈值衰减包络**（`APP_VOUT_OVP_DECAY_RC_TICKS=32000`≈3.2 s）：RUN 下调 Vset 时输出电容经负载/10 k 预负载缓慢泄放（τ≈2.4 s），避免下调即误报；稳态包络=Vset（判据与 docs/15 一致）；下调后输出卡高约 0.28 s 锁存；绝对 58 V 仍 200 µs。改变 10 k/输出电容需重算该常数。
+2. **Vboost OVP 相对阈值**：`min(72 V, env+3 V)`，`env=max(Vbref,Vbset)` 且以 τ≈3.2 s 衰减（仅下调设定时 `env` 高于新基准；上升/稳态 env=基准）。用于避免下调 VBset 后 Vboost 物理泄放期间 0.3 ms 误锁存；卡高故障约 0.15 s 锁存；绝对 72 V 仍 3 次（300 µs）。
 3. **Boost 软启增益**：`ps_boost_k_q16(Vbus, 65000)×18`（冻结 65 V），交接后（`|Vboost−Vset|<300 mV` 连续 10 ms）回调度 K（`max(Vbref,30 V)`），状态仍 BOOST_SOFT；再满足 `Vboost≥Vset−1.5 V` 稳定 10 ms 进 BUCK_SOFT。
-4. **Boost 轻载 burst 功率口径**：`p_inst ≈ Vboost²/22 kΩ + Vout×Iout`（mW，近似：Buck 效率≈1 且不含 Vout 10 k 预负载约 0.02 W），`p_est` EMA τ=2 ms、`p_tgt=clamp(2·p_est,0.35,2.0) W`、`dp=min(dff,sqrt(p_tgt/kp))`；进入后先暂停，Vboost≤基准−300 mV 才发脉冲，≥基准+300 mV 再暂停；`p_est>1.5 W` 退出回 Type III。与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径的可测量近似（差异见 §4 说明）。
+4. **Boost 轻载 burst 功率口径**：`p_inst ≈ Vboost²/22 kΩ + Vout×Iout`（mW，近似，含泄放 0.19 W 与采样输出功率；Buck 效率≈1，10 k 预负载经 Vout×Iout 已计入），`p_est` EMA τ=2 ms、`p_tgt=clamp(2·p_est,0.35,2.0) W`、`dp=min(dff,sqrt(p_tgt/kp))`；进入后先暂停，Vboost≤基准−300 mV 才发脉冲，≥基准+300 mV 再暂停；`p_est>1.5 W` 退出回 Type III。与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径的可测量近似：差 = `P_R5 − P_buck_loss ≈ −0.02 W@12 V…+0.26 W@55 V`（1.0/1.5 W 阈值相对偏移 −1%…+17%，不改 D4 结论；EVT 复核）。
 5. **Buck burst**：`i_load_est`=Iout 采样 EMA（τ=5 ms）；<40 mA 进入、>60 mA 退出；±33 mV；`dp=min(dff,sqrt(i_tgt/kc))`、`i_tgt=max(2·i_load_est,5 mA)`；退出 burst 复位 Type III；软启斜坡期 `vref<vset` 时 `dp=dff`（与 sim 一致）。
 6. **CC PI 增益（Q8 2516/503）** 由 sim `kp_i=0.15, ki_i=300` 移植；CC 期间冻结 Type III，退出无扰回 CV；CC 带宽/无扰需 EVT 实测复核。
 7. **ADC 触发**：TIM1_CC1 固定相位触发（CNT=360，20 µs 周期 2 次≈100 kHz），5 组=50 µs 窗，**不是中点**；轻载 Iout 相位偏置列为 EVT 校准项（见 `bsp_adc.h`）。
@@ -245,8 +245,9 @@ PB0/PB1 = 按键（上拉，低=按下）。
 10. **OLED 现状**：固定 4 行文本（V/I、SET、VB/状态/CV-CC、FAULT/ILIM/VB），无次页/`P=` 显示（R2-16 说明项，由文档同步）。
 11. **设定步进**：`app_control_set_vset/iset/vbset` 均校验步进与范围/联锁；串口解析拒绝超精度/非法值；内部调用同样受校验。
 12. **工频/引脚**：PB13 故障输入已接入 tick（OR 进 bkin_flag）；LM393 与 BKIN 同网，任一拉低即锁存 HW_OCP。
-13. **LOFC（E6-02/E7-04）判定口径**：`loop_open_cond()` = (`duty≥0.90` 或 `buck_burst` 激活) 且 `Vout<0.25×Vref`（`Vout×4 < Vref`）；`BUCK_SOFT` 另要求 `Vref≥90%×Vset`（软启后段），RUN 用斜坡后的 `Vref`（下调设定时 Vout 跟随，不满足 `Vout<0.25×Vref`）。连续 **2 tick（0.2 ms）** → `FAULT 0x0C`，条件解除/状态切换清零。burst 模式无 Type III 饱和占空比，故将 burst 激活等同饱和条件（空载反馈开路 Vout=0 仍可 0.2 ms 保护）；不影响正常轻载（Vout≈Vref）。F2 在反馈环外，PTC 脱扣不断环，不靠 LOFC 保护；LOFC 仅作 Rsh/反馈分压断线后备（R-13：0.2 ms 内 L3 峰流~5.7 A，双故障可接受，EVT 不主动注入）。
+13. **LOFC（E6-02/E7-04）判定口径**：`loop_open_cond()` = (`duty≥0.90` 或 `buck_burst` 激活) 且 `Vout<0.25×Vref`（`Vout×4 < Vref`）；`BUCK_SOFT` 另要求 `Vref≥90%×Vset`（软启后段），RUN 用斜坡后的 `Vref`（下调设定时 Vout 跟随，不满足 `Vout<0.25×Vref`）。连续 **2 tick（0.2 ms）** → `FAULT 0x0C`，条件解除/状态切换清零。burst 模式无 Type III 饱和占空比，故将 burst 激活等同饱和条件（空载反馈开路 Vout=0 仍可 0.2 ms 保护）；不影响正常轻载（Vout≈Vref）。F2 在反馈环外，PTC 脱扣不断环，不靠 LOFC 保护；LOFC 仅作 Rsh/反馈分压断线后备（R-13：0.2 ms 内 L3 峰流 12 V/1 A 5.3 A、5 V/1 A 5.9 A、0.5 V/1 A 6.3 A，双故障可接受，EVT 不主动注入）。
 14. **slew 策略（E6-03）**：仅软启期限斜率（Boost：BOOST_SOFT 交接前 0.005/100 µs；Buck：BUCK_SOFT 0.02/100 µs）；RUN 态 Boost/Buck 占空比按 tick 直接跟随目标。与 `sim_system.py` 的 `if not soft: d=d_cmd` 对齐；EVT 需验证 RUN 负载阶跃 iL 峰值 < L2 Isat 2.5 A。
 15. **PTC 压降补偿（E7-03）**：`vref_comp = vref + min(Iout_mA×100/1000, 150) mV`，仅 Buck CV 电压环（误差、前馈、burst 中心与过冲封波阈值）使用；`c->vref_mv`/OVP/CC/状态判据仍为原值。macro 由 `app_ctrl_params.h`（SIM 侧）与 `app_logic.h` `#ifndef` 双保险，缺省 100/150。残差按实阻 0.02–0.12 Ω 相对 0.10 Ω：1 A 时 +80/−20 mV、0.45 A 时 +36/−9 mV。
 16. **CV 过冲封波（E7-10）**：RUN/BUCK_SOFT 的 CV 路径中 `Vout>vref_comp+300 mV` 立即 duty=0（不经 slew、抑制 burst）并锁存 `buck_ovs_suspend`；`Vout<vref_comp+100 mV` 解除恢复 Type III（回差 200 mV；封波期间冻结 biquad，解除后继续，不改变环路系数）；CC 模式不生效。用于抑制 F2 开路=负载突卸（1 A→9.1 kΩ 分压）时 L3/C3 过冲（sim 原峰 14.07 V > 软 OVP 14 V）。
 17. **硬件 Vout OVP 识别（E7-05）**：U8-1（OCP）与 U8-7（硬件 Vout OVP，阈值 57.9 V 分压）开漏线与接 BKIN；固件读 BKIN 时按最近 tick 的 `in->vout_mv`：>56 V 报 `0x0D HW_OVP`，否则 `0x01 HW_OCP`（不新增硬件延时，BKIN 已硬件封波）。
+18. **R-12（Boost 1.0–1.5 W 静区，CV/DCM）限制**：仅影响 Vboost 母线；Vout 由 Buck 维持，除非 Vout≥48 V 且从静区直接阶跃到重载（1.2W→25W 最低 51.19 V/iL 2.203 A/恢复 43.9 ms）。操作限制“避免 1.0–1.5 W 长时间稳态后直接 ≥5 W 阶跃”，EVT 录波，v1.6 不改。

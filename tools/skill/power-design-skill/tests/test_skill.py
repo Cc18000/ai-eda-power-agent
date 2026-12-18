@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Skill v0.3 单元测试：规则校验（基线 + 违例注入）、改规格影响面、spec 约束校验、规则回归、SKILL 版本。"""
+"""Skill v0.5 单元测试（版本断言 0.5.0 / Skill（v0.5））：规则校验（基线 + 违例注入）、改规格影响面、spec 约束校验、规则回归、SKILL 版本。"""
 from __future__ import annotations
 import copy, importlib.util, json, re, sys, unittest
 from pathlib import Path

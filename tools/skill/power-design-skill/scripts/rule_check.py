@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""rule_check.py -- v1.4 设计规则校验器（Skill 的可验证规则层；基线 v1.3 + ECO-005）
+"""rule_check.py -- v1.6 设计规则校验器（Skill 的可验证规则层；规则沿用 23 条，基线 v1.3 + ECO-005/006/007）
 
 输入：tools/calc/out/params.json（由 power_calc.py 生成；也可 --params 指定）
 输出：控制台 PASS/FAIL 表 + JSON（--json）
