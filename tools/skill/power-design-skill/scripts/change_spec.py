@@ -11,7 +11,9 @@
   1) 同一条计算内核重跑基线/变体，列出所有数值变化；
   2) 用参数依赖图反向闭包求出"受影响节点"（每个值可追溯）；
   3) 按规则给出硬件/BOM/固件影响清单（区分「必须改」「可选优化」「不受影响」）；
-  4) 输出增量改版 ECO 草案与复验清单。
+  4) 对“变更后的 spec”重算参数并调用 `rule_check.run_rules` 做规则回归，失败项写入
+     `rule_failures` / `impact.md`（必须修复或经 ECO 豁免）；
+  5) 输出增量改版 ECO 草案与复验清单。
 """
 from __future__ import annotations
 import argparse, copy, importlib.util, json, sys
@@ -33,6 +35,16 @@ def load_calc_module():
 
 
 PC = load_calc_module()
+
+
+def load_rule_module():
+    spec = importlib.util.spec_from_file_location("rule_check", HERE / "rule_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+RC = load_rule_module()
 BASE_SPEC = copy.deepcopy(PC.SPEC)
 KNOWN_KEYS = set(BASE_SPEC.keys())
 SPEC_LABELS = {
@@ -50,7 +62,7 @@ IMPACT_RULES = {
         "must": [
             "固件：`I_limit = min(Iset, Iout_max_new, 25W/Vout)`；串口协议 Iset 上限、OLED 设定范围同步改为新值；默认启动 Iset 夹到新上限。",
             "验收表 / 需求书 PR-04：最大电流与 25W 包络表更新（低压区功率上限变为 Iout_new×Vout）。",
-            "短路/过载保护阈值不需改：硬件 OCP 1.16A 与采样电阻 0.05Ω 保留（对降低后的电流规格仍安全）。",
+            "硬件 OCP 规则回归失败：`OCP in [1.05,1.35]*Iout` —— 现 OCP 1.16A（0.05Ω×50×2.9V）要求落在 [1.05,1.35]×0.5=[0.525,0.675]A，实际 1.16A（2.32×）。必须重定 RP1（OCP_TH 2.9V→1.31–1.70V，对应 0.525–0.675A）或改 Rsh/INA240 增益（保持 2.9V 阈值时采样链增益 4.30–5.52V/A），并重跑 rule_check；若不改硬件须在 ECO 中明确豁免（软件 OCP 1.25A 兜底对 0.5A 规格余量偏大）。",
         ],
         "optional": [
             "输出 PTC F2：1A PTC 对 0.5A 规格偏大（保护变慢），可换 0.75A 级，但需核对保持电流与浪涌；可暂不换。",
@@ -58,7 +70,7 @@ IMPACT_RULES = {
         ],
         "unchanged": [
             "逆变桥/变压器/整流 LC/Boost/Buck 功率级与全部磁性件、电容耐压、散热（因为 Pout_max=25W 的热与应力预算不变，仍然覆盖最坏情况）。",
-            "采样分压、INA240、OCP 硬件比较器、辅助电源、PCB 布局。",
+            "电压采样分压、辅助电源；若仅整定 RP1 重定 OCP 阈值则 PCB 布局不变（若改 Rsh/INA240 增益需同步改 BOM/布局，见上条）。",
         ],
     },
     "Vout_max": {
@@ -138,6 +150,13 @@ def run_case(changes: dict, tag: str, outroot: Path | None = None):
     errs = spec_constraints(variant_spec)
     base = PC.Calc(BASE_SPEC)
     var = PC.Calc(variant_spec)
+    # 规则回归：针对“变更后的 spec”重算节点并调用 rule_check.run_rules（与 rule_check.py 同一套 23 条规则）
+    rule_res = RC.summarize(RC.run_rules({"spec": variant_spec, "nodes": var.params_out()["nodes"]}))
+    rule_total = rule_res["total"]
+    rule_passed = rule_res["passed"]
+    rule_pass = f"{rule_passed}/{rule_total}"
+    rule_failures = [{"rule": x["rule"], "value": x["value"], "limit": x["limit"], "note": x["note"]}
+                     for x in rule_res["failed_rules"]]
     changed_keys = sorted(changes.keys())
     closure = reverse_closure(changed_keys, base.nodes)
     affected_nodes = sorted(k for k in closure if k in base.nodes)
@@ -168,11 +187,23 @@ def run_case(changes: dict, tag: str, outroot: Path | None = None):
         ilim = min(variant_spec["Iout_max"], 25.0 / v)
         envelope.append({"Vout_V": v, "I_limit_A": round(ilim, 4), "P_max_W": round(ilim * v, 3)})
 
+    verification = [
+        f"规则回归（rule_check.run_rules 对变更后 spec）：{rule_pass}"
+        + (f"；失败项：{'、'.join(f['rule'] for f in rule_failures)} → 必须修复或 ECO 豁免" if rule_failures else "（无失败项）"),
+        "rerun: python tools/calc/power_calc.py --check + unittest",
+        "rerun: python tools/skill/power-design-skill/scripts/rule_check.py",
+        "若改动影响 Buck/Boost 工作点：重跑 tools/sim/sim_loops.py 与 sim_system.py（本次案例不改环路系数/拓扑）",
+        "更新需求书/验收表对应条款并记录变更编号；打板前确认 BOM 差异（如有）",
+    ]
     result = {
         "case": tag,
         "baseline": "v1.2",
         "changes": {k: {"old": BASE_SPEC[k], "new": changes[k], "label": SPEC_LABELS.get(k, k)} for k in changed_keys},
         "constraint_errors": errs,
+        "rule_total": rule_total,
+        "rule_passed": rule_passed,
+        "rule_pass": rule_pass,
+        "rule_failures": rule_failures,
         "affected_node_count": len(affected_nodes),
         "changed_node_count": len(changed_rows),
         "affected_but_unchanged": unchanged_affected,
@@ -180,23 +211,29 @@ def run_case(changes: dict, tag: str, outroot: Path | None = None):
         "affected_nodes": nodes_rows,
         "impacts": {"must": must, "optional": optional, "unchanged": unchanged, "titles": titles, "auto": auto},
         "envelope_new": envelope,
-        "verification": [
-            "rerun: python tools/calc/power_calc.py --check + unittest",
-            "rerun: python tools/skill/power-design-skill/scripts/rule_check.py",
-            "若改动影响 Buck/Boost 工作点：重跑 tools/sim/sim_loops.py 与 sim_system.py（本次案例不改环路系数/拓扑）",
-            "更新需求书/验收表对应条款并记录变更编号；打板前确认 BOM 差异（如有）",
-        ],
+        "verification": verification,
     }
     outdir = (outroot or (CASE_DIR / tag)); outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "impact.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---- Markdown ----
     L = [f"# 案例 3 · 改规格增量改版：{tag}\n",
-         f"> 基线 v1.2 → 变体；约束校验：**{'PASS' if not errs else 'FAIL: ' + '; '.join(errs)}**\n",
+         f"> 基线 v1.2 → 变体；spec 约束校验：**{'PASS' if not errs else 'FAIL: ' + '; '.join(errs)}**；"
+         f"规则回归（`rule_check.run_rules` 对变更后 spec）：**{rule_pass}**"
+         f"（{len(rule_failures)} 项失败）\n",
          "## 1. 变更输入（锁定的规格）\n", "| 规格 | 含义 | 原值 | 新值 |\n|---|---|---|---|"]
     for k in changed_keys:
         L.append(f"| `{k}` | {SPEC_LABELS.get(k, k)} | {BASE_SPEC[k]:g} | {changes[k]:g} |")
-    L.append(f"\n约束检查：{'✅ 全部通过' if not errs else '❌ ' + '; '.join(errs)}\n")
+    L.append(f"\n约束检查（spec 范围/联锁）：{'✅ 全部通过' if not errs else '❌ ' + '; '.join(errs)}\n")
+    L.append(f"### 规则回归（针对变更后的 spec 重算参数并跑 `rule_check.run_rules`，共 {rule_total} 条）：通过 **{rule_pass}**\n")
+    if rule_failures:
+        L.append("| 失败规则 | 实测值 | 判据/限值 | 说明 | 处置 |\n|---|---|---|---|---|")
+        for f in rule_failures:
+            L.append(f"| `{f['rule']}` | {f['value']} | {f['limit']} | {f['note']} | **必须修复或 ECO 豁免** |")
+        L.append("\n> 规则回归失败项**必须修复**（重定器件/阈值/固件）**或经 ECO 明确豁免**；未关闭前不得宣称“规则全部通过”或“保护阈值不需改”。")
+        L.append("> “spec 约束校验 PASS”只表示规格范围/联锁合法，不代表 23 条设计规则全过；规则以 `rule_check.run_rules` 为准。\n")
+    else:
+        L.append(f"- 规则回归：通过 **{rule_pass}**，无失败项。\n")
     L.append("## 2. 依赖图影响面（自动计算）\n")
     L.append(f"- 受影响节点（依赖闭包）：**{len(affected_nodes)}** 个，其中数值变化 **{len(changed_rows)}** 个；受影响但数值不变 {len(unchanged_affected)} 个。")
     L.append("\n| 节点 | 原值 | 新值 | 变化 | 公式 |\n|---|---|---|---|---|")
@@ -228,6 +265,7 @@ def run_case(changes: dict, tag: str, outroot: Path | None = None):
     L.append(f"ECO：改规格增量改版 {tag}")
     L.append(f"基线：v1.2（ECO-002）；变更规格：" + "；".join(f"{k} {BASE_SPEC[k]:g}→{changes[k]:g}" for k in changed_keys))
     L.append(f"受影响节点：{len(affected_nodes)} 个（数值变化 {len(changed_rows)}）；硬件改动：见 §3 必须改/可选；不动拓扑。")
+    L.append(f"规则回归：{rule_pass}" + (f"；失败项 " + "、".join(f["rule"] for f in rule_failures) + " → 必须修复或 ECO 豁免。" if rule_failures else "（无失败项）。"))
     L.append("复验：calc --check + unittest + rule_check + 相关仿真（如涉及工作点）+ 文档同步。")
     L.append("```\n")
     L.append("## 6. 复验清单\n")
@@ -250,7 +288,8 @@ def main(argv=None):
         changes[k.strip()] = float(v)
     res = run_case(changes, a.tag, Path(a.outroot) if a.outroot else None)
     print(json.dumps({"case": res["case"], "constraints": res["constraint_errors"], "affected": res["affected_node_count"],
-                      "changed": res["changed_node_count"],
+                      "changed": res["changed_node_count"], "rule_pass": res["rule_pass"],
+                      "rule_failures": [f["rule"] for f in res["rule_failures"]],
                       "changed_nodes": [(r["node"], r["old"], r["new"]) for r in res["changed_nodes"]]},
                      ensure_ascii=False, indent=1))
     return 0 if not res["constraint_errors"] else 1

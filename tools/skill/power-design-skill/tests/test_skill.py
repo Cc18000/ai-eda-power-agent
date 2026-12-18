@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Skill v0.1 单元测试：规则校验（基线 + 违例注入）、改规格影响面、约束校验。"""
+"""Skill v0.3 单元测试：规则校验（基线 + 违例注入）、改规格影响面、spec 约束校验、规则回归、SKILL 版本。"""
 from __future__ import annotations
-import copy, importlib.util, json, sys, unittest
+import copy, importlib.util, json, re, sys, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +17,19 @@ def load_params():
     return json.loads((REPO / "tools/calc/out/params.json").read_text(encoding="utf-8"))
 
 
+class TestSkillMeta(unittest.TestCase):
+    def test_rule_count_23_and_skill_version(self):
+        p = load_params()
+        res = RC.summarize(RC.run_rules(p))
+        self.assertEqual(res["total"], 23, "rule_check 应为 23 条规则")
+        self.assertEqual(res["passed"], 23)
+        md = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertRegex(md, r'(?m)^version:\s*"0\.3\.0"\s*$', "SKILL.md frontmatter 版本应为 0.3.0")
+        self.assertIn("Skill（v0.3）", md)
+        self.assertNotIn("Skill（v0.2）", md)
+        self.assertNotIn("规则（18 项）", (SKILL / "scripts/rule_check.py").read_text(encoding="utf-8"))
+
+
 class TestRules(unittest.TestCase):
     def setUp(self):
         self.p = load_params()
@@ -24,6 +37,7 @@ class TestRules(unittest.TestCase):
     def test_baseline_all_pass(self):
         res = RC.summarize(RC.run_rules(self.p))
         self.assertEqual(res["failed"], 0, res["failed_rules"])
+        self.assertEqual(res["total"], 23)
         self.assertGreaterEqual(res["total"], 15)
 
     def test_rule_count_and_mutations_detected(self):
@@ -78,6 +92,10 @@ class TestChangeSpec(unittest.TestCase):
         self.assertAlmostEqual(changed["Buck_D_max"]["new"], 0.553846, places=4)
         self.assertEqual(CS.BASE_SPEC, base_spec, "BASE_SPEC 不得被修改")
         self.assertTrue(res["impacts"]["must"])
+        # 规则回归：vout 变体 23/23、无失败项（ECO-005 E5-39 / R2-07）
+        self.assertEqual(res["rule_total"], 23)
+        self.assertEqual(res["rule_pass"], "23/23")
+        self.assertEqual(res["rule_failures"], [])
 
     def test_iout_05(self):
         res = CS.run_case({"Iout_max": 0.5}, "ut_iout_05")
@@ -89,6 +107,20 @@ class TestChangeSpec(unittest.TestCase):
         self.assertAlmostEqual(env[24.0]["P_max_W"], 12.0, places=3)
         self.assertTrue(res["impacts"]["must"])
         self.assertTrue(res["impacts"]["unchanged"])
+        # 规则回归：iout 变体必须显式列出 OCP 窗口失败（1.16A 不在 [0.525,0.675]A）
+        self.assertEqual(res["rule_total"], 23)
+        self.assertEqual(res["rule_pass"], "22/23")
+        self.assertTrue(res["rule_failures"], "iout 变体 rule_failures 必须非空")
+        names = [f["rule"] for f in res["rule_failures"]]
+        self.assertEqual(names, ["OCP in [1.05,1.35]*Iout"])
+        self.assertAlmostEqual(res["rule_failures"][0]["value"], 1.16, places=6)
+        # 失败项必须出现在 must 与复验清单中
+        self.assertTrue(any("OCP" in m and ("豁免" in m or "ECO" in m) for m in res["impacts"]["must"]))
+        self.assertTrue(any("规则回归" in v and "OCP" in v for v in res["verification"]))
+        md = (SKILL / "cases/ut_iout_05/impact.md").read_text(encoding="utf-8")
+        self.assertIn("规则回归", md)
+        self.assertIn("OCP in [1.05,1.35]*Iout", md)
+        self.assertIn("必须修复或 ECO 豁免", md)
 
     def test_constraints(self):
         r1 = CS.run_case({"Vout_max": 70.0}, "ut_bad_vout")
@@ -103,6 +135,9 @@ class TestChangeSpec(unittest.TestCase):
         self.assertEqual(res["constraint_errors"], [])
         names = [r["node"] for r in res["changed_nodes"]]
         self.assertIn("Buck_D_max", names)
+        # 多变更含 Iout_max 0.5 → OCP 规则仍失败并被列出
+        self.assertEqual(res["rule_pass"], "22/23")
+        self.assertEqual([f["rule"] for f in res["rule_failures"]], ["OCP in [1.05,1.35]*Iout"])
 
 
 if __name__ == "__main__":

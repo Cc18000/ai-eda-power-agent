@@ -26,3 +26,6 @@ Thumbs.db
 build/
 *.exe
 *.o
+
+# test temp outputs (skill unit tests)
+tools/skill/power-design-skill/cases/ut_*/

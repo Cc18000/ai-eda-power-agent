@@ -1,6 +1,6 @@
 # power-design-skill 案例说明（案例 1 / 2 / 3）
 
-> 对应基线：**v1.3**（ECO-003 生效）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比）明确标"未做"。  
+> 对应基线：**v1.4**（ECO-001/002/003/004/005 生效；ECO-005 见 `docs/ECO/ECO-005.md`）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比）明确标"未做"。  
 > 通用前置：仓库根目录 `D:/work/AI_EDA`；`py` 为 Python 3.13（calc/skill 脚本纯标准库）；`tools/sim/*` 需 numpy/scipy/matplotlib；EDA 操作需本机 `D:/tool/soft/lceda/lceda-pro/lceda-pro.exe`（JLCEDA Pro 4.1.128，`HALF_OFFLINE`）。
 
 ## 总览
@@ -8,8 +8,8 @@
 | 案例 | 类型 | 输入 | 核心输出 | 状态 |
 | --- | --- | --- | --- | --- |
 | 1 · 555 呼吸灯 | EDA CLI 能力基线 | "锂电供电 555 呼吸灯，Type-C 充电" | 可编辑 `.eprj3` + 网表/SVG/BOM/校验 JSON | ✅ 已跑（原理图级；无 PCB/Gerber） |
-| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、41+11 环路工况、ECO-003 D1–D4 报告、4 页原理图 `.eprj3`、固件参数头与主机测试 | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做 |
-| 3 · 改规格增量改版 | 依赖图影响面 + ECO 草案 | 案例 2 基线上 `Iout_max 1.0→0.5A` 或 `Vout_max 55→36V` | `impact.json` + `impact.md`（受影响节点、必须改/可选优化/不受影响、包络表、ECO 草案、复验清单） | ✅ 两个变体已跑并入库 |
+| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、65+13 环路工况、ECO-003 D1–D4 报告 + ECO-005 Vbus 复核、4 页原理图 `.eprj3`、固件参数头与主机测试 | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做 |
+| 3 · 改规格增量改版 | 依赖图影响面 + 规则回归 + ECO 草案 | 案例 2 基线上 `Iout_max 1.0→0.5A` 或 `Vout_max 55→36V` | `impact.json` + `impact.md`（受影响节点、规则回归结果、必须改/可选优化/不受影响、包络表、ECO 草案、复验清单） | ✅ 两个变体已跑并入库（vout 规则 23/23；iout 规则 22/23，OCP 失败须修复或 ECO 豁免） |
 
 ---
 
@@ -60,7 +60,7 @@ python -m unittest discover -s tools/calc -p "test_*.py"          # 7 项
 
 # ② 规则校验（23 条）+ Skill 自测
 python tools/skill/power-design-skill/scripts/rule_check.py
-python -m unittest discover -s tools/skill/power-design-skill/tests -p "test_*.py"   # 7 项
+python -m unittest discover -s tools/skill/power-design-skill/tests -p "test_*.py"   # 8 项
 
 # ③ 环路/系统仿真 + 固件参数头生成
 python tools/sim/sim_loops.py
@@ -84,10 +84,10 @@ bash tools/test/run_all.sh
 | 阶段 | 证据文件 | 结果 |
 | --- | --- | --- |
 | 计算 | `tools/calc/out/params.json`、`dependency_graph.json`、`summary.md`；`tools/calc/test_power_calc.py` | 7/7 单测；`--check` 7 项 PASS |
-| 规则 | `tools/skill/power-design-skill/scripts/rule_check.py` 标准输出；`tests/test_skill.py` | 23/23 PASS；单测 7/7（含 18 种违例注入） |
-| 环路仿真 | `tools/sim/out/{sim_report.md,loop_params.json,loop_params_discrete.json,bode_*.png,step_responses.png}` | `sim_loops.py` 41/41 Bode + 11/11 时域 |
-| 系统仿真（ECO-003） | `tools/sim/out/{eco003_report.md,eco003_params.json,system_results.json,boost_burst_waveforms.png,startup_waveforms.png,buck_boost_ripple.png}` | D1–D4 全 PASS（含已声明边界/豁免） |
-| 固件参数 | `firmware/app/app_ctrl_params.h`（由 `gen_fw_params.py` 生成，勿手改） | Buck fz 100.70/149.95、fp 25000/80000、K 5.2811；Boost 51.73/206.46、7913/22077、K 1.2785；D1–D4 宏 |
+| 规则 | `tools/skill/power-design-skill/scripts/rule_check.py` 标准输出；`tests/test_skill.py` | 23/23 PASS；单测 8/8（含 18 种违例注入、规则数 23、SKILL 版本、两变体规则回归） |
+| 环路仿真 | `tools/sim/out/{sim_report.md,loop_params.json,loop_params_discrete.json,bode_*.png,step_responses.png}` | `sim_loops.py` 65/65 Bode + 13/13 时域（含 ECO-005 Vbus 21.1/19.2V 新增工况） |
+| 系统仿真（ECO-003 + ECO-005） | `tools/sim/out/{eco003_report.md,eco005_vbus_recheck.md,eco003_params.json,system_results.json,boost_burst_waveforms.png,startup_waveforms.png,buck_boost_ripple.png}` | D1–D4 全 PASS（含已声明边界/豁免）；Boost 容差 192/192；ECO-005 隔直电容后 Vbus 19.2/21.1/23.1V 复核 PASS（Dmax 0.675/0.705<0.88、UVLO 余量 1.7V、25W iLpk 最差 1.87A） |
+| 固件参数 | `firmware/app/app_ctrl_params.h`（由 `gen_fw_params.py` 生成，勿手改；状态注 v1.4 生效） | Buck fz 100.70/149.95、fp 25000/80000、K 5.2811；Boost 51.73/206.46、7913/22077、K 1.2785；D1–D4 宏 |
 | 主电源原理图 | `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`（4 页）、`Netlist_main_power.net`、`Schematic_main_power_*.svg`、`BOM_main_power.csv`、`bom_crosscheck.csv`、`drc_summary.json`、`reopen_report.json` | 131 器件 / 73 网 / 346 引脚；DRC 0 error / 6 warn（v2 栅格对齐；v1 为 438 warn） |
 | 网表校验 | `hardware/eda/main_power/verify_main.json` | `pass: true`；59/59 关键网；与生成器意图 73 网 0 差异 |
 | EDA 脚本与报告 | `tools/eda/main_power/{create_project.js,gen_main_power.js,export_main_power.js,verify_main.py,reopen_check.js,gen_report.json,export_report.json,reopen_report.json}` | 复现步骤见 `hardware/eda/main_power/README.md` §5 与 `tools/eda/main_power/README.md` |
@@ -107,7 +107,7 @@ bash tools/test/run_all.sh
 ```bash
 python tools/skill/power-design-skill/scripts/change_spec.py --change Iout_max=0.5 --tag case3_iout_0p5A
 python tools/skill/power-design-skill/scripts/change_spec.py --change Vout_max=36  --tag case3_vout_36V
-# 约束校验示例：越界变更会被拒绝（不写为正式案例）
+# spec 约束校验示例：越界变更会被拒绝（不写为正式案例）
 python tools/skill/power-design-skill/scripts/change_spec.py --change Vout_max=70 --tag my_bad_case   # constraint_errors 非空
 ```
 
@@ -115,9 +115,9 @@ python tools/skill/power-design-skill/scripts/change_spec.py --change Vout_max=7
 
 | 变体 | 目录 | 关键结果（来自 `impact.json`） |
 | --- | --- | --- |
-| A · Iout 1.0→0.5A | `tools/skill/power-design-skill/cases/case3_iout_0p5A/` | 约束校验 PASS；受影响/数值变化节点 **0**（热/应力内核以 Pout_max=25W 为保守最坏值不变）；工程含义：仅固件限流与功率包络表变化，硬件/BOM/PCB 不动 |
-| B · Vout_max 55→36V | `tools/skill/power-design-skill/cases/case3_vout_36V/` | 约束校验 PASS；受影响节点 **1**：`Buck_D_max` 0.8462→0.5538（−34.55%，公式 `Vout_max/Vboost`）；工程含义：仅 Buck 最大占空比与固件上限，功率级/磁性件/PCB 不动 |
+| A · Iout 1.0→0.5A | `tools/skill/power-design-skill/cases/case3_iout_0p5A/` | spec 约束校验 PASS；受影响/数值变化节点 **0**（热/应力内核以 Pout_max=25W 为保守最坏值不变）；**规则回归 22/23**：`rule_failures` 列出 `OCP in [1.05,1.35]*Iout`（实测 1.16A，要求 [0.525,0.675]A）→ **必须重定 RP1（OCP_TH 2.9V→1.31–1.70V）或 Rsh/INA240 增益（采样链 4.30–5.52V/A），或经 ECO 明确豁免**；不得称“保护不需改” |
+| B · Vout_max 55→36V | `tools/skill/power-design-skill/cases/case3_vout_36V/` | spec 约束校验 PASS；受影响节点 **1**：`Buck_D_max` 0.8462→0.5538（−34.55%，公式 `Vout_max/Vboost`）；**规则回归 23/23，`rule_failures=[]`**；工程含义：仅 Buck 最大占空比与固件上限，功率级/磁性件/PCB 不动 |
 
-`impact.json` 字段：`changes`、`constraint_errors`、`affected_nodes`/`changed_nodes`、`impacts`（必须改/可选优化/不受影响）、`envelope_new`（新功率包络表）、`verification`（复验清单）；`impact.md` 为同内容可读版（含 ECO 草案）。
+`impact.json` 字段：`changes`、`constraint_errors`（仅 spec 范围/联锁）、**`rule_total`/`rule_passed`/`rule_pass`/`rule_failures`**（对“变更后的 spec”重算参数后调用 `rule_check.run_rules` 的 23 条规则回归；失败项须修复或 ECO 豁免）、`affected_nodes`/`changed_nodes`、`impacts`（必须改/可选优化/不受影响）、`envelope_new`（新功率包络表）、`verification`（复验清单）；`impact.md` 为同内容可读版（含“规则回归”失败表、ECO 草案）。
 
 **测试夹具目录**：`tools/skill/power-design-skill/cases/ut_vout_36/`、`.../ut_iout_05/`、`.../ut_multi/`、`.../ut_bad_vout/`、`.../ut_bad_iout/`、`.../ut_bad_vmin/` 由 `tests/test_skill.py` 运行时经 `change_spec.run_case()` 生成，属于单元测试产物（含越界拒绝用例），**不属于**三个可运行案例的正式输出。

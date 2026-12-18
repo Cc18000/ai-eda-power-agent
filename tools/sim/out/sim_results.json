@@ -211,6 +211,28 @@
     {
       "loop": "boost",
       "Vout_V": 65.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 140.96,
+      "PM_deg": 50.54,
+      "GM_dB": 27.91,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 125.52,
+      "PM_deg": 50.57,
+      "GM_dB": 29.02,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
       "Pout_W": 12.5,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -233,6 +255,28 @@
     {
       "loop": "boost",
       "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 141.99,
+      "PM_deg": 50.13,
+      "GM_dB": 29.12,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 126.66,
+      "PM_deg": 49.97,
+      "GM_dB": 30.53,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
       "Pout_W": 6.25,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -250,6 +294,28 @@
       "fc_Hz": 131.69,
       "PM_deg": 49.74,
       "GM_dB": 30.69,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 142.49,
+      "PM_deg": 49.94,
+      "GM_dB": 29.61,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 127.21,
+      "PM_deg": 49.68,
+      "GM_dB": 31.16,
       "pass": true
     },
     {
@@ -277,6 +343,28 @@
     {
       "loop": "boost",
       "Vout_V": 60.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 155.08,
+      "PM_deg": 50.8,
+      "GM_dB": 26.52,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 138.14,
+      "PM_deg": 50.68,
+      "GM_dB": 27.62,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
       "Pout_W": 12.5,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -299,6 +387,28 @@
     {
       "loop": "boost",
       "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 156.2,
+      "PM_deg": 50.48,
+      "GM_dB": 27.72,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 139.37,
+      "PM_deg": 50.17,
+      "GM_dB": 29.13,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
       "Pout_W": 6.25,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -316,6 +426,28 @@
       "fc_Hz": 144.89,
       "PM_deg": 50.03,
       "GM_dB": 29.29,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 156.75,
+      "PM_deg": 50.33,
+      "GM_dB": 28.21,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 139.97,
+      "PM_deg": 49.92,
+      "GM_dB": 29.76,
       "pass": true
     },
     {
@@ -343,6 +475,28 @@
     {
       "loop": "boost",
       "Vout_V": 45.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 219.15,
+      "PM_deg": 52.34,
+      "GM_dB": 21.51,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 194.87,
+      "PM_deg": 51.81,
+      "GM_dB": 22.62,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
       "Pout_W": 12.5,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -365,6 +519,28 @@
     {
       "loop": "boost",
       "Vout_V": 45.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 220.75,
+      "PM_deg": 52.45,
+      "GM_dB": 22.71,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 196.58,
+      "PM_deg": 51.73,
+      "GM_dB": 24.12,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
       "Pout_W": 6.25,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -382,6 +558,28 @@
       "fc_Hz": 204.46,
       "PM_deg": 51.94,
       "GM_dB": 24.28,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 221.56,
+      "PM_deg": 52.51,
+      "GM_dB": 23.2,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 197.43,
+      "PM_deg": 51.7,
+      "GM_dB": 24.75,
       "pass": true
     },
     {
@@ -409,6 +607,28 @@
     {
       "loop": "boost",
       "Vout_V": 30.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 367.13,
+      "PM_deg": 53.48,
+      "GM_dB": 14.43,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 323.04,
+      "PM_deg": 53.22,
+      "GM_dB": 15.55,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
       "Pout_W": 12.5,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -431,6 +651,28 @@
     {
       "loop": "boost",
       "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 370.05,
+      "PM_deg": 54.79,
+      "GM_dB": 15.62,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 326.03,
+      "PM_deg": 54.35,
+      "GM_dB": 17.04,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
       "Pout_W": 6.25,
       "Vin_V": 21.5,
       "n_cross": 1,
@@ -448,6 +690,28 @@
       "fc_Hz": 340.35,
       "PM_deg": 55.11,
       "GM_dB": 17.19,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 371.66,
+      "PM_deg": 55.45,
+      "GM_dB": 16.1,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 327.65,
+      "PM_deg": 54.93,
+      "GM_dB": 17.66,
       "pass": true
     }
   ],
@@ -547,6 +811,7 @@
       "loop": "boost",
       "case": "Boost 65V, 25W->12.5W",
       "Vout_V": 65.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
@@ -560,6 +825,7 @@
       "loop": "boost",
       "case": "Boost 65V, 25W->6W",
       "Vout_V": 65.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
@@ -573,6 +839,7 @@
       "loop": "boost",
       "case": "Boost 60V, 25W->12.5W",
       "Vout_V": 60.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
@@ -586,6 +853,7 @@
       "loop": "boost",
       "case": "Boost 45V, 25W->12.5W",
       "Vout_V": 45.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
@@ -599,6 +867,35 @@
       "loop": "boost",
       "case": "Boost 30V, 25W->12.5W",
       "Vout_V": 30.0,
+      "Vin_V": 21.5,
+      "pass": true
+    },
+    {
+      "dev_V": 0.78,
+      "t_band1_ms": 2.75,
+      "t_band2_ms": 3.5,
+      "final_V": 65.0,
+      "dev_pass": true,
+      "band1_pass": true,
+      "band2_pass": true,
+      "loop": "boost",
+      "case": "Boost 65V, 25W->12.5W (Vbus 21.1V)",
+      "Vout_V": 65.0,
+      "Vin_V": 21.1,
+      "pass": true
+    },
+    {
+      "dev_V": 0.892,
+      "t_band1_ms": 3.25,
+      "t_band2_ms": 3.75,
+      "final_V": 65.0,
+      "dev_pass": true,
+      "band1_pass": true,
+      "band2_pass": true,
+      "loop": "boost",
+      "case": "Boost 65V, 25W->12.5W (Vbus 19.2V)",
+      "Vout_V": 65.0,
+      "Vin_V": 19.2,
       "pass": true
     }
   ]

@@ -1,4 +1,6 @@
-# ECO-003 仿真验证报告（D1–D4，v1.3 待批准）
+# ECO-003 仿真验证报告（D1–D4；ECO-003 v1.3 生效，ECO-005 复核后 v1.4 有效）
+
+> **ECO-005 复核注（v1.4 生效）**：T1 原边串隔直电容（E5-09：2×4.7µF/63V 并）后 Vbus 满载 21.65→≈21.1V（24V 输入）、19.76→≈19.2V（22V 输入）。已用该 Vbus 复跑 Boost 小信号/时域/Burst/容差（见 §5 与 `tools/sim/out/eco005_vbus_recheck.md`）：**D1–D4 的历史结论不改，对 v1.4 仍有效**。
 
 > 依据：负责人已拍板 D1–D4（`.workbuddy/overnight/PLAN.md`）；本报告由 `tools/sim/sim_system.py` 自动生成，参数唯一来源 `tools/sim/out/eco003_params.json`；`gen_fw_params.py` 据此生成 `firmware/app/app_ctrl_params.h` 宏。
 
@@ -8,8 +10,8 @@
 |---|---|---|---|
 | D1 Buck 轻载/空载 burst | 1/5/12/36/55V(10k 预负载) 过冲≤max(2%,0.3V)、≤300ms 回稳、稳态纹波≤100mVpp；量化 16.6mV/LSB 说明；加载正常；模式切换无扰 | 过冲最大 0.046V（各点限值 max(2%,0.3V)=0.3–1.1V），回稳最大 108.0ms，纹波 69.5–84.2mVpp；12V/0.1A 回稳 23.6ms；阶跃最大偏差 0.548V；量化表见 §3 | **PASS** |
 | D2 Buck 满载启动 | Ilim=min(Iset,0.8A,25W/Vout)、Vref 0.5V/ms、超时 500ms；55V/0.45A 过冲≤max(2%,0.5V)、≤500ms 回稳、iL 峰值；12V/0.1A 正常；CC 抗饱和/切换平稳 | 55V/0.45A(ext+bleed)：过冲 -0.097V、回稳 153.6ms、终值 54.881V、iLpk 0.59A、CC 80%；12V/0.1A：过冲 0.102V、回稳 23.3ms；总 0.45A 含泄放：过冲 0.025V、回稳 140.9ms | **PASS** |
-| D3 环路容差重构（Buck） | 8 角 × R=5/25/121 × Vg=65/35：各穿越 PM≥40°、GM≥6dB、fc≈150–450Hz、尽量单穿越；sim_loops 41 Bode + 11 时域全过 | 48 工况：单穿越 48/48，PM≥40° 48/48，PMmin 40.6°、GMmin 12.53dB；fc 235.6–459.9Hz（4 唯一角 455–460Hz，+≤2.2%）；标称 fc [301.1, 339.4]Hz；sim_loops **41/41 Bode + 11/11 时域** | **PASS（按 ~450 容差；严格≤450 为 40/48，见 §4 风险 1）** |
-| D3 环路容差重构（Boost） | 30V 低压角可微调，保持标称 fc 80–150Hz、PM≥50°、时域通过；容差单穿越/PM≥40/GM≥6 | 96 工况单穿越 96/96、PMmin 42.0°、GMmin 9.61dB、fc 107.8–519.5Hz；65V/25W 标称 fc 144.2Hz、PM 50.6°、GM 27.68dB；sim_loops Boost 24 Bode + 5 时域全过 | **PASS** |
+| D3 环路容差重构（Buck） | 8 角 × R=5/25/121 × Vg=65/35：各穿越 PM≥40°、GM≥6dB、fc≈150–450Hz、尽量单穿越；sim_loops 65 Bode + 13 时域全过 | 48 工况：单穿越 48/48，PM≥40° 48/48，PMmin 40.6°、GMmin 12.53dB；fc 235.6–459.9Hz（4 唯一角 455–460Hz，+≤2.2%）；标称 fc [301.1, 339.4]Hz；sim_loops **65/65 Bode + 13/13 时域** | **PASS（按 ~450 容差；严格≤450 为 40/48，见 §4 风险 1）** |
+| D3 环路容差重构（Boost） | 30V 低压角可微调，保持标称 fc 80–150Hz、PM≥50°、时域通过；容差单穿越/PM≥40/GM≥6 | 192 工况（ECO-005 新增 Vbus 21.1/19.2V 行）单穿越 192/192、PMmin 41.9°、GMmin 9.61dB、fc 104.1–519.5Hz；65V/25W 标称 fc 144.2Hz、PM 50.6°、GM 27.68dB；sim_loops Boost 48 Bode + 7 时域全过 | **PASS** |
 | D4 Boost 软启/守卫/轻载 burst | K×18（16–24 中选稳）；|Vboost−Vset|<0.3V 连续 10ms 切回 K_nom；空载峰值≤66.5V、200–300ms 回稳 65±0.5V；6.5W 正常；25W iLpk<2.0A；轻载 burst ±0.3V、无 5V 过冲/持续低频摆动；负载>阈值带差切回；Buck Vout 不受 Vboost 纹波影响 | 空载峰值 66.339V（过冲 1.339V）、回稳(±0.5V) 158.3ms、末均值 64.999V；burst 64.705–65.326V（621.1mVpp，44.7ms≈22.4Hz）；6.5W 过冲 0.157V；25W iLpk 1.61A；guard-on/off 峰值 66.577/67.376V；Buck 12V/0.1A 纹波增量 3.28mV | **PASS** |
 
 ## 2. 关键波形数值
@@ -62,7 +64,7 @@
 | Buck | 100.70 | 149.95 | 25000 | 80000 | 5.2811 | fc 336.7Hz(R=25Ω) / PM 53.7° / GM 17.5dB |
 | Boost | 51.73 | 206.46 | 7913 | 22077 | 1.2785 | fc 144.2Hz / PM 50.6° / GM 27.68dB |
 
-容差矩阵（每行 8 角×负载×Vg）：Buck 48 工况，单穿越 48，PM≥40 48，严格 fc≤450 40，fc≤460 48，PMmin 40.6°，GMmin 12.53dB；Boost 96 工况，单穿越 96，PMmin 42.0°，GMmin 9.61dB，fc 107.8–519.5Hz。完整逐条数据在 `system_results.json → tolerance`。
+容差矩阵（每行 8 角×负载×Vg）：Buck 48 工况，单穿越 48，PM≥40 48，严格 fc≤450 40，fc≤460 48，PMmin 40.6°，GMmin 12.53dB；Boost 192 工况，单穿越 192，PMmin 41.9°，GMmin 9.61dB，fc 104.1–519.5Hz。完整逐条数据在 `system_results.json → tolerance`。
 
 ### D4 Boost 软启/轻载/守卫
 
@@ -116,4 +118,39 @@
 6. **Boost 30V 容差高频穿越**：fc 最高 519.5Hz（30V/满载/L−20,C−20 角），低于 fRHP≈2.95kHz/5.6，PM≥42°、GM≥9.6dB；若需所有工况 fc≤450，可进一步降 K，但 65V 标称 fc 会跌出 80–150 目标。
 7. **25W Boost 启动是应力工况**（实际 Buck 未开时 Boost 仅 22k 负载）；其 iL 峰值 1.61A 仍满足 <2.0A 目标；若未来硬件无 iL 采样，过流仍需依靠 L2 Isat 2.5A 与占空比/软启参数，需 EVT 实测确认。
 8. **文档与验收**：D1–D4 全部为仿真结论；需按 ECO-003 正式评审后回写 docs/14/15/16、PR-07（空载/轻载/满载启动条款）并台架复核。
+
+
+---
+
+## 5. ECO-005 复核（v1.4 生效）：隔直电容后 Vbus 变化 — §1–§4 结论对 v1.4 仍有效
+
+> 依据 ECO-005 E5-09 / E5-37：T1 原边串 C_DC1∥C_DC2 = 2×4.7µF/63V 薄膜并（9.4µF，Xc≈0.34Ω@50kHz）+ R_DC 100k。§1–§4 为 ECO-003（v1.3，Vbus 21.5V）历史结论保持原样；本节只追加复核注与新表，完整表见 `tools/sim/out/eco005_vbus_recheck.md`。
+
+| Vin(V) | Vbus 空载(V) | ΔV_Cdc(V) | Vbus 满载(V) | 复核取值(V) | Dmax=1−Vbus/65 | Dmax 限值 | UVLO 余量(V) | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| 22 | 19.756 | 0.5 | 19.256 | 19.2 | 0.7046 | 0.88 | 1.7 | PASS |
+| 24 | 21.652 | 0.459 | 21.193 | 21.1 | 0.6754 | 0.88 | 3.6 | PASS |
+| 26 | 23.548 | 0.423 | 23.125 | 23.1 | 0.6446 | 0.88 | 5.6 | PASS |
+
+| Boost 复核项 @Vbus=21.1/19.2/23.1V | 判据 | 结果 | 判定 |
+|---|---|---|---|
+| 容差矩阵 D3 @Vbus=21.1V | 单穿越、PM≥40°、GM≥6dB | 48/48；PMmin 42.5°、GMmin 9.86dB、fc 116.4–505.4Hz | **PASS** |
+| 容差矩阵 D3 @Vbus=19.2V | 单穿越、PM≥40°、GM≥6dB | 48/48；PMmin 41.9°、GMmin 11.08dB、fc 104.1–441.2Hz | **PASS** |
+| sim_loops Bode @Vbus=19.2V | 单穿越、PM≥45°、GM≥8dB | 12/12；PMmin 49.7°、GMmin 15.55dB、fc 125.5–327.6Hz | **PASS** |
+| sim_loops Bode @Vbus=21.1V | 单穿越、PM≥45°、GM≥8dB | 12/12；PMmin 49.9°、GMmin 14.43dB、fc 141.0–371.7Hz | **PASS** |
+| sim_loops Bode @Vbus=23.1V | 单穿越、PM≥45°、GM≥8dB | 12/12；PMmin 50.4°、GMmin 13.25dB、fc 157.4–420.9Hz | **PASS** |
+| 时域 @Vbus=19.2V：Boost 65V light (22k bleed) | 见 `eco005_vbus_recheck.md` §4 | vmax 66.347V、iLpk 0.51A、稳态均值 65.017V、峰峰 635.3mV | **PASS** |
+| 时域 @Vbus=19.2V：Boost 65V 6.5W (650Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.167V、iLpk 0.83A、稳态均值 64.961V、峰峰 145.7mV | **PASS** |
+| 时域 @Vbus=19.2V：Boost 65V 25W (169Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.223V、iLpk 1.87A、稳态均值 64.701V、峰峰 425.8mV | **PASS** |
+| 时域 @Vbus=19.2V：Boost 30V light (22k) | 见 `eco005_vbus_recheck.md` §4 | vmax 31.037V、iLpk 0.23A、稳态均值 29.975V、峰峰 615.9mV | **PASS** |
+| 时域 @Vbus=21.1V：Boost 65V light (22k bleed) | 见 `eco005_vbus_recheck.md` §4 | vmax 66.34V、iLpk 0.51A、稳态均值 65.002V、峰峰 624.1mV | **PASS** |
+| 时域 @Vbus=21.1V：Boost 65V 6.5W (650Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.13V、iLpk 0.75A、稳态均值 64.969V、峰峰 133.6mV | **PASS** |
+| 时域 @Vbus=21.1V：Boost 65V 25W (169Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.236V、iLpk 1.63A、稳态均值 64.773V、峰峰 401.9mV | **PASS** |
+| 时域 @Vbus=21.1V：Boost 30V light (22k) | 见 `eco005_vbus_recheck.md` §4 | vmax 30.87V、iLpk 0.22A、稳态均值 29.999V、峰峰 611.7mV | **PASS** |
+| 时域 @Vbus=23.1V：Boost 65V light (22k bleed) | 见 `eco005_vbus_recheck.md` §4 | vmax 66.326V、iLpk 0.46A、稳态均值 64.994V、峰峰 639.1mV | **PASS** |
+| 时域 @Vbus=23.1V：Boost 65V 6.5W (650Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.281V、iLpk 0.72A、稳态均值 64.976V、峰峰 121.0mV | **PASS** |
+| 时域 @Vbus=23.1V：Boost 65V 25W (169Ω) | 见 `eco005_vbus_recheck.md` §4 | vmax 65.145V、iLpk 1.51A、稳态均值 64.797V、峰峰 367.2mV | **PASS** |
+| 时域 @Vbus=23.1V：Boost 30V light (22k) | 见 `eco005_vbus_recheck.md` §4 | vmax 30.688V、iLpk 0.2A、稳态均值 30.023V、峰峰 609.5mV | **PASS** |
+
+- **结论**：隔直电容后 Boost Dmax=0.675（Vbus 21.1V）/0.705（19.2V）<0.88，Vbus 19.2V>UVLO 17.5V（余量 1.7V），25W iL 峰值最差 1.87A<2.0A；Boost 小信号/时域/Burst/容差全部 PASS，**ECO-003 历史结论对 v1.4 仍有效**，无需改环路零极点（复核总判定 **PASS**）。D1/D2 为 Buck（Vboost=65V 不变）不重跑。
 

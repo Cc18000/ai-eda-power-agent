@@ -1,6 +1,6 @@
 # 案例 3 · 改规格增量改版：case3_vout_36V
 
-> 基线 v1.2 → 变体；约束校验：**PASS**
+> 基线 v1.2 → 变体；spec 约束校验：**PASS**；规则回归（`rule_check.run_rules` 对变更后 spec）：**23/23**（0 项失败）
 
 ## 1. 变更输入（锁定的规格）
 
@@ -8,7 +8,11 @@
 |---|---|---|---|
 | `Vout_max` | 最高输出电压 | 55 | 36 |
 
-约束检查：✅ 全部通过
+约束检查（spec 范围/联锁）：✅ 全部通过
+
+### 规则回归（针对变更后的 spec 重算参数并跑 `rule_check.run_rules`，共 23 条）：通过 **23/23**
+
+- 规则回归：通过 **23/23**，无失败项。
 
 ## 2. 依赖图影响面（自动计算）
 
@@ -55,11 +59,13 @@
 ECO：改规格增量改版 case3_vout_36V
 基线：v1.2（ECO-002）；变更规格：Vout_max 55→36
 受影响节点：1 个（数值变化 1）；硬件改动：见 §3 必须改/可选；不动拓扑。
+规则回归：23/23（无失败项）。
 复验：calc --check + unittest + rule_check + 相关仿真（如涉及工作点）+ 文档同步。
 ```
 
 ## 6. 复验清单
 
+- [ ] 规则回归（rule_check.run_rules 对变更后 spec）：23/23（无失败项）
 - [ ] rerun: python tools/calc/power_calc.py --check + unittest
 - [ ] rerun: python tools/skill/power-design-skill/scripts/rule_check.py
 - [ ] 若改动影响 Buck/Boost 工作点：重跑 tools/sim/sim_loops.py 与 sim_system.py（本次案例不改环路系数/拓扑）

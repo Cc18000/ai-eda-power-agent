@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""rule_check.py -- v1.2 设计规则校验器（Skill 的可验证规则层）
+"""rule_check.py -- v1.4 设计规则校验器（Skill 的可验证规则层；基线 v1.3 + ECO-005）
 
 输入：tools/calc/out/params.json（由 power_calc.py 生成；也可 --params 指定）
 输出：控制台 PASS/FAIL 表 + JSON（--json）
-规则（18 项）覆盖：变压器饱和/磁通、整流管反压、母线/输出电容降额、Boost/Buck 占空比与
+规则（23 项）覆盖：变压器饱和/磁通、整流管反压、母线/输出电容降额、Boost/Buck 占空比与
 电感电流、电感饱和、OCP 窗口、ADC 量程与分辨率、效率、输入电流。
 """
 from __future__ import annotations

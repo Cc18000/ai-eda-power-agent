@@ -1,6 +1,7 @@
 /**
  * @file test_ps_ctrl_core.c
  * @brief 主机端单元测试：ps_ctrl_core（Biquad Q31 对照双精度、包络、增益调度、保护）
+ * 覆盖：25 项（ECO-005 E5-33 清理 ref_init/ref_biquad 死代码，断言数不变）
  * 编译运行：
  *   gcc -std=c99 -Wall -Wextra -I firmware/app -I firmware/core \
  *       tools/test/test_ps_ctrl_core.c firmware/core/ps_ctrl_core.c -o build/test_ps_ctrl_core
@@ -17,15 +18,7 @@ static int fails = 0, checks = 0;
 #define CHECK(cond, msg) do { checks++; if (!(cond)) { fails++; printf("[FAIL] %s\n", msg); } else { printf("[PASS] %s\n", msg); } } while (0)
 #define Q31D(x) ((double)(x) / 2147483648.0)
 
-/* double 参考实现（同样系数） */
-static double ref_biquad[8];
-static void ref_init(const int32_t *b, const int32_t *a)
-{
-    for (int i = 0; i < 4; i++) { ref_biquad[i] = Q31D(b[i]); ref_biquad[4 + i] = Q31D(a[i]); }
-    for (int i = 0; i < 8; i++) { }
-    for (int i = 0; i < 8; i++) { /* e1..e3,y1..y3 stored separately below */ }
-}
-/* 使用独立历史数组实现（b/a 与 ref_biquad 的前 8 项无关；这里把历史放在 static 里） */
+/* double 参考实现（同样系数；独立历史数组） */
 static double rh_e[3] = {0, 0, 0}, rh_y[3] = {0, 0, 0};
 static void ref_reset(void) { memset(rh_e, 0, sizeof rh_e); memset(rh_y, 0, sizeof rh_y); }
 static double ref_step(const int32_t *b, const int32_t *a, double e)
@@ -43,7 +36,7 @@ int main(void)
     /* 1) Biquad: Q31 vs double */
     ps_biquad_t f;
     ps_biquad_init(&f, APP_BUCK_B_Q31, APP_BUCK_A_Q31);
-    ref_init(APP_BUCK_B_Q31, APP_BUCK_A_Q31); ref_reset();
+    ref_reset();
     double max_err = 0.0;
     for (int k = 0; k < 200; k++) {
         double ev = 0.0;

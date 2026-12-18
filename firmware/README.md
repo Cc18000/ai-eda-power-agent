@@ -1,130 +1,207 @@
-# 固件工程（v0.2：主机可测控制逻辑 + HAL/BSP/应用层完整工程骨架）
+# 固件工程（v1.4：ECO-005 固件修复 + 测试对齐）
 
-> 基线：v1.2 + ECO-003 决策 D1–D4（待负责人合并生效为 v1.3）；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`.workbuddy/overnight/PLAN.md`。
-> **当前状态（如实）**：
-> - `firmware/core` + `firmware/app/app_logic` + `firmware/app/app_control` + `firmware/app/app_cmd` 的**纯逻辑部分**已在 PC 上由 gcc（`-std=c99 -Wall -Wextra -Werror`）编译并通过 **175 项**主机测试（`tools/test/test_app_logic.c`，日志 `.workbuddy/overnight/agent_c_tests.log`）；`core` 另有 25 项测试。
-> - HAL/BSP/应用层板级代码（`firmware/bsp/*.c`、`app_control.c`、`app_cmd.c`、`firmware/main.c`）**尚未在 ARM 工具链下编译**（本机无 `arm-none-eabi-gcc`，Keil `armcc` 缺 license，且工程缺 STM32CubeF1 HAL 包/启动文件/链接脚本）；仅用 `build/` 下**临时 HAL 桩**（非源码树）做过 gcc 语法/类型检查（全部无警告通过），**不能替代真实 HAL 编译与上板验证**。
+> 基线：v1.3 + ECO-004 + **ECO-005（v1.4 生效）**；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`docs/ECO/ECO-005.md`。
+> 本文件按 v1.4 现状重写（旧版中 ±40 mV / 40–80 mA / K×16 / 0.3 A / 1 V/ms / 4.7 k 等口径均已作废）。
 
-## 目录
+## 1. 当前状态（如实）
+
+- **主机测试（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 警告 0 失败）**
+  - `tools/test/test_ps_ctrl_core.c`：**25 checks**（Biquad Q31 vs 双精度、功率包络、增益调度、保护掩码）。
+  - `tools/test/test_app_logic.c`：**208 checks**（状态机/软启/保护/CC/D1–D4；含 E5-28/29/30/31 新断言）。
+  - `tools/test/test_bsp_logic.c`：**88 checks**（`app_cmd.c` 串口命令执行 ≥30 例、`bsp_uart_parse` 33 例边界/非法值、`app_control_set_*` 步进校验、`bsp_adc` 换算/新分压 K、ADC-DMA 链接主机桩验证、PB13 故障输入与异步故障请求）。
+  - 合计 **321 checks**（25+208+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
+- **语法检查**：`bash tools/test/syntax_check.sh` 通过（`tools/test/hal_stub/stm32f1xx_hal.h` 为**非真实 HAL 桩**，仅语法/类型检查，不等价于 ARM/STM32CubeF1 编译与上板验证）。
+- **未在 ARM 工具链下编译**：本机无 `arm-none-eabi-gcc`、Keil 缺 license，且仓库无 STM32CubeF1 HAL 包/CMSIS/启动文件/链接脚本；因此 `bsp/*.c`、`app_control.c`、`main.c` 的“可编译运行”仍须在真实 HAL 下复核（见 §7/§8）。
+- **全量回归**：`bash tools/test/run_all.sh` → `RESULT: ALL_PASS`（含计算/规则/Skill/BOM/固件/语法检查/仿真；脚本相对仓库根定位，`AI_EDA_PY`/`AI_EDA_GCC` 可覆盖路径）。
+
+## 2. 目录
 
 ```
 firmware/
-├── main.c                    ★新：HAL_Init/72MHz 时钟/安全态优先/外设/TIM2 10kHz 中断/主循环(1ms 任务)
+├── main.c                    HAL_Init/72MHz 时钟/安全态优先/外设/TIM2 10kHz 中断/DMA1_Channel1_IRQHandler/主循环(1ms 任务)
 ├── README.md                 本文件
 ├── core/
-│   ├── ps_ctrl_core.h/.c     已测试：Type III Q31 biquad、功率包络、增益调度、逐样本保护判据
+│   └── ps_ctrl_core.h/.c     Type III Q31 biquad、功率包络、增益调度、逐样本保护判据（HAL 无关）
 ├── app/
-│   ├── app_ctrl_params.h     自动生成（tools/sim/gen_fw_params.py，勿手改；ECO-003 生效后由 A 更新）
-│   ├── app_logic.h/.c        ★新：纯 C 状态机/软启/保护计数/运行策略（HAL 无关，主机可测）
-│   ├── app_control.h/.c      ★实现：app_logic 与 BSP 回调绑定；10kHz tick 入口；设定与请求 API
-│   ├── app_cmd.h/.c          ★新：串口命令执行（GET/STAT/SET/OUT/RESET/CSV/RATE/HELP）+ CSV 遥测节拍
+│   ├── app_ctrl_params.h     自动生成（tools/sim/gen_fw_params.py，勿手改；由 ECO-003 D1–D4 参数生成）
+│   ├── app_logic.h/.c        纯 C 状态机/软启/保护计数/D1–D4 运行策略 + E5-28/29/30/31 修复（HAL 无关，主机可测）
+│   ├── app_control.h/.c      app_logic 与 BSP 回调绑定；10kHz tick 入口；设定/请求 API（步进校验、故障请求码）
+│   └── app_cmd.h/.c          串口命令执行（GET/STAT/SET/OUT/RESET/SAVE/CSV/RATE/HELP）+ CSV 遥测节拍
 └── bsp/
-    ├── bsp_pwm.h/.c          ★新（.h 扩展）：TIM1 4 路 50kHz 中心对齐 + BKIN + MOE + 安全关断
-    ├── bsp_adc.h/.c          ★新：ADC1 4 通道 + DMA 循环 + 5 组平均 + Q16 换算（mV/mA）
-    ├── bsp_gpio.h/.c         ★新：PB14 旁路、PC13 运行灯（低有效）、PB0/PB1 按键、PB13 故障输入
-    ├── bsp_oled.h/.c         ★新：SSD1306 128×64 I2C 最小驱动（5×7 字库，4 行文本，带超时）
-    └── bsp_uart.h/.c         ★新：USART2 115200（RX 环形缓冲 + 行解析 + CSV 格式化）
+    ├── bsp_pwm.h/.c          TIM1 4 路 50kHz 中心对齐 + BKIN + MOE + PB14 + 安全关断
+    ├── bsp_adc.h/.c          ADC1 4 通道 + DMA1_Channel1 循环 + DMA 中断/句柄链接 + 5 组平均 + Q16 换算
+    ├── bsp_gpio.h/.c         PB14 旁路、PC13 运行灯（低有效）、PB0/PB1 按键、PB13 故障输入
+    ├── bsp_oled.h/.c         SSD1306 128×64 I2C 最小驱动（5×7 字库，4 行文本，带超时）
+    └── bsp_uart.h/.c         USART2 115200（RX 环形缓冲 + 行解析 + CSV 格式化）
+tools/test/
+├── run_all.sh                全量回归入口（相对仓库根；PY/GCC 可 env 覆盖）
+├── syntax_check.sh           非真实 HAL 语法检查（失败返回非 0，不伪装通过）
+├── hal_stub/stm32f1xx_hal.h  最小 HAL 桩头文件（非真实 HAL）
+├── hal_stub/hal_stub.c       主机链接用桩实现（寄存器后备 + 调用跟踪，非真实 HAL）
+├── test_ps_ctrl_core.c       25 checks
+├── test_app_logic.c          208 checks
+└── test_bsp_logic.c          88 checks
 ```
 
-主机测试：`tools/test/test_ps_ctrl_core.c`（25 项，原有）、`tools/test/test_app_logic.c`（175 项，新增）。
-
-## 主机测试（本机实测通过）
+## 3. 主机测试命令（仓库根目录）
 
 ```bash
-GCC=D:/tool/soft/mingw64/mingw64/bin/gcc.exe
+# 全量（推荐）
+bash tools/test/run_all.sh
+
+# 或单独编译运行（GCC 可用 AI_EDA_GCC 覆盖；Linux 下用 command -v gcc 的路径）
+GCC="${AI_EDA_GCC:-D:/tool/soft/mingw64/mingw64/bin/gcc.exe}"
+
+"$GCC" -std=c99 -Wall -Wextra -Werror -Ifirmware/app -Ifirmware/core \
+  tools/test/test_ps_ctrl_core.c firmware/core/ps_ctrl_core.c -o build/test_ps_ctrl_core.exe -lm
+./build/test_ps_ctrl_core.exe
+
 "$GCC" -std=c99 -Wall -Wextra -Werror -Ifirmware/app -Ifirmware/core -Ifirmware/bsp \
   tools/test/test_app_logic.c firmware/core/ps_ctrl_core.c firmware/app/app_logic.c \
   -o build/test_app_logic.exe -lm
-./build/test_app_logic.exe > .workbuddy/overnight/agent_c_tests.log   # == 175 checks, 0 failed ==
+./build/test_app_logic.exe
+
+"$GCC" -std=c99 -Wall -Wextra -Werror -Itools/test/hal_stub -Ifirmware/app -Ifirmware/core -Ifirmware/bsp \
+  tools/test/test_bsp_logic.c tools/test/hal_stub/hal_stub.c \
+  firmware/core/ps_ctrl_core.c firmware/app/app_logic.c firmware/app/app_control.c firmware/app/app_cmd.c \
+  firmware/bsp/bsp_uart.c firmware/bsp/bsp_pwm.c firmware/bsp/bsp_gpio.c firmware/bsp/bsp_adc.c \
+  -o build/test_bsp_logic.exe -lm
+./build/test_bsp_logic.exe
+
+bash tools/test/syntax_check.sh
 ```
 
-> `tools/test/run_all.sh` 现有分支把 `firmware/app/app_control.c firmware/bsp/*.c` 也加入编译，会因缺 HAL 头而落到 "WARN ... skipped"。**请负责人把该分支改为只编译**
-> `tools/test/test_app_logic.c firmware/core/ps_ctrl_core.c firmware/app/app_logic.c`（本任务未改 run_all.sh）。
+> `test_bsp_logic.c` 链接 `tools/test/hal_stub/hal_stub.c`（**非真实 HAL**）：只提供寄存器后备与调用跟踪，
+> 不能替代真实 STM32CubeF1 HAL 编译与上板验证；`syntax_check.sh` 只用桩头文件做 `-fsyntax-only`。
 
-`test_app_logic.c` 覆盖（全部在 10kHz tick + mock HAL 回调/模拟测量反馈下闭环推进）：
-1. 正常状态迁移顺序 `INIT→INV_START→BYPASS→BOOST_SOFT→BUCK_SOFT→RUN`、各阶段 20ms 稳定/50ms 自检、总时长；
-2. INIT 自检不通过（Vbus≥3V 或 Vout≥0.2V）等待放电不误报；
-3. INV_START 300ms 超时 → `BOOT_INV_FAIL`（预充期屏蔽 Vbus UVLO）；BYPASS 复核 Vbus 失败 → `BOOT_INV_FAIL`（早于 UVLO 10 次时由复核判失败，含 0.8ms 边界）；
-4. Vout OVP 连续 2 次（严格 > Vset+2V，单次/恢复清零）；Vboost OVP 连续 3 次（>Vbset+3V=68V）；Vbus UVLO(<17.5V)/OVP(>27.5V) 连续 10 次；软件 OCP >1.25A 持续 50 tick=5ms；
-5. BKIN → 立即 `FAULT(HW_OCP)` 锁存、回调全关（Buck/Boost/逆变/PB14/MOE）、on_fault 一次；FAULT 下 RESET 未放电被拒（reset_blocked）、已放电回 INIT；STANDBY 的 OUT OFF/OUT ON（回 INV_START）/RESET 规则；
-6. BOOST_SOFT 400ms 超时 → `BOOST_FAIL`；BUCK_SOFT 500ms 超时 → `BUCK_FAIL`；
-7. D1：Buck 轻载 burst ±40mV 滞回（12039/12040/11961/11960 边界）、Iout 进入 <40mA / 退出 >80mA 边界；
-8. D2：`BUCK_SOFT_RAMP_MV_PER_MS` 斜坡、软启限流 `min(Iset, 1A, 25W/Vref, BUCK_SOFT_ILIM_MA)`（30V/55V/200mA 各点）；
-9. D4：BOOST_SOFT 有效增益 `K_sched×APP_BOOST_SOFT_K_MULT(16)`、RUN 回调度 K；OVP 守卫 >Vset+1.5V 封脉冲/回差 0.2V 解除（RUN 与 BOOST_SOFT）；轻载 DCM burst ±300mV 与功率阈值（1.0W 进入/1.5W 退出，含边界）；
-10. CC 电流环：Iout>Ilim 接管（mode_cv=0）、期间电压环 biquad 完全冻结、占空比下调至 0 不下溢、Iout 回落后无扰回 CV（占空比连续 ≤ 斜率限制）；功率包络 30V→833mA；电压环饱和（Vout=0）条件冻结抗饱和、占空比上限 `BUCK_DUTY_MAX_Q16`；
-11. RUN 设定斜坡 Vset 0.5V/ms、VBset 0.1V/ms（降低/恢复）、Vboost 余量联锁（Vboost_meas<Vref+1V 禁止升 Vref）；
-12. RUN 下调设定：Vout 空载 24V→12V 不误触相对 OVP（衰减包络），输出卡在 24V 时约 0.3s 后判 `VOUT_OVP`；VBset 65V→60V 时 Vboost 跟随 Vbref 不误触 Vboost OVP；
-13. OLED 4 行文本格式（含 ≤21 字符检查、故障行 `FAULT 01 HW_OCP`）、状态/故障名表、`app_logic_fault()` 外部强制故障。
+## 4. 策略/宏口径（v1.4）
 
-## 关键实现位置（ECO-003 D1–D4）
+宏由 `tools/sim/gen_fw_params.py` 生成到 `app_ctrl_params.h`（**禁止手改**），`app_logic.h` 仅提供 `#ifndef` 回落默认值：
+
+| 项 | 值/行为 | 来源 |
+| --- | --- | --- |
+| Buck 轻载 burst 电流/滞回 | `i_load_est`（Iout 采样 EMA，τ=5 ms）<40 mA 进入、>60 mA 退出；±33 mV 封/恢复；进入先暂停（与 sim `burst_on=False` 一致） | ECO-003 D1 / E5-29 |
+| Buck burst 自适应脉冲 | `i_tgt=max(2·i_load_est, 5 mA)`；`dp=min(dff, sqrt(i_tgt/kc))`，`kc=(Vboost−Vref)·Vboost·TSW/(2L·Vref)`（L=2.2 mH、TSW=20 µs → 220 Ω 系数；整数 sqrt 用逐位 `isqrt_u64`，无浮点） | E5-29（与 `sim_system.py` 同公式） |
+| Boost 软启增益 | `K_eff = ps_boost_k_q16(Vbus, 65000)×18`（参考**冻结 65 V**）；交接后 `k_eff=ps_boost_k_q16(Vbus, max(Vbref,30 V))` | E5-28 / R2-04 |
+| Boost 软启交接 | `vbref≥vbset` 且 `|Vboost−Vset|<300 mV` 连续 10 ms → `boost_handoff_done=1`（k_eff 回调度 K，仍在 BOOST_SOFT）；随后 `Vboost≥Vset−1.5 V` 稳定 10 ms → BUCK_SOFT | E5-30 / R2-06 |
+| Boost 守卫/ burst 基准 | 统一 `max(Vbref, Vbset)`；守卫 >基准+1.5 V 封波、回差 0.2 V；burst ±300 mV、1.0 W 进/1.5 W 出 | E5-31 / R2-12 |
+| Boost burst 功率估计 | `p_inst = Vboost²/22 kΩ（R4 泄放）+ Vout×Iout`（mW）；`p_est` EMA τ=2 ms；`p_tgt=clamp(2·p_est, 0.35, 2.0) W`；`dp=min(dff, sqrt(p_tgt/kp))`，`kp=0.5·vv/(vv−Vbus)·Vbus²·TSW/L` | E5-29（与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径的可测量构造） |
+| Buck 软启 | 0.5 V/ms，限流 `min(Iset, 0.8 A, 25 W/Vref, BUCK_SOFT_ILIM_MA=800 mA)`，超时 500 ms | ECO-003 D2 |
+| Boost 软启斜坡/超时 | 0.4 V/ms，超时 400 ms；BUCK_SOFT abs(Vout−Vset)≤0.15 V 稳定 20 ms，超时 500 ms | ECO-003 D2/D4 |
+| 预充/旁路 | Vbus 18–25.5 V 稳定 20 ms → BYPASS；PB14=1 后 20 ms 复核；超时 300 ms | ECO-001 E11 |
+| 保护 | Vout OVP 2 次（相对阈值走 τ≈3.2 s 衰减包络 + 绝对 58 V）；Vboost OVP 3 次（基准 `max(Vbref,Vbset)` + τ≈3.2 s 包络 + 绝对 72 V）；Vbus UVLO/OVP 10 次；软件 OCP >1.25 A 持续 5 ms；BKIN 立即锁存 | ECO-001/003 + E5-31 |
+| 设定 API 步进 | `set_vset`：0.1 V（100 mV 整数倍，500..55000）；`set_iset`：10 mA（50..1000）；`set_vbset`：0.5 V（500 mV 整数倍，30000..65000）；联锁 Vboost≥Vout+3 V | E5-32 / R2-15 |
+| 外部故障请求 | `app_control_fault()` 只写 `volatile req_fault_code`，下一 10 kHz tick 在 ISR 内调用 `app_logic_fault()`；`bsp_gpio_fault_in()`（PB13 低有效）OR 进 `bkin_flag` | E5-32 / R2-15 |
+| ADC 换算 | Vout K=1088368、Iout K=21125、Vbus K=580942、**Vboost K=1281020（R3=100 k/R8=4.3 k 1%，比 24.2558，满量程 80.04 V；72 V→2.968 V）** | E5-34 / R1-16 |
+| 设定斜坡（RUN） | Vset 0.5 V/ms、VBset 0.1 V/ms；Vboost_meas<Vref+1 V 禁止提高 Vref | ECO-003 |
+
+补充说明：
+- `app_logic.c` `i_load_est` 用固件可测的 `Iout` 采样做 τ=5 ms EMA（sim 的 `i_est−C·(vc−vo_f)/τ` 是其对负载电流的估计；固件有 INA240 直测 Iout，故等价为对实测 Iout 做同 τ 滤波）。
+- Boost `p_inst` 的 Buck 效率按 ≈1 近似（不含 Buck 损耗与 Vout 10 k 预负载约 0.02 W）；与 sim `vo²/rtot` 的差异列为 EVT 复核项。
+- RUN 中下调 VBset（如 65→60 V）且轻载时：Vboost 只能经 R4 22 k×230 µF（τ≈5 s）物理泄放，不跟随 0.1 V/ms 斜坡；守卫按 `max(Vbref,Vbset)` 封波使 Vboost 缓慢下降，Vboost OVP 相对阈值用 τ=3.2 s 衰减包络避免误锁存（绝对 72 V 仍 300 µs）；期望行为为**状态保持 RUN、无 OVP 误报**，守卫约 0.3 s 后解除（测试 `test_downward_vbset_physical_bleed`）。界面短时 Vboost>设定属正常物理现象。
+
+## 5. 关键实现位置
 
 | 项 | 位置 | 说明 |
 | --- | --- | --- |
-| 状态机/tick | `firmware/app/app_logic.c:647` `app_logic_step()` | 时基 10 tick=1ms；状态迁移与超时见 `switch`；`INIT` 自检/等待放电 |
-| 故障锁存/关断 | `app_logic.c:207` `enter_fault()` | 清全部控制器 → 回调 Buck→Boost→逆变→PB14→MOE→灯 → `on_fault` |
-| 保护连续计数 | `app_logic.c:266` `protect_check()` | Vout 2 / Vboost 3 / Vbus 10（UVLO、OVP 独立）/ 软件 OCP 50 tick；按状态屏蔽（预充期屏蔽 Vbus UVLO） |
-| Buck 电压环/CC/抗饱和/burst | `app_logic.c:342` `buck_control()` | Type III + 前馈 + bumpless 偏置；CC 增量 PI（`APP_CC_KP_Q8=2516`、`APP_CC_KI_Q8=503`，由 sim `kp_i=0.15/ki_i=300` 换算）；饱和条件冻结；D1 burst ±40mV |
-| Boost 电压环/软启 K×16/守卫/burst | `app_logic.c:506` `boost_control()` | 前馈 `1−Vbus/Vbref`（与 `tools/sim/sim_system.py` 一致）；BOOST_SOFT ×16；守卫 Vbset+1.5V/−0.2V 回差；D4 burst ±300mV、1.0W/1.5W 功率阈值 |
-| Vout OVP 包络 | `app_logic.h:211` / `app_logic.c:266` | 见下文"设计说明/风险" |
+| 状态机/tick | `firmware/app/app_logic.c` `app_logic_step()` | 10 tick=1 ms；INIT/INV_START/BYPASS/BOOST_SOFT/BUCK_SOFT/RUN/STANDBY/FAULT |
+| 故障锁存/关断 | `app_logic.c` `enter_fault()` | 清控制器 → 回调 Buck→Boost→逆变→PB14→MOE→灯 → `on_fault` |
+| 保护计数 | `app_logic.c` `protect_check()` | Vout 2 / Vboost 3 / Vbus 10 / 软件 OCP 50 tick；Vout/Vboost 衰减包络（τ≈3.2 s） |
+| Buck 控制 | `app_logic.c` `buck_control()` / `buck_burst_dp_q16()` | Type III+前馈+CC PI+抗饱和；E5-29 自适应 burst（`i_load_est` EMA） |
+| Boost 控制 | `app_logic.c` `boost_control()` / `boost_burst_dp_q16()` | 冻结 65 V×18 软启；`max(Vbref,Vbset)` 守卫/burst；`p_est` EMA+自适应脉冲 |
+| 自适应整数 sqrt | `app_logic.c` `isqrt_u64()` | 逐位算法，无浮点/无除法 |
 | 回调注入 | `app_logic.h` `app_logic_hal_t`、`app_control.c` `s_app_hal` | 仅输出变化时写硬件；故障时立即全关 |
-| 10kHz 入口 | `firmware/app/app_control.c:105` `app_control_tick_10k()` | ADC 5 组平均→换算→BKIN 标志/请求脉冲→`app_logic_step`→镜像 ctx |
-| TIM2 10kHz | `firmware/main.c:209` `HAL_TIM_PeriodElapsedCallback()` | PSC=0、ARR=7199、抢占优先级 1 |
-| TIM1/BKIN | `firmware/bsp/bsp_pwm.c:44/154/163` | ARR=719 中心对齐模式 3；CH2 反相；BKIN 低有效、AOE=0；`safe_off` 清 MOE/CCER/CCR |
-| ADC1+DMA | `firmware/bsp/bsp_adc.c:25/84/120` | 4 通道扫描、Rank 顺序 Vout/Iout/Vbus/Vboost、20 组循环、取最近 5 组均值、Q16 换算（默认 K：1088368/21125/580942/1176513，O=0） |
-| 串口协议 | `bsp_uart.c:239` `bsp_uart_parse()`、`app_cmd.c` | 纯 C 解析（另用临时桩程序验证 25 例：SET V/I/VB 定点、RATE、错误码等） |
+| 10 kHz 入口 | `app_control.c` `app_control_tick_10k()` | ADC 5 组平均→换算→BKIN/PB13/请求→故障码→`app_logic_step`→镜像 ctx |
+| 设定/请求 API | `app_control.c` `app_control_set_*` / `request_*` / `reset` / `fault` | 步进校验、联锁、请求标志；`fault` 仅置 `req_fault_code` |
+| TIM2 10 kHz | `main.c` `TIM2_10kHz_Init()` / `HAL_TIM_PeriodElapsedCallback()` | PSC=0、ARR=7199、抢占优先级 1 |
+| TIM1/BKIN | `bsp_pwm.c` | ARR=719 中心对齐模式 3；CH2 反相；BKIN 低有效、AOE=0；`safe_off` |
+| ADC1+DMA | `bsp_adc.c` `bsp_adc_init()` / `bsp_adc_read_avg()` / `bsp_adc_convert()` | 4 通道扫描、20 组循环、最近 5 组均值、Q16 换算；**初始化前 `__HAL_LINKDMA(&s_hadc1, DMA_Handle, s_hdma_adc1)`；NVIC DMA1_Channel1_IRQn 抢占 2/子 0；`main.c` `DMA1_Channel1_IRQHandler` 调 `HAL_DMA_IRQHandler(&s_hdma_adc1)`**（E5-27） |
+| 串口协议 | `bsp_uart.c` `bsp_uart_parse()`、`app_cmd.c` | GET/STAT/SET V/I/VB/OUT ON|OFF/RESET/SAVE/CSV/RATE/HELP；纯 C 解析已主机测试 |
 
-## 与 `app_ctrl_params.h` 的宏依赖（⚠ 整合前必看）
+**ADC 触发口径（E5-35 / R2-13）**：TIM1 中心对齐 ARR=719（20 µs 周期），CH1 CCR1=360（50% 固定），
+ADC1 外部触发选 `TIM1_CC1`，即 **CNT=360 比较事件，每 20 µs 周期 2 次（≈100 kHz 触发）**；
+单轮 4 通道扫描 ≈6.7 µs；10 kHz tick 取最近 5 组 = **50 µs 窗**。
+**该点是固定相位，不是开关周期中点/纹波谷点**（Buck 占空比 >0.5 时可能落在导通段内），
+Iout 在轻载 40–80 mA 区存在纹波相位偏置（估算 ≤5–10 mA）；列为 **EVT 校准项**：
+示波器核对触发相位 + 串口 IOUT 与电子负载比对，目标偏差 ≤5–10 mA，必要时调整触发点/校准系数。
 
-`app_logic.h` 对以下生成宏做了 `#ifndef` 兜底（缺失时用默认值），**存在则优先用 header 值**：
-
-- 时序/软启：`PRECHARGE_TARGET_MV`(18000)、`PRECHARGE_STABLE_MS`(20)、`PRECHARGE_TIMEOUT_MS`(300)、`BYPASS_SETTLE_MS`(20)、`BOOST_SOFT_RAMP_MV_PER_MS`(400)、`BUCK_SOFT_RAMP_MV_PER_MS`(**兜底 500，PLAN D2**)、`BUCK_SET_RAMP_MV_PER_MS`(500)、`VBOOST_SET_RAMP_MV_PER_MS`(100)、`BUCK_SOFT_ILIM_MA`(**兜底 800，PLAN D2**)、`BUCK_SOFT_TIMEOUT_MS`(500)、`BOOST_SOFT_TIMEOUT_MS`(400)。
-- 限幅：`BUCK_DUTY_MAX_Q16`、`BOOST_DUTY_MAX_Q16`、`BUCK_DUTY_SLEW_Q16`、`BOOST_DUTY_SLEW_Q16`。
-- 系数数组：`APP_BUCK_B_Q31/A_Q31`、`APP_BOOST_B_Q31/A_Q31`（`app_logic_init()` 调 `ps_biquad_init` 装载，**数组名不可改**，否则 core/app_logic 同时失效）。
-- 其他：`VOUT_MIN/MAX_MV`、`ISET_MAX_MA`、`VBOOST_SET_MIN/MAX_MV`、`VBOOST_INTERLOCK_MV`、`OCP_SW_TRIP_MA`、`VOUT_OVP_*`、`VBOOST_OVP_*`、`VBUS_UVLO_MV`、`VBUS_OVP_MV` 等均由 `ps_ctrl_core`/`app_logic` 直接引用。
-
-> ⚠ **当前 `firmware/app/app_ctrl_params.h`（v1.2 生成物）里 `BUCK_SOFT_RAMP_MV_PER_MS=1000u`、`BUCK_SOFT_ILIM_MA=300u` 仍是 ECO-003 之前的 PENDING 值**。因此当前主机测试日志头两行显示 `BUCK_SOFT_RAMP=1000mV/ms BUCK_SOFT_ILIM=300mA`：测试全部通过只是因为在断言里引用了宏。**请 Agent A/负责人在 ECO-003 生效时把 header 更新为 `500u` / `800u`（或删除该宏让兜底 500/800 生效）**，固件即自动采用 D2 值；建议更新后重跑 `test_app_logic.exe` 确认 175 项仍全绿。
-
-## 硬件引脚（与 docs/15 §1 一致）
+## 6. 引脚（与 docs/15 §1 一致）
 
 PA8–PA11 = TIM1 CH1–CH4（逆变 A/B、Buck、Boost）；PB12 = BKIN（LM393 过流，低有效）；
-PB14 = 预充旁路 P-MOS（高=吸合）；PA0/PA1/PA4/PA5 = Vout/Iout/Vbus/Vboost ADC；
-PA2/PA3 = USART2 TX/RX；PB6/PB7 = OLED I2C1（400kHz，地址 0x78）；PC13 = 运行 LED（Blue Pill 低有效）；
-PB0/PB1 = 按键（上拉，低=按下）；PB13 = LM393 故障指示（可选输入）。
+PB13 = 故障输入（LM393 同网络，`bsp_gpio_fault_in()` 低有效，tick OR 进 `bkin_flag`）；
+PB14 = 预充旁路 P-MOS（高=吸合）；PA0/PA1/PA4/PA5 = Vout/Iout/Vbus/Vboost ADC1_IN0/1/4/5；
+PA2/PA3 = USART2 TX/RX；PB6/PB7 = OLED I2C1（400 kHz，0x78）；PC13 = 运行 LED（低有效）；
+PB0/PB1 = 按键（上拉，低=按下）。
 
-## HAL/工具链状态与上板编译步骤（未完成项，如实记录）
+## 7. ISR 时间预算风险与优化方案（E5-36 / R2-10，本 ECO 不改结构）
 
-**未编译原因**：本机无 `arm-none-eabi-gcc`（PATH/常见目录均无）；Keil `armcc` 缺 license；仓库内无 STM32CubeF1 HAL 包（`stm32f1xx_hal.h`、`stm32f1xx_hal_conf.h`）、CMSIS、启动文件 `startup_stm32f103xb.s`、链接脚本。**因此 BSP/main/app_control/app_cmd 的"可编译"结论不成立，仅是代码完备 + 桩语法检查通过。**
+- **风险**：10 kHz ISR（`app_control_tick_10k` → `app_logic_step`）每 tick 约 5–6 次 64 位软件除法
+  （`ps_ilimit_ma`、`ps_buck_k_q16`、`ps_boost_k_q16` 3 次、前馈 2 次；Boost burst 新公式用移位与 `isqrt_u64` 避免除法；
+  Cortex-M3 无硬件除法，libgcc `__aeabi_uldivmod` 约 200–500 周期/次），加两路 Q31 biquad（各 7 次 64 位乘加）
+  与逻辑，估算 **25–55 µs**，可能超过 **≤35 µs（72 MHz 下 2520 周期）**目标；未经 ARM 实测。
+- **EVT 必测**：进入/退出 `app_control_tick_10k` 处 GPIO 置高/低，示波器测脉宽；同时核对 `state_ms`
+  与 `HAL_GetTick()` 无丢 tick。若 >35 µs，按以下顺序优化（不需改控制策略）：
+  1. 增益调度 `ps_buck_k_q16`/`ps_boost_k_q16` 改为 32 位定点（Q16 乘法 + 常数倒数或分段查表），
+     或移到 1 kHz 慢路径缓存（Vbus/Vboost 在 1 ms 内变化很小，前馈/增益用缓存值）；
+  2. 前馈除法的 Vboost/Vbref 除法改 32 位或 1 kHz 更新；
+  3. `ps_ilimit_ma` 的 `25 W/Vref` 改查表/倒数近似（Vref 0.5 V/ms 斜坡下变化慢）；
+  4. 保留条件冻结的 biquad 不动（环路系数/零极点不改）；必要时把 Boost/Buck 的 `i_load_est`、
+     `p_est` EMA 已在 ISR 内只有乘法移位，无除法。
+- 上述优化均需重跑 `test_ps_ctrl_core`/`test_app_logic` 与 EVT 实测，不在 ECO-005 实施。
 
-**已做的替代检查（不等价于真实编译）**：在 `build/hal_stub/stm32f1xx_hal.h`（临时目录，`build/` 已 gitignore）按 STM32F1 HAL 字段/签名写了最小桩，用 mingw gcc `-std=c99 -Wall -Wextra -Werror -fsyntax-only` 检查 `bsp_*.c`、`app_control.c`、`app_cmd.c`、`main.c` 全部无警告；并用桩链接运行 `bsp_uart_parse()` 25 例全部通过。**真实 HAL 的 API 名/字段差异（尤其 `ADC_InitTypeDef`、`HAL_IWDG_InitTypeDef`、`__HAL_RCC_ADC_CONFIG`、`HAL_ADC_Start_DMA` 等）需在有 HAL 包后核对。**
+## 8. HAL 未编译原因与上板步骤（如实）
+
+**未编译原因**：本机无 `arm-none-eabi-gcc`；Keil `armcc` 缺 license；仓库无 STM32CubeF1 HAL 包
+（`stm32f1xx_hal.h`、`stm32f1xx_hal_conf.h`）、CMSIS、启动文件 `startup_stm32f103xb.s`、链接脚本。
+**已做的替代检查（不等价于真实编译）**：
+- `tools/test/syntax_check.sh`：用 `tools/test/hal_stub/stm32f1xx_hal.h`（非真实 HAL）对
+  `firmware/core`、`firmware/app`、`firmware/bsp`、`main.c` 做 `gcc -fsyntax-only -Wall -Wextra -Werror`；
+- `test_bsp_logic.c` 链接 `hal_stub.c`，覆盖 `bsp_adc_init()` 的 `__HAL_LINKDMA`/NVIC 行为（桩断言
+  `DMA_Handle != NULL` 且与 `s_hdma_adc1` 匹配）、`bsp_uart_parse`、`app_cmd_handle_line`、`app_control_set_*`、
+  `app_control_fault` 请求码、PB13 接入与 `bsp_adc_convert`；
+- **仍须**在真实 STM32CubeF1 HAL + ARM 工具链下编译并核对 API 名/字段（尤其 `ADC_InitTypeDef`、
+  `DMA_HandleTypeDef`、`__HAL_LINKDMA`、`DMA1_Channel1_IRQn`、`HAL_DMA_IRQHandler`、`__HAL_RCC_ADC_CONFIG`、
+  `IWDG_InitTypeDef`）。
 
 **补齐编译所需（建议 CubeMX 生成 F103C8T6 工程后合并）**：
-1. 安装 `arm-none-eabi-gcc`（或可用的 Keil/armcc），准备 `STM32CubeF1` 固件包（CMSIS + `Drivers/STM32F1xx_HAL_Driver` + `stm32f1xx_hal_conf.h`，需开启 `HAL_TIM_MODULE`、`HAL_ADC_MODULE`、`HAL_DMA_MODULE`、`HAL_UART_MODULE`、`HAL_I2C_MODULE`、`HAL_IWDG_MODULE`、`HAL_GPIO_MODULE`、`HAL_RCC_MODULE`、`HAL_CORTEX_MODULE`；若用 `HAL_ADCEx_Calibration_Start` 需相应宏）。
-2. 加入 `startup_stm32f103xb.s` 与链接脚本（64KB Flash / 20KB RAM），把本目录 `firmware/main.c`、`firmware/app/*.c`、`firmware/core/*.c`、`firmware/bsp/*.c` 加入源文件；`main.c` 已提供 `SysTick_Handler`、`TIM2_IRQHandler`、`USART2_IRQHandler`；`bsp_uart.c` 已提供 `HAL_UART_RxCpltCallback/ErrorCallback`；`main.c` 提供 `HAL_TIM_PeriodElapsedCallback`。若 CubeMX 生成 `stm32f1xx_it.c`/`syscalls.c` 需去掉重复 ISR。
-3. 编译选项：`-mcpu=cortex-m3 -mthumb -Os -Wall -Wextra`（注意 ISR 中禁止浮点/printf——本工程 10kHz 路径无浮点/printf，`snprintf` 仅在主循环与 OLED 格式化中使用）。
-4. 上板调试顺序：安全态上电（PB14=0/MOE=0）→ TIM1 波形（50kHz、CH2 反相 150ns 最小脉宽）→ ADC 触发点/5 组平均（示波器确认）→ BKIN 注入（短接 INA240 输入/拉低 PB12，确认 MOE 清零、逻辑锁存 `FAULT 01`、RESET 需放电）→ 预充旁路时序 → Boost 软启 → Buck 软启 → CC/CV 阶跃 → burst 纹波 → 串口命令/CSV → OLED → IWDG。
+1. 安装 `arm-none-eabi-gcc`，准备 `STM32CubeF1`（CMSIS + `Drivers/STM32F1xx_HAL_Driver` + `stm32f1xx_hal_conf.h`，
+   开启 HAL_TIM/ADC/DMA/UART/I2C/IWDG/GPIO/RCC/CORTEX 模块，需用到 `HAL_ADCEx_Calibration_Start`）。
+2. 加 `startup_stm32f103xb.s`、链接脚本（64 KB Flash / 20 KB RAM）；源文件加入 `firmware/main.c`、`firmware/app/*.c`、
+   `firmware/core/*.c`、`firmware/bsp/*.c`。`main.c` 提供 `SysTick_Handler`、`TIM2_IRQHandler`、`USART2_IRQHandler`、
+   `DMA1_Channel1_IRQHandler`、`HAL_TIM_PeriodElapsedCallback`；`bsp_uart.c` 提供 `HAL_UART_RxCpltCallback/ErrorCallback`；
+   若 CubeMX 生成 `stm32f1xx_it.c` 需去掉重复 ISR。
+3. 编译选项：`-mcpu=cortex-m3 -mthumb -Os -Wall -Wextra`（ISR 路径无浮点/printf；`snprintf` 仅在主循环/OLED/串口命令）。
+4. 上板调试顺序：安全态上电（PB14=0/MOE=0）→ TIM1 50 kHz/CH2 反相/最小脉宽 → ADC 触发点/5 组平均 →
+   BKIN 注入（拉低 PB12/PB13，确认 MOE 清零、`FAULT 01`、RESET 需放电）→ 预充旁路时序 →
+   BOOST_SOFT（冻结 65V×18、|Vboost−Vset|<0.3V×10ms 交接、Vboost≥Vset−1.5V×10ms 进 BUCK_SOFT）→
+   BUCK_SOFT（0.5 V/ms、0.8 A 限流）→ CC/CV 阶跃 → D1/D4 burst 纹波 → 串口命令/CSV → OLED → IWDG。
 
-## 设计说明 / 已知风险（上板前需确认）
-
-1. **Vout OVP 相对阈值使用衰减包络**（`APP_VOUT_OVP_DECAY_RC_TICKS=32000`≈3.2s，`app_logic.h:211`）：原因——RUN 中下调 Vset 时 Buck 不能吸流，输出电容只能经负载/10k 预负载泄放（τ≈2.4s，docs/14）；若按新 Vset+2V 立即判，下调设定即误报 OVP。稳态包络=Vset，判据与 docs/15 一致（测试：Vout 14000 不报/14001 报）；卡高约 0.28s 后由包络兜底锁存（慢于 200µs）。若板子改变 10k 预负载/输出电容，应重算 `APP_VOUT_OVP_DECAY_RC_TICKS`。
-2. **Vboost OVP 相对阈值 = `min(72V, max(VBset, Vbref)+3V)`**：RUN 下调 VBset 时随 0.1V/ms 斜坡参考判定，避免按尚未到位的新 VBset+3V 在 0.3ms 内误触发（测试覆盖 65V→60V 跟随不报、稳态 68001mV 连续 3 次报）。
-3. **Boost 前馈 `1−Vbus/Vbref` 已启用**（`APP_BOOST_FEEDFORWARD_ENABLE=1`）：与 `tools/sim/sim_system.py::sim_boost_soft` 的 D4 缓解仿真一致；docs/15 §4.1 写"默认不加"，如评审要求关闭可加 `-DAPP_BOOST_FEEDFORWARD_ENABLE=0` 重测。
-4. **Boost 软启 ×16 施加在调度 K 之上**（`K_eff = ps_boost_k_q16(Vbus, max(Vbref,30V)) × APP_BOOST_SOFT_K_MULT`），与 sim 的 `keff = SL.k_boost(...) * kscale` 同构；`APP_BOOST_SOFT_K_MULT` 默认 16，可调 16–24（D4）。实际峰值/稳定性需上板按 D4 判据（峰值 ≤Vset+1.5V）复核。
-5. **Boost 轻载 burst 阈值（1.0W 进入 / 1.5W 退出、±300mV）与 Buck burst 电流阈值（40mA/80mA）为固件策略默认值**（PLAN D1/D4 只给方向与纹波目标 ≤100mVpp）；上板按实测 DCM 边界/纹波微调（`app_logic.h` 中 `APP_*` 宏）。
-6. **CC PI 增益（Q8 2516/503）由 sim `kp_i=0.15, ki_i=300` 移植**，仅针对 Buck 受控对象近似；CC 带宽/无扰切换需 EVT 实测复核（docs/15 §9）。
-7. **ADC 触发**：STM32F103 的 ADC1 规则组外部触发源没有 TIM1_TRGO（只有 TIM1_CC1/CC2/CC3 事件），故选 `TIM1_CC1`（逆变 50% 固定比较事件，距开关沿约 5µs）；中心对齐下约 100kHz 触发（每 20µs 两次），tick 取最近 5 组（≈50µs 窗）。docs/15 写的"50kHz 触发/20µs"与触发点需示波器确认后定稿。
-8. **SET V/VB 在 RUN 中的大步进下调**：逻辑已用斜坡（0.5/0.1V/ms）与上述 OVP 阈值处理；Vout 空载下调后靠 10k 泄放（τ≈2.4s），下调期间界面显示实际 Vout 高于设定属正常物理现象。
-9. **SAVE 命令**：Flash 参数读写（docs/15 §2.3）未实现，`app_cmd.c` 显式回 `ERR NOT_SUPPORTED`（不虚报 OK）；校准系数目前为理论默认值（`bsp_adc.h` 中 `ADC_K_*_Q16`/`ADC_O_*`）。
-10. **工程依赖**：`app_ctrl_params.h` 需保留系数数组名与上述宏名（见"宏依赖"）；`run_all.sh` 的 app 测试分支需改为只编译 `test_app_logic.c + ps_ctrl_core.c + app_logic.c`。
-
-## 上板待办清单
-
+**上板待办清单**：
 - [ ] 安装 `arm-none-eabi-gcc` + CubeF1 HAL 包，合并 CubeMX 工程并完成真实编译（当前不得声称已编译）
-- [ ] 核对真实 HAL 的 ADC/IWDG/I2C/UART 初始化结构体字段与宏名（尤其 `ADC_InitTypeDef`、`__HAL_RCC_ADC_CONFIG`）
-- [ ] 示波器：TIM1 50kHz/CH2 反相/最小脉宽、ADC 触发点与 5 组平均噪声
-- [ ] BKIN 注入测试：硬件封波时间、MOE 清零、逻辑锁存 `FAULT 01`、RESET 放电门槛
-- [ ] 预充/旁路时序（Vbus 20ms 稳定、PB14 吸合）实测
-- [ ] D1/D4：Buck burst 纹波（目标 ≤100mVpp）、Boost 软启峰值（≤Vset+1.5V）与轻载 DCM burst
-- [ ] D2：55V/0.45A 满载启动（前提 header `BUCK_SOFT_ILIM_MA` 更新为 800、`BUCK_SOFT_RAMP_MV_PER_MS` 更新为 500）
-- [ ] CC 环路增益/无扰切换、Vout OVP 包络时间常数、Vbus 保护 1ms 实测
-- [ ] 串口协议全命令 + CSV 10/100Hz、OLED 5Hz、IWDG 200ms 喂狗与复位
-- [ ] Flash SAVE/加载（校准 k/o、设定、CRC16）与 330Ω 假负载等后续 ECO 项
+- [ ] 核对真实 HAL 的 ADC/DMA/IWDG/I2C/UART 结构体字段与宏名（含 `__HAL_LINKDMA` / `HAL_DMA_IRQHandler`）
+- [ ] 示波器：TIM1 50 kHz/CH2 反相/最小脉宽；ADC 触发相位（CNT=360，固定相位非中点）与 Iout 轻载 40–80 mA 偏差（EVT 校准项，目标 ≤5–10 mA）
+- [ ] BKIN / PB13 注入测试：硬件封波时间、MOE 清零、逻辑锁存 `FAULT 01`、RESET 放电门槛
+- [ ] 预充/旁路时序（Vbus 20 ms 稳定、PB14 吸合）实测
+- [ ] D1/D4：Buck burst 纹波（目标 ≤100 mVpp）、Boost 软启峰值（≤Vset+1.5 V）与轻载 DCM burst（p_est、±300 mV）
+- [ ] D2：12 V/1.0 A 冷启动受限（软启 0.8 A 停在 ≈9.6 V，ECO-005 R-03 维持：先空载/轻载启动再接满载）；
+      55 V/0.45 A 满载启动验证
+- [ ] CC 环路增益/无扰切换、Vout/Vboost OVP 包络时间常数（≈0.2–0.3 s，绝对 58 V/72 V 仍 300 µs）、Vbus 保护 1 ms 实测
+- [ ] 下调 VBset 65→60 V 轻载波形：Vboost 物理泄放（τ≈5 s）、守卫/ burst `max(vbref,vbset)`、无 OVP 误报
+- [ ] ISR 时间预算：GPIO 翻转测 `app_control_tick_10k` 脉宽 ≤35 µs（否则按 §7 优化）
+- [ ] 串口全命令 + CSV 10/100 Hz、OLED 5 Hz、IWDG 200 ms 喂狗与复位
+- [ ] Flash SAVE/加载（校准 k/o、设定、CRC16）与 330 Ω 假负载等后续 ECO 项
+
+## 9. 设计说明 / 已知限制
+
+1. **Vout OVP 相对阈值衰减包络**（`APP_VOUT_OVP_DECAY_RC_TICKS=32000`≈3.2 s）：RUN 下调 Vset 时输出电容经负载/10 k 预负载缓慢泄放（τ≈2.4 s），避免下调即误报；稳态包络=Vset（判据与 docs/15 一致）；下调后输出卡高约 0.2–0.3 s 锁存；绝对 58 V 仍 200 µs。改变 10 k/输出电容需重算该常数。
+2. **Vboost OVP 相对阈值**：`min(72 V, env+3 V)`，`env=max(Vbref,Vbset)` 且以 τ≈3.2 s 衰减（仅下调设定时 `env` 高于新基准；上升/稳态 env=基准）。用于避免下调 VBset 后 Vboost 物理泄放期间 0.3 ms 误锁存；卡高故障约 0.2–0.3 s 锁存；绝对 72 V 仍 3 次（300 µs）。
+3. **Boost 软启增益**：`ps_boost_k_q16(Vbus, 65000)×18`（冻结 65 V），交接后（`|Vboost−Vset|<300 mV` 连续 10 ms）回调度 K（`max(Vbref,30 V)`），状态仍 BOOST_SOFT；再满足 `Vboost≥Vset−1.5 V` 稳定 10 ms 进 BUCK_SOFT。
+4. **Boost 轻载 burst 功率口径**：`p_inst = Vboost²/22 kΩ + Vout×Iout`（mW），`p_est` EMA τ=2 ms、`p_tgt=clamp(2·p_est,0.35,2.0) W`、`dp=min(dff,sqrt(p_tgt/kp))`；进入后先暂停，Vboost≤基准−300 mV 才发脉冲，≥基准+300 mV 再暂停；`p_est>1.5 W` 退出回 Type III。与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径（Buck 效率/10 k 预负载差异见 §4 说明）。
+5. **Buck burst**：`i_load_est`=Iout 采样 EMA（τ=5 ms）；<40 mA 进入、>60 mA 退出；±33 mV；`dp=min(dff,sqrt(i_tgt/kc))`、`i_tgt=max(2·i_load_est,5 mA)`；退出 burst 复位 Type III；软启斜坡期 `vref<vset` 时 `dp=dff`（与 sim 一致）。
+6. **CC PI 增益（Q8 2516/503）** 由 sim `kp_i=0.15, ki_i=300` 移植；CC 期间冻结 Type III，退出无扰回 CV；CC 带宽/无扰需 EVT 实测复核。
+7. **ADC 触发**：TIM1_CC1 固定相位触发（CNT=360，20 µs 周期 2 次≈100 kHz），5 组=50 µs 窗，**不是中点**；轻载 Iout 相位偏置列为 EVT 校准项（见 `bsp_adc.h`）。
+8. **Boost 前馈** `1−Vbus/Vbref` 已启用（`APP_BOOST_FEEDFORWARD_ENABLE=1`，与 sim 一致）。
+9. **SAVE 命令**：Flash 参数读写（docs/15 §2.3）未实现，`app_cmd.c` 显式回 `ERR NOT_SUPPORTED`；ADC 校准系数目前为理论默认值（`bsp_adc.h` 中 `ADC_K_*_Q16`/`ADC_O_*`）。
+10. **OLED 现状**：固定 4 行文本（V/I、SET、VB/状态/CV-CC、FAULT/ILIM/VB），无次页/`P=` 显示（R2-16 说明项，由文档同步）。
+11. **设定步进**：`app_control_set_vset/iset/vbset` 均校验步进与范围/联锁；串口解析拒绝超精度/非法值；内部调用同样受校验。
+12. **工频/引脚**：PB13 故障输入已接入 tick（OR 进 bkin_flag）；LM393 与 BKIN 同网，任一拉低即锁存 HW_OCP。

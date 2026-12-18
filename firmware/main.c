@@ -27,6 +27,7 @@
 static app_ctx_t g_app;                 /**< 应用单例（TIM2 中断与主循环共享） */
 static TIM_HandleTypeDef s_htim2;       /**< TIM2：10kHz 控制节拍 */
 static IWDG_HandleTypeDef s_hiwdg;      /**< 独立看门狗（约 200ms） */
+extern DMA_HandleTypeDef s_hdma_adc1;   /**< bsp_adc.c 中的 ADC1 DMA 句柄（E5-27 DMA IRQ） */
 
 static void SystemClock_Config(void);
 static void TIM2_10kHz_Init(void);
@@ -199,6 +200,12 @@ void TIM2_IRQHandler(void)
 void USART2_IRQHandler(void)
 {
     bsp_uart_irq_handler();
+}
+
+/** @brief DMA1_Channel1 中断：ADC1 循环采样 DMA（TC/HT/TE）转 HAL 处理（E5-27） */
+void DMA1_Channel1_IRQHandler(void)
+{
+    HAL_DMA_IRQHandler(&s_hdma_adc1);
 }
 
 /**

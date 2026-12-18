@@ -108,8 +108,12 @@ void app_control_tick_10k(app_ctx_t *ctx)
     bsp_adc_meas_t meas;
     app_logic_in_t in;
     app_logic_out_t out;
+    uint8_t fcode;
 
     if (!ctx) return;
+
+    fcode = ctx->req_fault_code;
+    if (fcode != 0u) ctx->req_fault_code = 0u;
 
     /* 1) 采样：DMA 最近 5 组平均 + 换算（Vout/Iout/Vbus/Vboost） */
     bsp_adc_read_avg(&raw);
@@ -125,7 +129,7 @@ void app_control_tick_10k(app_ctx_t *ctx)
     in.iset_ma = ctx->iset_ma;
     in.vbset_mv = ctx->vbset_mv;
 
-    in.bkin_flag = bsp_pwm_take_bkin_flag();   /* 读 TIM1 BIF 并清零 */
+    in.bkin_flag = (uint8_t)(bsp_pwm_take_bkin_flag() | bsp_gpio_fault_in());   /* TIM1 BIF + PB13(LM393) 故障输入 */
     in.reset_req = ctx->req_reset;
     ctx->req_reset = 0u;
     in.out_on_req = ctx->req_out_on;
@@ -134,10 +138,12 @@ void app_control_tick_10k(app_ctx_t *ctx)
     ctx->req_out_off = 0u;
     in.standby_req = in.out_off_req;           /* OUT OFF 与长按进 STANDBY 等效 */
 
-    /* 3) 逻辑单步：时基/保护/状态机/环路 → 回调写 PWM/GPIO */
+    /* 3) 处理异步故障请求（此时已在 ISR 上下文，与 app_logic_step 同上下文） */
+    if (fcode != 0u) app_logic_fault(&ctx->logic, (app_fault_t)fcode);
+    /* 4) 逻辑单步：时基/保护/状态机/环路 → 回调写 PWM/GPIO */
     app_logic_step(&ctx->logic, &in, &out);
 
-    /* 4) 镜像到 ctx（主循环 OLED/串口/复位判断读取） */
+    /* 5) 镜像到 ctx（主循环 OLED/串口/复位判断读取） */
     ctx->in = in;
     ctx->out = out;
     ctx->state = out.state;
@@ -158,11 +164,11 @@ void app_control_tick_10k(app_ctx_t *ctx)
 void app_control_fault(app_ctx_t *ctx, app_fault_t fault)
 {
     if (!ctx || fault == APP_FLT_NONE) return;
-    app_logic_fault(&ctx->logic, fault);
-    ctx->state = ctx->logic.state;
-    ctx->fault = ctx->logic.fault;
-    ctx->out.state = ctx->logic.state;
-    ctx->out.fault = ctx->logic.fault;
+    /* E5-32：只写请求码（单字节原子），由下一 10kHz tick 在 ISR 内调用 app_logic_fault；
+     * 避免主循环直接改 ctx->logic 并与 TIM2 中断竞争写 TIM1 寄存器。 */
+    if (ctx->req_fault_code == 0u) {
+        ctx->req_fault_code = (uint8_t)fault;
+    }
 }
 
 void app_control_reset(app_ctx_t *ctx)
@@ -177,6 +183,7 @@ uint8_t app_control_set_vset(app_ctx_t *ctx, uint32_t vset_mv)
 {
     if (!ctx) return APP_SET_ERR_RANGE;
     if (vset_mv < VOUT_MIN_MV || vset_mv > VOUT_MAX_MV) return APP_SET_ERR_RANGE;
+    if ((vset_mv % VOUT_SET_STEP_MV) != 0u) return APP_SET_ERR_RANGE;   /* E5-32：0.1V 步进 */
     if (vset_mv + VBOOST_INTERLOCK_MV > ctx->vbset_mv) return APP_SET_ERR_INTERLOCK;
     ctx->vset_mv = vset_mv;
     return APP_SET_OK;
@@ -186,6 +193,7 @@ uint8_t app_control_set_iset(app_ctx_t *ctx, uint16_t iset_ma)
 {
     if (!ctx) return APP_SET_ERR_RANGE;
     if (iset_ma < ISET_MIN_MA || iset_ma > ISET_MAX_MA) return APP_SET_ERR_RANGE;
+    if ((iset_ma % ISET_STEP_MA) != 0u) return APP_SET_ERR_RANGE;       /* E5-32：10mA 步进 */
     ctx->iset_ma = iset_ma;
     return APP_SET_OK;
 }
@@ -194,6 +202,7 @@ uint8_t app_control_set_vbset(app_ctx_t *ctx, uint32_t vbset_mv)
 {
     if (!ctx) return APP_SET_ERR_RANGE;
     if (vbset_mv < VBOOST_SET_MIN_MV || vbset_mv > VBOOST_SET_MAX_MV) return APP_SET_ERR_RANGE;
+    if ((vbset_mv % VBOOST_SET_STEP_MV) != 0u) return APP_SET_ERR_RANGE; /* E5-32：0.5V 步进 */
     if (vbset_mv < ctx->vset_mv + VBOOST_INTERLOCK_MV) return APP_SET_ERR_INTERLOCK;
     ctx->vbset_mv = vbset_mv;
     return APP_SET_OK;

@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
+#include <math.h>
 #include "app_logic.h"
 
 static int g_checks = 0;
@@ -579,19 +580,18 @@ static void test_buck_soft_ramp_ilim(void)
     CHECK(r.out.vref_mv == BUCK_SOFT_RAMP_MV_PER_MS,
           "D2: BUCK_SOFT 斜坡 1ms 后 Vref == BUCK_SOFT_RAMP_MV_PER_MS（0.5V/ms 宏）");
     CHECK(r.out.ilim_ma == BUCK_SOFT_ILIM_MA,
-          "D2: BUCK_SOFT 限流上限 == BUCK_SOFT_ILIM_MA（默认 0.8A 宏，旧 header 300 时取 300）");
+          "D2: BUCK_SOFT 限流上限 == BUCK_SOFT_ILIM_MA（0.8A 宏）");
     CHECK(r.out.buck_en == 1 && r.out.boost_en == 1 && r.out.inv_en == 1 && r.out.moe == 1 && r.out.bypass == 1,
           "BUCK_SOFT: 逆变/Boost/Buck/MOE/PB14 均在位");
 
-    /* Vref 升到 55V 时，限流 = min(Iset, 1A, 25W/55V = 454mA, BUCK_SOFT_ILIM_MA)；
-     * 若 BUCK_SOFT_ILIM_MA 仍为旧的 300mA（header 待 A 更新），则被 300mA 截断 */
+    /* Vref 升到 55V 时，限流 = min(Iset, 1A, 25W/55V = 454mA, BUCK_SOFT_ILIM_MA=800mA) */
     r.in.vset_mv = 55000u;
-    rig_steps(&r, 3000);  /* 300ms：Vref 到 55V（0.5V/ms 需 110ms；1V/ms 需 55ms） */
+    rig_steps(&r, 3000);  /* 300ms：Vref 到 55V（0.5V/ms 需 110ms） */
     CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.vref_mv == 55000u, "D2: BUCK_SOFT 斜坡可达 55V 设定");
     {
         uint32_t exp = (uint32_t)ps_ilimit_ma(55000u, 1000u);
         if (exp > BUCK_SOFT_ILIM_MA) exp = BUCK_SOFT_ILIM_MA;
-        CHECK(exp == 454u || BUCK_SOFT_ILIM_MA < 454u, "D2 宏检查: 25W/55V=454mA 包络（软启上限 >=454mA 时生效）");
+        CHECK(exp == 454u, "D2 宏检查: 25W/55V=454mA 包络（软启上限 800mA >=454mA）");
         CHECK(r.out.ilim_ma == exp,
               "D2: Vref=55V 时限流 = min(Iset, 1A, 25W/55V=454mA, BUCK_SOFT_ILIM_MA)");
     }
@@ -603,94 +603,172 @@ static void test_buck_soft_ramp_ilim(void)
     CHECK(r.out.ilim_ma == 200u, "D2: Iset=200mA 时软启限流 = 200mA（min 取到 Iset）");
 }
 
-/* 13) D1：Buck 轻载 burst 滞回 ±40mV 与进入/退出电流阈值 */
+/* 13) D1（E5-29）：Buck 轻载 burst 自适应脉冲/EMA/滞回 ±33mV 与 40/60mA 阈值 */
 static void test_buck_burst(void)
 {
     rig_t r;
+    int i;
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Buck burst 用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1 && r.out.buck_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "D1: i_load_est≈0 <40mA -> 进入 burst（进入先暂停，与 sim burst_on=False 一致）");
+
+    /* Vout 跌破 Vref-33mV -> 恢复自适应小脉冲，而不是完整 Type III */
+    r.in.vout_mv = 11950u;
     rig_step(&r);
     CHECK(r.out.buck_burst == 1 && r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
-          "D1: Iout=0 < 40mA -> 进入 burst 模式，Vout=Vref 时正常发脉冲");
+          "D1: Vout<Vref-33mV -> 恢复 burst 脉冲（duty>0）");
+    {
+        /* 与 sim_system.py 同公式：kc=(vb-vv)vb·TSW/(2L·vv)，itgt=max(2·i_load_est,5mA) */
+        double vv = 12.0, vb = 65.0, L = 2.2e-3, tsw = 20e-6;
+        double kc = (vb - vv) * vb * tsw / (2.0 * L * vv);
+        double itgt = 5e-3; /* i_load_est≈0 -> IMIN 5mA */
+        double dff = 12.0 / 65.0;
+        double dp = sqrt(itgt / kc);
+        uint32_t exp;
+        if (dp > dff) dp = dff;
+        exp = (uint32_t)(dp * 65536.0);
+        CHECK(abs((int)r.out.buck_duty_q16 - (int)exp) <= 60,
+              "D1: 封波后自适应脉冲 dp=min(dff,sqrt(i_tgt/kc))（i_tgt=5mA -> ≈4057 Q16）");
+        CHECK(r.out.buck_duty_q16 < 12101u / 2u,
+              "D1: 自适应脉冲占空比远小于前馈 dff（不是完整 Type III）");
+    }
 
-    /* 边界：AGC 折中定稿 BUCK_BURST_HYS_MV=33（2.0 LSB，有效带回恒 5 LSB≈83mV） */
+    /* 滞回：±33mV 边界 */
     r.in.vout_mv = 12032u;
     rig_step(&r);
     CHECK(r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
           "D1: Vout=Vref+32mV 不封波（未到 +33mV 边界）");
-
-    /* Vout = Vref+33mV -> 封 Buck 脉冲 */
     r.in.vout_mv = 12033u;
     rig_step(&r);
     CHECK(r.out.buck_suspend == 1 && r.out.buck_duty_q16 == 0 && g_m_buck.duty == 0,
           "D1: Vout=Vref+33mV -> 暂停 Buck 脉冲（duty=0，回调写 0）");
-
-    /* 回落到 Vref-32mV 仍保持封波（滞回） */
     r.in.vout_mv = 11968u;
     rig_step(&r);
     CHECK(r.out.buck_suspend == 1 && r.out.buck_duty_q16 == 0,
           "D1: Vout=Vref-32mV 仍在滞回带内，保持封波");
-
-    /* Vout = Vref-33mV -> 恢复 Type III 发脉冲 */
     r.in.vout_mv = 11967u;
     rig_step(&r);
     CHECK(r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
-          "D1: Vout=Vref-33mV -> 退出封波，恢复脉冲（duty>0）");
+          "D1: Vout=Vref-33mV -> 退出封波，恢复 burst 脉冲（duty>0）");
 
-    /* 电流阈值边界：41mA 不进入（未处于 burst 时） */
+    /* 电流阈值边界：i_load_est 41mA 不进入；40mA 不进入（严格小于）；39mA 进入 */
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Buck burst 用例2: 到达 RUN");
-    r.in.iout_ma = 41u;
-    rig_step(&r);
-    CHECK(r.out.buck_burst == 0, "D1: Iout=41mA（>40mA 进入阈值）不进入 burst");
-    r.in.iout_ma = 40u;     /* 恰好 40mA：不小于 40 不进入（严格小于） */
-    rig_step(&r);
-    CHECK(r.out.buck_burst == 0, "D1: Iout=40mA 不进入（严格小于 40mA）");
-    r.in.iout_ma = 39u;
-    rig_step(&r);
-    CHECK(r.out.buck_burst == 1, "D1: Iout=39mA < 40mA -> 进入 burst");
-
-    /* 退出阈值（ECO-003 定稿）：>60mA 退出，60mA 保持（回差 20mA） */
     r.in.vout_mv = 12000u;
-    r.in.iout_ma = 60u;
+    r.c.buck_i_load_est_q8 = 41 * 256; r.in.iout_ma = 41u;
     rig_step(&r);
-    CHECK(r.out.buck_burst == 1, "D1: Iout=60mA 保持 burst（严格大于 60mA 才退出）");
-    r.in.iout_ma = 61u;
+    CHECK(r.out.buck_burst == 0, "D1: i_load_est=41mA（>40mA 进入阈值）不进入 burst");
+    r.c.buck_i_load_est_q8 = 40 * 256; r.in.iout_ma = 40u;
     rig_step(&r);
-    CHECK(r.out.buck_burst == 0, "D1: Iout=61mA > 60mA -> 退出 burst 回 Type III");
+    CHECK(r.out.buck_burst == 0, "D1: i_load_est=40mA 不进入（严格小于 40mA）");
+    r.c.buck_i_load_est_q8 = 39 * 256; r.in.iout_ma = 39u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "D1: i_load_est=39mA < 40mA -> 进入 burst");
+    CHECK(r.out.buck_suspend == 1, "D1: 进入 burst 当拍先暂停（待 Vout 跌破下带）");
+
+    /* 退出阈值：i_load_est>60mA 退出，60mA 保持（回差 20mA） */
+    r.c.buck_i_load_est_q8 = 60 * 256; r.in.iout_ma = 60u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "D1: i_load_est=60mA 保持 burst（严格大于 60mA 才退出）");
+    r.c.buck_i_load_est_q8 = 61 * 256; r.in.iout_ma = 61u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "D1: i_load_est=61mA > 60mA -> 退出 burst 回 Type III");
+
+    /* EMA 收敛：τ=5ms；iout 0→100mA 阶跃 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Buck EMA 用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 100u;
+    r.c.buck_i_load_est_q8 = 0;
+    rig_steps(&r, 25);      /* 2.5ms = 0.5τ */
+    CHECK(r.c.buck_i_load_est_q8 > 30 * 256 && r.c.buck_i_load_est_q8 < 50 * 256,
+          "D1 EMA: τ=5ms，0.5τ(2.5ms) 后 i_load_est≈39mA（30..50mA）");
+    rig_steps(&r, 475);     /* 累计 50ms = 10τ */
+    CHECK(r.c.buck_i_load_est_q8 > 95 * 256 && r.c.buck_i_load_est_q8 <= 101 * 256,
+          "D1 EMA: 50ms(10τ) 后 i_load_est 收敛到 100mA ±5%");
+    (void)i;
 }
 
-/* 14) D4：Boost 软启临时增益 K×16，完成后切回调度 K_nom */
+/* 14) D4（E5-28）：Boost 软启增益参考冻结 65V ×18；RUN 回调度 K_nom */
 static void test_boost_soft_gain(void)
 {
     rig_t r;
     uint32_t expected;
-    uint32_t k_sched;
 
     CHECK(rig_to_boost_soft(&r), "Boost 软启增益用例: 到达 BOOST_SOFT");
     r.in.vboost_mv = 21000u;
     rig_step(&r);
     CHECK(r.out.state == APP_ST_BOOST_SOFT && r.out.boost_en == 1, "BOOST_SOFT: CH4 使能");
-    k_sched = ps_boost_k_q16(r.in.vbus_mv,
-                             (r.out.vbref_mv < APP_BOOST_K_SCHED_MIN_MV) ? APP_BOOST_K_SCHED_MIN_MV : r.out.vbref_mv);
-    expected = k_sched * APP_BOOST_SOFT_K_MULT;
+    expected = ps_boost_k_q16(r.in.vbus_mv, 65000u) * APP_BOOST_SOFT_K_MULT;
     CHECK(r.out.k_boost_q16 == expected && r.c.k_boost_q16 == expected,
-          "D4: BOOST_SOFT 有效增益 = 调度 K(Vbus, max(Vbref,30V)) × APP_BOOST_SOFT_K_MULT(16)");
+          "D4/E5-28: BOOST_SOFT 有效增益 = ps_boost_k_q16(Vbus, 65V 冻结参考) × APP_BOOST_SOFT_K_MULT(18)");
+    CHECK(r.out.k_boost_q16 == expected,
+          "D4/E5-28: 软启增益冻结 65V 参考，不是运行中的 Vbref");
+    CHECK(r.out.k_boost_q16 !=
+              ps_boost_k_q16(r.in.vbus_mv,
+                             (r.out.vbref_mv < APP_BOOST_K_SCHED_MIN_MV) ? APP_BOOST_K_SCHED_MIN_MV
+                                                                         : r.out.vbref_mv) * APP_BOOST_SOFT_K_MULT,
+          "D4/E5-28: 与旧实现(运行 Vbref 调度×18，最高 8.2× 偏差)不同");
     CHECK(r.out.k_boost_q16 > 4u * ps_boost_k_q16(r.in.vbus_mv, 65000u),
-          "D4: 软启超调 K×16 明显高于 65V 稳态调度增益");
+          "D4/E5-28: 软启超调 K×18 明显高于 65V 稳态调度增益");
 
-    /* 参考斜坡 0.4V/ms */
+    /* 参考斜坡 0.4V/ms（与增益冻结独立） */
     {
         uint32_t v0 = r.out.vbref_mv;
         rig_steps(&r, 10);
         CHECK(r.out.vbref_mv >= v0 + BOOST_SOFT_RAMP_MV_PER_MS - 1u &&
               r.out.vbref_mv <= v0 + BOOST_SOFT_RAMP_MV_PER_MS + 1u,
               "Boost 软启: Vbref 斜坡 ≈ 0.4V/ms（1ms 推进 BOOST_SOFT_RAMP_MV_PER_MS）");
+        CHECK(r.out.k_boost_q16 == expected,
+              "D4/E5-28: Vbref 上升过程中软启增益仍为冻结 65V ×18");
     }
 
-    /* RUN 中恢复调度 K（不含 ×16） */
+    /* RUN 中恢复调度 K（不含 ×18） */
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost 增益用例: 到达 RUN");
     rig_step(&r);
     CHECK(r.out.vbref_mv == 65000u && r.out.k_boost_q16 == ps_boost_k_q16(21000u, 65000u),
-          "D4: RUN 中 Boost 增益 = 调度 K_nom（Vbus=21V, Vbref=65V），不再乘 16");
+          "D4: RUN 中 Boost 增益 = 调度 K_nom（Vbus=21V, Vbref=65V），不再乘 18");
+}
+
+/* 14b) D4（E5-30）：Boost 软启交接判据 |Vboost−Vset|<300mV×10ms -> K_nom（仍 BOOST_SOFT） */
+static void test_boost_handoff(void)
+{
+    rig_t r;
+    uint32_t k_soft = ps_boost_k_q16(21000u, 65000u) * APP_BOOST_SOFT_K_MULT;
+    uint32_t k_nom = ps_boost_k_q16(21000u, 65000u);
+    uint32_t i, t_handoff = 0, t_buck = 0;
+
+    CHECK(rig_to_boost_soft(&r), "Boost 交接用例: 到达 BOOST_SOFT");
+    /* Vboost = Vset − 1.6V：既不在 ±300mV 交接带内，也不满足 Vset−1.5V 就绪 */
+    r.in.vboost_mv = 65000u - 1600u;
+    rig_steps(&r, 2500);   /* 250ms：Vbref 已到 65000，仍远未交接 */
+    CHECK(r.out.state == APP_ST_BOOST_SOFT && r.c.boost_handoff_done == 0u,
+          "E5-30: Vboost=Vset-1.6V 持续 250ms 不切 K_nom、不切 BUCK_SOFT（仍 BOOST_SOFT）");
+    CHECK(r.out.k_boost_q16 == k_soft,
+          "E5-30: Vboost=Vset-1.6V 时软启增益仍为冻结65V×18");
+
+    /* Vboost = Vset − 290mV：进入 ±300mV 带，连续 10ms 后 soft_gain_off */
+    r.in.vboost_mv = 65000u - 290u;
+    for (i = 0; i < 500u; i++) {
+        rig_step(&r);
+        if (r.c.boost_handoff_done != 0u && r.out.k_boost_q16 == k_nom) {
+            t_handoff = i + 1u;
+            break;
+        }
+    }
+    CHECK(r.c.boost_handoff_done == 1u && t_handoff >= 95u && t_handoff <= 112u,
+          "E5-30: |Vboost−Vset|=290mV 连续 10ms(≈100 tick) -> soft_gain_off=1");
+    CHECK(r.out.state == APP_ST_BOOST_SOFT && r.out.k_boost_q16 == k_nom,
+          "E5-30: 交接后 k_eff 回调度 K_nom（Vbref=65V），状态仍 BOOST_SOFT");
+
+    /* 随后 Vboost≥Vset−1.5V 稳定 10ms -> BUCK_SOFT */
+    for (i = 0; i < 500u; i++) {
+        rig_step(&r);
+        if (r.out.state == APP_ST_BUCK_SOFT) { t_buck = i + 1u; break; }
+    }
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && t_buck >= 90u && t_buck <= 112u,
+          "E5-30: 交接后 Vboost≥Vset−1.5V 稳定 10ms -> BUCK_SOFT（K_nom 段约 10ms）");
 }
 
 /* 15) D4：Boost OVP 守卫（>Vset+1.5V 立即封脉冲；回差 0.2V 解除） */
@@ -698,8 +776,9 @@ static void test_boost_ovp_guard(void)
 {
     rig_t r;
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost 守卫用例: 到达 RUN");
-    r.in.iout_ma = 200u;          /* 2.4W > 1.5W：关闭轻载 burst，单独考察守卫 */
-    rig_steps(&r, 3);
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 200u;          /* p_inst=192mW+2400mW=2.57W > 1.5W：退出轻载 burst */
+    rig_steps(&r, 60);            /* 6ms：p_est EMA τ=2ms 收敛 >1.5W */
     CHECK(r.out.boost_burst == 0, "Boost 守卫用例: 2.4W 负载已退出轻载 burst");
 
     r.in.vboost_mv = 66500u;      /* 恰好 Vset+1.5V：不触发 */
@@ -735,57 +814,138 @@ static void test_boost_ovp_guard(void)
           "D4: BOOST_SOFT 期间 Vboost>Vset+1.5V 同样立即封脉冲");
 }
 
-/* 16) D4：Boost 轻载 DCM burst 滞回 ±300mV 与功率进入/退出阈值 */
+/* 自适应 burst 脉冲参考值（与 firmware/app_logic.c 的 boost_burst_dp_q16 同公式，sim 口径） */
+static double boost_dp_ref_q16(uint32_t vbref_mv, uint32_t vbus_mv, uint32_t p_est_mw)
+{
+    double vv = (vbref_mv < 30000u) ? 30.0 : (double)vbref_mv / 1000.0;
+    double vb = (double)vbus_mv / 1000.0;
+    double kp, p_tgt, dp, dff;
+
+    if (vb < 1.0) vb = 1.0;
+    kp = 0.5 * vv / (vv - vb) * vb * vb * 20e-6 / 1e-3;
+    p_tgt = 2.0 * ((double)p_est_mw / 1000.0);
+    if (p_tgt < 0.35) p_tgt = 0.35;
+    if (p_tgt > 2.0) p_tgt = 2.0;
+    dp = sqrt(p_tgt / kp);
+    dff = (vv > vb) ? (1.0 - vb / vv) : 0.0;
+    if (dp > dff) dp = dff;
+    return dp * 65536.0;
+}
+
+static uint32_t boost_pinst_mw(const rig_t *r)
+{
+    uint64_t vb = r->in.vboost_mv;
+    return (uint32_t)((vb * vb) / 22000000ULL +
+                      ((uint64_t)r->in.vout_mv * (uint64_t)r->in.iout_ma) / 1000ULL);
+}
+
+/* 16) D4（E5-29）：Boost 轻载 DCM burst EMA/自适应脉冲/±300mV/1.0W-1.5W */
 static void test_boost_burst(void)
 {
     rig_t r;
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost burst 用例: 到达 RUN");
-    rig_step(&r);   /* Iout=0 -> Pout=0 < 1W */
-    CHECK(r.out.boost_burst == 1 && r.out.boost_suspend == 0,
-          "D4: Pout=0 < 1.0W -> 进入 Boost 轻载 DCM burst 模式");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 1 && r.out.boost_suspend == 1,
+          "D4: p_est≈0.19W（Vboost²/22k）<1.0W -> 进入 Boost 轻载 DCM burst（先暂停）");
 
-    /* 边界：Vboost = Vset+299mV 不封波 */
+    /* 跌到下带 -300mV：恢复自适应脉冲（不是完整 Type III）；与 sim 公式一致 */
+    r.in.vboost_mv = 64700u;
+    rig_step(&r);
+    CHECK(r.out.boost_suspend == 0 && r.out.boost_duty_q16 > 0,
+          "D4: Vboost=Vset-300mV -> 恢复 burst 自适应脉冲（duty>0）");
+    {
+        uint32_t p_est_mw = (uint32_t)(r.c.boost_p_est_q8 >> 8);
+        double exp = boost_dp_ref_q16(65000u, 21000u, p_est_mw);
+        CHECK(fabs((double)r.out.boost_duty_q16 - exp) <= 120.0,
+              "D4: burst 脉冲 dp=min(dff,sqrt(p_tgt/kp))（p_tgt=clamp(2·p_est,0.35,2.0)W，与 sim 一致）");
+    }
+
+    /* 滞回边界：+299/300mV、-299/-300mV */
     r.in.vboost_mv = 65299u;
     rig_step(&r);
     CHECK(r.out.boost_suspend == 0, "D4 边界: Vboost=Vset+299mV 不封波");
     CHECK(r.out.boost_guard == 0, "D4: Vset+299mV 不触发 OVP 守卫");
-
     r.in.vboost_mv = 65300u;
     rig_step(&r);
     CHECK(r.out.boost_suspend == 1 && r.out.boost_duty_q16 == 0 && g_m_boost.duty == 0,
-          "D4: Vboost=Vset+300mV -> 暂停 Boost 脉冲（duty=0）");
-
+          "D4: Vboost=Vset+300mV -> 暂停 Boost 脉冲（duty=0，回调写0）");
     r.in.vboost_mv = 64701u;
     rig_step(&r);
     CHECK(r.out.boost_suspend == 1 && r.out.boost_duty_q16 == 0,
           "D4: Vboost=Vset-299mV 仍在滞回带内，保持封波");
-
     r.in.vboost_mv = 64700u;
     rig_step(&r);
     CHECK(r.out.boost_suspend == 0 && r.out.boost_duty_q16 > 0,
-          "D4: Vboost=Vset-300mV -> 恢复 boost 脉冲（duty>0）");
+          "D4: Vboost=Vset-300mV -> 恢复 burst 脉冲（duty>0）");
 
-    /* 功率阈值退出：Pout=2.4W > 1.5W */
-    r.in.vboost_mv = 65000u;
-    r.in.iout_ma = 200u;
+    /* 退出阈值：p_inst=0.192W(泄放)+12V×110mA=1.512W >1.5W -> 退出回 Type III */
+    r.in.vboost_mv = 65000u; r.in.vout_mv = 12000u; r.in.iout_ma = 110u;
+    r.c.boost_burst = 1; r.c.boost_suspend = 0;
+    r.c.boost_p_est_q8 = (int32_t)(boost_pinst_mw(&r) << 8);
     rig_step(&r);
     CHECK(r.out.boost_burst == 0 && r.out.boost_suspend == 0,
-          "D4: Pout=2.4W > 1.5W -> 退出 Boost burst 回 Type III");
+          "D4: p_est=1.512W（含 22k 泄放 0.192W）> 1.5W -> 退出 Boost burst 回 Type III");
 
-    /* 进入阈值边界：Pout=1.008W 不进入；0.996W 进入 */
-    r.in.iout_ma = 84u;   /* 12V×84mA = 1.008W */
+    /* 边界：p_est=1.500W 保持（严格大于 1.5W 才退出） */
+    r.in.iout_ma = 109u;
+    r.c.boost_burst = 1; r.c.boost_suspend = 0;
+    r.c.boost_p_est_q8 = (int32_t)(boost_pinst_mw(&r) << 8);
     rig_step(&r);
-    CHECK(r.out.boost_burst == 0, "D4 边界: Pout=1.008W 不进入 burst（严格小于 1.0W）");
-    r.in.iout_ma = 83u;   /* 12V×83mA = 0.996W */
+    CHECK(r.out.boost_burst == 1, "D4 边界: p_est=1.500W 保持 burst（严格大于 1.5W 才退出）");
+
+    /* 进入边界：p_est=1.008W 不进入；0.996W 进入 */
+    r.in.iout_ma = 68u;   /* 0.192+0.816=1.008W */
+    r.c.boost_burst = 0; r.c.boost_suspend = 0;
+    r.c.boost_p_est_q8 = (int32_t)(boost_pinst_mw(&r) << 8);
     rig_step(&r);
-    CHECK(r.out.boost_burst == 1, "D4: Pout=0.996W < 1.0W -> 进入 Boost burst");
-    /* 退出阈值边界：Pout=1.5W 保持（严格大于才退出） */
-    r.in.iout_ma = 125u;  /* 12V×125mA = 1.5W */
+    CHECK(r.out.boost_burst == 0, "D4 边界: p_est=1.008W 不进入 burst（严格小于 1.0W）");
+    r.in.iout_ma = 67u;   /* 0.192+0.804=0.996W */
+    r.c.boost_burst = 0; r.c.boost_suspend = 0;
+    r.c.boost_p_est_q8 = (int32_t)(boost_pinst_mw(&r) << 8);
     rig_step(&r);
-    CHECK(r.out.boost_burst == 1, "D4 边界: Pout=1.5W 保持 burst（严格大于 1.5W 才退出）");
-    r.in.iout_ma = 126u;  /* 1.512W */
+    CHECK(r.out.boost_burst == 1, "D4: p_est=0.996W < 1.0W -> 进入 Boost burst");
+}
+
+/* 16b) D4（E5-29）：Boost p_est EMA τ=2ms 收敛与 p_tgt clamp(0.35,2.0W) 自适应脉冲 */
+static void test_boost_burst_ema_and_target(void)
+{
+    rig_t r;
+    int32_t mid, fin;
+    double exp;
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost EMA 用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 100u;    /* p_inst = 0.192 + 1.200 = 1.392W */
+    r.in.vboost_mv = 65000u;
+    r.c.boost_p_est_q8 = 0;
+    rig_steps(&r, 10);      /* 1ms = 0.5τ */
+    mid = r.c.boost_p_est_q8 >> 8;
+    CHECK(mid > 450 && mid < 650,
+          "D4 EMA: τ=2ms，1ms(0.5τ) 后 p_est≈549mW（450..650mW）");
+    rig_steps(&r, 190);     /* 累计 20ms = 10τ */
+    fin = r.c.boost_p_est_q8 >> 8;
+    CHECK(fin >= 1380 && fin <= 1395,
+          "D4 EMA: 20ms(10τ) 后 p_est 收敛到 1.392W ±1%");
+
+    /* p_tgt 下限 clamp 0.35W：p_est≈0（一 tick 后≈9.6mW） */
+    r.in.vout_mv = 12000u; r.in.iout_ma = 0u; r.in.vboost_mv = 65000u;
+    r.c.boost_burst = 1; r.c.boost_suspend = 0; r.c.boost_p_est_q8 = 0;
     rig_step(&r);
-    CHECK(r.out.boost_burst == 0, "D4: Pout=1.512W > 1.5W -> 退出 Boost burst");
+    exp = boost_dp_ref_q16(65000u, 21000u, 0u);
+    CHECK(r.out.boost_burst == 1 && fabs((double)r.out.boost_duty_q16 - exp) <= 120.0,
+          "D4 脉冲: p_est≈0 -> p_tgt clamp 下限 0.35W，dp=sqrt(0.35/kp)");
+
+    /* p_tgt 上限 clamp 2.0W：p_est=1.2W（2×=2.4W -> clamp 2.0W），仍在 burst（<1.5W） */
+    r.in.vout_mv = 12000u; r.in.iout_ma = 84u; r.in.vboost_mv = 65000u; /* 0.192+1.008=1.200W */
+    r.c.boost_burst = 1; r.c.boost_suspend = 0;
+    r.c.boost_p_est_q8 = (int32_t)(boost_pinst_mw(&r) << 8);
+    rig_step(&r);
+    exp = boost_dp_ref_q16(65000u, 21000u, boost_pinst_mw(&r));
+    CHECK(r.out.boost_burst == 1 && r.out.boost_suspend == 0 &&
+          fabs((double)r.out.boost_duty_q16 - exp) <= 150.0,
+          "D4 脉冲: p_est=1.2W -> p_tgt clamp 上限 2.0W，dp=sqrt(2.0/kp)");
 }
 
 /* 17) CC 电流环：接管、冻结电压环、抗饱和、无扰回 CV；功率包络 */
@@ -805,11 +965,11 @@ static void test_cc_and_envelope(void)
 
     /* --- CC 接管 --- */
     CHECK(rig_to_run(&r, 12000u, 65000u, 300u), "CC 用例: 12V/0.3A 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.c.buck_i_load_est_q8 = 600 * 256;   /* 先置负载估计 >60mA，避免进入轻载 burst */
+    r.in.iout_ma = 600u;                  /* 实测 0.6A > 限流 0.3A */
     rig_step(&r);
-    CHECK(r.out.mode_cv == 1 && r.out.ilim_ma == 300u, "CC 用例: 空载时 CV 模式，Ilim=300mA");
-
-    r.in.iout_ma = 600u;   /* 实测 0.6A > 限流 0.3A */
-    rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "CC 用例: i_load_est=600mA 不进入 burst");
     CHECK(r.out.mode_cv == 0 && r.c.buck_in_cc == 1, "CC: Iout>Ilim -> 电流环接管（mode_cv=0）");
     duty_at_entry = r.out.buck_duty_q16;
     sv = r.c.buck_v;       /* CC 期间电压环应冻结 */
@@ -842,7 +1002,11 @@ static void test_cc_and_envelope(void)
 
     /* --- 电压环抗饱和：Vout=0 大误差持续，占空比饱和在上限且 biquad 冻结 --- */
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "抗饱和用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 200u;                  /* 200mA < Ilim=1A：不进 CC；同时保持 >60mA 禁 burst */
+    r.c.buck_i_load_est_q8 = 200 * 256;
     rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "抗饱和用例: 未进入 burst（i_load_est 高）");
     r.in.vout_mv = 0u;
     rig_step(&r);
     sv = r.c.buck_v;
@@ -939,6 +1103,53 @@ static void test_downward_setpoint_ovp(void)
           "下调 VBset: 50ms 后 Vbref=60V，Vboost 跟随，全程无 Vboost OVP");
 }
 
+/* 18c) E5-31：guard/burst 基准统一 max(vbref,vbset)；下调 VBset 后 Vboost 物理泄放（不跟随） */
+static void test_downward_vbset_physical_bleed(void)
+{
+    rig_t r;
+    int i;
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "下调VBset物理泄放用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 0u;
+    r.in.vboost_mv = 65000u;
+    rig_steps(&r, 5);
+    CHECK(r.out.boost_burst == 1, "下调VBset物理泄放用例: 空载已进入 Boost burst");
+
+    /* 下调 VBset 65→60V；Vboost 仅按 22k×230µF（τ≈5s）物理泄放，不跟随 0.1V/ms 斜坡 */
+    r.in.vbset_mv = 60000u;
+    for (i = 0; i < 100; i++) {   /* 10ms：Vbref≈64V > Vbset=60V，基准 max(vbref,vbset)=64V */
+        r.in.vboost_mv -= r.in.vboost_mv / 50000u;
+        rig_step(&r);
+    }
+    CHECK(r.out.vbref_mv > 63000u && r.out.boost_guard == 0,
+          "E5-31: 下调初期基准=max(vbref,vbset)（仍≈64V），守卫不按新 VBset=60V 提前触发");
+    for (i = 0; i < 400; i++) {   /* 累计 50ms：Vbref 已到 60V，Vboost 仍 ≈64.5V */
+        r.in.vboost_mv -= r.in.vboost_mv / 50000u;
+        rig_step(&r);
+    }
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.out.vbref_mv == 60000u,
+          "E5-31: 下调 VBset 50ms 后 Vbref=60V，状态仍 RUN、无故障（基准 max(vbref,vbset)）");
+    CHECK(r.out.boost_guard == 1 && r.out.boost_duty_q16 == 0,
+          "E5-31: Vboost 仍 ≈64.5V > 60V+1.5V -> OVP 守卫封波（duty=0）");
+    CHECK(r.out.boost_burst == 1 && r.out.boost_suspend == 1,
+          "E5-31: burst 基准 max(vbref,vbset)=60V，Vboost 超上带 300mV -> burst 暂停");
+    CHECK(r.in.vboost_mv > 63000u,
+          "E5-31: Vboost 按物理泄放仍 > 新 VBset+3V（不跟随斜坡）");
+
+    /* 继续物理泄放至 0.6s：守卫解除、burst 恢复小脉冲，全程无 OVP 误锁存 */
+    for (i = 0; i < 5500; i++) {
+        r.in.vboost_mv -= r.in.vboost_mv / 50000u;
+        rig_step(&r);
+    }
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
+          "E5-31: Vboost 物理泄放全程状态保持 RUN、无 VOUT_OVP/VBOOST_OVP（衰减包络）");
+    CHECK(r.out.boost_guard == 0 && r.out.boost_suspend == 0 && r.out.boost_duty_q16 > 0,
+          "E5-31: Vboost 泄放到 <Vbset+1.3V 后守卫解除、burst 恢复自适应小脉冲");
+    CHECK(r.in.vboost_mv < 60000u,
+          "E5-31: 期望行为：Vboost 已物理泄放到新 VBset 以下（界面短时高于设定/不跟随斜坡）");
+}
+
 /* 19) OLED 文本格式化 */
 static void test_oled_format(void)
 {
@@ -986,7 +1197,7 @@ static void test_force_fault(void)
 
 int main(void)
 {
-    printf("== app_logic host tests (ECO-003 D1-D4) ==\n");
+    printf("== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28/29/30/31) ==\n");
     printf("macros: BUCK_SOFT_RAMP=%umV/ms BUCK_SOFT_ILIM=%umA BOOST_SOFT_K_MULT=%u\n",
            (unsigned)BUCK_SOFT_RAMP_MV_PER_MS, (unsigned)BUCK_SOFT_ILIM_MA,
            (unsigned)APP_BOOST_SOFT_K_MULT);
@@ -1005,11 +1216,14 @@ int main(void)
     test_buck_soft_ramp_ilim();
     test_buck_burst();
     test_boost_soft_gain();
+    test_boost_handoff();
     test_boost_ovp_guard();
     test_boost_burst();
+    test_boost_burst_ema_and_target();
     test_cc_and_envelope();
     test_run_ramps_interlock();
     test_downward_setpoint_ovp();
+    test_downward_vbset_physical_bleed();
     test_oled_format();
     test_force_fault();
 

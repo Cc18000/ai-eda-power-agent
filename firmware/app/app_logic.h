@@ -13,8 +13,10 @@
  *            INIT(自检 Vbus<3V 且 Vout<0.2V，持续 50ms)
  *              -> INV_START(逆变 50%，Vbus 18..25.5V 连续 20ms；超时 300ms -> BOOT_INV_FAIL)
  *              -> BYPASS(PB14=1，20ms 后复核 Vbus)
- *              -> BOOST_SOFT(CH4，参考 0.4V/ms，K×APP_BOOST_SOFT_K_MULT，Vboost 就绪 10ms；超时 400ms)
- *              -> BUCK_SOFT(CH3，参考 0.5V/ms[可配]，限流 min(Iset,0.8A,25W/V)，|Vout-Vset|<=0.15V 20ms；超时 500ms)
+ *              -> BOOST_SOFT(CH4，参考 0.4V/ms；增益 ps_boost_k_q16(vbus, 65V) 冻结参考 ×18；
+ *                            |Vboost−Vset|<300mV 连续 10ms 切回调度 K 仍在 BOOST_SOFT；
+ *                            Vboost≥Vset−1.5V 稳定 10ms 后进 BUCK_SOFT；超时 400ms)
+ *              -> BUCK_SOFT(CH3，参考 0.5V/ms，限流 min(Iset,0.8A,25W/V)，|Vout-Vset|<=0.15V 20ms；超时 500ms)
  *              -> RUN <-> STANDBY（OUT OFF 进 STANDBY；OUT ON 由 STANDBY 回 INV_START 重走全流程）
  *            任意状态：BKIN/保护/超时 -> FAULT（锁存，输出全关、PB14=0；RESET 且 Vbus<3V、Vout<0.2V 才回 INIT）
  *
@@ -43,7 +45,7 @@ typedef enum {
     APP_ST_INIT = 0,     /**< 上电自检：Vbus<3V 且 Vout<0.2V 持续 50ms，PB14=0，输出全关 */
     APP_ST_INV_START,    /**< 逆变 50% 固定方波，NTC 预充；Vbus 18..25.5V 连续 20ms（超时 300ms） */
     APP_ST_BYPASS,       /**< PB14=1 旁路 NTC，延时 20ms 后复核 Vbus */
-    APP_ST_BOOST_SOFT,   /**< CH4 使能，Vboost 参考 0.4V/ms 升至 VBset；软启增益 K×16；超时 400ms */
+    APP_ST_BOOST_SOFT,   /**< CH4 使能，Vboost 参考 0.4V/ms 升至 VBset；软启增益 K(65V 冻结)×18，交接后回调度 K；超时 400ms */
     APP_ST_BUCK_SOFT,    /**< CH3 使能，Vout 参考 0.5V/ms 升至 Vset，限流 min(Iset,0.8A,25W/V)；超时 500ms */
     APP_ST_RUN,          /**< CV/CC 运行；设定斜坡 Vset 0.5V/ms、VBset 0.1V/ms；轻载 burst */
     APP_ST_STANDBY,      /**< 关 Buck/Boost/逆变，PB14=0；保留采样/OLED；OUT ON 回 INV_START */
@@ -72,6 +74,12 @@ typedef enum {
 #ifndef ISET_MIN_MA
 #define ISET_MIN_MA 50u                      /**< 电流设定下限 0.05A（app_ctrl_params.h 无此宏时默认） */
 #endif
+#ifndef ISET_STEP_MA
+#define ISET_STEP_MA 10u                     /**< 电流设定步进 10mA（app_control_set_iset 校验） */
+#endif
+#ifndef VBOOST_SET_STEP_MV
+#define VBOOST_SET_STEP_MV 500u              /**< Vboost 设定步进 0.5V（app_control_set_vbset 校验） */
+#endif
 #ifndef PRECHARGE_TARGET_MV
 #define PRECHARGE_TARGET_MV 18000u           /**< Vbus 预充目标（mV） */
 #endif
@@ -88,7 +96,7 @@ typedef enum {
 #define BOOST_SOFT_RAMP_MV_PER_MS 400u       /**< Boost 软启参考斜率 0.4V/ms */
 #endif
 #ifndef BUCK_SOFT_RAMP_MV_PER_MS
-#define BUCK_SOFT_RAMP_MV_PER_MS 500u        /**< Buck 软启参考斜率（D2：0.5V/ms；旧 header 为 1000） */
+#define BUCK_SOFT_RAMP_MV_PER_MS 500u        /**< Buck 软启参考斜率（ECO-003 D2：0.5V/ms） */
 #endif
 #ifndef BUCK_SET_RAMP_MV_PER_MS
 #define BUCK_SET_RAMP_MV_PER_MS 500u         /**< RUN 内 Vset 斜坡 0.5V/ms */
@@ -97,7 +105,7 @@ typedef enum {
 #define VBOOST_SET_RAMP_MV_PER_MS 100u       /**< RUN 内 VBset 斜坡 0.1V/ms */
 #endif
 #ifndef BUCK_SOFT_ILIM_MA
-#define BUCK_SOFT_ILIM_MA 800u               /**< D2：软启限流上限 0.8A（旧 header 为 300，待 A 更新） */
+#define BUCK_SOFT_ILIM_MA 800u               /**< D2：软启限流上限 0.8A（app_ctrl_params.h 生成值 800u） */
 #endif
 #ifndef BUCK_SOFT_TIMEOUT_MS
 #define BUCK_SOFT_TIMEOUT_MS 500u            /**< Buck 软启超时（ms） */
@@ -136,25 +144,34 @@ typedef enum {
 #endif
 
 #ifndef APP_BOOST_SOFT_K_MULT
-#define APP_BOOST_SOFT_K_MULT 16u            /**< D4：Boost 软启临时增益倍数（K_eff = 调度 K × 16） */
+#define APP_BOOST_SOFT_K_MULT 18u            /**< D4：Boost 软启临时增益倍数（K_eff = 调度 K(冻结 65V) × 18） */
 #endif
 #ifndef APP_BOOST_K_SCHED_MIN_MV
 #define APP_BOOST_K_SCHED_MIN_MV 30000u      /**< 增益调度中 Vboost_ref 下限（与 tools/sim 的 max(vk,30V) 一致） */
 #endif
+#ifndef BOOST_HANDOFF_BAND_MV
+#define BOOST_HANDOFF_BAND_MV 300u           /**< E5-30：|Vboost−Vset| < 300mV 交接带 */
+#endif
+#ifndef BOOST_HANDOFF_TIME_MS
+#define BOOST_HANDOFF_TIME_MS 10u            /**< E5-30：交接带内连续 10ms → 切回调度 K_nom（仍在 BOOST_SOFT） */
+#endif
 #ifndef APP_BOOST_READY_MARGIN_MV
-#define APP_BOOST_READY_MARGIN_MV 1500u      /**< 交接判据：Vboost ≥ VBset − 1.5V */
+#define APP_BOOST_READY_MARGIN_MV 1500u      /**< 旧宏名（generated header 中为 handoff band=300，固件已改用 APP_BOOST_SOFT_TO_BUCK_MARGIN_MV 判就绪） */
+#endif
+#ifndef APP_BOOST_SOFT_TO_BUCK_MARGIN_MV
+#define APP_BOOST_SOFT_TO_BUCK_MARGIN_MV 1500u /**< BOOST_SOFT→BUCK_SOFT：Vboost ≥ Vset − 1.5V（与 ±300mV 交接带解耦，E5-30） */
 #endif
 #ifndef APP_BOOST_READY_HYST_MV
-#define APP_BOOST_READY_HYST_MV 300u         /**< 交接回差：Vboost 跌破 VBset−1.5V−0.3V 才清稳定计数 */
+#define APP_BOOST_READY_HYST_MV 300u         /**< 交接回差：Vboost 跌破 VBset−1.5V−0.3V 才清就绪计数 */
 #endif
 #ifndef APP_BOOST_READY_STABLE_MS
-#define APP_BOOST_READY_STABLE_MS 10u        /**< Boost 就绪连续确认时间（ms） */
+#define APP_BOOST_READY_STABLE_MS 10u        /**< Boost 就绪（进入 BUCK_SOFT 前）连续确认时间 10ms */
 #endif
 #ifndef APP_BOOST_OVP_GUARD_MV
-#define APP_BOOST_OVP_GUARD_MV 1500u         /**< D4：Vboost > Vset + 1.5V 立即封 Boost 脉冲 */
+#define APP_BOOST_OVP_GUARD_MV 1500u         /**< D4：Vboost > 基准 + 1.5V 立即封 Boost 脉冲（基准=max(vbref,vbset)） */
 #endif
 #ifndef APP_BOOST_OVP_GUARD_HYST_MV
-#define APP_BOOST_OVP_GUARD_HYST_MV 200u     /**< 守卫解除回差：回落到 Vset+1.3V 以下解除 */
+#define APP_BOOST_OVP_GUARD_HYST_MV 200u     /**< 守卫解除回差：回落到 基准+1.3V 以下解除 */
 #endif
 
 #ifndef APP_BUCK_SOFT_READY_TOL_MV
@@ -174,22 +191,55 @@ typedef enum {
 #endif
 
 #ifndef APP_BUCK_BURST_BAND_MV
-#define APP_BUCK_BURST_BAND_MV 40u           /**< D1：Buck 轻载 burst 滞回 ±40mV */
+#define APP_BUCK_BURST_BAND_MV 33u           /**< D1：Buck 轻载 burst 滞回 ±33mV（app_ctrl_params.h 覆盖） */
 #endif
 #ifndef APP_BUCK_BURST_ENTER_MA
-#define APP_BUCK_BURST_ENTER_MA 40u          /**< D1：Iout 低于此值进入 burst 模式 */
+#define APP_BUCK_BURST_ENTER_MA 40u          /**< D1：I_load_est 低于 40mA 进入 burst 模式 */
 #endif
 #ifndef APP_BUCK_BURST_EXIT_MA
-#define APP_BUCK_BURST_EXIT_MA 80u           /**< D1：Iout 高于此值退出 burst 回 Type III */
+#define APP_BUCK_BURST_EXIT_MA 60u           /**< D1：I_load_est 高于 60mA 退出 burst 回 Type III */
+#endif
+#ifndef BUCK_BURST_IMIN_MA
+#define BUCK_BURST_IMIN_MA 5u                /**< D1：自适应脉冲目标电流下限 5mA */
+#endif
+#ifndef BUCK_BURST_ITGT_MULT
+#define BUCK_BURST_ITGT_MULT 2u              /**< D1：目标电流 = max(2×I_load_est, 5mA) */
+#endif
+#ifndef BUCK_BURST_LOAD_TAU_MS
+#define BUCK_BURST_LOAD_TAU_MS 5u            /**< D1：I_load_est EMA τ=5ms */
+#endif
+#ifndef APP_BUCK_LOAD_EMA_ALPHA_Q16
+#define APP_BUCK_LOAD_EMA_ALPHA_Q16 1298u    /**< 100µs/5ms 一阶 EMA（与 sim 子步长积分 exp(-0.02) 等价）≈0.0198×65536 */
+#endif
+#ifndef APP_BUCK_BURST_KC_H
+#define APP_BUCK_BURST_KC_H 220u             /**< 2L/TSW = 2×2.2mH/20µs = 220Ω；dp²=220·itgt(mA)·vv/((vb−vv)·vb) */
 #endif
 #ifndef APP_BOOST_BURST_BAND_MV
 #define APP_BOOST_BURST_BAND_MV 300u         /**< D4：Boost 轻载 DCM burst 滞回 ±300mV */
 #endif
 #ifndef APP_BOOST_BURST_ENTER_MW
-#define APP_BOOST_BURST_ENTER_MW 1000u       /**< D4：输出功率低于 1.0W 进入 Boost burst */
+#define APP_BOOST_BURST_ENTER_MW 1000u       /**< D4：Boost 输出功率估计 <1.0W 进入 burst */
 #endif
 #ifndef APP_BOOST_BURST_EXIT_MW
-#define APP_BOOST_BURST_EXIT_MW 1500u        /**< D4：输出功率高于 1.5W 退出 Boost burst 回 Type III */
+#define APP_BOOST_BURST_EXIT_MW 1500u        /**< D4：Boost 输出功率估计 >1.5W 退出 burst 回 Type III */
+#endif
+#ifndef APP_BOOST_BURST_PMIN_MW
+#define APP_BOOST_BURST_PMIN_MW 350u         /**< D4：自适应脉冲功率目标下限 0.35W */
+#endif
+#ifndef APP_BOOST_BURST_PMAX_MW
+#define APP_BOOST_BURST_PMAX_MW 2000u        /**< D4：自适应脉冲功率目标上限 2.0W */
+#endif
+#ifndef BOOST_BURST_ITGT_MULT
+#define BOOST_BURST_ITGT_MULT 2u             /**< D4：目标功率 = 2×p_est（app_ctrl_params.h 同名宏） */
+#endif
+#ifndef APP_BOOST_LOAD_EMA_ALPHA_Q16
+#define APP_BOOST_LOAD_EMA_ALPHA_Q16 3277u   /**< 100µs/2ms 一阶 EMA = 0.05×65536 */
+#endif
+#ifndef APP_BOOST_BLEED_R_OHM
+#define APP_BOOST_BLEED_R_OHM 22000u         /**< R4 22k 泄放：p_inst 含 Vboost²/22k */
+#endif
+#ifndef APP_VBOOST_OVP_DECAY_RC_TICKS
+#define APP_VBOOST_OVP_DECAY_RC_TICKS 32000u /**< Vboost 相对 OVP 阈值衰减包络 τ≈3.2s（仅下调 VBset 时生效，见 app_logic.c） */
 #endif
 
 #ifndef APP_BOOST_FEEDFORWARD_ENABLE
@@ -283,13 +333,13 @@ typedef struct {
     uint16_t ilim_ma;         /**< 当前生效的 Buck 限流（mA）：min(Iset,1A,25W/Vref)，软启再 ≤BUCK_SOFT_ILIM_MA */
     uint8_t mode_cv;          /**< 1=CV（电压环），0=CC（电流环接管、电压环冻结） */
     uint8_t buck_burst;       /**< 1=Buck 轻载 burst 模式激活 */
-    uint8_t buck_suspend;     /**< 1=burst 内暂停 Buck 脉冲（Vout≥Vref+40mV） */
+    uint8_t buck_suspend;     /**< 1=burst 内暂停 Buck 脉冲（Vout≥Vref+33mV，duty=0） */
     uint8_t boost_burst;      /**< 1=Boost 轻载 DCM burst 模式激活 */
-    uint8_t boost_suspend;    /**< 1=burst 内暂停 Boost 脉冲（Vboost≥VBset+300mV） */
-    uint8_t boost_guard;      /**< 1=Boost OVP 守卫生效（Vboost>Vset+1.5V，封脉冲） */
+    uint8_t boost_suspend;    /**< 1=burst 内暂停 Boost 脉冲（Vboost≥max(vbref,vbset)+300mV，duty=0） */
+    uint8_t boost_guard;      /**< 1=Boost OVP 守卫生效（Vboost>max(vbref,vbset)+1.5V，封脉冲） */
     uint8_t reset_blocked;    /**< 1=RESET 被拒（未放电）；仅该 tick 有效 */
     uint32_t k_buck_q16;      /**< 本 tick 使用的 Buck 增益调度 K_eff（Q16） */
-    uint32_t k_boost_q16;     /**< 本 tick 使用的 Boost 有效增益（Q16，含软启 ×16） */
+    uint32_t k_boost_q16;     /**< 本 tick 使用的 Boost 有效增益（Q16，软启 ×18；交接后为调度 K） */
     uint32_t state_ms;        /**< 已进入当前状态的毫秒数 */
 } app_logic_out_t;
 
@@ -320,6 +370,8 @@ typedef struct {
     uint16_t cnt_ocp;              /**< 软件 OCP 连续计数（tick） */
     uint32_t vout_ovp_env_mv;      /**< Vout OVP 相对阈值衰减包络（mV，≥当前 Vset） */
     uint32_t vout_ovp_env_acc;     /**< 包络衰减小数累加器 */
+    uint32_t vboost_ovp_env_mv;    /**< Vboost OVP 相对阈值衰减包络（mV，≥max(vbref,vbset)） */
+    uint32_t vboost_ovp_env_acc;   /**< Vboost 包络衰减小数累加器 */
 
     /* Buck 控制 */
     ps_biquad_t buck_v;            /**< Buck 电压环 Type III（Q31） */
@@ -331,6 +383,7 @@ typedef struct {
     uint8_t buck_burst;            /**< 1=轻载 burst 模式 */
     uint8_t buck_suspend;          /**< 1=burst 内暂停脉冲 */
     uint32_t buck_duty_prev_q16;   /**< 上一 tick Buck 占空比（变化率限制） */
+    int32_t buck_i_load_est_q8;    /**< D1 负载电流估计 EMA（mA×256，τ=5ms，由 iout 采样滤波） */
 
     /* Boost 控制 */
     ps_biquad_t boost_v;           /**< Boost 电压环 Type III（Q31） */
@@ -338,6 +391,9 @@ typedef struct {
     uint8_t boost_suspend;         /**< 1=burst 内暂停脉冲 */
     uint8_t boost_guard;           /**< 1=OVP 守卫封脉冲 */
     uint32_t boost_duty_prev_q16;  /**< 上一 tick Boost 占空比 */
+    int32_t boost_p_est_q8;        /**< D4 Boost 输出功率估计 EMA（mW×256，τ=2ms） */
+    uint16_t boost_handoff_ms;     /**< E5-30：交接带（|Vboost−Vset|<300mV）内连续毫秒计数 */
+    uint8_t boost_handoff_done;    /**< E5-30：1=已切回调度 K（soft_gain_off，状态仍 BOOST_SOFT） */
 
     /* 诊断/观测 */
     uint32_t k_buck_q16;           /**< 最近 Buck K_eff */

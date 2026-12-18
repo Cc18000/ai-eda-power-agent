@@ -26,51 +26,51 @@
       }
     },
     "schematics": {
-      "d9b4ae60d72deebb": {
-        "uuid": "d9b4ae60d72deebb",
+      "5932dc16a4385387": {
+        "uuid": "5932dc16a4385387",
         "name": "Schematic_main_power",
         "board": "",
         "source": "",
-        "version": "1797612971281",
-        "updateTime": 1797612971281
+        "version": "1797615991187",
+        "updateTime": 1797615991187
       }
     },
     "sheets": {
-      "5fef0dd45d7ec8bb": {
-        "uuid": "5fef0dd45d7ec8bb",
+      "ed9bdbb9c63b0984": {
+        "uuid": "ed9bdbb9c63b0984",
         "title": "01_Input_Inv_T1",
-        "schematic_uuid": "d9b4ae60d72deebb",
+        "schematic_uuid": "5932dc16a4385387",
         "zIndex": 1,
         "source": "",
-        "version": "1797612968478",
-        "updateTime": 1797612968478
+        "version": "1797615988189",
+        "updateTime": 1797615988189
       },
-      "5b473fadc8885194": {
-        "uuid": "5b473fadc8885194",
+      "184b7b6542215f18": {
+        "uuid": "184b7b6542215f18",
         "title": "02_Rect_Boost_Buck_Out",
-        "schematic_uuid": "d9b4ae60d72deebb",
+        "schematic_uuid": "5932dc16a4385387",
         "zIndex": 2,
         "source": "",
-        "version": "1797612969669",
-        "updateTime": 1797612969669
+        "version": "1797615989536",
+        "updateTime": 1797615989536
       },
-      "7cd9e1df526e3a5a": {
-        "uuid": "7cd9e1df526e3a5a",
+      "c6f51d909b9c8da5": {
+        "uuid": "c6f51d909b9c8da5",
         "title": "03_Aux_Isolated_Power",
-        "schematic_uuid": "d9b4ae60d72deebb",
+        "schematic_uuid": "5932dc16a4385387",
         "zIndex": 3,
         "source": "",
-        "version": "1797612970217",
-        "updateTime": 1797612970217
+        "version": "1797615990143",
+        "updateTime": 1797615990143
       },
-      "a8b954acb608647f": {
-        "uuid": "a8b954acb608647f",
+      "453b72402321631f": {
+        "uuid": "453b72402321631f",
         "title": "04_Sense_Protect_MCU",
-        "schematic_uuid": "d9b4ae60d72deebb",
+        "schematic_uuid": "5932dc16a4385387",
         "zIndex": 4,
         "source": "",
-        "version": "1797612971281",
-        "updateTime": 1797612971281
+        "version": "1797615991187",
+        "updateTime": 1797615991187
       }
     },
     "pcbs": {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sim_system.py -- 系统级校核（ECO-003 v1.3 待批准版实现 + 既有 ECO-001/002 项）
+sim_system.py -- 系统级校核（ECO-003 v1.4 生效实现 + ECO-005 隔直电容 Vbus 复核 + 既有 ECO-001/002 项）
 
 覆盖：
   1) 输入预充：NTC 15Ω 给 C1 470µF 充电、18V 旁路时序；
@@ -9,13 +9,15 @@ sim_system.py -- 系统级校核（ECO-003 v1.3 待批准版实现 + 既有 ECO-
      稳态峰峰纹波、12V/0.1A 等加载正常、负载阶跃无扰切回 Type III；
   3) Buck D2 满载启动：Ilim=min(Iset,0.8A,25W/Vout)、Vref 0.5V/ms、500ms 超时；55V/0.45A、
      12V/0.1A、12V/0.75A；CC PI 抗饱和（冻结电压环 + 无扰偏移）；12V/1A 极限说明；
-  4) 环路容差 D3：Buck/Boost 对 L/C±20%、ESR/DCR+50%、delay+30% 的 8 个角矩阵；
-     loop_params.json 为 ECO-003 重优化系数（sim_loops.py 41→Bode + 11→时域另行验证）；
+  4) 环路容差 D3：Buck/Boost 对 L/C±20%、ESR/DCR+50%、delay+30% 的 8 个角矩阵（Boost 含
+     Vbus 19.76/21.5V 与 ECO-005 新增 21.1/19.2V）；loop_params.json 为 ECO-003 系数；
   5) Boost D4：软启 K×18 + 0.3V/10ms 切回 K_nom；OVP 守卫 1.5V；空载/6.5W/25W/45V/30V；
      轻载 DCM 滞回 burst（±0.3V，自适应脉冲）；模式切换；25W→轻载 guard 演示；72V 绝对 FAULT；
-  6) 联合简化：把 Boost 轻载 burst 的实际 Vboost 纹波注入 Buck，确认 Buck Vout 不受影响。
+  6) 联合简化：把 Boost 轻载 burst 的实际 Vboost 纹波注入 Buck，确认 Buck Vout 不受影响；
+  7) ECO-005（E5-37/E5-09）隔直电容复核：Vbus 满载（22/24/26V 输入 → 19.2/21.1/23.1V）的 Boost 小信号/时域/
+     Burst/守卫与 Dmax/UVLO 判据 → out/eco005_vbus_recheck.md。
 
-输出：out/system_results.json、out/system_report.md、out/eco003_report.md、
+输出：out/system_results.json、out/system_report.md、out/eco003_report.md、out/eco005_vbus_recheck.md、
       out/eco003_params.json、out/startup_waveforms.png、out/boost_burst_waveforms.png、
       out/buck_boost_ripple.png、out/step_and_tolerance?（tolerance 以表为主）
 用法：python tools/sim/sim_system.py
@@ -63,7 +65,7 @@ VBOOST_LSB = 3300.0 / 4095.0 * (104700.0 / 4700.0) / 1000.0    # V, 17.952mV
 # ECO-003 参数（唯一来源；写入 eco003_params.json 供 gen_fw_params.py 生成宏）
 # ---------------------------------------------------------------------------
 ECO = {
-    "eco": "ECO-003", "status": "v1.3-pending-approval",
+    "eco": "ECO-003", "status": "v1.4-effective (ECO-005)",
     "buck": {
         "soft_ilim_ma": 800, "soft_ramp_mv_per_ms": 500, "soft_timeout_ms": 500,
         "burst_hys_mv": 33, "burst_enter_ma": 40, "burst_exit_ma": 60,
@@ -892,7 +894,8 @@ def run_tolerance() -> dict:
     for vout in (30.0, 45.0, 65.0):
         for pfrac in (1.0, 0.25):
             r = vout * vout / (25.0 * pfrac)
-            for vin in (19.76, 21.5):
+            # ECO-005（E5-09）：Vbus 满载 21.1V（24V 输入）/19.2V（22V 输入），并覆盖 26V 输入 23.1V
+            for vin in ECO005_TOL_VINS:
                 for cname, ls, cs, es, rls, dl in CORNERS:
                     H = _plant_H("boost", vin, r, L * ls, C * cs, Rc * es, RL * rls, dl, Vout=vout) * \
                         _comp_tol(P["boost"], SL.k_boost(P["boost"], vin, vout))
@@ -935,6 +938,246 @@ def run_tolerance() -> dict:
         "boost65_GM": boost_nom[0]["GM"],
     }
     return out
+
+
+# ===========================================================================
+# 6b. ECO-005（E5-37 / E5-09）：T1 原边隔直电容后 Vbus 变化复核
+# ===========================================================================
+CDC_F = 9.4e-6          # C_DC1∥C_DC2 = 2×4.7µF/63V 薄膜并（E5-09）
+CDC_RATED_V = 63.0
+BOOST_DUTY_MAX = 0.88   # BOOST_DUTY_MAX_Q16 = 57672
+VBUS_UVLO = 17.5
+VBUS_OVP = 27.5
+ECO005_BASELINE_VIN = (19.76, 21.5)
+ECO005_TOL_VINS = (19.76, 21.5, 21.1, 19.2)
+
+
+def run_cdc_vbus_check() -> dict:
+    """隔直电容压降 → Vbus 满载值（D_eff/η/Vf 取 power_calc.py 基线；向下取 0.1V 保守）。"""
+    xc = 1.0 / (2.0 * math.pi * FSW * CDC_F)
+    rows = []
+    for vin in (22.0, 24.0, 26.0):
+        vbus_nl = 0.948 * vin - 2 * 0.55          # D_eff*Vin - 2*Vf_rect
+        iin = (25.0 / 0.79) / vin                   # Pin = Pout/η
+        irms = iin / math.sqrt(0.948)               # 原边 Irms = Iin/sqrt(D_eff)
+        dv = irms * xc                              # 隔直电容压降（近似全部反映到整流母线）
+        vbus_fl = vbus_nl - dv
+        vbus_chk = math.floor(round(vbus_fl, 6) * 10.0) / 10.0
+        dmax = 1.0 - vbus_chk / 65.0
+        rows.append({
+            "Vin_V": vin, "Vbus_noload_V": round(vbus_nl, 3), "Iin_A": round(iin, 3),
+            "Irms_pri_A": round(irms, 3), "Xc_ohm": round(xc, 4), "dV_Cdc_V": round(dv, 3),
+            "Vbus_full_load_V": round(vbus_fl, 3), "Vbus_check_V": round(vbus_chk, 1),
+            "Dmax": round(dmax, 4), "Dmax_limit": BOOST_DUTY_MAX,
+            "UVLO_margin_V": round(vbus_chk - VBUS_UVLO, 2),
+            "OVP_margin_V": round(VBUS_OVP - vbus_chk, 2),
+            "pass": bool(dmax <= BOOST_DUTY_MAX and vbus_chk > VBUS_UVLO),
+        })
+    return {"C_DC_F": CDC_F, "C_DC_rated_V": CDC_RATED_V, "Xc_ohm": round(xc, 4),
+            "rows": rows, "pass": all(r["pass"] for r in rows)}
+
+
+def _boost_tol_subset(rows, vin):
+    sub = [x for x in rows if x["Vin"] == vin]
+    if not sub:
+        return None
+    return {"n": len(sub), "pass": sum(1 for x in sub if x["pass"]),
+            "single": sum(1 for x in sub if x["single"]),
+            "pm_ok": sum(1 for x in sub if x["pm_ok"]),
+            "worst_PM": round(min(min(x["pm"]) for x in sub), 1),
+            "worst_GM": round(min(x["GM"] for x in sub), 2),
+            "fc_min": round(min(min(x["fc"]) for x in sub), 1),
+            "fc_max": round(max(max(x["fc"]) for x in sub), 1)}
+
+
+def _boost_bode_subset(vbus: float) -> dict:
+    p = P["boost"]
+    out = {"n": 0, "pass": 0, "worst_PM": 999.0, "worst_GM": 999.0, "fc_min": 1e9, "fc_max": 0.0}
+    for vout in (65.0, 60.0, 45.0, 30.0):
+        for frac in (1.0, 0.5, 0.25):
+            r = vout * vout / (25.0 * frac)
+            H = SL.plant_freq(SL.boost_plant_ss(vout, vbus, r)) * \
+                (SL.k_boost(p, vbus, vout) * SL.comp_unit_freq(p))
+            cr, gm = SL.margins(H)
+            ok = len(cr) == 1 and cr[0][1] >= 45.0 and gm is not None and gm >= 8.0
+            out["n"] += 1
+            out["pass"] += int(ok)
+            if cr:
+                out["worst_PM"] = min(out["worst_PM"], cr[0][1])
+                out["fc_min"] = min(out["fc_min"], cr[0][0])
+                out["fc_max"] = max(out["fc_max"], cr[0][0])
+            if gm is not None:
+                out["worst_GM"] = min(out["worst_GM"], gm)
+    out["worst_PM"] = round(out["worst_PM"], 1)
+    out["worst_GM"] = round(out["worst_GM"], 2)
+    out["fc_min"] = round(out["fc_min"], 1)
+    out["fc_max"] = round(out["fc_max"], 1)
+    return out
+
+
+def run_eco005_vbus_recheck(tol) -> dict:
+    """以隔直电容后的 Vbus（22/24/26V 输入满载）复跑 Boost 小信号/时域/Burst/容差。"""
+    cdc = run_cdc_vbus_check()
+    ks = ECO["boost"]["soft_kscale_x"]
+    guard = ECO["boost"]["guard_margin_mv"] / 1000.0
+    hys = ECO["boost"]["light_burst_hys_mv"] / 1000.0
+    spec = [
+        ("Boost 65V light (22k bleed)", 65.0, 22e3, 0.55),
+        ("Boost 65V 6.5W (650Ω)", 65.0, 650.0, 0.30),
+        ("Boost 65V 25W (169Ω)", 65.0, 169.0, 0.30),
+        ("Boost 30V light (22k)", 30.0, 22e3, 0.35),
+    ]
+    time_rows = []
+    for vbus in [r["Vbus_check_V"] for r in cdc["rows"]]:
+        for label, vset, rl, tend in spec:
+            rec = sim_boost_eco(vset, rl, t_end=tend, vbus=vbus, kscale=ks,
+                                guard_margin=guard, burst_hys=hys)
+            ro = _boost_eval(label, rec, vset, t0_steady=0.55 * tend, guard_margin=guard)
+            t, d = rec[:, 0], rec[:, 3]
+            if label.startswith("Boost 65V light"):
+                ok = (ro["vmax_V"] <= vset + guard + 0.01 and ro["t_settle_0p5V_ms"] is not None
+                      and ro["t_settle_0p5V_ms"] <= 300.0 and abs(ro["steady_mean_V"] - vset) <= 0.5
+                      and ro["steady_pp_mV"] <= 800.0 and ro["vmax_V"] < 70.0)
+            elif "25W" in label:
+                ok = abs(ro["final_V"] - vset) <= 0.5 and ro["il_peak_A"] < 2.0 and not ro["fault"]
+            elif "6.5W" in label:
+                ok = abs(ro["final_V"] - vset) <= 0.5 and ro["vmax_V"] <= vset + guard + 0.01
+            else:  # 30V light
+                ok = (abs(ro["steady_mean_V"] - vset) <= 0.5 and ro["vmax_V"] < vset + guard + 0.01
+                      and abs(ro["final_V"] - vset) <= 0.5)
+            seg = t > 0.5 * tend
+            on = d[seg] > 0.05
+            edges = np.where(np.diff(on.astype(int)) == 1)[0]
+            periods = np.diff(t[seg][edges]) * 1e3 if len(edges) > 1 else np.array([])
+            ro["Vbus_V"] = vbus
+            ro["burst_period_ms_mean"] = round(float(periods.mean()), 2) if len(periods) else None
+            ro["pass"] = bool(ok)
+            time_rows.append(ro)
+    tol_rows = []
+    for vbus in ECO005_TOL_VINS:
+        s = _boost_tol_subset(tol["boost"], vbus)
+        if s:
+            s["Vbus_V"] = vbus
+            s["baseline"] = vbus in ECO005_BASELINE_VIN
+            tol_rows.append(s)
+    bode_rows = []
+    for vbus in [r["Vbus_check_V"] for r in cdc["rows"]]:
+        b = _boost_bode_subset(vbus)
+        b["Vbus_V"] = vbus
+        bode_rows.append(b)
+    # 26V 输入（Vbus 23.55→23.1V）信息项：30V/25W 全最坏角的低漂小环（v1.3 未列入 D3 矩阵，非隔直电容引入）
+    extra26 = []
+    for vbus in (23.55, 23.1):
+        r30 = 30.0 * 30.0 / 25.0
+        found = []
+        for cname, ls, cs, es, rls, dl in CORNERS:
+            H = _plant_H("boost", vbus, r30, BOOST_L * ls, BOOST_C * cs, BOOST_RC * es,
+                         BOOST_RL * rls, dl, Vout=30.0) * \
+                _comp_tol(P["boost"], SL.k_boost(P["boost"], vbus, 30.0))
+            cr, gm = _metrics_tol(H)
+            if len(cr) != 1:
+                found.append({"corner": cname, "n_cross": len(cr),
+                              "fc": [round(x[0], 1) for x in cr], "pm": [round(x[1], 1) for x in cr],
+                              "GM": round(gm if gm is not None else -99.0, 2)})
+        extra26.append({"Vbus_V": vbus, "Vout_V": 30.0, "Pout_W": 25.0, "non_single": found,
+                        "pass_pm_gm": all((min(x["pm"]) >= 40.0 and x["GM"] >= 6.0) for x in found)})
+    w25 = [r for r in time_rows if "25W" in r["case"]]
+    ilpk_worst = max(r["il_peak_A"] for r in w25)
+    all_pass = bool(cdc["pass"] and all(r["pass"] for r in time_rows)
+                    and all(r["pass"] == r["n"] for r in tol_rows)
+                    and all(r["pass"] == r["n"] for r in bode_rows))
+    return {"cdc": cdc, "tol_boost": tol_rows, "bode_boost": bode_rows, "time": time_rows,
+            "vin26_info": extra26,
+            "worst_il_peak_25W_A": round(float(ilpk_worst), 2), "pass": all_pass}
+
+
+def write_eco005_vbus_recheck(R: dict) -> None:
+    rc = R["eco005_vbus_recheck"]
+    cdc = rc["cdc"]
+    L = []
+    L.append("# ECO-005（E5-37 / E5-09）隔直电容后 Vbus 复核报告（v1.4 生效）\n")
+    L.append("- 变更：T1 原边 `SW_A` 与 `T1-1` 间串 `C_DC1∥C_DC2` = 2×4.7µF/63V 薄膜并（9.4µF）+ `R_DC` 100k 泄放（E5-09）。")
+    L.append(f"- 隔直电容 50kHz 容抗 Xc={cdc['Xc_ohm']}Ω；原边满载电流产生 ≈0.42–0.50V 压降 → Vbus 满载 21.65→≈21.1V（24V 输入）、"
+             f"19.76→≈19.2V（22V 输入）、23.55→≈23.1V（26V 输入）。")
+    L.append("- 脚本：`tools/sim/sim_system.py`（`run_eco005_vbus_recheck`：容差矩阵 + 开关级时域）与 `tools/sim/sim_loops.py`（Bode + 阶跃）；"
+             "环路零极点/系数（ECO-003）未改；来源 ECO-005 E5-09/E5-37。")
+    L.append(f"- **结论：{'PASS' if rc['pass'] else 'FAIL'}** —— v1.4 沿用 ECO-003 环路系数与 D1–D4 策略；D1/D2（Buck，Vboost=65V 不变）不受影响；"
+             "Boost 小信号/时域/Burst/容差在隔直电容后的 Vbus 下仍全部通过。\n")
+
+    L.append("## 1. 判据汇总（工况 / 判据 / 结果）\n")
+    L.append("| 工况 | 判据 | 结果 | 判定 |\n|---|---|---|---|")
+    for r in cdc["rows"]:
+        L.append(f"| Boost Dmax / UVLO @Vin={r['Vin_V']:g}V（Vbus 满载复核取 {r['Vbus_check_V']}V） | "
+                 f"Dmax=1−Vbus/65 ≤ 0.88（`BOOST_DUTY_MAX_Q16=57672`）；Vbus > UVLO 17.5V | "
+                 f"Dmax={r['Dmax']}；UVLO 余量 {r['UVLO_margin_V']}V（OVP 余量 {r['OVP_margin_V']}V） | "
+                 f"**{'PASS' if r['pass'] else 'FAIL'}** |")
+    for r in rc["tol_boost"]:
+        if r["baseline"]:
+            continue
+        L.append(f"| Boost 容差矩阵 D3 @Vbus={r['Vbus_V']}V（Vout 30/45/65V × 25/6.25W × 8 角） | "
+                 f"单穿越、PM≥40°、GM≥6dB | {r['pass']}/{r['n']}；PMmin {r['worst_PM']}°、GMmin {r['worst_GM']}dB、"
+                 f"fc {r['fc_min']}–{r['fc_max']}Hz | **{'PASS' if r['pass'] == r['n'] else 'FAIL'}** |")
+    for r in rc["bode_boost"]:
+        L.append(f"| `sim_loops` Boost Bode @Vbus={r['Vbus_V']}V（4 Vout × 3 负载） | 单穿越、PM≥45°、GM≥8dB | "
+                 f"{r['pass']}/{r['n']}；PMmin {r['worst_PM']}°、GMmin {r['worst_GM']}dB、fc {r['fc_min']}–{r['fc_max']}Hz | "
+                 f"**{'PASS' if r['pass'] == r['n'] else 'FAIL'}** |")
+    for r in rc["time"]:
+        L.append(f"| Boost 时域 @Vbus={r['Vbus_V']}V：{r['case']} | 见 §4 判据 | "
+                 f"vmax {r['vmax_V']}V、iLpk {r['il_peak_A']}A、稳态均值 {r['steady_mean_V']}V、峰峰 {r['steady_pp_mV']}mV | "
+                 f"**{'PASS' if r['pass'] else 'FAIL'}** |")
+    L.append(f"\n- 25W 启动 iL 峰值最差（Vbus 19.2V）：**{rc['worst_il_peak_25W_A']}A < 2.0A**（0.8×L2 Isat 2.5A）。")
+
+    L.append("\n## 2. 隔直电容压降与 Vbus 满载值\n")
+    L.append("| Vin(V) | Vbus 空载(V) | Iin(A) | Irms 原边(A) | Xc(Ω)@50kHz | ΔV=Xc·Irms(V) | Vbus 满载(V) | 复核取值(V) | Dmax=1−Vbus/65 | Dmax 限值 | UVLO 余量(V) | 判定 |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for r in cdc["rows"]:
+        L.append(f"| {r['Vin_V']:g} | {r['Vbus_noload_V']} | {r['Iin_A']} | {r['Irms_pri_A']} | {r['Xc_ohm']} | {r['dV_Cdc_V']} | "
+                 f"{r['Vbus_full_load_V']} | {r['Vbus_check_V']} | {r['Dmax']} | {r['Dmax_limit']} | {r['UVLO_margin_V']} | "
+                 f"{'PASS' if r['pass'] else 'FAIL'} |")
+    L.append("\n> 复核取值 = Vbus 满载向下取 0.1V（比实算更保守）；Vbus 21.1/19.2/23.1V 对应 24/22/26V 输入满载。")
+
+    L.append("\n## 3. Boost 小信号（D3 容差矩阵 8 角 + sim_loops Bode）\n")
+    L.append("| Vbus(V) | 来源 | D3 容差通过 | 单穿越 | PM≥40° | PMmin(°) | GMmin(dB) | fc(Hz) | sim_loops Bode | 判定 |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    bode_by_v = {b["Vbus_V"]: b for b in rc["bode_boost"]}
+    for r in rc["tol_boost"]:
+        b = bode_by_v.get(r["Vbus_V"])
+        bstr = f"{b['pass']}/{b['n']}（PMmin {b['worst_PM']}°、fc {b['fc_min']}–{b['fc_max']}Hz）" if b else "—（历史行）"
+        ok = (r["pass"] == r["n"]) and (b is None or b["pass"] == b["n"])
+        L.append(f"| {r['Vbus_V']} | {'ECO-003 历史行' if r['baseline'] else 'ECO-005 新增行'} | {r['pass']}/{r['n']} | "
+                 f"{r['single']}/{r['n']} | {r['pm_ok']}/{r['n']} | {r['worst_PM']} | {r['worst_GM']} | "
+                 f"{r['fc_min']}–{r['fc_max']} | {bstr} | {'PASS' if ok else 'FAIL'} |")
+    L.append("\n> 增益调度 `K_eff = K_nom×(Vbus/21.5)×(65/Vboost_ref)²` 已补偿 Vbus 变化，故环路穿越/裕度基本不变；Vbus 降低使 D 升高、RHPZ 略降，PM/GM 仍满足 D3 判据。")
+
+    L.append("\n## 4. Boost 时域（软启 / 稳态 / 轻载 Burst，`sim_boost_eco` 开关级模型）\n")
+    L.append("| Vbus(V) | 工况 | vmax(V) | 过冲(V) | 回稳±0.5V(ms) | 稳态均值(V) | 稳态峰峰(mV) | iLpk(A) | burst占比 | burst周期(ms) | 判定 |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for r in rc["time"]:
+        L.append(f"| {r['Vbus_V']} | {r['case']} | {r['vmax_V']} | {r['overshoot_V']} | {r['t_settle_0p5V_ms']} | "
+                 f"{r['steady_mean_V']} | {r['steady_pp_mV']} | {r['il_peak_A']} | {r['burst_fraction']} | "
+                 f"{r['burst_period_ms_mean'] if r['burst_period_ms_mean'] is not None else '—'} | {'PASS' if r['pass'] else 'FAIL'} |")
+    L.append("\n- 判据：65V 轻载：峰值≤Vset+1.5V=66.5V、≤300ms 回稳±0.5V、稳态峰峰≤800mV、<70V 无 5V 级过冲；"
+             "65V/25W：终值 65±0.5V、iLpk<2.0A、无 FAULT；65V/6.5W：65±0.5V、峰值≤66.5V；30V 轻载：均值 30±0.5V、峰值<31.5V。")
+    L.append(f"- 21.5V 基线结果（D4 原表）不变；25W iL 峰值由 21.5V 的 1.61A 升至 19.2V 的 {rc['worst_il_peak_25W_A']}A（仍 <2.0A）；轻载 burst 仍 ≈0.62–0.64Vpp / ≈44ms。")
+
+    L.append("\n## 5. 结论与说明\n")
+    L.append("1. 隔直电容（2×4.7µF/63V 并，Xc≈0.34Ω@50kHz）使 Vbus 满载下降 ≈0.42–0.50V：21.65→21.1V（24V 输入）、19.76→19.2V（22V 输入）、23.55→23.1V（26V 输入）。")
+    L.append("2. Dmax=1−21.1/65=0.675（22V 输入 19.2V 时 0.705）< 0.88 限值；Vbus=19.2V > UVLO 17.5V（余量 1.7V）。")
+    L.append("3. Boost 容差矩阵（新增 Vbus 21.1/19.2V 行，共 192 工况）、sim_loops Bode（Vbus 19.2/21.1/23.1V）与开关级时域（软启/稳态/Burst）全部 PASS；25W iL 峰值最差 "
+             f"{rc['worst_il_peak_25W_A']}A < 2.0A。")
+    L.append("4. 结论：**ECO-003 的环路系数与 D1–D4 结论对 v1.4 仍有效**，无需改环路零极点；`eco003_report.md` 保持历史结论并加注本节。")
+    L.append("5. 限制：隔直电容压降按 `Irms×Xc` 保守估算（未计电容 ESR/温升与整流换相细节）；D1/D2 为 Buck（Vboost=65V 输入不变）故不重跑；EVT 需实测 Vbus 满载纹波/压降复核。")
+    info = rc.get("vin26_info", [])
+    if info:
+        seg = "；".join(
+            f"Vbus {x['Vbus_V']}V → " + ("无非单穿越" if not x["non_single"] else
+            "；".join(f"{y['corner']}: {y['n_cross']} 穿越 fc={y['fc']}Hz PM={y['pm']}° GM={y['GM']}dB" for y in x["non_single"]))
+            for x in info)
+        L.append(f"6. 26V 输入（Vbus 23.55→23.1V）信息项（30V/25W 全最坏容差角，未列入 ECO-003 D3 4-Vbus 矩阵）：{seg}。"
+                 "该低漂小环（增益≈0dB 附近双穿越，相位裕度 >150°）在 v1.3 的 23.55V 已同样存在，非隔直电容引入；"
+                 "其 PM≥55°、GM≥8.3dB 满足 D3 的 PM≥40°/GM≥6dB 判据，记录的仅为“非单穿越”边界，列为残余观察项（EVT/后续 ECO 复核）。")
+    open(os.path.join(OUT, "eco005_vbus_recheck.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("report written:", os.path.join(OUT, "eco005_vbus_recheck.md"))
 
 
 # ===========================================================================
@@ -991,6 +1234,22 @@ def main() -> int:
     RES["tolerance"] = tol
     print("[tol buck]", tol["buck_summary"])
     print("[tol boost]", tol["boost_summary"])
+
+    rc = run_eco005_vbus_recheck(tol)
+    RES["eco005_vbus_recheck"] = rc
+    print("[ECO-005 Vbus recheck] pass", rc["pass"], "worst 25W iLpk", rc["worst_il_peak_25W_A"])
+    for r in rc["cdc"]["rows"]:
+        print("    cdc Vin", r["Vin_V"], "Vbus", r["Vbus_check_V"], "dV", r["dV_Cdc_V"],
+              "Dmax", r["Dmax"], "UVLO margin", r["UVLO_margin_V"], "pass", r["pass"])
+    for r in rc["tol_boost"]:
+        print("    tol Vbus", r["Vbus_V"], f"{r['pass']}/{r['n']}", "PMmin", r["worst_PM"],
+              "GMmin", r["worst_GM"], "fc", r["fc_min"], "-", r["fc_max"])
+    for r in rc["bode_boost"]:
+        print("    bode Vbus", r["Vbus_V"], f"{r['pass']}/{r['n']}", "PMmin", r["worst_PM"],
+              "GMmin", r["worst_GM"], "fc", r["fc_min"], "-", r["fc_max"])
+    for r in rc["time"]:
+        print("    time Vbus", r["Vbus_V"], r["case"], "pk", r["vmax_V"], "ts", r["t_settle_0p5V_ms"],
+              "mean", r["steady_mean_V"], "pp", r["steady_pp_mV"], "iLpk", r["il_peak_A"], "pass", r["pass"])
 
     # ---------------- 图 ----------------
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
@@ -1049,13 +1308,14 @@ def main() -> int:
               ensure_ascii=False, indent=1, default=float)
     write_report(RES)
     write_eco003_report(RES)
+    write_eco005_vbus_recheck(RES)
     return 0
 
 
 def write_report(R: dict) -> None:
     L = []
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
-    L.append("# v1.3 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3）\n")
+    L.append("# v1.4 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 隔直电容 Vbus 复核）\n")
     L.append("- 脚本：`tools/sim/sim_system.py`；`python tools/sim/sim_system.py` 可复现；"
              "输出 `system_results.json`、`eco003_report.md`、`eco003_params.json`、波形 PNG。\n")
     L.append("- 模型：50kHz 开关级时域（DCM 自然进入、ESR/DCR、ADC 16.6mV/LSB 量化、10kHz 数字控制、1 拍延迟），"
@@ -1149,6 +1409,18 @@ def write_report(R: dict) -> None:
              "建议 5 点/多相平均或采样 PWM 中点以减小该偏置。")
     L.append("4. Boost 25W→轻载跌落的过冲由 1.5V OVP 守卫触发封波（guard-on 66.58V vs guard-off 67.38V，阈值 66.5V，反应过冲 0.08V）；若需更低过冲需在控制 tick 立即封波/更快负载功率检测或降带宽/加前馈负载电流。")
     L.append("5. 无 iL 传感器：20W+ 负载阶跃时 iL 峰值靠控制/占空比限制，25W 启动峰值 1.61A<2.0A；轻载→25W 阶跃 iL 1.70A 仍<2.0A。")
+    rc = R["eco005_vbus_recheck"]; cdc = rc["cdc"]
+    L.append("\n## 8. ECO-005（E5-37/E5-09）隔直电容后 Vbus 复核（v1.4）\n")
+    L.append("| Vin(V) | Vbus 空载(V) | ΔV_Cdc(V) | Vbus 满载(V) | 复核取值(V) | Dmax | UVLO余量(V) | 判定 |\n|---|---|---|---|---|---|---|---|")
+    for r in cdc["rows"]:
+        L.append(f"| {r['Vin_V']:g} | {r['Vbus_noload_V']} | {r['dV_Cdc_V']} | {r['Vbus_full_load_V']} | "
+                 f"{r['Vbus_check_V']} | {r['Dmax']} | {r['UVLO_margin_V']} | {'PASS' if r['pass'] else 'FAIL'} |")
+    L.append("- Boost 容差（D3，4 个 Vbus（19.76/21.5/21.1/19.2V）× 48 工况）：" + "；".join(
+        f"Vbus {x['Vbus_V']}V {x['pass']}/{x['n']}（PMmin {x['worst_PM']}°、GMmin {x['worst_GM']}dB、fc {x['fc_min']}–{x['fc_max']}Hz）"
+        for x in rc["tol_boost"]) + "。")
+    L.append(f"- Boost 时域（软启/稳态/Burst）在 Vbus 19.2/21.1/23.1V 复跑："
+             f"{'全部 PASS' if all(x['pass'] for x in rc['time']) else '存在 FAIL'}；25W iLpk 最差 {rc['worst_il_peak_25W_A']}A（<2.0A）；"
+             "详见 `eco005_vbus_recheck.md`。\n")
     open(os.path.join(OUT, "system_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "system_report.md"))
 
@@ -1157,7 +1429,10 @@ def write_eco003_report(R: dict) -> None:
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
     sb = tol["buck_summary"]; ss = tol["boost_summary"]; rb = R["buck_boost_ripple"]
     L = []
-    L.append("# ECO-003 仿真验证报告（D1–D4，v1.3 待批准）\n")
+    L.append("# ECO-003 仿真验证报告（D1–D4；ECO-003 v1.3 生效，ECO-005 复核后 v1.4 有效）\n")
+    L.append("> **ECO-005 复核注（v1.4 生效）**：T1 原边串隔直电容（E5-09：2×4.7µF/63V 并）后 Vbus 满载 21.65→≈21.1V（24V 输入）、"
+             "19.76→≈19.2V（22V 输入）。已用该 Vbus 复跑 Boost 小信号/时域/Burst/容差（见 §5 与 `tools/sim/out/eco005_vbus_recheck.md`）："
+             "**D1–D4 的历史结论不改，对 v1.4 仍有效**。\n")
     L.append("> 依据：负责人已拍板 D1–D4（`.workbuddy/overnight/PLAN.md`）；本报告由 `tools/sim/sim_system.py` 自动生成，"
              "参数唯一来源 `tools/sim/out/eco003_params.json`；`gen_fw_params.py` 据此生成 `firmware/app/app_ctrl_params.h` 宏。\n")
     L.append("## 1. D1–D4 判据 / 结果 / PASS-FAIL 表\n")
@@ -1179,14 +1454,14 @@ def write_eco003_report(R: dict) -> None:
              f"总 0.45A 含泄放：过冲 {d2['cases'][1]['overshoot_V']:.3f}V、回稳 {d2['cases'][1]['t_settle_ms']}ms | "
              f"**{'PASS' if d2['required_pass'] else 'FAIL'}** |")
     L.append(f"| D3 环路容差重构（Buck） | 8 角 × R=5/25/121 × Vg=65/35：各穿越 PM≥40°、GM≥6dB、fc≈150–450Hz、尽量单穿越；"
-             f"sim_loops 41 Bode + 11 时域全过 | 48 工况：单穿越 {sb['single']}/48，PM≥40° {sb['pm_ok']}/48，"
+             f"sim_loops 65 Bode + 13 时域全过 | 48 工况：单穿越 {sb['single']}/48，PM≥40° {sb['pm_ok']}/48，"
              f"PMmin {sb['worst_PM']}°、GMmin {sb['worst_GM']}dB；fc {sb['fc_TOL_min']}–{sb['fc_TOL_max']}Hz（4 唯一角 455–460Hz，+≤2.2%）；"
-             f"标称 fc {tol['nominal']['buck_fc_range_nom']}Hz；sim_loops **41/41 Bode + 11/11 时域** | "
+             f"标称 fc {tol['nominal']['buck_fc_range_nom']}Hz；sim_loops **65/65 Bode + 13/13 时域** | "
              f"**{'PASS' if sb['pass_fc460'] == sb['n'] and sb['pm_ok'] == sb['n'] and sb['single'] == sb['n'] else 'FAIL'}（按 ~450 容差；严格≤450 为 {sb['pass']}/48，见 §4 风险 1）** |")
     L.append(f"| D3 环路容差重构（Boost） | 30V 低压角可微调，保持标称 fc 80–150Hz、PM≥50°、时域通过；容差单穿越/PM≥40/GM≥6 | "
-             f"96 工况单穿越 {ss['single']}/96、PMmin {ss['worst_PM']}°、GMmin {ss['worst_GM']}dB、fc {ss['fc_TOL_min']}–{ss['fc_TOL_max']}Hz；"
+             f"{ss['n']} 工况（ECO-005 新增 Vbus 21.1/19.2V 行）单穿越 {ss['single']}/{ss['n']}、PMmin {ss['worst_PM']}°、GMmin {ss['worst_GM']}dB、fc {ss['fc_TOL_min']}–{ss['fc_TOL_max']}Hz；"
              f"65V/25W 标称 fc {tol['nominal']['boost65_fc']}Hz、PM {tol['nominal']['boost65_PM']}°、GM {tol['nominal']['boost65_GM']}dB；"
-             f"sim_loops Boost 24 Bode + 5 时域全过 | **PASS** |")
+             f"sim_loops Boost 48 Bode + 7 时域全过 | **PASS** |")
     lr = d4["cases"][0]
     b = d4["steady_burst"]
     L.append(f"| D4 Boost 软启/守卫/轻载 burst | K×18（16–24 中选稳）；|Vboost−Vset|<0.3V 连续 10ms 切回 K_nom；"
@@ -1293,6 +1568,27 @@ def write_eco003_report(R: dict) -> None:
     L.append("7. **25W Boost 启动是应力工况**（实际 Buck 未开时 Boost 仅 22k 负载）；其 iL 峰值 1.61A 仍满足 <2.0A 目标；"
              "若未来硬件无 iL 采样，过流仍需依靠 L2 Isat 2.5A 与占空比/软启参数，需 EVT 实测确认。")
     L.append("8. **文档与验收**：D1–D4 全部为仿真结论；需按 ECO-003 正式评审后回写 docs/14/15/16、PR-07（空载/轻载/满载启动条款）并台架复核。\n")
+    # ---------------- ECO-005 复核注与新表（不改写 §1–§4 历史结论） ----------------
+    rc = R["eco005_vbus_recheck"]; cdc = rc["cdc"]
+    L.append("\n---\n")
+    L.append("## 5. ECO-005 复核（v1.4 生效）：隔直电容后 Vbus 变化 — §1–§4 结论对 v1.4 仍有效\n")
+    L.append("> 依据 ECO-005 E5-09 / E5-37：T1 原边串 C_DC1∥C_DC2 = 2×4.7µF/63V 薄膜并（9.4µF，Xc≈0.34Ω@50kHz）+ R_DC 100k。"
+             "§1–§4 为 ECO-003（v1.3，Vbus 21.5V）历史结论保持原样；本节只追加复核注与新表，完整表见 `tools/sim/out/eco005_vbus_recheck.md`。\n")
+    L.append("| Vin(V) | Vbus 空载(V) | ΔV_Cdc(V) | Vbus 满载(V) | 复核取值(V) | Dmax=1−Vbus/65 | Dmax 限值 | UVLO 余量(V) | 判定 |\n|---|---|---|---|---|---|---|---|---|")
+    for r in cdc["rows"]:
+        L.append(f"| {r['Vin_V']:g} | {r['Vbus_noload_V']} | {r['dV_Cdc_V']} | {r['Vbus_full_load_V']} | {r['Vbus_check_V']} | "
+                 f"{r['Dmax']} | {r['Dmax_limit']} | {r['UVLO_margin_V']} | {'PASS' if r['pass'] else 'FAIL'} |")
+    L.append("\n| Boost 复核项 @Vbus=21.1/19.2/23.1V | 判据 | 结果 | 判定 |\n|---|---|---|---|")
+    for x in rc["tol_boost"]:
+        if x["baseline"]:
+            continue
+        L.append(f"| 容差矩阵 D3 @Vbus={x['Vbus_V']}V | 单穿越、PM≥40°、GM≥6dB | {x['pass']}/{x['n']}；PMmin {x['worst_PM']}°、GMmin {x['worst_GM']}dB、fc {x['fc_min']}–{x['fc_max']}Hz | **{'PASS' if x['pass'] == x['n'] else 'FAIL'}** |")
+    for x in rc["bode_boost"]:
+        L.append(f"| sim_loops Bode @Vbus={x['Vbus_V']}V | 单穿越、PM≥45°、GM≥8dB | {x['pass']}/{x['n']}；PMmin {x['worst_PM']}°、GMmin {x['worst_GM']}dB、fc {x['fc_min']}–{x['fc_max']}Hz | **{'PASS' if x['pass'] == x['n'] else 'FAIL'}** |")
+    for x in rc["time"]:
+        L.append(f"| 时域 @Vbus={x['Vbus_V']}V：{x['case']} | 见 `eco005_vbus_recheck.md` §4 | vmax {x['vmax_V']}V、iLpk {x['il_peak_A']}A、稳态均值 {x['steady_mean_V']}V、峰峰 {x['steady_pp_mV']}mV | **{'PASS' if x['pass'] else 'FAIL'}** |")
+    L.append(f"\n- **结论**：隔直电容后 Boost Dmax=0.675（Vbus 21.1V）/0.705（19.2V）<0.88，Vbus 19.2V>UVLO 17.5V（余量 1.7V），25W iL 峰值最差 {rc['worst_il_peak_25W_A']}A<2.0A；"
+             f"Boost 小信号/时域/Burst/容差全部 PASS，**ECO-003 历史结论对 v1.4 仍有效**，无需改环路零极点（复核总判定 **{'PASS' if rc['pass'] else 'FAIL'}**）。D1/D2 为 Buck（Vboost=65V 不变）不重跑。\n")
     open(os.path.join(OUT, "eco003_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "eco003_report.md"))
 

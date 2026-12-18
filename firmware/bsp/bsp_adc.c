@@ -3,7 +3,12 @@
  * @brief ADC1 4 通道 + DMA 循环采样与换算实现（STM32F103 HAL 库）
  * @details 通道顺序（规则组 Rank1..4）：IN0=Vout、IN1=Iout、IN4=Vbus、IN5=Vboost；
  *          DMA1_Channel1 半字循环写入 s_adc_buf[组×4+通道]。
- *          HAL_ADC_Start_DMA 启动后由 TIM1_CC1 事件硬件触发，无需软件触发/中断。
+ *          触发：TIM1_CC1（CH1 CCR1=360，中心对齐 20µs 周期内 CNT=360 出现 2 次
+ *          ≈100kHz 触发）。注意这是固定相位触发，**不是**周期中点/纹波谷点；
+ *          10kHz tick 取最近 5 组平均 = 50µs 窗；采样相位偏置列为 EVT 校准项
+ *          （Iout 轻载 40–80mA 区偏差目标 ≤5–10mA，见 firmware/README.md）。
+ *          DMA 句柄在 ADC 初始化前通过 __HAL_LINKDMA 链接到 s_hadc1.DMA_Handle，
+ *          并使能 DMA1_Channel1_IRQn（抢占 2/子 0）；main.c 提供 DMA1_Channel1_IRQHandler。
  * @note 未在 ARM 工具链下编译验证（本机无 arm-none-eabi-gcc / HAL 包），详见 firmware/README.md。
  */
 #include "stm32f1xx_hal.h"
@@ -11,12 +16,11 @@
 #include <string.h>
 
 static ADC_HandleTypeDef s_hadc1;                 /**< ADC1 句柄 */
-static DMA_HandleTypeDef s_hdma_adc1;             /**< DMA1_Channel1 句柄 */
+DMA_HandleTypeDef s_hdma_adc1;                    /**< DMA1_Channel1 句柄（非 static：main.c DMA IRQ 使用） */
 static volatile uint16_t s_adc_buf[BSP_ADC_GROUPS * 4u]; /**< [组][通道] 半字缓冲（循环） */
 static uint8_t s_adc_started = 0u;                /**< 1=DMA 采样已启动 */
 
-/** @brief Q16 线性换算：((raw × K) >> 16) + O，负值钳 0 */
-static uint32_t adc_scale(uint16_t raw, int32_t k_q16, int32_t o)
+uint32_t bsp_adc_scale(uint16_t raw, int32_t k_q16, int32_t o)
 {
     int32_t v = (int32_t)((((int64_t)raw) * (int64_t)k_q16) >> 16) + o;
     return (v < 0) ? 0u : (uint32_t)v;
@@ -52,6 +56,9 @@ void bsp_adc_init(void)
         s_adc_started = 0u;
         return;
     }
+    /* DMA1_Channel1 中断：HAL_ADC_Start_DMA 内部走 HAL_DMA_Start_IT 会打开 TC/HT/TE */
+    HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 2u, 0u);
+    HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
 
     /* ADC1：扫描 4 通道，单次序列（每触发一轮），外部触发 TIM1_CC1，右对齐 */
     memset(&s_hadc1, 0, sizeof(s_hadc1));
@@ -62,6 +69,12 @@ void bsp_adc_init(void)
     s_hadc1.Init.NbrOfDiscConversion = 0u;
     s_hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIGCONV_T1_CC1;
     s_hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
+    /* 关键：HAL_ADC_Start_DMA 第一步即访问 hadc->DMA_Handle，必须先链接非空句柄 */
+    __HAL_LINKDMA(&s_hadc1, DMA_Handle, s_hdma_adc1);
+    if (s_hadc1.DMA_Handle == NULL) {
+        s_adc_started = 0u;
+        return;
+    }
     if (HAL_ADC_Init(&s_hadc1) != HAL_OK) {
         s_adc_started = 0u;
         return;
@@ -76,6 +89,10 @@ void bsp_adc_init(void)
     (void)HAL_ADCEx_Calibration_Start(&s_hadc1);
 
     /* 启动 DMA 循环采样（长度单位：半字个数 = 4×20 = 80；uint32 指针仅为接口类型） */
+    if (s_hadc1.DMA_Handle == NULL) {
+        s_adc_started = 0u;
+        return;
+    }
     if (HAL_ADC_Start_DMA(&s_hadc1, (uint32_t *)(void *)s_adc_buf, BSP_ADC_GROUPS * 4u) == HAL_OK) {
         s_adc_started = 1u;
     }
@@ -120,8 +137,8 @@ void bsp_adc_read_avg(bsp_adc_raw_t *avg)
 void bsp_adc_convert(const bsp_adc_raw_t *raw, bsp_adc_meas_t *m)
 {
     if (!raw || !m) return;
-    m->vout_mv = adc_scale(raw->vout, ADC_K_VOUT_Q16, ADC_O_VOUT_MV);
-    m->iout_ma = adc_scale(raw->iout, ADC_K_IOUT_Q16, ADC_O_IOUT_MA);
-    m->vbus_mv = adc_scale(raw->vbus, ADC_K_VBUS_Q16, ADC_O_VBUS_MV);
-    m->vboost_mv = adc_scale(raw->vboost, ADC_K_VBOOST_Q16, ADC_O_VBOOST_MV);
+    m->vout_mv = bsp_adc_scale(raw->vout, ADC_K_VOUT_Q16, ADC_O_VOUT_MV);
+    m->iout_ma = bsp_adc_scale(raw->iout, ADC_K_IOUT_Q16, ADC_O_IOUT_MA);
+    m->vbus_mv = bsp_adc_scale(raw->vbus, ADC_K_VBUS_Q16, ADC_O_VBUS_MV);
+    m->vboost_mv = bsp_adc_scale(raw->vboost, ADC_K_VBOOST_Q16, ADC_O_VBOOST_MV);
 }

@@ -46,6 +46,7 @@ typedef struct {
     volatile uint8_t req_reset;   /**< 主循环置 1：请求 RESET（tick 消费清零） */
     volatile uint8_t req_out_on;  /**< 主循环置 1：请求 OUT ON */
     volatile uint8_t req_out_off; /**< 主循环置 1：请求 OUT OFF/STANDBY */
+    volatile uint8_t req_fault_code; /**< E5-32：主循环/外部请求的故障码（非 0 由下一 tick 写入逻辑并清零） */
 } app_ctx_t;
 
 /**
@@ -65,9 +66,11 @@ void app_control_init(app_ctx_t *ctx);
 void app_control_tick_10k(app_ctx_t *ctx);
 
 /**
- * @brief 进入故障态：立即封波、PB14=0、锁存故障码（由非逻辑源调用；逻辑内部故障自动进入）
+ * @brief 请求进入故障态（异步/主循环安全：只写请求码，由下一 10kHz tick 在 ISR 内处理）
  * @param ctx   应用上下文
  * @param fault 故障码（APP_FLT_NONE 忽略；已处于 FAULT 时保留原故障码）
+ * @note E5-32：不再直接改 ctx->logic/写 TIM1 寄存器（避免与 TIM2 ISR 并发竞争）；
+ *       tick 读到非 0 请求码后调用 app_logic_fault()（≤100µs 内生效，立即全关）。
  */
 void app_control_fault(app_ctx_t *ctx, app_fault_t fault);
 
@@ -82,7 +85,7 @@ void app_control_reset(app_ctx_t *ctx);
 /**
  * @brief 设置输出电压设定（RUN/BUCK_SOFT 内由逻辑按 0.5V/ms 斜坡追随；RUN 内受 Vboost 余量联锁）
  * @param ctx     应用上下文
- * @param vset_mv 目标 Vout（mV，0.1V 步进，500..55000，且 ≤ vbset−3000）
+ * @param vset_mv 目标 Vout（mV，0.1V 步进，500..55000，且 ≤ vbset−3000；非 100mV 整数倍拒绝）
  * @return APP_SET_OK / APP_SET_ERR_RANGE / APP_SET_ERR_INTERLOCK
  */
 uint8_t app_control_set_vset(app_ctx_t *ctx, uint32_t vset_mv);
@@ -90,7 +93,7 @@ uint8_t app_control_set_vset(app_ctx_t *ctx, uint32_t vset_mv);
 /**
  * @brief 设置输出限流设定
  * @param ctx     应用上下文
- * @param iset_ma 目标电流（mA，10mA 步进，50..1000；实际限流再受 25W/Vout 包络约束）
+ * @param iset_ma 目标电流（mA，10mA 步进，50..1000；实际限流再受 25W/Vout 包络约束；非 10mA 整数倍拒绝）
  * @return APP_SET_OK / APP_SET_ERR_RANGE
  */
 uint8_t app_control_set_iset(app_ctx_t *ctx, uint16_t iset_ma);
@@ -98,7 +101,7 @@ uint8_t app_control_set_iset(app_ctx_t *ctx, uint16_t iset_ma);
 /**
  * @brief 设置 Boost 设定（RUN 内由逻辑按 0.1V/ms 斜坡追随）
  * @param ctx      应用上下文
- * @param vbset_mv 目标 Vboost（mV，0.5V 步进，30000..65000，且 ≥ vset+3000）
+ * @param vbset_mv 目标 Vboost（mV，0.5V 步进，30000..65000，且 ≥ vset+3000；非 500mV 整数倍拒绝）
  * @return APP_SET_OK / APP_SET_ERR_RANGE / APP_SET_ERR_INTERLOCK
  */
 uint8_t app_control_set_vbset(app_ctx_t *ctx, uint32_t vbset_mv);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sim_loops.py -- v1.1 电源控制环路平均模型仿真（Buck / Boost，数字 10kHz 控制）
+sim_loops.py -- v1.4 电源控制环路平均模型仿真（Buck / Boost，数字 10kHz 控制；ECO-003 系数 + ECO-005 Vbus 21.1/19.2V 复核）
 
 功能：
   1) 小信号校核：对 Buck / Boost 在多个工作点（Vboost、Vout、负载、Vin）计算
@@ -9,7 +9,7 @@ sim_loops.py -- v1.1 电源控制环路平均模型仿真（Buck / Boost，数�
   2) 时域校核：非线性平均模型 + 数字补偿器（10kHz 更新、含增益调度/前馈）做负载阶跃；
   3) 输出 out/sim_report.md、out/sim_results.json 与 PNG 图（Bode / 阶跃）。
 
-设计参数来自 out/loop_params.json（由前期优化得到并写入 ECO-002）。
+设计参数来自 out/loop_params.json（由前期优化得到并写入 ECO-003；ECO-005 未改环路零极点）。
 
 用法： python sim_loops.py
 """
@@ -322,7 +322,8 @@ def main():
     bode_boost = []
     for Vout in (65.0, 60.0, 45.0, 30.0):
         for frac in (1.0, 0.5, 0.25):
-            for Vg in (21.5, 19.76):
+            # ECO-005（E5-09 隔直电容）：Vbus 满载 21.1V（24V 输入）/19.2V（22V 输入）新增两行；保留 21.5/19.76 历史行
+            for Vg in (21.5, 19.76, 21.1, 19.2):
                 R = Vout * Vout / (25.0 * frac)
                 H = plant_freq(boost_plant_ss(Vout, Vg, R)) * (k_boost(P["boost"], Vg, Vout) * comp_unit_freq(P["boost"]))
                 cr, gm = margins(H)
@@ -353,17 +354,21 @@ def main():
 
     # ---------------- Step: Boost ----------------
     step_specs_boost = [
-        ("Boost 65V, 25W->12.5W", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25),
-        ("Boost 65V, 25W->6W", 65.0, 169.0, 675.0, 2.0, 0.5, 0.25),
-        ("Boost 60V, 25W->12.5W", 60.0, 144.0, 288.0, 2.0, 0.5, 0.25),
-        ("Boost 45V, 25W->12.5W", 45.0, 81.0, 162.0, 2.0, 0.5, 0.25),
-        ("Boost 30V, 25W->12.5W", 30.0, 36.0, 72.0, 2.0, 0.5, 0.25),
+        # label, Vout, R0, R1, dev_spec, band1, band2, Vbus(V)
+        ("Boost 65V, 25W->12.5W", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 21.5),
+        ("Boost 65V, 25W->6W", 65.0, 169.0, 675.0, 2.0, 0.5, 0.25, 21.5),
+        ("Boost 60V, 25W->12.5W", 60.0, 144.0, 288.0, 2.0, 0.5, 0.25, 21.5),
+        ("Boost 45V, 25W->12.5W", 45.0, 81.0, 162.0, 2.0, 0.5, 0.25, 21.5),
+        ("Boost 30V, 25W->12.5W", 30.0, 36.0, 72.0, 2.0, 0.5, 0.25, 21.5),
+        # ECO-005：隔直电容后 Vbus 满载 21.1V（24V 输入）/19.2V（22V 输入）
+        ("Boost 65V, 25W->12.5W (Vbus 21.1V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 21.1),
+        ("Boost 65V, 25W->12.5W (Vbus 19.2V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 19.2),
     ]
     step_boost = []
-    for label, Vout, R0, R1, dev_spec, b1, b2 in step_specs_boost:
-        rec = sim_boost(P["boost"], Vg=21.5, Vout=Vout, R0=R0, R1=R1, tstep=20e-3, T=120e-3)
+    for label, Vout, R0, R1, dev_spec, b1, b2, Vbus in step_specs_boost:
+        rec = sim_boost(P["boost"], Vg=Vbus, Vout=Vout, R0=R0, R1=R1, tstep=20e-3, T=120e-3)
         m = step_metrics(rec, 20e-3, Vout, dev_spec, b1, b2, lim1=5.0, lim2=12.0)
-        m.update({"loop": "boost", "case": label, "Vout_V": Vout})
+        m.update({"loop": "boost", "case": label, "Vout_V": Vout, "Vin_V": Vbus})
         m["pass"] = bool(m["dev_pass"] and m["band1_pass"] and m["band2_pass"])
         step_boost.append((label, rec)); results["step"].append(m)
 
@@ -419,11 +424,12 @@ def main():
     bode_pass = sum(1 for r in results["bode"] if r["pass"])
     step_pass = sum(1 for r in results["step"] if r["pass"])
     lines = []
-    lines.append("# v1.1 环路仿真报告（平均模型）\n")
+    lines.append("# v1.4 环路仿真报告（平均模型；ECO-003 系数 + ECO-005 隔直电容 Vbus 复核）\n")
     lines.append("- 控制：10kHz 数字控制 + 1 拍计算延迟（+ ZOH ≈ 1.5Ts ≈150µs）；被控对象为 CCM 平均模型（含 ESR/Rds/DCR）\n")
     lines.append(f"- 小信号：{bode_pass}/{len(results['bode'])} 工况通过（单穿越、PM≥45°、GM≥8dB）\n")
     lines.append(f"- 时域：{step_pass}/{len(results['step'])} 工况通过（Buck：|ΔV|≤1.3V（<12V 放宽到 ≤1.5V）、回±0.5V≤3ms、回±0.2V≤5ms；Boost：|ΔV|≤2V、回±0.5V≤5ms、回±0.25V≤12ms）\n")
-    lines.append("\n## 设计参数（写入 ECO-002 / 固件 app_ctrl_params.h）\n")
+    lines.append("- ECO-005（E5-09）隔直电容：Boost 新增 Vbus=21.1V（24V 输入满载）与 19.2V（22V 输入满载）Bode 工况（Vin 列）与时域阶跃工况；环路系数未改。\n")
+    lines.append("\n## 设计参数（ECO-003 生效，v1.4 沿用；写入固件 app_ctrl_params.h）\n")
     lines.append("```json\n" + json.dumps(P, ensure_ascii=False, indent=2) + "\n```\n")
     lines.append("**增益调度**：`Buck: K_eff = K_nom*(65/Vboost_meas)`；`Boost: K_eff = K_nom*(Vbus_meas/21.5)*(65/Vboost_ref)^2`\n")
     lines.append("\n## 小信号校核（Buck）\n")

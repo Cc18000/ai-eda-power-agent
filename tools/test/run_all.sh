@@ -1,12 +1,28 @@
 #!/usr/bin/env bash
-# 全量回归：所有设计计算/规则/Skill/BOM/固件主机测试/仿真
+# 全量回归：所有设计计算/规则/Skill/BOM/固件主机测试/语法检查/仿真
+# 相对仓库根定位；PY/GCC 可由环境变量覆盖（AI_EDA_PY / AI_EDA_GCC），未找到时自动探测
 set -u
-ROOT="D:/work/AI_EDA"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT" || exit 2
-PY="D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe"
-GCC="D:/tool/soft/mingw64/mingw64/bin/gcc.exe"
+
+PY="${AI_EDA_PY:-D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe}"
+if [ ! -x "$PY" ]; then
+  PY="$(command -v python3 || command -v python || true)"
+fi
+GCC="${AI_EDA_GCC:-D:/tool/soft/mingw64/mingw64/bin/gcc.exe}"
+if [ ! -x "$GCC" ]; then
+  GCC="$(command -v gcc || true)"
+fi
+
 FAIL=0
 run() { echo "=== $* ==="; "$@" || { echo "FAILED: $*"; FAIL=1; }; }
+
+if [ -z "$PY" ] || [ ! -x "$PY" ]; then
+  echo "FAILED: python not found (set AI_EDA_PY or PATH)"; exit 2
+fi
+if [ -z "$GCC" ] || [ ! -x "$GCC" ]; then
+  echo "FAILED: gcc not found (set AI_EDA_GCC or PATH)"; exit 2
+fi
 
 run "$PY" tools/calc/power_calc.py
 run "$PY" -m unittest discover -s tools/calc -p "test_*.py"
@@ -15,13 +31,14 @@ run "$PY" -m unittest discover -s tools/skill/power-design-skill/tests -p "test_
 run "$PY" tools/bom/gen_bom.py
 run "$PY" tools/sim/gen_fw_params.py
 mkdir -p build
+
 echo "=== compile & run core host test ==="
 if "$GCC" -std=c99 -Wall -Wextra -Werror -Ifirmware/app -Ifirmware/core tools/test/test_ps_ctrl_core.c firmware/core/ps_ctrl_core.c -o build/test_ps_ctrl_core.exe -lm; then
   ./build/test_ps_ctrl_core.exe || FAIL=1
 else
   echo "FAILED: gcc core test"; FAIL=1
 fi
-# 若固件 Agent 增加了 app 逻辑主机测试，一并编译运行
+
 if [ -f tools/test/test_app_logic.c ]; then
   echo "=== compile & run app logic host test ==="
   if "$GCC" -std=c99 -Wall -Wextra -Werror -Ifirmware/app -Ifirmware/core -Ifirmware/bsp \
@@ -32,6 +49,25 @@ if [ -f tools/test/test_app_logic.c ]; then
     echo "FAILED: gcc app_logic test"; FAIL=1
   fi
 fi
+
+if [ -f tools/test/test_bsp_logic.c ]; then
+  echo "=== compile & run bsp/cmd/control/adc host test (HAL 桩: 非真实 HAL) ==="
+  if "$GCC" -std=c99 -Wall -Wextra -Werror -Itools/test/hal_stub -Ifirmware/app -Ifirmware/core -Ifirmware/bsp \
+      tools/test/test_bsp_logic.c tools/test/hal_stub/hal_stub.c \
+      firmware/core/ps_ctrl_core.c firmware/app/app_logic.c firmware/app/app_control.c firmware/app/app_cmd.c \
+      firmware/bsp/bsp_uart.c firmware/bsp/bsp_pwm.c firmware/bsp/bsp_gpio.c firmware/bsp/bsp_adc.c \
+      -o build/test_bsp_logic.exe -lm; then
+    ./build/test_bsp_logic.exe || FAIL=1
+  else
+    echo "FAILED: gcc bsp_logic test"; FAIL=1
+  fi
+fi
+
+if [ -f tools/test/syntax_check.sh ]; then
+  echo "=== syntax_check (非真实 HAL 桩，仅语法检查) ==="
+  bash tools/test/syntax_check.sh || { echo "FAILED: syntax_check"; FAIL=1; }
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

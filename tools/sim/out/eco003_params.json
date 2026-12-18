@@ -1,6 +1,6 @@
 {
   "eco": "ECO-003",
-  "status": "v1.3-pending-approval",
+  "status": "v1.4-effective (ECO-005)",
   "buck": {
     "soft_ilim_ma": 800,
     "soft_ramp_mv_per_ms": 500,
