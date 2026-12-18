@@ -21,3 +21,8 @@ Thumbs.db
 *.mp4
 *.zip
 *.7z
+
+# build outputs
+build/
+*.exe
+*.o
