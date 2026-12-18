@@ -154,8 +154,9 @@ class DigitalComp:
         self.x[:] = 0.0
 
     def update(self, e_scaled):
+        y = float((self.Cc @ self.x).ravel()[0]) + float(self.Dc.ravel()[0]) * e_scaled
         self.x = self.Ac @ self.x + self.Bc.ravel() * e_scaled
-        return float((self.Cc @ self.x).ravel()[0]) + float(self.Dc.ravel()[0]) * e_scaled
+        return y
 
 
 def sim_buck(p, Vg=65.0, Vref=25.0, R0=25.0, R1=125.0, tstep=5e-3, T=30e-3,
@@ -271,9 +272,32 @@ def step_metrics(rec, tstep, target, spec_dev, t_band1, t_band2, lim1=3.0, lim2=
     }
 
 
+def export_discrete(P):
+    """由 loop_params.json 生成固件用单位增益离散 b/a（Q31 由 gen_fw_params.py 转换）。"""
+    out = {}
+    for key, name in (("buck", "Buck"), ("boost", "Boost")):
+        p = P[key]
+        b, a = comp_coeffs(p, 1.0)
+        poles = np.roots(a)
+        out[key] = {
+            "fz1_Hz": p["fz1"], "fz2_Hz": p["fz2"], "fp1_Hz": p["fp1"], "fp2_Hz": p["fp2"],
+            "K_nom": p["K"],
+            "b_unit_K": [float(x) for x in b],
+            "a_unit_K": [float(x) for x in a],
+            "gain_schedule": ("K_eff = K_nom*(65/Vboost_meas)" if key == "buck"
+                              else "K_eff = K_nom*(Vbus_meas/21.5)*(65/Vboost_ref)^2"),
+            "Ts_us": 100,
+            "poles_z": [complex(z).real if abs(complex(z).imag) < 1e-9 else float(z) for z in poles],
+        }
+    json.dump(out, open(os.path.join(OUT, "loop_params_discrete.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=2)
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     P = json.load(open(os.path.join(OUT, "loop_params.json"), encoding="utf-8"))
+    export_discrete(P)
     results = {"design": P, "bode": [], "step": []}
 
     # ---------------- Bode: Buck ----------------

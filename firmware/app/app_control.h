@@ -1,84 +1,122 @@
 /**
  * @file app_control.h
- * @brief 应用层状态机、软启动与故障处理接口（骨架，待实现）
- * @details 依据 docs/15 §3/§5 与 ECO-001 E11；所有阈值在 app_ctrl_params.h。
- *          状态迁移：
- *          INIT -> INV_START -> BYPASS -> BOOST_SOFT -> BUCK_SOFT -> RUN <-> STANDBY
- *          任意状态故障 -> FAULT（锁存；需按键/串口 RESET 后回 INIT）
- * @note ECO-003 草案（轻载 DCM/满载启动）未生效；实现时相关分支标注 PENDING。
+ * @brief 应用层控制接口：app_logic（纯 C 状态机/环路）+ HAL/BSP 绑定（10kHz 采样→控制→写 CCR）
+ * @details 对应 docs/15 §6/§7 与 ECO-003（D1–D4）；状态/故障枚举与逻辑输入输出类型见 app_logic.h。
+ *          执行模型：
+ *            - TIM2 10kHz 更新中断：app_control_tick_10k()（读 ADC 5 组平均→换算→app_logic_step→
+ *              经回调写 TIM1 CCR/CCER/MOE/PB14；禁止浮点与 printf，目标 ≤35µs @72MHz）；
+ *            - 主循环：app_control_set_*()/app_control_request_*() 写设定与请求标志；
+ *              app_logic_format_oled() 生成 OLED 文本；app_cmd.c 处理串口命令与 CSV。
+ *          上电安全：app_control_init() 先关 PWM/PB14 再初始化逻辑（INIT 状态）。
+ * @note 旧版（v1.2 骨架）的 app_ctx_t 字段保留并镜像最新逻辑状态，便于 OLED/串口读取。
  */
 #ifndef APP_CONTROL_H
 #define APP_CONTROL_H
 
 #include <stdint.h>
+#include "app_logic.h"
 
-/** @brief 系统状态枚举 */
-typedef enum {
-    APP_ST_INIT = 0,     /**< 外设/校准/自检：Vbus<3V 且 Vout<0.2V，PB14=0，延时 50ms */
-    APP_ST_INV_START,    /**< 使能 CH1/CH2 固定 50% 方波，NTC 预充；等 Vbus≥18V 连续 20ms（超时 300ms） */
-    APP_ST_BYPASS,       /**< PB14=1 旁路 NTC，延 20ms，复核 Vbus */
-    APP_ST_BOOST_SOFT,   /**< CH4 使能，Vboost 参考 0.4V/ms 升到 VBset；超时 400ms */
-    APP_ST_BUCK_SOFT,    /**< CH3 使能，Vout 参考 1V/ms 升到 Vset，限流 min(Iset,0.3A)；超时 500ms */
-    APP_ST_RUN,          /**< CV/CC 运行；设定变更斜坡 Vset 0.5V/ms、VBset 0.1V/ms */
-    APP_ST_STANDBY,      /**< 关 Buck -> 关 Boost -> 停逆变；PB14=0；保留采样/OLED */
-    APP_ST_FAULT         /**< 锁存故障码，封全部 PWM，PB14=0，OLED 提示；需 RESET */
-} app_state_t;
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-/** @brief 故障码（与 docs/15 §5 一致） */
-typedef enum {
-    APP_FLT_NONE = 0x00,
-    APP_FLT_HW_OCP = 0x01,      /**< TIM1 BKIN 触发（硬件已封波） */
-    APP_FLT_VOUT_OVP = 0x02,
-    APP_FLT_VBOOST_OVP = 0x03,
-    APP_FLT_VBUS_UVLO = 0x04,
-    APP_FLT_VBUS_OVP = 0x05,
-    APP_FLT_BOOT_INV_FAIL = 0x06,
-    APP_FLT_BOOST_FAIL = 0x07,
-    APP_FLT_BUCK_FAIL = 0x08,
-    APP_FLT_OCP_SW_ABN = 0x0B      /**< 硬件 OCP 未触发但软件检测持续 >1.25A */
-} app_fault_t;
+/* 设定写入返回码 */
+#define APP_SET_OK            0u   /**< 已接受 */
+#define APP_SET_ERR_RANGE     1u   /**< 超出范围/步进 */
+#define APP_SET_ERR_INTERLOCK 2u   /**< Vboost ≥ Vout+3V 联锁不满足 */
 
-/** @brief 应用上下文（单例，中断与主循环共享） */
+/** @brief 应用上下文（单例；中断写状态镜像，主循环读写设定/请求标志） */
 typedef struct {
-    app_state_t state;
-    app_fault_t fault;
-    uint32_t t_state_ms;        /**< 进入当前状态的时间戳 */
-    uint32_t vset_mv;           /**< 目标输出电压（0.1V 单位显示） */
-    uint16_t iset_ma;           /**< 目标电流（0.01A 单位显示） */
-    uint32_t vbset_mv;          /**< 目标 Vboost（0.5V 单位显示） */
-    uint32_t vref_mv;           /**< 斜坡后的 Vout 参考 */
-    uint32_t vbref_mv;          /**< 斜坡后的 Vboost 参考 */
-    uint16_t cnt_vout_ovp;      /**< 连续 OVP 计数（2 次触发） */
-    uint16_t cnt_vboost_ovp;    /**< 连续计数（3 次触发） */
-    uint16_t cnt_vbus_flt;      /**< 连续计数（10 次触发） */
+    app_state_t state;          /**< 当前状态（中断更新，主循环读） */
+    app_fault_t fault;          /**< 锁存故障码 */
+    uint32_t t_state_ms;        /**< 进入当前状态的毫秒数 */
+    uint32_t vset_mv;           /**< 目标输出电压（mV，0.1V 步进，500..55000） */
+    uint16_t iset_ma;           /**< 目标电流（mA，10mA 步进，50..1000） */
+    uint32_t vbset_mv;          /**< 目标 Vboost（mV，0.5V 步进，30000..65000） */
+    uint32_t vref_mv;           /**< 斜坡后的 Vout 参考（mV） */
+    uint32_t vbref_mv;          /**< 斜坡后的 Vboost 参考（mV） */
+    uint16_t cnt_vout_ovp;      /**< Vout OVP 连续计数（镜像） */
+    uint16_t cnt_vboost_ovp;    /**< Vboost OVP 连续计数（镜像） */
+    uint16_t cnt_vbus_flt;      /**< Vbus 保护连续计数（UVLO/OVP 取大，镜像） */
+
+    app_logic_ctx_t logic;      /**< 内部逻辑上下文（状态机/环路/保护/回调表） */
+    app_logic_in_t in;          /**< 最近一次 tick 的输入镜像（主循环 OLED/遥测/复位判断） */
+    app_logic_out_t out;        /**< 最近一次 tick 的输出镜像 */
+
+    volatile uint8_t req_reset;   /**< 主循环置 1：请求 RESET（tick 消费清零） */
+    volatile uint8_t req_out_on;  /**< 主循环置 1：请求 OUT ON */
+    volatile uint8_t req_out_off; /**< 主循环置 1：请求 OUT OFF/STANDBY */
 } app_ctx_t;
 
 /**
- * @brief 初始化应用（读取参数/校准、进入 INIT）
- * @param ctx 应用上下文
- * @note 上电最先做安全态：PB14=0、TIM1 输出关闭，再初始化其余外设（docs/15 §6）
+ * @brief 初始化应用：强制 PWM/PB14 安全态，装载系数，注入 BSP 回调，状态=INIT
+ * @param ctx 应用上下文（静态分配，禁止动态内存）
+ * @note 须在 bsp_gpio_init()/bsp_pwm_init()/bsp_adc_init() 之后调用；上电默认设定 12.0V/0.50A/65.0V。
  */
 void app_control_init(app_ctx_t *ctx);
 
 /**
- * @brief 10kHz 控制中断入口（由 TIM2 更新中断调用）
+ * @brief 10kHz 控制中断入口（由 TIM2 更新中断 → HAL_TIM_PeriodElapsedCallback 调用）
  * @param ctx 应用上下文
- * @note 读取 ADC DMA 缓冲（5 组平均）→ 换算 → 保护 → 状态机 tick → 环路 → 写 CCR；
- *       目标 ISR ≤35µs @72MHz，禁止浮点与 printf。
+ * @details 流程：bsp_adc_read_avg() → bsp_adc_convert() → 组装 app_logic_in_t
+ *          （含 bsp_pwm_take_bkin_flag() 与请求脉冲）→ app_logic_step()（经回调写 BSP）→
+ *          镜像到 ctx 供主循环。目标 ISR ≤35µs @72MHz；不含浮点/printf/动态内存。
  */
 void app_control_tick_10k(app_ctx_t *ctx);
 
 /**
- * @brief 进入故障态：立即封波、PB14=0、锁存故障码并刷新 OLED
- * @param ctx 应用上下文
- * @param fault 故障码
+ * @brief 进入故障态：立即封波、PB14=0、锁存故障码（由非逻辑源调用；逻辑内部故障自动进入）
+ * @param ctx   应用上下文
+ * @param fault 故障码（APP_FLT_NONE 忽略；已处于 FAULT 时保留原故障码）
  */
 void app_control_fault(app_ctx_t *ctx, app_fault_t fault);
 
 /**
- * @brief 串口/按键复位：仅 FAULT/STANDBY 可调用，清除故障回 INIT（需重新走完整软启）
+ * @brief 串口/按键复位请求：仅 FAULT/STANDBY 可调用，请求清故障回 INIT（下一 tick 生效）
  * @param ctx 应用上下文
+ * @note 实际回 INIT 需 app_logic 校验 Vbus<3V 且 Vout<0.2V（未放电则保持并置 reset_blocked）；
+ *       非 FAULT/STANDBY 调用为无操作。
  */
 void app_control_reset(app_ctx_t *ctx);
+
+/**
+ * @brief 设置输出电压设定（RUN/BUCK_SOFT 内由逻辑按 0.5V/ms 斜坡追随；RUN 内受 Vboost 余量联锁）
+ * @param ctx     应用上下文
+ * @param vset_mv 目标 Vout（mV，0.1V 步进，500..55000，且 ≤ vbset−3000）
+ * @return APP_SET_OK / APP_SET_ERR_RANGE / APP_SET_ERR_INTERLOCK
+ */
+uint8_t app_control_set_vset(app_ctx_t *ctx, uint32_t vset_mv);
+
+/**
+ * @brief 设置输出限流设定
+ * @param ctx     应用上下文
+ * @param iset_ma 目标电流（mA，10mA 步进，50..1000；实际限流再受 25W/Vout 包络约束）
+ * @return APP_SET_OK / APP_SET_ERR_RANGE
+ */
+uint8_t app_control_set_iset(app_ctx_t *ctx, uint16_t iset_ma);
+
+/**
+ * @brief 设置 Boost 设定（RUN 内由逻辑按 0.1V/ms 斜坡追随）
+ * @param ctx      应用上下文
+ * @param vbset_mv 目标 Vboost（mV，0.5V 步进，30000..65000，且 ≥ vset+3000）
+ * @return APP_SET_OK / APP_SET_ERR_RANGE / APP_SET_ERR_INTERLOCK
+ */
+uint8_t app_control_set_vbset(app_ctx_t *ctx, uint32_t vbset_mv);
+
+/**
+ * @brief 请求 OUT ON：仅 STANDBY 有效（下一 tick 起经 INV_START 重走全流程）
+ * @param ctx 应用上下文
+ */
+void app_control_request_out_on(app_ctx_t *ctx);
+
+/**
+ * @brief 请求 OUT OFF：仅 RUN 有效（下一 tick 关 Buck→Boost→逆变→PB14→MOE 进 STANDBY）
+ * @param ctx 应用上下文
+ */
+void app_control_request_out_off(app_ctx_t *ctx);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* APP_CONTROL_H */

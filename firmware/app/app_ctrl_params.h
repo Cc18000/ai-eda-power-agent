@@ -1,10 +1,10 @@
 /**
  * @file app_ctrl_params.h
  * @brief 电源控制参数（由 tools/sim/gen_fw_params.py 自动生成，请勿手改）
- * @details 基线 v1.2：ECO-001 + ECO-002。
+ * @details 基线 v1.3：ECO-001 + ECO-002 + ECO-003（**v1.3 待批准，最终以 ECO-003 批准文本为准**）。
  *          - 电压环：10kHz 数字 Type III（双线性离散，Ts=100us，含 1 拍延迟整定）。
  *          - 系数 b/a 为单位增益离散系数（Q31）；实际增益 = K_eff × 误差，先乘再入环。
- *          - ECO-003 草案（轻载/空载 DCM、容差、软启策略）未生效，相关阈值标注 PENDING。
+ *          - ECO-003：Buck 轻载 burst/滞回、0.8A/25W 软启限流、Boost 增益×18 软启+OVP 守卫+轻载 burst。
  */
 #ifndef APP_CTRL_PARAMS_H
 #define APP_CTRL_PARAMS_H
@@ -30,41 +30,41 @@
 #define OCP_SW_TRIP_MA          1250u     /**< 软件异常兜底 1.25A 持续 5ms */
 #define VOUT_OVP_MARGIN_MV      2000u     /**< Vout > min(Vset+2V, 58V)，连续 2 次 */
 #define VOUT_OVP_ABS_MV         58000u
-#define VBOOST_OVP_ABS_MV       72000u    /**< 连续 3 次 */
+#define VBOOST_OVP_ABS_MV       72000u    /**< 绝对 72V 连续 3 次 → FAULT（ECO-003 保留） */
 #define VBOOST_OVP_MARGIN_MV    3000u
 #define VBUS_UVLO_MV            17500u    /**< 连续 10 次（1ms） */
 #define VBUS_OVP_MV             27500u
 #define IN_FLT_MS               1u        /**< Vbus UVLO/OVP 滤波 10 次×100us */
 
-/* ---------- 预充 / 软启动（ECO-001 E11；ECO-003 PENDING） ---------- */
+/* ---------- 预充 / 软启动（ECO-001 E11；ECO-003 修订项见下） ---------- */
 #define PRECHARGE_TARGET_MV     18000u    /**< Vbus≥18V */
 #define PRECHARGE_STABLE_MS     20u
 #define PRECHARGE_TIMEOUT_MS    300u
 #define BYPASS_SETTLE_MS        20u
 #define BOOST_SOFT_RAMP_MV_PER_MS   400u  /**< 0.4V/ms，约 109ms 到 65V */
-#define BUCK_SOFT_RAMP_MV_PER_MS    1000u /**< 1V/ms */
+#define BUCK_SOFT_RAMP_MV_PER_MS    500u  /**< ECO-003 D2：0.5V/ms（原 1V/ms） */
 #define BUCK_SET_RAMP_MV_PER_MS     500u  /**< RUN 内设定斜坡 0.5V/ms */
 #define VBOOST_SET_RAMP_MV_PER_MS   100u  /**< RUN 内 VB 斜坡 0.1V/ms */
-#define BUCK_SOFT_ILIM_MA       300u      /**< PENDING(ECO-003): 满载启动需提高或先空载启动 */
+#define BUCK_SOFT_ILIM_MA       800u      /**< ECO-003 D2：软启限流上限 0.8A；总限流 min(Iset, 0.8A, 25W/Vout) */
 #define BUCK_SOFT_TIMEOUT_MS    500u
 #define BOOST_SOFT_TIMEOUT_MS   400u
 
 /* ---------- 增益调度（Q16，整数运算） ---------- */
 /* Buck: K_eff = K_nom * (65V / Vboost_meas) */
 /* Boost: K_eff = K_nom * (Vbus_meas / 21.5V) * (65V / Vboost_ref)^2 */
-#define BUCK_K_NOM_Q16          180877u
-#define BOOST_K_NOM_Q16         89616u
+#define BUCK_K_NOM_Q16          346105u
+#define BOOST_K_NOM_Q16         83789u
 #define VBUCK_K_SCHED_REF_MV    65000u
 #define VBUS_K_SCHED_REF_MV     21500u
 
 /* ---------- Type III 离散系数（单位增益 K=1；Q31，b0..b3 / a1..a3，a0=1） ---------- */
-/* 复用方式：err_scaled = K_eff * (Vref - Vout)  [Q16 V] -> biquad_step_q31 -> duty 修正 [Q16] */
-/* BUCK: fz1=48.13Hz fz2=77.78Hz fp1=2499.6Hz fp2=4669.0Hz */
-static const int32_t APP_BUCK_B_Q31[4] = { 79044538, -72918896, -78932202, 73031231 };
-static const int32_t APP_BUCK_A_Q31[4] = { 2147483647, -1999377080, -196982737, 48876169 };
-/* BOOST: fz1=83.92Hz fz2=105.21Hz fp1=2791.9Hz fp2=4792.6Hz */
-static const int32_t APP_BOOST_B_Q31[4] = { 36681476, -32449661, -36560883, 32570254 };
-static const int32_t APP_BOOST_A_Q31[4] = { 2147483647, -1854738653, -321119831, 28374835 };
+/* 复用方式：err_scaled = K_eff * (Vref - Vout) [Q16 V] -> biquad_step_q31 -> duty 修正 [Q16] */
+/* BUCK: fz1=100.70Hz fz2=149.95Hz fp1=25000.0Hz fp2=80000.0Hz */
+static const int32_t APP_BUCK_B_Q31[4] = { 66397133, -56350664, -66030724, 56717073 };
+static const int32_t APP_BUCK_A_Q31[4] = { 2147483647, 1498042889, -2110358664, -1535167873 };
+/* BOOST: fz1=51.73Hz fz2=206.46Hz fp1=7912.9Hz fp2=22077.0Hz */
+static const int32_t APP_BOOST_B_Q31[4] = { 68708243, -58140656, -68440552, 58408348 };
+static const int32_t APP_BOOST_A_Q31[4] = { 2147483647, 374169243, -1836964112, -684688779 };
 
 /* ---------- 占空比限幅 / 变化率（docs/15 §4.3） ---------- */
 #define BUCK_DUTY_MAX_Q16       62259      /* 0.95 */
@@ -72,5 +72,48 @@ static const int32_t APP_BOOST_A_Q31[4] = { 2147483647, -1854738653, -321119831,
 #define BUCK_DUTY_SLEW_Q16      1311       /* 0.02 / 100us */
 #define BOOST_DUTY_SLEW_Q16     328        /* 0.005 / 100us */
 #define BUCK_MIN_PULSE_NS       100u
+
+/* ==========================================================================
+ * ECO-003（v1.3 待批准）策略参数 —— 与 tools/sim/out/eco003_params.json 一致
+ * 最终参数/阈值以 ECO-003 批准文本为准；本块供固件实现与评审使用。
+ * ========================================================================== */
+/* ---- D1 Buck 轻载/空载纯固件 burst ---- */
+#define BUCK_BURST_HYS_MV       33u      /**< ±33mV=2.0LSB → 有效带回恒 5LSB=83.0mV（±40 量化后达 99.6–100.9mV 超限，折中取 33） */
+#define BUCK_BURST_ENTER_MA     40u      /**< 轻载估计电流<40mA 进 burst */
+#define BUCK_BURST_EXIT_MA      60u      /**< >60mA 切回 Type III（回差 20mA） */
+#define BUCK_BURST_IMIN_MA      5u       /**< 自适应小脉冲目标下限 5mA */
+#define BUCK_BURST_ITGT_MULT    2u        /**< 目标电流 = max(N×Iload_est, IMIN) */
+#define BUCK_BURST_LOAD_TAU_MS  5u        /**< 负载电流估计 EMA τ（与 C·dV/dt 补偿同 τ） */
+/* D2 Buck 满载启动 / CC 抗饱和 */
+#define BUCK_CC_KP_Q16          9830     /**< CC PI Kp=0.15 */
+#define BUCK_CC_KI_TS_Q16       1966     /**< CC PI Ki·Ts=0.03（增量式：d += Kp·Δe + KiTs·e） */
+/* 软启：Vref 0.5V/ms、超时 500ms；Ilim=min(Iset,800mA,25W/Vout)。CC 期间冻结电压环；退出时 ctrl 清零并置 u_off=d_i-d_ff 无扰交接 */
+/* ---- D4 Boost 软启/守卫/轻载 burst ---- */
+#define BOOST_SOFT_KSCALE_X     18u       /**< 软启期间增益 ×18（参考冻结 65V），|Vboost−Vset|<0.3V 连续10ms 切回 */
+#define BOOST_SOFT_KSCALE_Q16   (18*65536)  /**< 同值 Q16（如需定点乘法） */
+#define BOOST_HANDOFF_BAND_MV   300u     /**< 软启切回 K_nom 的 |Vboost−Vset| 带 */
+#define BOOST_HANDOFF_TIME_MS   10u      /**< 连续满足时间 */
+#define BOOST_GUARD_MARGIN_MV   1500u     /**< Vboost > Vset+1.5V 立即封 Boost 脉冲（不锁存；绝对72V 由 VBOOST_OVP_ABS_MV 锁存 FAULT） */
+#define BOOST_LIGHT_BURST_HYS_MV 300u    /**< 轻载 DCM burst 带 ±0.3V */
+#define BOOST_BURST_ENTER_W     1.0f       /**< 输出功率估计 <1.0W 进 burst */
+#define BOOST_BURST_EXIT_W      1.5f       /**< >1.5W 回 Type III（回差 0.5W） */
+#define BOOST_BURST_ENTER_MW    1000u     /**< 同 1.0W（mW 整数） */
+#define BOOST_BURST_EXIT_MW     1500u     /**< 同 1.5W（mW 整数） */
+#define BOOST_BURST_PMIN_W      0.35f      /**< 自适应 burst 脉冲功率目标 clamp(2×P_est, 0.35, 2.0) */
+#define BOOST_BURST_PMAX_W      2.0f
+#define BOOST_BURST_ITGT_MULT   2u        /**< 目标功率 = max(N×P_est, PMIN) */
+#define BOOST_LOAD_POWER_TAU_MS 2u        /**< 负载功率估计 EMA τ */
+/* 模式切换：进/出 burst 复位补偿器状态；负载功率可由 Buck 输出 Vout×Iout/η 估算 + 22k 泄放 */
+
+/* ---- 兼容 app_logic.h 的宏名（覆盖其 #ifndef 回退值，保持与仿真一致） ---- */
+#define APP_BUCK_BURST_BAND_MV   33u
+#define APP_BUCK_BURST_ENTER_MA  40u
+#define APP_BUCK_BURST_EXIT_MA   60u
+#define APP_BOOST_BURST_BAND_MV  300u
+#define APP_BOOST_BURST_ENTER_MW 1000u
+#define APP_BOOST_BURST_EXIT_MW  1500u
+#define APP_BOOST_SOFT_K_MULT    18u
+#define APP_BOOST_OVP_GUARD_MV   1500u
+#define APP_BOOST_READY_MARGIN_MV 300u
 
 #endif /* APP_CTRL_PARAMS_H */

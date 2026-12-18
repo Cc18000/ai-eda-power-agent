@@ -1,44 +1,53 @@
 /**
  * @file bsp_pwm.h
- * @brief TIM1 四路 PWM + BKIN 与预充旁路控制（骨架，待实现）
+ * @brief TIM1 四路 PWM + BKIN 与预充旁路控制（STM32F103 HAL 库实现）
  * @details 定时器配置（docs/15 §1）：
- *          - TIM1 中心对齐，PSC=0，ARR=719 → 50kHz；CH1/CH2=逆变（固定 50%，CH2 反相），
- *            CH3=Buck（PA10→IR2110 HIN），CH4=Boost（PA11→TC4427）；BKIN=PB12 低有效；
- *          - 死区由 IR2104 内部 520ns 提供，TIM1 不启用死区；
- *          - MOE=0 时 4 路输出高阻，由外部 10k 下拉保证安全态。
+ *          - TIM1 中心对齐模式 3，PSC=0，ARR=719 → 72MHz/(2×720) = 50kHz；
+ *            CH1=PA8 / CH2=PA9 逆变（固定 50%，CH2 输出反相 CC2P=1 得 180° 方波），
+ *            CH3=PA10 → Buck（IR2110 HIN），CH4=PA11 → Boost（TC4427）；
+ *          - BKIN=PB12 低有效（BKP=0，BKE=1），AOE=0：触发后硬件清 MOE 并保持封波，
+ *            需软件清 BIF 后重新置 MOE；OSSI=0/OSSR=0：MOE=0 时四路输出高阻（外部 10k 下拉定安全态）；
+ *          - 死区由 IR2104/IR2110 外部提供，TIM1 DTG=0 不启用；
+ *          - PB14 预充旁路（高=吸合）经 bsp_gpio_set_bypass() 控制。
+ * @note 所有写寄存器函数均可在 10kHz 中断上下文调用（无阻塞、无 HAL 延时）。
  */
 #ifndef BSP_PWM_H
 #define BSP_PWM_H
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
- * @brief 初始化 TIM1 4 路 PWM 与 BKIN（安全态：MOE=0，CCR3/CCR4=0）
- * @note 同时将 PB14 置低（预充旁路断开）并初始化下拉。
+ * @brief 初始化 TIM1 4 路 PWM 与 BKIN（安全态：MOE=0，CCR3/CCR4=0，所有通道输出未使能）
+ * @note 同时将 PB14 置低（预充旁路断开）；调用前需已调用 bsp_gpio_init()。
  */
 void bsp_pwm_init(void);
 
 /**
  * @brief 使能/禁止主输出（MOE）
- * @param enable 1=使能，0=禁止（故障时硬件 BKIN 会自动清 MOE）
+ * @param enable 1=使能（先清 BIF 再置 MOE；调用方须已锁存 BKIN 故障），0=禁止（故障时硬件 BKIN 会自动清 MOE）
  */
 void bsp_pwm_set_moe(uint8_t enable);
 
 /**
- * @brief 设置逆变两路 50% 固定方波（CH1=50%，CH2 反相）
- * @param enable 1=使能，0=关闭
+ * @brief 设置逆变两路 50% 固定方波（CH1=50%，CH2 反相 180°）
+ * @param enable 1=使能 CH1/CH2 输出（CCR=360），0=关闭并清零 CCR
  */
 void bsp_pwm_set_inverter(uint8_t enable);
 
 /**
- * @brief 写 Buck 占空比（CH3）
- * @param duty_q16 占空比 Q16（0..0.95×65536）
+ * @brief 写 Buck 占空比（CH3，PA10）
+ * @param duty_q16 占空比 Q16（0..0.95×65536；0 = 关闭通道输出）
+ * @note 中心对齐 PWM1 模式；CCR = duty × 720 / 65536。占空比 0 时关闭 CC3E。
  */
 void bsp_pwm_set_buck(uint32_t duty_q16);
 
 /**
- * @brief 写 Boost 占空比（CH4）
- * @param duty_q16 占空比 Q16（0..0.88×65536）
+ * @brief 写 Boost 占空比（CH4，PA11）
+ * @param duty_q16 占空比 Q16（0..0.88×65536；0 = 关闭通道输出）
  */
 void bsp_pwm_set_boost(uint32_t duty_q16);
 
@@ -49,10 +58,20 @@ void bsp_pwm_set_boost(uint32_t duty_q16);
 void bsp_pwm_set_bypass(uint8_t on);
 
 /**
- * @brief 查询是否发生 BKIN 硬件过流
-
- * @return 1=发生过（读 TIM1 的 BRK 标志后清除），0=无
+ * @brief 查询并清除 TIM1 BKIN 硬件过流标志（BIF）
+ * @return 1=发生过（读 TIM1->SR 的 BIF 后清除；同时硬件已清 MOE），0=无
+ * @note 在 10kHz tick 中调用，用于把硬件过流锁存为 FAULT(HW_OCP)。
  */
 uint8_t bsp_pwm_take_bkin_flag(void);
+
+/**
+ * @brief 紧急全关：清 MOE、关 CH1..CH4 输出使能、CCR1..4 清零（保留 CH2 反相极性位）
+ * @note 故障回调/上电安全态使用；PB14 由调用方另行置 0。
+ */
+void bsp_pwm_safe_off(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* BSP_PWM_H */

@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""gen_fw_params.py -- 由 ECO-002 环路参数 + 保护阈值生成固件参数头文件
+"""gen_fw_params.py -- 由 ECO-003 环路参数 + 阈值生成固件参数头文件
 
-输入：tools/sim/out/loop_params_discrete.json
+输入：tools/sim/out/loop_params_discrete.json（由 sim_loops.py 生成）
+      tools/sim/out/eco003_params.json（由 sim_system.py 生成，ECO-003 D1–D4 阈值）
 输出：firmware/app/app_ctrl_params.h
 特性：确定性输出（无时间戳）、Q31 系数 + K_nom(Q16) + 全部阈值常量。
 用法：python tools/sim/gen_fw_params.py
 """
 from __future__ import annotations
-import json, math
+import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-DISC = REPO / "tools" / "sim" / "out" / "loop_params_discrete.json"
+OUTDIR = REPO / "tools" / "sim" / "out"
+DISC = OUTDIR / "loop_params_discrete.json"
+ECO_PATH = OUTDIR / "eco003_params.json"
 OUT = REPO / "firmware" / "app" / "app_ctrl_params.h"
 Q31 = 1 << 31
 
@@ -30,15 +33,18 @@ def fmt_arr(name, vals, ctype="int32_t"):
 
 def main() -> int:
     d = json.loads(DISC.read_text(encoding="utf-8"))
+    eco = json.loads(ECO_PATH.read_text(encoding="utf-8")) if ECO_PATH.exists() else {}
+    eb = eco.get("buck", {})
+    ebo = eco.get("boost", {})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     L = []
     L.append("/**")
     L.append(" * @file app_ctrl_params.h")
     L.append(" * @brief 电源控制参数（由 tools/sim/gen_fw_params.py 自动生成，请勿手改）")
-    L.append(" * @details 基线 v1.2：ECO-001 + ECO-002。")
+    L.append(" * @details 基线 v1.3：ECO-001 + ECO-002 + ECO-003（**v1.3 待批准，最终以 ECO-003 批准文本为准**）。")
     L.append(" *          - 电压环：10kHz 数字 Type III（双线性离散，Ts=100us，含 1 拍延迟整定）。")
     L.append(" *          - 系数 b/a 为单位增益离散系数（Q31）；实际增益 = K_eff × 误差，先乘再入环。")
-    L.append(" *          - ECO-003 草案（轻载/空载 DCM、容差、软启策略）未生效，相关阈值标注 PENDING。")
+    L.append(" *          - ECO-003：Buck 轻载 burst/滞回、0.8A/25W 软启限流、Boost 增益×18 软启+OVP 守卫+轻载 burst。")
     L.append(" */")
     L.append("#ifndef APP_CTRL_PARAMS_H")
     L.append("#define APP_CTRL_PARAMS_H")
@@ -64,23 +70,23 @@ def main() -> int:
     L.append("#define OCP_SW_TRIP_MA          1250u     /**< 软件异常兜底 1.25A 持续 5ms */")
     L.append("#define VOUT_OVP_MARGIN_MV      2000u     /**< Vout > min(Vset+2V, 58V)，连续 2 次 */")
     L.append("#define VOUT_OVP_ABS_MV         58000u")
-    L.append("#define VBOOST_OVP_ABS_MV       72000u    /**< 连续 3 次 */")
+    L.append("#define VBOOST_OVP_ABS_MV       72000u    /**< 绝对 72V 连续 3 次 → FAULT（ECO-003 保留） */")
     L.append("#define VBOOST_OVP_MARGIN_MV    3000u")
     L.append("#define VBUS_UVLO_MV            17500u    /**< 连续 10 次（1ms） */")
     L.append("#define VBUS_OVP_MV             27500u")
     L.append("#define IN_FLT_MS               1u        /**< Vbus UVLO/OVP 滤波 10 次×100us */")
     L.append("")
-    L.append("/* ---------- 预充 / 软启动（ECO-001 E11；ECO-003 PENDING） ---------- */")
+    L.append("/* ---------- 预充 / 软启动（ECO-001 E11；ECO-003 修订项见下） ---------- */")
     L.append("#define PRECHARGE_TARGET_MV     18000u    /**< Vbus≥18V */")
     L.append("#define PRECHARGE_STABLE_MS     20u")
     L.append("#define PRECHARGE_TIMEOUT_MS    300u")
     L.append("#define BYPASS_SETTLE_MS        20u")
     L.append("#define BOOST_SOFT_RAMP_MV_PER_MS   400u  /**< 0.4V/ms，约 109ms 到 65V */")
-    L.append("#define BUCK_SOFT_RAMP_MV_PER_MS    1000u /**< 1V/ms */")
+    L.append("#define BUCK_SOFT_RAMP_MV_PER_MS    500u  /**< ECO-003 D2：0.5V/ms（原 1V/ms） */")
     L.append("#define BUCK_SET_RAMP_MV_PER_MS     500u  /**< RUN 内设定斜坡 0.5V/ms */")
     L.append("#define VBOOST_SET_RAMP_MV_PER_MS   100u  /**< RUN 内 VB 斜坡 0.1V/ms */")
-    L.append("#define BUCK_SOFT_ILIM_MA       300u      /**< PENDING(ECO-003): 满载启动需提高或先空载启动 */")
-    L.append("#define BUCK_SOFT_TIMEOUT_MS    500u")
+    L.append(f"#define BUCK_SOFT_ILIM_MA       {int(eb.get('soft_ilim_ma', 800))}u      /**< ECO-003 D2：软启限流上限 0.8A；总限流 min(Iset, 0.8A, 25W/Vout) */")
+    L.append(f"#define BUCK_SOFT_TIMEOUT_MS    {int(eb.get('soft_timeout_ms', 500))}u")
     L.append("#define BOOST_SOFT_TIMEOUT_MS   400u")
     L.append("")
     L.append("/* ---------- 增益调度（Q16，整数运算） ---------- */")
@@ -92,7 +98,7 @@ def main() -> int:
     L.append("#define VBUS_K_SCHED_REF_MV     21500u")
     L.append("")
     L.append("/* ---------- Type III 离散系数（单位增益 K=1；Q31，b0..b3 / a1..a3，a0=1） ---------- */")
-    L.append("/* 复用方式：err_scaled = K_eff * (Vref - Vout)  [Q16 V] -> biquad_step_q31 -> duty 修正 [Q16] */")
+    L.append("/* 复用方式：err_scaled = K_eff * (Vref - Vout) [Q16 V] -> biquad_step_q31 -> duty 修正 [Q16] */")
     for nm, key in (("BUCK", "buck"), ("BOOST", "boost")):
         p = d[key]
         b = p["b_unit_K"]; a = p["a_unit_K"]
@@ -106,6 +112,49 @@ def main() -> int:
     L.append("#define BUCK_DUTY_SLEW_Q16      1311       /* 0.02 / 100us */")
     L.append("#define BOOST_DUTY_SLEW_Q16     328        /* 0.005 / 100us */")
     L.append("#define BUCK_MIN_PULSE_NS       100u")
+    L.append("")
+    L.append("/* ==========================================================================")
+    L.append(" * ECO-003（v1.3 待批准）策略参数 —— 与 tools/sim/out/eco003_params.json 一致")
+    L.append(" * 最终参数/阈值以 ECO-003 批准文本为准；本块供固件实现与评审使用。")
+    L.append(" * ========================================================================== */")
+    L.append("/* ---- D1 Buck 轻载/空载纯固件 burst ---- */")
+    L.append(f"#define BUCK_BURST_HYS_MV       {int(eb.get('burst_hys_mv', 33))}u      /**< ±33mV=2.0LSB → 有效带回恒 5LSB=83.0mV（±40 量化后达 99.6–100.9mV 超限，折中取 33） */")
+    L.append(f"#define BUCK_BURST_ENTER_MA     {int(eb.get('burst_enter_ma', 40))}u      /**< 轻载估计电流<40mA 进 burst */")
+    L.append(f"#define BUCK_BURST_EXIT_MA      {int(eb.get('burst_exit_ma', 60))}u      /**< >60mA 切回 Type III（回差 20mA） */")
+    L.append(f"#define BUCK_BURST_IMIN_MA      {int(eb.get('burst_imin_ma', 5))}u       /**< 自适应小脉冲目标下限 5mA */")
+    L.append(f"#define BUCK_BURST_ITGT_MULT    {int(eb.get('burst_itgt_mult', 2))}u        /**< 目标电流 = max(N×Iload_est, IMIN) */")
+    L.append(f"#define BUCK_BURST_LOAD_TAU_MS  {int(eb.get('burst_load_tau_ms', 5))}u        /**< 负载电流估计 EMA τ（与 C·dV/dt 补偿同 τ） */")
+    L.append("/* D2 Buck 满载启动 / CC 抗饱和 */")
+    L.append(f"#define BUCK_CC_KP_Q16          {int(eb.get('cc_kp_q16', 9830))}     /**< CC PI Kp=0.15 */")
+    L.append(f"#define BUCK_CC_KI_TS_Q16       {int(eb.get('cc_ki_ts_q16', 1966))}     /**< CC PI Ki·Ts=0.03（增量式：d += Kp·Δe + KiTs·e） */")
+    L.append("/* 软启：Vref 0.5V/ms、超时 500ms；Ilim=min(Iset,800mA,25W/Vout)。CC 期间冻结电压环；退出时 ctrl 清零并置 u_off=d_i-d_ff 无扰交接 */")
+    L.append("/* ---- D4 Boost 软启/守卫/轻载 burst ---- */")
+    L.append(f"#define BOOST_SOFT_KSCALE_X     {int(ebo.get('soft_kscale_x', 18))}u       /**< 软启期间增益 ×18（参考冻结 65V），|Vboost−Vset|<0.3V 连续10ms 切回 */")
+    L.append(f"#define BOOST_SOFT_KSCALE_Q16   ({int(ebo.get('soft_kscale_x', 18))}*65536)  /**< 同值 Q16（如需定点乘法） */")
+    L.append(f"#define BOOST_HANDOFF_BAND_MV   {int(ebo.get('soft_handoff_band_mv', 300))}u     /**< 软启切回 K_nom 的 |Vboost−Vset| 带 */")
+    L.append(f"#define BOOST_HANDOFF_TIME_MS   {int(ebo.get('soft_handoff_ms', 10))}u      /**< 连续满足时间 */")
+    L.append(f"#define BOOST_GUARD_MARGIN_MV   {int(ebo.get('guard_margin_mv', 1500))}u     /**< Vboost > Vset+1.5V 立即封 Boost 脉冲（不锁存；绝对72V 由 VBOOST_OVP_ABS_MV 锁存 FAULT） */")
+    L.append(f"#define BOOST_LIGHT_BURST_HYS_MV {int(ebo.get('light_burst_hys_mv', 300))}u    /**< 轻载 DCM burst 带 ±0.3V */")
+    L.append(f"#define BOOST_BURST_ENTER_W     {float(ebo.get('burst_enter_w', 1.0)):.1f}f       /**< 输出功率估计 <1.0W 进 burst */")
+    L.append(f"#define BOOST_BURST_EXIT_W      {float(ebo.get('burst_exit_w', 1.5)):.1f}f       /**< >1.5W 回 Type III（回差 0.5W） */")
+    L.append(f"#define BOOST_BURST_ENTER_MW    {int(round(float(ebo.get('burst_enter_w', 1.0)) * 1000))}u     /**< 同 1.0W（mW 整数） */")
+    L.append(f"#define BOOST_BURST_EXIT_MW     {int(round(float(ebo.get('burst_exit_w', 1.5)) * 1000))}u     /**< 同 1.5W（mW 整数） */")
+    L.append(f"#define BOOST_BURST_PMIN_W      {float(ebo.get('burst_pmin_w', 0.35)):.2f}f      /**< 自适应 burst 脉冲功率目标 clamp(2×P_est, 0.35, 2.0) */")
+    L.append(f"#define BOOST_BURST_PMAX_W      {float(ebo.get('burst_pmax_w', 2.0)):.1f}f")
+    L.append(f"#define BOOST_BURST_ITGT_MULT   {int(ebo.get('burst_itgt_mult', 2))}u        /**< 目标功率 = max(N×P_est, PMIN) */")
+    L.append(f"#define BOOST_LOAD_POWER_TAU_MS {int(ebo.get('load_power_tau_ms', 2))}u        /**< 负载功率估计 EMA τ */")
+    L.append("/* 模式切换：进/出 burst 复位补偿器状态；负载功率可由 Buck 输出 Vout×Iout/η 估算 + 22k 泄放 */")
+    L.append("")
+    L.append("/* ---- 兼容 app_logic.h 的宏名（覆盖其 #ifndef 回退值，保持与仿真一致） ---- */")
+    L.append(f"#define APP_BUCK_BURST_BAND_MV   {int(eb.get('burst_hys_mv', 33))}u")
+    L.append(f"#define APP_BUCK_BURST_ENTER_MA  {int(eb.get('burst_enter_ma', 40))}u")
+    L.append(f"#define APP_BUCK_BURST_EXIT_MA   {int(eb.get('burst_exit_ma', 60))}u")
+    L.append(f"#define APP_BOOST_BURST_BAND_MV  {int(ebo.get('light_burst_hys_mv', 300))}u")
+    L.append(f"#define APP_BOOST_BURST_ENTER_MW {int(round(float(ebo.get('burst_enter_w', 1.0)) * 1000))}u")
+    L.append(f"#define APP_BOOST_BURST_EXIT_MW  {int(round(float(ebo.get('burst_exit_w', 1.5)) * 1000))}u")
+    L.append(f"#define APP_BOOST_SOFT_K_MULT    {int(ebo.get('soft_kscale_x', 18))}u")
+    L.append(f"#define APP_BOOST_OVP_GUARD_MV   {int(ebo.get('guard_margin_mv', 1500))}u")
+    L.append(f"#define APP_BOOST_READY_MARGIN_MV {int(ebo.get('soft_handoff_band_mv', 300))}u")
     L.append("")
     L.append("#endif /* APP_CTRL_PARAMS_H */")
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")

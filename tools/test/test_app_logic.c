@@ -1,0 +1,1018 @@
+/**
+ * @file test_app_logic.c
+ * @brief 主机端单元测试：app_logic（状态机/软启/保护/Buck-Boost 运行策略，ECO-003 D1–D4）
+ * @details 不依赖 HAL：以回调桩（mock HAL）注入，模拟测量反馈在 10kHz tick 下闭环推进。
+ * 编译运行（工程根目录）：
+ *   GCC=D:/tool/soft/mingw64/mingw64/bin/gcc.exe
+ *   "$GCC" -std=c99 -Wall -Wextra -Werror -Ifirmware/app -Ifirmware/core -Ifirmware/bsp \
+ *       tools/test/test_app_logic.c firmware/core/ps_ctrl_core.c firmware/app/app_logic.c \
+ *       -o build/test_app_logic.exe -lm
+ *   ./build/test_app_logic.exe
+ */
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdlib.h>
+#include "app_logic.h"
+
+static int g_checks = 0;
+static int g_fails = 0;
+
+#define CHECK(cond, msg) do { \
+    g_checks++; \
+    if (cond) { printf("[PASS] %s\n", msg); } \
+    else { g_fails++; printf("[FAIL] %s  (line %d)\n", msg, __LINE__); } \
+} while (0)
+
+/* ====================================================================== */
+/* HAL 回调桩                                                              */
+/* ====================================================================== */
+
+typedef struct {
+    int calls;
+    uint8_t en;
+    uint32_t duty;
+} mock_chan_t;
+
+static mock_chan_t g_m_buck, g_m_boost;
+static int g_m_inv_calls, g_m_bypass_calls, g_m_moe_calls, g_m_led_calls, g_m_fault_calls;
+static uint8_t g_m_inv, g_m_bypass, g_m_moe, g_m_led, g_m_fault_code;
+
+static void mock_buck(uint8_t en, uint32_t duty_q16)
+{
+    g_m_buck.calls++;
+    g_m_buck.en = en;
+    g_m_buck.duty = duty_q16;
+}
+static void mock_boost(uint8_t en, uint32_t duty_q16)
+{
+    g_m_boost.calls++;
+    g_m_boost.en = en;
+    g_m_boost.duty = duty_q16;
+}
+static void mock_inv(uint8_t en) { g_m_inv_calls++; g_m_inv = en; }
+static void mock_bypass(uint8_t on) { g_m_bypass_calls++; g_m_bypass = on; }
+static void mock_moe(uint8_t en) { g_m_moe_calls++; g_m_moe = en; }
+static void mock_led(uint8_t on) { g_m_led_calls++; g_m_led = on; }
+static void mock_fault(uint8_t code) { g_m_fault_calls++; g_m_fault_code = code; }
+
+static const app_logic_hal_t g_hal = {
+    mock_buck, mock_boost, mock_inv, mock_bypass, mock_moe, mock_led, mock_fault
+};
+
+static void mock_reset(void)
+{
+    memset(&g_m_buck, 0, sizeof(g_m_buck));
+    memset(&g_m_boost, 0, sizeof(g_m_boost));
+    g_m_inv_calls = g_m_bypass_calls = g_m_moe_calls = g_m_led_calls = g_m_fault_calls = 0;
+    g_m_inv = g_m_bypass = g_m_moe = g_m_led = g_m_fault_code = 0;
+}
+
+/* ====================================================================== */
+/* 测试台：逻辑 + 输入 + 输出 + 状态迁移日志                               */
+/* ====================================================================== */
+
+typedef struct {
+    app_logic_ctx_t c;
+    app_logic_in_t in;
+    app_logic_out_t out;
+    uint32_t ticks;
+    app_state_t log[16];
+    int log_n;
+} rig_t;
+
+static void rig_step(rig_t *r)
+{
+    app_state_t before = r->c.state;
+    app_logic_step(&r->c, &r->in, &r->out);
+    r->ticks++;
+    if (r->out.state != before && r->log_n < 16) {
+        r->log[r->log_n++] = r->out.state;
+    }
+}
+
+static void rig_steps(rig_t *r, uint32_t n)
+{
+    while (n--) rig_step(r);
+}
+
+/** @brief 复位测试台到上电初始态（清 mock 计数、重新 app_logic_init） */
+static void rig_fresh(rig_t *r)
+{
+    mock_reset();
+    memset(r, 0, sizeof(*r));
+    r->in.vset_mv = 12000u;
+    r->in.iset_ma = 1000u;
+    r->in.vbset_mv = 65000u;
+    app_logic_init(&r->c, &g_hal);
+}
+
+static void rig_init(rig_t *r)
+{
+    rig_fresh(r);
+}
+
+/**
+ * @brief 复位后从零推进到 RUN：INIT(50ms) -> INV_START(20ms 稳定) -> BYPASS(20ms)
+ *        -> BOOST_SOFT(Vboost 按 0.4V/ms 跟随) -> BUCK_SOFT(Vout 按 BUCK_SOFT_RAMP 跟随) -> RUN
+ * @return 1=到达 RUN；0=未到达（超时/故障）
+ */
+static int rig_to_run(rig_t *r, uint32_t vset, uint32_t vbset, uint16_t iset)
+{
+    uint32_t guard;
+    rig_fresh(r);
+    r->in.vset_mv = vset;
+    r->in.vbset_mv = vbset;
+    r->in.iset_ma = iset;
+    r->in.vbus_mv = 0u;
+    r->in.vout_mv = 0u;
+    r->in.vboost_mv = 0u;
+    r->in.iout_ma = 0u;
+
+    rig_steps(r, 500);                               /* INIT 50ms 自检 */
+    if (r->out.state != APP_ST_INV_START) return 0;
+
+    r->in.vbus_mv = 21000u;
+    guard = 400u;
+    while (r->out.state == APP_ST_INV_START && guard--) rig_step(r);
+    if (r->out.state != APP_ST_BYPASS) return 0;
+
+    guard = 400u;
+    while (r->out.state == APP_ST_BYPASS && guard--) rig_step(r);
+    if (r->out.state != APP_ST_BOOST_SOFT) return 0;
+
+    r->in.vboost_mv = r->in.vbus_mv;
+    guard = 6000u;
+    while (r->out.state == APP_ST_BOOST_SOFT && guard--) {
+        if (r->in.vboost_mv < vbset) {
+            uint32_t nv = r->in.vboost_mv + BOOST_SOFT_RAMP_MV_PER_MS / 10u;
+            r->in.vboost_mv = (nv > vbset) ? vbset : nv;
+        }
+        rig_step(r);
+    }
+    if (r->out.state != APP_ST_BUCK_SOFT) return 0;
+
+    guard = 8000u;
+    while (r->out.state == APP_ST_BUCK_SOFT && guard--) {
+        if (r->in.vout_mv < vset) {
+            uint32_t nv = r->in.vout_mv + BUCK_SOFT_RAMP_MV_PER_MS / 10u;
+            r->in.vout_mv = (nv > vset) ? vset : nv;
+        }
+        rig_step(r);
+    }
+    return (r->out.state == APP_ST_RUN) ? 1 : 0;
+}
+
+/** @brief 推进到 BOOST_SOFT（vbus=21000，vboost 仍为 0；测试软启增益/超时/守卫） */
+static int rig_to_boost_soft(rig_t *r)
+{
+    rig_fresh(r);
+    r->in.vset_mv = 12000u;
+    r->in.vbset_mv = 65000u;
+    r->in.iset_ma = 1000u;
+    rig_steps(r, 500);
+    if (r->out.state != APP_ST_INV_START) return 0;
+    r->in.vbus_mv = 21000u;
+    rig_steps(r, 200);
+    if (r->out.state != APP_ST_BYPASS) return 0;
+    rig_steps(r, 200);
+    return (r->out.state == APP_ST_BOOST_SOFT) ? 1 : 0;
+}
+
+/** @brief 推进到 BUCK_SOFT（Boost 已完成：vboost=65000；不推进 vout） */
+static int rig_to_buck_soft(rig_t *r)
+{
+    uint32_t guard;
+    rig_fresh(r);
+    if (!rig_to_boost_soft(r)) return 0;
+    r->in.vboost_mv = 21000u;
+    guard = 6000u;
+    while (r->out.state == APP_ST_BOOST_SOFT && guard--) {
+        if (r->in.vboost_mv < 65000u) {
+            uint32_t nv = r->in.vboost_mv + BOOST_SOFT_RAMP_MV_PER_MS / 10u;
+            r->in.vboost_mv = (nv > 65000u) ? 65000u : nv;
+        }
+        rig_step(r);
+    }
+    return (r->out.state == APP_ST_BUCK_SOFT) ? 1 : 0;
+}
+
+/* ====================================================================== */
+/* 测试项                                                                  */
+/* ====================================================================== */
+
+/* 1) 正常状态迁移顺序与最小脉宽/回调 */
+static void test_normal_sequence(void)
+{
+    rig_t r;
+    rig_init(&r);
+
+    rig_steps(&r, 40);
+    CHECK(r.out.state == APP_ST_INIT, "INIT: 4ms 时仍在 INIT（自检 50ms 未到）");
+    CHECK(r.out.inv_en == 0 && r.out.buck_en == 0 && r.out.boost_en == 0 &&
+          r.out.moe == 0 && r.out.bypass == 0 && r.out.buck_duty_q16 == 0 && r.out.boost_duty_q16 == 0,
+          "INIT: 全部输出关闭、PB14=0");
+
+    rig_steps(&r, 459);   /* 累计 499 tick = 49.9ms */
+    CHECK(r.out.state == APP_ST_INIT, "INIT: 49.9ms 仍未进入 INV_START");
+    rig_step(&r);         /* 500 tick = 50.0ms */
+    CHECK(r.out.state == APP_ST_INV_START, "INIT: 50ms 自检通过 -> INV_START");
+
+    rig_step(&r);
+    CHECK(r.out.inv_en == 1 && r.out.moe == 1 && r.out.bypass == 0 && g_m_inv == 1 && g_m_moe == 1,
+          "INV_START: 使能逆变 50% 与 MOE，PB14=0");
+
+    r.in.vbus_mv = 19000u;               /* 进入 18..25.5V 窗口 */
+    rig_steps(&r, 198);
+    CHECK(r.out.state == APP_ST_INV_START, "INV_START: Vbus 稳定 19.9ms 仍在 INV_START");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BYPASS, "INV_START: Vbus 稳定 20ms -> BYPASS");
+    rig_step(&r);
+    CHECK(r.out.bypass == 1 && g_m_bypass == 1 && r.out.inv_en == 1,
+          "BYPASS: PB14=1 旁路吸合（逆变保持）");
+    rig_steps(&r, 198);
+    CHECK(r.out.state == APP_ST_BYPASS, "BYPASS: 19.9ms 仍在 BYPASS");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT, "BYPASS: 20ms 复核 Vbus 通过 -> BOOST_SOFT");
+
+    /* 继续推进到 RUN 并检查完整迁移序列 */
+    {
+        uint32_t guard = 6000u;
+        r.in.vboost_mv = 19000u;
+        while (r.out.state == APP_ST_BOOST_SOFT && guard--) {
+            if (r.in.vboost_mv < 65000u) {
+                uint32_t nv = r.in.vboost_mv + BOOST_SOFT_RAMP_MV_PER_MS / 10u;
+                r.in.vboost_mv = (nv > 65000u) ? 65000u : nv;
+            }
+            rig_step(&r);
+        }
+        CHECK(r.out.state == APP_ST_BUCK_SOFT, "BOOST_SOFT: 参考到位且 Vboost 就绪 10ms -> BUCK_SOFT");
+        guard = 8000u;
+        while (r.out.state == APP_ST_BUCK_SOFT && guard--) {
+            if (r.in.vout_mv < 12000u) {
+                uint32_t nv = r.in.vout_mv + BUCK_SOFT_RAMP_MV_PER_MS / 10u;
+                r.in.vout_mv = (nv > 12000u) ? 12000u : nv;
+            }
+            rig_step(&r);
+        }
+        CHECK(r.out.state == APP_ST_RUN, "BUCK_SOFT: |Vout-Vset|<=0.15V 持续 20ms -> RUN");
+    }
+    CHECK(r.log_n == 5 && r.log[0] == APP_ST_INV_START && r.log[1] == APP_ST_BYPASS &&
+          r.log[2] == APP_ST_BOOST_SOFT && r.log[3] == APP_ST_BUCK_SOFT && r.log[4] == APP_ST_RUN,
+          "状态迁移顺序: INIT->INV_START->BYPASS->BOOST_SOFT->BUCK_SOFT->RUN");
+    CHECK(r.out.run_led == 1 && r.out.buck_en == 1 && r.out.boost_en == 1 && r.out.inv_en == 1 &&
+          r.out.moe == 1 && r.out.bypass == 1 && g_m_led == 1,
+          "RUN: 逆变/Buck/Boost/MOE/PB14/运行灯全部使能");
+    CHECK(g_m_fault_calls == 0, "正常启动全程无故障回调");
+    CHECK(r.ticks < 5000u, "正常启动总时长 < 500ms（约 50+20+20+117+... ms）");
+}
+
+/* 2) INIT 自检不通过：等待放电，不误报故障 */
+static void test_init_wait_discharge(void)
+{
+    rig_t r;
+    rig_init(&r);
+    r.in.vbus_mv = 5000u;    /* Vbus 未放完 */
+    r.in.vout_mv = 0u;
+    rig_steps(&r, 2000);
+    CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE,
+          "INIT: Vbus=5V 时持续等待放电（200ms 仍 INIT、无故障），输出保持全关");
+    r.in.vbus_mv = 1000u;
+    r.in.vout_mv = 300u;     /* Vout 未放完 */
+    rig_steps(&r, 1500);
+    CHECK(r.out.state == APP_ST_INIT, "INIT: Vout=0.3V 时仍等待放电");
+    r.in.vout_mv = 100u;
+    rig_steps(&r, 500);
+    CHECK(r.out.state == APP_ST_INV_START, "INIT: Vbus/Vout 放电完成后 50ms -> INV_START");
+}
+
+/* 3) INV_START 超时 300ms -> BOOT_INV_FAIL（Vbus 欠压保护在预充期间屏蔽） */
+static void test_inv_start_timeout(void)
+{
+    rig_t r;
+    rig_init(&r);
+    r.in.vbus_mv = 1000u;
+    rig_steps(&r, 500);
+    CHECK(r.out.state == APP_ST_INV_START, "INV_START 超时用例: 已进入 INV_START");
+    r.in.vbus_mv = 0u;       /* 预充失败：Vbus 起不来（<17.5V 也不应触发 UVLO） */
+    rig_steps(&r, 2980);
+    CHECK(r.out.state == APP_ST_INV_START && r.out.fault == APP_FLT_NONE,
+          "INV_START: 298ms 未超时，预充期间屏蔽 Vbus UVLO");
+    rig_steps(&r, 30);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BOOT_INV_FAIL,
+          "INV_START: 超时 300ms -> FAULT(BOOT_INV_FAIL)");
+    CHECK(r.out.inv_en == 0 && r.out.moe == 0 && r.out.bypass == 0 &&
+          g_m_fault_calls == 1 && g_m_fault_code == APP_FLT_BOOT_INV_FAIL,
+          "INV_START 超时: 输出全关、PB14=0、故障回调 0x06");
+}
+
+/* 4) BYPASS 复核 Vbus 失败（短时跌落、未达 UVLO 连续 10 次）-> 复核判 BOOT_INV_FAIL */
+static void test_bypass_recheck_fail(void)
+{
+    rig_t r;
+    rig_init(&r);
+    r.in.vbus_mv = 1000u;
+    rig_steps(&r, 500);
+    CHECK(r.out.state == APP_ST_INV_START, "BYPASS 复核用例: 已进入 INV_START");
+    r.in.vbus_mv = 21000u;
+    rig_steps(&r, 200);
+    CHECK(r.out.state == APP_ST_BYPASS, "BYPASS 复核用例: 20ms 稳定 -> BYPASS");
+
+    /* 在 20ms 复核点前 0.8ms 才把 Vbus 拉低：UVLO 仅累计 9 次（<10）不触发，
+     * 由 BYPASS 末复核判失败 -> BOOT_INV_FAIL */
+    rig_steps(&r, 191);
+    r.in.vbus_mv = 17000u;
+    rig_steps(&r, 8);
+    CHECK(r.out.state == APP_ST_BYPASS && r.c.cnt_vbus_uv == 8 && r.out.fault == APP_FLT_NONE,
+          "BYPASS: Vbus=17V 仅 0.8ms 未达 UVLO 10 次，暂不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BOOT_INV_FAIL,
+          "BYPASS: 20ms 复核 Vbus 不在 18..25.5V -> FAULT(BOOT_INV_FAIL)");
+    CHECK(r.out.inv_en == 0 && r.out.moe == 0 && r.out.bypass == 0 && g_m_bypass == 0,
+          "BYPASS 复核失败: 逆变/MOE/PB14 全关");
+}
+
+/* 5) 保护：Vout OVP 连续 2 次 */
+static void test_vout_ovp(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Vout OVP 用例: 到达 RUN");
+    rig_step(&r);   /* 让 RUN 分支输出生效 */
+
+    /* 边界：恰好 Vset+2V 不触发 */
+    r.in.vout_mv = 14000u;
+    rig_steps(&r, 4);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vout_ovp == 0, "Vout OVP: Vout==Vset+2.0V 不触发（严格大于）");
+
+    /* 单次越限后恢复：计数清零 */
+    r.in.vout_mv = 14001u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vout_ovp == 1, "Vout OVP: 第 1 次越限仅计数");
+    r.in.vout_mv = 12000u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vout_ovp == 0, "Vout OVP: 恢复到阈值内计数清零");
+
+    /* 连续 2 次触发 */
+    r.in.vout_mv = 14001u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN, "Vout OVP: 连续第 1 次不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_VOUT_OVP,
+          "Vout OVP: 连续 2 次（200us）-> FAULT(VOUT_OVP)");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 && r.out.moe == 0 &&
+          r.out.bypass == 0 && g_m_buck.en == 0 && g_m_boost.en == 0 && g_m_inv == 0 &&
+          g_m_bypass == 0 && g_m_moe == 0,
+          "Vout OVP: FAULT 立即关 Buck/Boost/逆变、PB14=0（含回调）");
+}
+
+/* 6) 保护：Vboost OVP 连续 3 次 */
+static void test_vboost_ovp(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Vboost OVP 用例: 到达 RUN");
+    rig_step(&r);
+
+    /* 边界：Vbset+3V = 68.0V 不触发（严格大于） */
+    r.in.vboost_mv = 68000u;
+    rig_steps(&r, 6);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vboost_ovp == 0, "Vboost OVP: Vboost==Vbset+3V 不触发");
+
+    r.in.vboost_mv = 68001u;
+    rig_steps(&r, 2);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vboost_ovp == 2, "Vboost OVP: 连续 2 次仅计数");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_VBOOST_OVP,
+          "Vboost OVP: 连续 3 次（300us）-> FAULT(VBOOST_OVP)");
+    CHECK(r.out.boost_en == 0 && r.out.moe == 0 && r.out.bypass == 0, "Vboost OVP: FAULT 全关、PB14=0");
+}
+
+/* 7) 保护：Vbus UVLO / OVP 连续 10 次 */
+static void test_vbus_protect(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Vbus 保护用例: 到达 RUN");
+    rig_step(&r);
+
+    r.in.vbus_mv = 17500u;   /* 恰好 17.5V 不触发 */
+    rig_steps(&r, 12);
+    CHECK(r.out.state == APP_ST_RUN, "Vbus UVLO: Vbus==17.5V 不触发（严格小于）");
+    r.in.vbus_mv = 17499u;
+    rig_steps(&r, 9);
+    CHECK(r.out.state == APP_ST_RUN, "Vbus UVLO: 连续 9 次（0.9ms）不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_VBUS_UVLO,
+          "Vbus UVLO: 连续 10 次（1ms）-> FAULT(VBUS_UVLO)");
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Vbus OVP 用例: 再次到达 RUN");
+    rig_step(&r);
+    r.in.vbus_mv = 27500u;
+    rig_steps(&r, 12);
+    CHECK(r.out.state == APP_ST_RUN, "Vbus OVP: Vbus==27.5V 不触发");
+    r.in.vbus_mv = 27501u;
+    rig_steps(&r, 9);
+    CHECK(r.out.state == APP_ST_RUN, "Vbus OVP: 连续 9 次不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_VBUS_OVP,
+          "Vbus OVP: 连续 10 次（1ms）-> FAULT(VBUS_OVP)");
+}
+
+/* 8) 保护：软件 OCP（Iout>1.25A 持续 5ms=50 次）-> OCP_SW_ABN */
+static void test_ocp_sw(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "OCP_SW 用例: 到达 RUN");
+    rig_step(&r);
+
+    r.in.iout_ma = 1250u;   /* 恰好 1.25A 不触发 */
+    rig_steps(&r, 60);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_ocp == 0, "OCP_SW: Iout==1.25A 不触发（严格大于）");
+
+    r.in.iout_ma = 1300u;
+    rig_steps(&r, 30);
+    r.in.iout_ma = 1200u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN, "OCP_SW: 越限 3ms 后回落，计数清零不触发");
+    r.in.iout_ma = 1300u;
+    rig_steps(&r, 49);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_ocp == 49, "OCP_SW: 连续 49 次（4.9ms）不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_OCP_SW_ABN,
+          "OCP_SW: 连续 50 次（5ms）-> FAULT(OCP_SW_ABN)");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.moe == 0 && r.out.bypass == 0,
+          "OCP_SW: FAULT 全关");
+}
+
+/* 9) 硬件 BKIN -> FAULT 锁存、故障回调；RESET 需放电；复位后重走全流程 */
+static void test_bkin_fault_latch_reset(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "BKIN 用例: 到达 RUN");
+    rig_step(&r);
+
+    r.in.bkin_flag = 1u;
+    rig_step(&r);
+    r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OCP,
+          "BKIN: 立即 -> FAULT(HW_OCP) 并锁存");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 && r.out.moe == 0 &&
+          r.out.bypass == 0 && r.out.buck_duty_q16 == 0 && r.out.boost_duty_q16 == 0,
+          "BKIN: 输出全关/PB14=0（输出端口）");
+    CHECK(g_m_buck.en == 0 && g_m_buck.duty == 0 && g_m_boost.en == 0 && g_m_boost.duty == 0 &&
+          g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0,
+          "BKIN: 回调已按关断写硬件（Buck/Boost/逆变/PB14/MOE）");
+    CHECK(g_m_fault_calls == 1 && g_m_fault_code == APP_FLT_HW_OCP, "BKIN: on_fault 回调 0x01 一次");
+
+    /* 锁存：后续 tick 无 BKIN 仍保持 FAULT，且不重复触发 on_fault */
+    rig_steps(&r, 200);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OCP && g_m_fault_calls == 1,
+          "FAULT: 锁存保持（200 tick 无输入仍 FAULT）");
+
+    /* RESET 但未放电（Vbus=21V）被拒绝 */
+    r.in.reset_req = 1u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.reset_blocked == 1,
+          "RESET: Vbus=21V 未放电 -> 拒绝（reset_blocked=1，仍 FAULT）");
+    r.in.reset_req = 0u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT, "FAULT: 拒绝后保持锁存");
+
+    /* 放电完成后 RESET -> INIT，故障清除 */
+    r.in.vbus_mv = 1000u;
+    r.in.vout_mv = 100u;
+    r.in.reset_req = 1u;
+    rig_step(&r);
+    r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE && r.out.reset_blocked == 0,
+          "RESET: Vbus<3V 且 Vout<0.2V -> INIT，故障码清除");
+    rig_steps(&r, 500);
+    CHECK(r.out.state == APP_ST_INV_START, "RESET 后: INIT 50ms 自检 -> 重走 INV_START");
+}
+
+/* 10) STANDBY：RUN -> OUT OFF -> STANDBY 全关；OUT ON 回 INV_START；RESET 规则 */
+static void test_standby(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "STANDBY 用例: 到达 RUN");
+    rig_step(&r);
+
+    r.in.out_off_req = 1u;
+    rig_step(&r);
+    r.in.out_off_req = 0u;
+    CHECK(r.out.state == APP_ST_STANDBY, "OUT OFF: RUN -> STANDBY");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 && r.out.moe == 0 &&
+          r.out.bypass == 0 && r.out.buck_duty_q16 == 0 && r.out.boost_duty_q16 == 0 &&
+          g_m_buck.en == 0 && g_m_boost.en == 0 && g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0,
+          "STANDBY: Buck/Boost/逆变/MOE/PB14 全部关断（当拍生效）");
+
+    r.in.vout_mv = 0u;
+    r.in.vboost_mv = 21000u;
+    rig_steps(&r, 100);
+    CHECK(r.out.state == APP_ST_STANDBY && r.out.bypass == 0 && r.out.moe == 0,
+          "STANDBY: 保持全关（100 tick）");
+
+    /* STANDBY 下 RESET 且未放电：拒绝 */
+    r.in.reset_req = 1u;
+    rig_step(&r);
+    r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_STANDBY && r.out.reset_blocked == 1,
+          "STANDBY: RESET 但 Vbus=21V 未放电 -> 拒绝");
+
+    /* OUT ON -> INV_START 重走全流程 */
+    r.in.out_on_req = 1u;
+    rig_step(&r);
+    r.in.out_on_req = 0u;
+    CHECK(r.out.state == APP_ST_INV_START, "STANDBY: OUT ON -> INV_START（重走全流程）");
+    rig_step(&r);
+    CHECK(r.out.inv_en == 1 && r.out.moe == 1 && r.out.bypass == 0, "STANDBY->INV_START: 逆变使能、PB14 保持 0");
+    rig_steps(&r, 200);
+    CHECK(r.out.state == APP_ST_BYPASS, "STANDBY->INV_START: Vbus=21V 已满足，20ms 后进 BYPASS");
+
+    /* STANDBY 下 RESET 且已放电 -> INIT */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "STANDBY RESET 用例: 再次到达 RUN");
+    r.in.out_off_req = 1u;
+    rig_step(&r);
+    r.in.out_off_req = 0u;
+    r.in.vbus_mv = 1000u;
+    r.in.vout_mv = 100u;
+    r.in.reset_req = 1u;
+    rig_step(&r);
+    r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE,
+          "STANDBY: RESET 且已放电 -> INIT");
+}
+
+/* 11) 软启超时：BOOST_SOFT 400ms -> BOOST_FAIL；BUCK_SOFT 500ms -> BUCK_FAIL */
+static void test_soft_timeouts(void)
+{
+    rig_t r;
+    CHECK(rig_to_boost_soft(&r), "BOOST_SOFT 超时用例: 到达 BOOST_SOFT");
+    r.in.vboost_mv = 21000u;   /* 卡住：Vboost 不上升 */
+    rig_steps(&r, 3980);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT && r.out.fault == APP_FLT_NONE,
+          "BOOST_SOFT: 398ms 未超时");
+    rig_steps(&r, 40);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BOOST_FAIL,
+          "BOOST_SOFT: 超时 400ms -> FAULT(BOOST_FAIL)");
+    CHECK(r.out.boost_en == 0 && r.out.inv_en == 0 && r.out.moe == 0 && r.out.bypass == 0,
+          "BOOST_FAIL: 输出全关/PB14=0");
+
+    CHECK(rig_to_buck_soft(&r), "BUCK_SOFT 超时用例: 到达 BUCK_SOFT");
+    r.in.vout_mv = 0u;         /* 卡住：Vout 不上升 */
+    rig_steps(&r, 4980);
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.fault == APP_FLT_NONE,
+          "BUCK_SOFT: 498ms 未超时");
+    rig_steps(&r, 40);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BUCK_FAIL,
+          "BUCK_SOFT: 超时 500ms -> FAULT(BUCK_FAIL)");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 && r.out.moe == 0 &&
+          r.out.bypass == 0, "BUCK_FAIL: 输出全关/PB14=0");
+}
+
+/* 12) D2：Buck 软启斜坡 0.5V/ms（宏）与限流 min(Iset, 0.8A, 25W/V) */
+static void test_buck_soft_ramp_ilim(void)
+{
+    rig_t r;
+    CHECK(rig_to_buck_soft(&r), "Buck 软启用例: 到达 BUCK_SOFT");
+    r.in.vout_mv = 0u;
+
+    rig_steps(&r, 10);   /* 1ms */
+    CHECK(r.out.vref_mv == BUCK_SOFT_RAMP_MV_PER_MS,
+          "D2: BUCK_SOFT 斜坡 1ms 后 Vref == BUCK_SOFT_RAMP_MV_PER_MS（0.5V/ms 宏）");
+    CHECK(r.out.ilim_ma == BUCK_SOFT_ILIM_MA,
+          "D2: BUCK_SOFT 限流上限 == BUCK_SOFT_ILIM_MA（默认 0.8A 宏，旧 header 300 时取 300）");
+    CHECK(r.out.buck_en == 1 && r.out.boost_en == 1 && r.out.inv_en == 1 && r.out.moe == 1 && r.out.bypass == 1,
+          "BUCK_SOFT: 逆变/Boost/Buck/MOE/PB14 均在位");
+
+    /* Vref 升到 55V 时，限流 = min(Iset, 1A, 25W/55V = 454mA, BUCK_SOFT_ILIM_MA)；
+     * 若 BUCK_SOFT_ILIM_MA 仍为旧的 300mA（header 待 A 更新），则被 300mA 截断 */
+    r.in.vset_mv = 55000u;
+    rig_steps(&r, 3000);  /* 300ms：Vref 到 55V（0.5V/ms 需 110ms；1V/ms 需 55ms） */
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.vref_mv == 55000u, "D2: BUCK_SOFT 斜坡可达 55V 设定");
+    {
+        uint32_t exp = (uint32_t)ps_ilimit_ma(55000u, 1000u);
+        if (exp > BUCK_SOFT_ILIM_MA) exp = BUCK_SOFT_ILIM_MA;
+        CHECK(exp == 454u || BUCK_SOFT_ILIM_MA < 454u, "D2 宏检查: 25W/55V=454mA 包络（软启上限 >=454mA 时生效）");
+        CHECK(r.out.ilim_ma == exp,
+              "D2: Vref=55V 时限流 = min(Iset, 1A, 25W/55V=454mA, BUCK_SOFT_ILIM_MA)");
+    }
+
+    /* 低 Iset 时由 Iset 决定 */
+    CHECK(rig_to_buck_soft(&r), "Buck 软启用例2: 到达 BUCK_SOFT");
+    r.in.iset_ma = 200u;
+    rig_step(&r);
+    CHECK(r.out.ilim_ma == 200u, "D2: Iset=200mA 时软启限流 = 200mA（min 取到 Iset）");
+}
+
+/* 13) D1：Buck 轻载 burst 滞回 ±40mV 与进入/退出电流阈值 */
+static void test_buck_burst(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Buck burst 用例: 到达 RUN");
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1 && r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
+          "D1: Iout=0 < 40mA -> 进入 burst 模式，Vout=Vref 时正常发脉冲");
+
+    /* 边界：AGC 折中定稿 BUCK_BURST_HYS_MV=33（2.0 LSB，有效带回恒 5 LSB≈83mV） */
+    r.in.vout_mv = 12032u;
+    rig_step(&r);
+    CHECK(r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
+          "D1: Vout=Vref+32mV 不封波（未到 +33mV 边界）");
+
+    /* Vout = Vref+33mV -> 封 Buck 脉冲 */
+    r.in.vout_mv = 12033u;
+    rig_step(&r);
+    CHECK(r.out.buck_suspend == 1 && r.out.buck_duty_q16 == 0 && g_m_buck.duty == 0,
+          "D1: Vout=Vref+33mV -> 暂停 Buck 脉冲（duty=0，回调写 0）");
+
+    /* 回落到 Vref-32mV 仍保持封波（滞回） */
+    r.in.vout_mv = 11968u;
+    rig_step(&r);
+    CHECK(r.out.buck_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "D1: Vout=Vref-32mV 仍在滞回带内，保持封波");
+
+    /* Vout = Vref-33mV -> 恢复 Type III 发脉冲 */
+    r.in.vout_mv = 11967u;
+    rig_step(&r);
+    CHECK(r.out.buck_suspend == 0 && r.out.buck_duty_q16 > 0,
+          "D1: Vout=Vref-33mV -> 退出封波，恢复脉冲（duty>0）");
+
+    /* 电流阈值边界：41mA 不进入（未处于 burst 时） */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Buck burst 用例2: 到达 RUN");
+    r.in.iout_ma = 41u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "D1: Iout=41mA（>40mA 进入阈值）不进入 burst");
+    r.in.iout_ma = 40u;     /* 恰好 40mA：不小于 40 不进入（严格小于） */
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "D1: Iout=40mA 不进入（严格小于 40mA）");
+    r.in.iout_ma = 39u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "D1: Iout=39mA < 40mA -> 进入 burst");
+
+    /* 退出阈值（ECO-003 定稿）：>60mA 退出，60mA 保持（回差 20mA） */
+    r.in.vout_mv = 12000u;
+    r.in.iout_ma = 60u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "D1: Iout=60mA 保持 burst（严格大于 60mA 才退出）");
+    r.in.iout_ma = 61u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 0, "D1: Iout=61mA > 60mA -> 退出 burst 回 Type III");
+}
+
+/* 14) D4：Boost 软启临时增益 K×16，完成后切回调度 K_nom */
+static void test_boost_soft_gain(void)
+{
+    rig_t r;
+    uint32_t expected;
+    uint32_t k_sched;
+
+    CHECK(rig_to_boost_soft(&r), "Boost 软启增益用例: 到达 BOOST_SOFT");
+    r.in.vboost_mv = 21000u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT && r.out.boost_en == 1, "BOOST_SOFT: CH4 使能");
+    k_sched = ps_boost_k_q16(r.in.vbus_mv,
+                             (r.out.vbref_mv < APP_BOOST_K_SCHED_MIN_MV) ? APP_BOOST_K_SCHED_MIN_MV : r.out.vbref_mv);
+    expected = k_sched * APP_BOOST_SOFT_K_MULT;
+    CHECK(r.out.k_boost_q16 == expected && r.c.k_boost_q16 == expected,
+          "D4: BOOST_SOFT 有效增益 = 调度 K(Vbus, max(Vbref,30V)) × APP_BOOST_SOFT_K_MULT(16)");
+    CHECK(r.out.k_boost_q16 > 4u * ps_boost_k_q16(r.in.vbus_mv, 65000u),
+          "D4: 软启超调 K×16 明显高于 65V 稳态调度增益");
+
+    /* 参考斜坡 0.4V/ms */
+    {
+        uint32_t v0 = r.out.vbref_mv;
+        rig_steps(&r, 10);
+        CHECK(r.out.vbref_mv >= v0 + BOOST_SOFT_RAMP_MV_PER_MS - 1u &&
+              r.out.vbref_mv <= v0 + BOOST_SOFT_RAMP_MV_PER_MS + 1u,
+              "Boost 软启: Vbref 斜坡 ≈ 0.4V/ms（1ms 推进 BOOST_SOFT_RAMP_MV_PER_MS）");
+    }
+
+    /* RUN 中恢复调度 K（不含 ×16） */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost 增益用例: 到达 RUN");
+    rig_step(&r);
+    CHECK(r.out.vbref_mv == 65000u && r.out.k_boost_q16 == ps_boost_k_q16(21000u, 65000u),
+          "D4: RUN 中 Boost 增益 = 调度 K_nom（Vbus=21V, Vbref=65V），不再乘 16");
+}
+
+/* 15) D4：Boost OVP 守卫（>Vset+1.5V 立即封脉冲；回差 0.2V 解除） */
+static void test_boost_ovp_guard(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost 守卫用例: 到达 RUN");
+    r.in.iout_ma = 200u;          /* 2.4W > 1.5W：关闭轻载 burst，单独考察守卫 */
+    rig_steps(&r, 3);
+    CHECK(r.out.boost_burst == 0, "Boost 守卫用例: 2.4W 负载已退出轻载 burst");
+
+    r.in.vboost_mv = 66500u;      /* 恰好 Vset+1.5V：不触发 */
+    rig_step(&r);
+    CHECK(r.out.boost_guard == 0, "D4 边界: Vboost==Vset+1.5V 不触发守卫");
+
+    r.in.vboost_mv = 66501u;      /* > Vset+1.5V：触发 */
+    rig_step(&r);
+    CHECK(r.out.boost_guard == 1 && r.out.boost_duty_q16 == 0 && g_m_boost.duty == 0,
+          "D4: Vboost=Vset+1.5V+1mV -> 守卫置位，Boost 脉冲立即封 0");
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
+          "D4: 守卫封波不触发 FAULT（未到 Vboost OVP 连续 3 次阈值）");
+
+    r.in.vboost_mv = 66300u;      /* = Vset+1.3V：仍在守卫（回差带内） */
+    rig_step(&r);
+    CHECK(r.out.boost_guard == 1 && r.out.boost_duty_q16 == 0,
+          "D4: Vboost 回落到 Vset+1.3V 仍保持守卫（回差 0.2V）");
+
+    r.in.vboost_mv = 66299u;      /* < Vset+1.3V：解除守卫 */
+    rig_step(&r);
+    CHECK(r.out.boost_guard == 0, "D4: Vboost 跌破 Vset+1.3V -> 守卫解除");
+
+    r.in.vboost_mv = 64500u;      /* 低于目标 0.5V，环路应重新发脉冲 */
+    rig_step(&r);
+    CHECK(r.out.boost_guard == 0 && r.out.boost_suspend == 0 && r.out.boost_duty_q16 > 0,
+          "D4: 守卫解除后 Vboost 偏低 -> 恢复 Boost 脉冲（duty>0）");
+
+    /* 软启阶段守卫同样生效 */
+    CHECK(rig_to_boost_soft(&r), "Boost 守卫用例2: 到达 BOOST_SOFT");
+    r.in.vboost_mv = 66501u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT && r.out.boost_guard == 1 && r.out.boost_duty_q16 == 0,
+          "D4: BOOST_SOFT 期间 Vboost>Vset+1.5V 同样立即封脉冲");
+}
+
+/* 16) D4：Boost 轻载 DCM burst 滞回 ±300mV 与功率进入/退出阈值 */
+static void test_boost_burst(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "Boost burst 用例: 到达 RUN");
+    rig_step(&r);   /* Iout=0 -> Pout=0 < 1W */
+    CHECK(r.out.boost_burst == 1 && r.out.boost_suspend == 0,
+          "D4: Pout=0 < 1.0W -> 进入 Boost 轻载 DCM burst 模式");
+
+    /* 边界：Vboost = Vset+299mV 不封波 */
+    r.in.vboost_mv = 65299u;
+    rig_step(&r);
+    CHECK(r.out.boost_suspend == 0, "D4 边界: Vboost=Vset+299mV 不封波");
+    CHECK(r.out.boost_guard == 0, "D4: Vset+299mV 不触发 OVP 守卫");
+
+    r.in.vboost_mv = 65300u;
+    rig_step(&r);
+    CHECK(r.out.boost_suspend == 1 && r.out.boost_duty_q16 == 0 && g_m_boost.duty == 0,
+          "D4: Vboost=Vset+300mV -> 暂停 Boost 脉冲（duty=0）");
+
+    r.in.vboost_mv = 64701u;
+    rig_step(&r);
+    CHECK(r.out.boost_suspend == 1 && r.out.boost_duty_q16 == 0,
+          "D4: Vboost=Vset-299mV 仍在滞回带内，保持封波");
+
+    r.in.vboost_mv = 64700u;
+    rig_step(&r);
+    CHECK(r.out.boost_suspend == 0 && r.out.boost_duty_q16 > 0,
+          "D4: Vboost=Vset-300mV -> 恢复 boost 脉冲（duty>0）");
+
+    /* 功率阈值退出：Pout=2.4W > 1.5W */
+    r.in.vboost_mv = 65000u;
+    r.in.iout_ma = 200u;
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 0 && r.out.boost_suspend == 0,
+          "D4: Pout=2.4W > 1.5W -> 退出 Boost burst 回 Type III");
+
+    /* 进入阈值边界：Pout=1.008W 不进入；0.996W 进入 */
+    r.in.iout_ma = 84u;   /* 12V×84mA = 1.008W */
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 0, "D4 边界: Pout=1.008W 不进入 burst（严格小于 1.0W）");
+    r.in.iout_ma = 83u;   /* 12V×83mA = 0.996W */
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 1, "D4: Pout=0.996W < 1.0W -> 进入 Boost burst");
+    /* 退出阈值边界：Pout=1.5W 保持（严格大于才退出） */
+    r.in.iout_ma = 125u;  /* 12V×125mA = 1.5W */
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 1, "D4 边界: Pout=1.5W 保持 burst（严格大于 1.5W 才退出）");
+    r.in.iout_ma = 126u;  /* 1.512W */
+    rig_step(&r);
+    CHECK(r.out.boost_burst == 0, "D4: Pout=1.512W > 1.5W -> 退出 Boost burst");
+}
+
+/* 17) CC 电流环：接管、冻结电压环、抗饱和、无扰回 CV；功率包络 */
+static void test_cc_and_envelope(void)
+{
+    rig_t r;
+    uint32_t duty_at_entry;
+    uint32_t duty_before;
+    ps_biquad_t sv;
+    int i;
+
+    /* --- 功率包络：RUN 中 Ilim = min(Iset, 1A, 25W/Vref) --- */
+    CHECK(rig_to_run(&r, 30000u, 65000u, 1000u), "包络用例: 30V 到达 RUN");
+    rig_step(&r);
+    CHECK(r.out.ilim_ma == 833u && r.out.ilim_ma == ps_ilimit_ma(30000u, 1000u),
+          "包络: Vref=30V, Iset=1A -> Ilim=833mA（25W/30V）");
+
+    /* --- CC 接管 --- */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 300u), "CC 用例: 12V/0.3A 到达 RUN");
+    rig_step(&r);
+    CHECK(r.out.mode_cv == 1 && r.out.ilim_ma == 300u, "CC 用例: 空载时 CV 模式，Ilim=300mA");
+
+    r.in.iout_ma = 600u;   /* 实测 0.6A > 限流 0.3A */
+    rig_step(&r);
+    CHECK(r.out.mode_cv == 0 && r.c.buck_in_cc == 1, "CC: Iout>Ilim -> 电流环接管（mode_cv=0）");
+    duty_at_entry = r.out.buck_duty_q16;
+    sv = r.c.buck_v;       /* CC 期间电压环应冻结 */
+
+    for (i = 0; i < 60; i++) rig_step(&r);
+    CHECK(memcmp(&sv, &r.c.buck_v, sizeof(sv)) == 0,
+          "CC: 期间电压环 biquad 状态完全冻结（防积分饱和）");
+    CHECK(r.out.buck_duty_q16 < duty_at_entry,
+          "CC: 持续过流时 CC PI 下调占空比");
+    CHECK(r.out.mode_cv == 0 && r.c.cc_duty_q16 == 0 && r.out.buck_duty_q16 == 0,
+          "CC: 持续过流最终占空比下限钳位 0（无下溢回绕）");
+
+    /* 恢复：电流回落到限流以下，CC 积分回升 -> 无扰回 CV */
+    r.in.iout_ma = 100u;
+    {
+        int guard = 400;
+        int switched = 0;
+        duty_before = r.out.buck_duty_q16;
+        while (guard-- > 0) {
+            duty_before = r.out.buck_duty_q16;
+            rig_step(&r);
+            if (r.out.mode_cv == 1) { switched = 1; break; }
+        }
+        CHECK(switched == 1, "CC: Iout<Ilim 后 CC 环回升并退出 CC");
+        CHECK(r.out.buck_duty_q16 > 0 && r.out.buck_duty_q16 >= duty_before &&
+              (r.out.buck_duty_q16 - duty_before) <= BUCK_DUTY_SLEW_Q16,
+              "CC->CV: 无扰切换（占空比连续，变化 ≤ 斜率限制）");
+        CHECK(r.c.buck_in_cc == 0 && r.out.mode_cv == 1, "CC->CV: 回到 CV 模式");
+    }
+
+    /* --- 电压环抗饱和：Vout=0 大误差持续，占空比饱和在上限且 biquad 冻结 --- */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "抗饱和用例: 到达 RUN");
+    rig_step(&r);
+    r.in.vout_mv = 0u;
+    rig_step(&r);
+    sv = r.c.buck_v;
+    rig_steps(&r, 80);
+    CHECK(memcmp(&sv, &r.c.buck_v, sizeof(sv)) == 0,
+          "电压环抗饱和: 输出饱和（Vout=0 大误差）时条件冻结 biquad 状态");
+    CHECK(r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
+          "电压环抗饱和: 占空比饱和在上限 BUCK_DUTY_MAX_Q16 且不越界");
+    CHECK(r.out.mode_cv == 1, "抗饱和用例: 未误入 CC 模式");
+}
+
+/* 18) RUN 设定斜坡（Vset 0.5V/ms、VBset 0.1V/ms）与 Vboost 余量联锁 */
+static void test_run_ramps_interlock(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "RUN 斜坡用例: 到达 RUN");
+    rig_step(&r);
+    CHECK(r.out.vref_mv == 12000u && r.out.vbref_mv == 65000u, "RUN: 初始 Vref=12V、Vbref=65V");
+
+    /* Vset 12V -> 14V：0.5V/ms -> 1ms 走 BUCK_SET_RAMP 电压 */
+    r.in.vset_mv = 14000u;
+    rig_steps(&r, 10);
+    CHECK(r.out.vref_mv == 12000u + BUCK_SET_RAMP_MV_PER_MS,
+          "RUN: Vset 提高后 Vref 按 BUCK_SET_RAMP_MV_PER_MS（0.5V/ms）斜坡");
+    rig_steps(&r, 30);
+    CHECK(r.out.vref_mv == 14000u, "RUN: Vref 4ms 后到达 14V 设定");
+
+    /* VBset 65V -> 60V：0.1V/ms 向下斜坡（硬件上 Vboost 随泄放/环路很快跟随，
+     * 测试台同步把测量值设为 60V，避免 65V 相对 60V 设定误触 Vboost OVP） */
+    r.in.vbset_mv = 60000u;
+    r.in.vboost_mv = 60000u;
+    rig_steps(&r, 10);
+    CHECK(r.out.state == APP_ST_RUN &&
+          r.out.vbref_mv == 65000u - VBOOST_SET_RAMP_MV_PER_MS,
+          "RUN: VBset 降低后 Vbref 按 VBOOST_SET_RAMP_MV_PER_MS（0.1V/ms）斜坡");
+    rig_steps(&r, 490);   /* 再 49ms 后 Vbref 降到 60V（共 50ms） */
+    CHECK(r.out.state == APP_ST_RUN && r.out.vbref_mv == 60000u,
+          "RUN: VBset 降到 60V 时 Vbref 按 0.1V/ms 经 50ms 到 60V");
+    r.in.vbset_mv = 65000u;   /* 恢复并等 Vbref 回到 65V（0.1V/ms 需 50ms） */
+    r.in.vboost_mv = 65000u;
+    rig_steps(&r, 520);
+    CHECK(r.out.state == APP_ST_RUN && r.out.vbref_mv == 65000u && r.out.vref_mv == 14000u,
+          "RUN: VBset 恢复 65V 并完成斜坡（Vref 保持 14V）");
+
+    /* 余量联锁：Vboost_meas=13V 时 allow=12V < 当前 Vref=14V -> 禁止继续提高 Vref */
+    r.in.vboost_mv = 13000u;
+    r.in.vset_mv = 16000u;
+    rig_steps(&r, 50);
+    CHECK(r.out.vref_mv == 14000u, "RUN 联锁: Vboost_meas < Vref+1V 时禁止提高 Vref（保持 14V）");
+
+    /* Vboost 恢复正常后继续斜坡 */
+    r.in.vboost_mv = 65000u;
+    rig_steps(&r, 10);
+    CHECK(r.out.vref_mv == 14000u + BUCK_SET_RAMP_MV_PER_MS,
+          "RUN 联锁: Vboost 恢复余量后 Vref 继续按斜坡上升");
+}
+
+/* 18b) RUN 中下调设定：输出电容缓慢泄放不误触相对 OVP；卡高后由衰减包络兜底 */
+static void test_downward_setpoint_ovp(void)
+{
+    rig_t r;
+    int i;
+
+    CHECK(rig_to_run(&r, 24000u, 65000u, 1000u), "下调设定用例: 24V 到达 RUN");
+    rig_step(&r);
+    /* 下调 Vset 24V -> 12V；空载（10k 预负载 τ≈2.4s）输出仍 ≈24V */
+    r.in.vset_mv = 12000u;
+    rig_steps(&r, 500);   /* 50ms：Vref 0.5V/ms 用 24ms 到 12V，输出仅经 10k 泄放 */
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.in.vout_mv == 24000u,
+          "下调 Vset 24V->12V（空载输出仍 24V）50ms 不误触 Vout OVP（衰减包络）");
+    CHECK(r.out.vref_mv == 12000u, "下调设定: Vref 按 0.5V/ms 斜坡到 12V");
+
+    /* 输出真的卡在 24V（异常不泄放）：包络 τ≈3.2s 衰减，约 0.3s 后超 (env+2V) -> VOUT_OVP */
+    rig_steps(&r, 5500);  /* 再 0.55s，累计 0.6s */
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_VOUT_OVP,
+          "下调后输出卡在 24V 不泄放: 包络衰减约 0.3s 后超限 -> FAULT(VOUT_OVP)");
+
+    /* RUN 中下调 VBset 65V -> 60V：Vboost 实测跟随 Vbref（0.1V/ms 斜坡），不按新 VBset+3V 误触 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "下调 VBset 用例: 到达 RUN");
+    rig_step(&r);
+    r.in.vbset_mv = 60000u;
+    for (i = 0; i < 100; i++) {
+        r.in.vboost_mv = r.out.vbref_mv - 100u;   /* 环路跟随：Vboost 略低于 Vbref */
+        rig_step(&r);
+    }
+    CHECK(r.out.state == APP_ST_RUN && r.out.vbref_mv < 65000u,
+          "下调 VBset 65V->60V（Vboost 跟随 Vbref 斜坡）: 不误触 Vboost OVP");
+    for (i = 0; i < 450; i++) {
+        r.in.vboost_mv = r.out.vbref_mv - 100u;
+        rig_step(&r);
+    }
+    CHECK(r.out.state == APP_ST_RUN && r.out.vbref_mv == 60000u && r.in.vboost_mv == 59900u,
+          "下调 VBset: 50ms 后 Vbref=60V，Vboost 跟随，全程无 Vboost OVP");
+}
+
+/* 19) OLED 文本格式化 */
+static void test_oled_format(void)
+{
+    rig_t r;
+    char lines[4][24];
+    int ok;
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 500u), "OLED 用例: 到达 RUN");
+    r.in.iout_ma = 0u;
+    r.in.vout_mv = 12000u;
+    rig_step(&r);
+    app_logic_format_oled(&r.c, &r.in, lines);
+    CHECK(strcmp(lines[0], "V=12.00 I=0.000A") == 0, "OLED: 行0 实测电压/电流格式");
+    CHECK(strcmp(lines[1], "SET 12.0V 0.50A") == 0, "OLED: 行1 设定值格式");
+    CHECK(strcmp(lines[2], "VB=65.0 RUN CV") == 0, "OLED: 行2 Vboost/状态/CV 格式");
+    CHECK(strlen(lines[3]) <= 21, "OLED: 行3 不超过 21 字符（128px/6px）");
+
+    /* 故障文本 */
+    r.in.bkin_flag = 1u;
+    rig_step(&r);
+    r.in.bkin_flag = 0u;
+    app_logic_format_oled(&r.c, &r.in, lines);
+    CHECK(strcmp(lines[3], "FAULT 01 HW_OCP") == 0, "OLED: 故障行 'FAULT 01 HW_OCP'");
+    ok = (strlen(lines[0]) <= 21 && strlen(lines[1]) <= 21 && strlen(lines[2]) <= 21 && strlen(lines[3]) <= 21);
+    CHECK(ok, "OLED: 全部 4 行均 ≤21 字符");
+    CHECK(strcmp(app_logic_state_str(APP_ST_RUN), "RUN") == 0 &&
+          strcmp(app_logic_fault_str(APP_FLT_VBOOST_OVP), "VBOOST_OVP") == 0,
+          "名称: 状态/故障字符串表");
+}
+
+/* 20) 外部强制故障接口 app_logic_fault */
+static void test_force_fault(void)
+{
+    rig_t r;
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "强制故障用例: 到达 RUN");
+    rig_step(&r);
+    app_logic_fault(&r.c, APP_FLT_VBUS_OVP);
+    CHECK(r.c.state == APP_ST_FAULT && r.c.fault == APP_FLT_VBUS_OVP,
+          "app_logic_fault: 外部置 FAULT 并锁存故障码");
+    CHECK(g_m_buck.en == 0 && g_m_boost.en == 0 && g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0,
+          "app_logic_fault: 回调立即全关");
+    app_logic_fault(&r.c, APP_FLT_HW_OCP);
+    CHECK(r.c.fault == APP_FLT_VBUS_OVP, "app_logic_fault: 已锁存时保留原故障码");
+}
+
+int main(void)
+{
+    printf("== app_logic host tests (ECO-003 D1-D4) ==\n");
+    printf("macros: BUCK_SOFT_RAMP=%umV/ms BUCK_SOFT_ILIM=%umA BOOST_SOFT_K_MULT=%u\n",
+           (unsigned)BUCK_SOFT_RAMP_MV_PER_MS, (unsigned)BUCK_SOFT_ILIM_MA,
+           (unsigned)APP_BOOST_SOFT_K_MULT);
+
+    test_normal_sequence();
+    test_init_wait_discharge();
+    test_inv_start_timeout();
+    test_bypass_recheck_fail();
+    test_vout_ovp();
+    test_vboost_ovp();
+    test_vbus_protect();
+    test_ocp_sw();
+    test_bkin_fault_latch_reset();
+    test_standby();
+    test_soft_timeouts();
+    test_buck_soft_ramp_ilim();
+    test_buck_burst();
+    test_boost_soft_gain();
+    test_boost_ovp_guard();
+    test_boost_burst();
+    test_cc_and_envelope();
+    test_run_ramps_interlock();
+    test_downward_setpoint_ovp();
+    test_oled_format();
+    test_force_fault();
+
+    printf("== %d checks, %d failed ==\n", g_checks, g_fails);
+    return g_fails ? 1 : 0;
+}

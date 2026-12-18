@@ -1,0 +1,34 @@
+{
+  "eco": "ECO-003",
+  "status": "v1.3-pending-approval",
+  "buck": {
+    "soft_ilim_ma": 800,
+    "soft_ramp_mv_per_ms": 500,
+    "soft_timeout_ms": 500,
+    "burst_hys_mv": 33,
+    "burst_enter_ma": 40,
+    "burst_exit_ma": 60,
+    "burst_imin_ma": 5,
+    "burst_itgt_mult": 2,
+    "burst_load_tau_ms": 5,
+    "cc_kp_q16": 9830,
+    "cc_ki_ts_q16": 1966
+  },
+  "boost": {
+    "soft_ramp_mv_per_ms": 400,
+    "soft_kscale_x": 18,
+    "soft_handoff_band_mv": 300,
+    "soft_handoff_ms": 10,
+    "guard_margin_mv": 1500,
+    "guard_abs_mv": 72000,
+    "light_burst_hys_mv": 300,
+    "burst_enter_w": 1.0,
+    "burst_exit_w": 1.5,
+    "burst_pmin_w": 0.35,
+    "burst_pmax_w": 2.0,
+    "burst_itgt_mult": 2,
+    "load_power_tau_ms": 2,
+    "duty_max": 0.88,
+    "duty_slew_per_tick": 0.005
+  }
+}
