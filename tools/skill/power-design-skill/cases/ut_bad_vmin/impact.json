@@ -1,0 +1,117 @@
+{
+  "case": "ut_bad_vmin",
+  "baseline": "v1.2",
+  "changes": {
+    "Vout_min": {
+      "old": 0.5,
+      "new": 0.1,
+      "label": "最低输出电压"
+    }
+  },
+  "constraint_errors": [
+    "Vout_min 不能低于 0.5V（ECO-001 E2：0.5V 以下不保证精度）"
+  ],
+  "affected_node_count": 1,
+  "changed_node_count": 1,
+  "affected_but_unchanged": [],
+  "changed_nodes": [
+    {
+      "node": "Buck_D_min",
+      "unit": "1",
+      "formula": "Vout_min/Vboost",
+      "old": 0.007692,
+      "new": 0.001538,
+      "changed": true,
+      "delta_pct": -80.005,
+      "deps": [
+        "Vout_min",
+        "Vboost_default"
+      ]
+    }
+  ],
+  "affected_nodes": [
+    {
+      "node": "Buck_D_min",
+      "unit": "1",
+      "formula": "Vout_min/Vboost",
+      "old": 0.007692,
+      "new": 0.001538,
+      "changed": true,
+      "delta_pct": -80.005,
+      "deps": [
+        "Vout_min",
+        "Vboost_default"
+      ]
+    }
+  ],
+  "impacts": {
+    "must": [],
+    "optional": [],
+    "unchanged": [],
+    "titles": [],
+    "auto": []
+  },
+  "envelope_new": [
+    {
+      "Vout_V": 0.5,
+      "I_limit_A": 1.0,
+      "P_max_W": 0.5
+    },
+    {
+      "Vout_V": 1.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 1.0
+    },
+    {
+      "Vout_V": 5.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 5.0
+    },
+    {
+      "Vout_V": 12.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 12.0
+    },
+    {
+      "Vout_V": 24.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 24.0
+    },
+    {
+      "Vout_V": 25.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 30.0,
+      "I_limit_A": 0.8333,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 36.0,
+      "I_limit_A": 0.6944,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 48.0,
+      "I_limit_A": 0.5208,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 55.0,
+      "I_limit_A": 0.4545,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 55.0,
+      "I_limit_A": 0.4545,
+      "P_max_W": 25.0
+    }
+  ],
+  "verification": [
+    "rerun: python tools/calc/power_calc.py --check + unittest",
+    "rerun: python tools/skill/power-design-skill/scripts/rule_check.py",
+    "若改动影响 Buck/Boost 工作点：重跑 tools/sim/sim_loops.py 与 sim_system.py（本次案例不改环路系数/拓扑）",
+    "更新需求书/验收表对应条款并记录变更编号；打板前确认 BOM 差异（如有）"
+  ]
+}

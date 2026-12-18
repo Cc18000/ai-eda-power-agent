@@ -1,0 +1,129 @@
+{
+  "case": "ut_bad_vout",
+  "baseline": "v1.2",
+  "changes": {
+    "Vout_max": {
+      "old": 55.0,
+      "new": 70.0,
+      "label": "最高输出电压"
+    }
+  },
+  "constraint_errors": [
+    "Vout_max 必须 ≤ Vboost_default − 3V（Buck 压差/联锁）"
+  ],
+  "affected_node_count": 1,
+  "changed_node_count": 1,
+  "affected_but_unchanged": [],
+  "changed_nodes": [
+    {
+      "node": "Buck_D_max",
+      "unit": "1",
+      "formula": "Vout_max/Vboost",
+      "old": 0.846154,
+      "new": 1.076923,
+      "changed": true,
+      "delta_pct": 27.273,
+      "deps": [
+        "Vout_max",
+        "Vboost_default"
+      ]
+    }
+  ],
+  "affected_nodes": [
+    {
+      "node": "Buck_D_max",
+      "unit": "1",
+      "formula": "Vout_max/Vboost",
+      "old": 0.846154,
+      "new": 1.076923,
+      "changed": true,
+      "delta_pct": 27.273,
+      "deps": [
+        "Vout_max",
+        "Vboost_default"
+      ]
+    }
+  ],
+  "impacts": {
+    "must": [
+      "固件：Vset 上限改为新值（0.1V 单位）；OVP 判据 `min(Vset+2V, 58V)` 仍成立，无需改硬件；Vboost 联锁 `Vboost>=Vout+3V` 在新上限下更宽松。",
+      "验收表 / 需求书 PR-02：输出范围写入新上限；若新上限 <25V，则 25W 包络需改用 `Ilimit=min(1A, 25/Vout)` 重算（本案例 36V>25V，包络不变）。"
+    ],
+    "optional": [
+      "Vout 分压下臂 R6 5.1k（满量程 68V）：36V 规格下可换 9.1k（满量程约 48V，LSB 16.6→11.7mV），不换也完全满足量程与精度。",
+      "Vboost 默认 65V 可降到 45V 以降低 Buck 压差与开关损耗（并允许 C2/C3 降 63V），但会改变 Buck 占空比/环路工作点与 Boost 损耗——属于另一项 L1 变更，建议 v2 再做，本次不改。",
+      "输出电容 C3 100V 对 36V 过裕量，可降 63V 降本；但 BOM 可先不动以保持唯一变体。"
+    ],
+    "unchanged": [
+      "输入级/逆变/变压器/整流 LC/Boost 主体、采样网络（分压比不变）、辅助电源、PCB（除固件外零硬件改动）。",
+      "Boost 默认 65V 与所有器件耐压保持原裕量。"
+    ],
+    "titles": [
+      "最高输出电压规格"
+    ],
+    "auto": []
+  },
+  "envelope_new": [
+    {
+      "Vout_V": 0.5,
+      "I_limit_A": 1.0,
+      "P_max_W": 0.5
+    },
+    {
+      "Vout_V": 1.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 1.0
+    },
+    {
+      "Vout_V": 5.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 5.0
+    },
+    {
+      "Vout_V": 12.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 12.0
+    },
+    {
+      "Vout_V": 24.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 24.0
+    },
+    {
+      "Vout_V": 25.0,
+      "I_limit_A": 1.0,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 30.0,
+      "I_limit_A": 0.8333,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 36.0,
+      "I_limit_A": 0.6944,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 48.0,
+      "I_limit_A": 0.5208,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 55.0,
+      "I_limit_A": 0.4545,
+      "P_max_W": 25.0
+    },
+    {
+      "Vout_V": 70.0,
+      "I_limit_A": 0.3571,
+      "P_max_W": 25.0
+    }
+  ],
+  "verification": [
+    "rerun: python tools/calc/power_calc.py --check + unittest",
+    "rerun: python tools/skill/power-design-skill/scripts/rule_check.py",
+    "若改动影响 Buck/Boost 工作点：重跑 tools/sim/sim_loops.py 与 sim_system.py（本次案例不改环路系数/拓扑）",
+    "更新需求书/验收表对应条款并记录变更编号；打板前确认 BOM 差异（如有）"
+  ]
+}

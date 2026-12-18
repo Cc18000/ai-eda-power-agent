@@ -1,0 +1,21 @@
+{
+  "rows": 76,
+  "locked_designators": 65,
+  "checks": {
+    "U5 is IR2110 (E1)": true,
+    "U2,U3 only IR2104 x2": true,
+    "SMAJ33A x4 (E4)": true,
+    "R4 22k/1W (E5)": true,
+    "C2/C3 100V not 63V": true,
+    "sampling filter 10nF (E7)": true,
+    "Q8 + NTC precharge (E11)": true,
+    "L1/L2/L3 tightened DCR (E6)": true
+  },
+  "problems": [],
+  "warnings": [
+    "IC without LCSC: U9 78M12（TO-252）",
+    "IC without LCSC: U10 78M05（TO-252）",
+    "IC without LCSC: U11 78M05（TO-252）"
+  ],
+  "pass": true
+}
