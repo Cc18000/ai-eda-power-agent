@@ -1,33 +1,34 @@
-# 19 · PCB 布局约束与器件摆放计划（4 层板，v1.3 基线，下单/布局前必读）
+# 19 · PCB 布局约束与器件摆放计划（4 层板 120×90mm，v1.4 对齐；下单/布局前必读）
 
-> 版本：v1.0（2026-12-19）｜基线：**v1.3**（ECO-001/002/003 生效）｜**状态：计划/约束文档——PCB 尚未布局、未出 Gerber**。  
-> 本文只给"可执行的布局约束 + 摆放计划 + 下单前 checklist"，**不改电路、不改网表、不改 BOM/器件**；任何新增/改动（测试点、RC 吸收位、环路注入电阻、封装替换）须走 ECO-004 及以后流程。  
-> 依据：`docs/10-乙方总体设计方案.md` §5（叠层/布局/隔离规则）、`docs/14-硬件详细设计计算书.md` §2.2–§2.10、§4（散热）、`docs/ECO/ECO-001.md`（E1/E4/E5/E6/E7/E10/E11）、`docs/ECO/ECO-003.md`、`hardware/eda/main_power/README.md`、`hardware/eda/main_power/Netlist_main_power.net`、`hardware/eda/main_power/verify_main.json`、`hardware/bom/BOM_v1.2.csv`、`hardware/bom/BOM_v1.3.csv`（下单前对账版 63 行/155 件，自检 PASS）。  
-> 网络名与引脚对应：全部从 `hardware/eda/main_power/verify_main.json` 的 `nets`（73 网，131 器件，346 引脚）逐条核对，本文出现的网络名均为真实网络名。
+> 版本：**v1.4**（2026-12-19）｜基线：**v1.4**（ECO-001/002/003/004/005 生效）｜**状态：计划/约束文档——PCB 尚未布局、未出 Gerber**。  
+> 本文只给"可执行的布局约束 + 摆放计划 + 下单前 checklist"，**不改电路、不改网表、不改 BOM/器件**；任何新增/改动（测试点、RC 吸收位、环路注入电阻、封装替换）须走 ECO（ECO-005 已登记 DNP 预留位与封装待办）。  
+> 依据：`docs/10-乙方总体设计方案.md` §5（叠层/布局/隔离规则，历史稿）、`docs/14-硬件详细设计计算书.md`（v1.4）、`docs/ECO/ECO-001/003/005.md`、`hardware/eda/main_power/README.md`（v1.4 实测）、`hardware/eda/main_power/Netlist_main_power.net`、`hardware/eda/main_power/verify_main.json`、`hardware/bom/BOM_v1.4.csv`、`hardware/bom/ORDER_CHECKLIST_v1.4.md`（§B 封装回填清单/§C 自绕工艺卡）。  
+> 网络名与引脚对应：全部从 `hardware/eda/main_power/verify_main.json` 的 `nets`（**73 网，137 器件，356 引脚连接**）逐条核对，本文出现的网络名均为真实网络名。
 
 ## 0. 设计输入快照（先核对，再布局）
 
-| 项 | 值 | 来源 |
+| 项 | 值（v1.4） | 来源 |
 | --- | --- | --- |
-| 拓扑 | 24V(22–26V) → 防反接 → 全桥逆变(Q1–Q4, 50kHz) → T1(1:1) → 全桥整流(D1–D4) → NTC1/预充旁路(Q8) → LC(L1/C1) → Boost(Q5/D5/L2/C2) → Buck(Q6/D6/L3/C3) → Rsh → F2 → 输出 | docs/10 §3、netlist |
-| 开关频率 | 全链路 50kHz；控制 10kHz（TIM2）；PWM 中心对齐 | docs/15 §1 |
-| 输出包络 | 0.5–55V，Iout ≤ min(1A, 25W/Vout)；Vboost 30–65V（默认 65V）；Vbus≈21.5V | docs/14、ECO-002/003 |
-| 板子 | **4 层 1.6mm，外层 1oz，约 100×70mm**（BOM v1.2/v1.3 `PCB1`：4 层板打样 5 片；`MECH1`：M3 铜柱/隔离柱，选配；`H1,H2`：2×20P 2.54mm 母座） | docs/10 §4/§5、BOM v1.2/v1.3 |
-| 器件规模 | 131 器件 / 73 网 / 346 引脚；4 页原理图（`Input_Inv_T1` / `Rect_Boost_Buck_Out` / `Aux_Isolated_Power` / `Sense_Protect_MCU`）；DRC 0 error / 6 warn（v2 栅格对齐后） | `verify_main.json`、`hardware/eda/main_power/README.md` |
-| 隔离边界 | **仅 T1、U4（ADuM1200）、PS1（B2412S-2WR3）跨隔离**；初/次级地 `PGND`（26 脚）与 `GND`（65 脚）完全分开 | netlist、README §2 |
-| 尚未锁定的封装项 | T1 现为 EE19 符号占位（实为 EE30/PC40 20:20 自绕，须换 EE30 卧式实封）；L2/L3 为 2 脚电感符号占位（BOM v1.3 口径 T130-26 磁环自绕/成品）；C2B/C3B/C3C EDA 实产为直插 10µF/100V 5×11mm（BOM 原为 1210 MLCC）；F1 实产轴向 0251002.MXL（无座）；F2 实产 MF-R110 1.1A；NTC1 15D-15 径向（直径 17.5mm 留位）；Rsh 2512 需核合金/1%/1W/≤50ppm 规格书 —— **布局前必须在 EDA 中落定真实封装并重跑 DRC** | `hardware/eda/main_power/README.md` §3/§7、`hardware/bom/BOM_v1.3.csv` |
+| 拓扑 | 24V(22–26V) → 防反接 Q7 → 全桥逆变(Q1–Q4, 50kHz) → T1(1:1) → 全桥整流(D1–D4) → NTC1/Q8 预充旁路 → LC(L1/C1) → Boost(Q5/D5/L2/C2) → Buck(Q6/D6/L3/C3) → **`VOUT_PRE` → F2 → `VOUT_F` → Rsh → `VOUT` → J2**（T1 原边串 C_DC1∥C_DC2 + R_DC 到 `T1_P`；U9 输入经 R9+TVS6 到 `VIN_U9`） | docs/14、netlist |
+| 开关频率 | 全链路 50kHz；控制 10kHz（TIM2）；PWM 中心对齐；ADC 触发 TIM1_CC1（≈100kHz，非中点） | docs/15 |
+| 输出包络 | 0.5–55V，Iout ≤ min(1A, 25W/Vout)；Vboost 30–65V（默认 65V）；Vbus 空载 ≈21.5V、满载（隔直电容后）≈21.1V@24V / 19.2V@22V | docs/14、ECO-005 |
+| 板子 | **4 层 1.6mm，外层 1oz，120×90mm**（5 片/套，BOM v1.4 `PCB1–PCB5`，估 ¥50–90/套，Gerber 未产出前不下单）；亚克力底板 120×90×3mm（`BASE1`）；`H1,H2` 2×20P 2.54mm 母座 | CR-01 修订、BOM v1.4 |
+| 器件规模 | **137 器件 / 73 网 / 356 引脚连接**；4 页原理图（`01_Input_Inv_T1` / `02_Rect_Boost_Buck_Out` / `03_Aux_Isolated_Power` / `04_Sense_Protect_MCU`）；**DRC 0 error / 4 warn**（ATTRMATCHCODE 3 组 89 件、CHECKFLOATPIN 1 组 29 脚 [NC]；NETOBJECTONGRID=0） | `verify_main.json`、`hardware/eda/main_power/README.md` |
+| ECO-005 新增/变更 | +6 器件：**C_DC1、C_DC2、R_DC、D13、R9、TVS6**；新网 `VOUT_PRE`、`VOUT_F`、`VOUT`、`T1_P`、`VIN_U9`（取消 `VOUT_TERM`、`SWDIO`、`SWCLK`）；F2 移至采样点前并改 60V/2.0A 档；TVS1 SMBJ28A；C0 50V 固态；R8 4.3k；C8 10µF/50V 1206；C_BKIN 100pF；RSD3 10k 下拉（SD=GND）；U4 VDD1=3V3；U8 VCC=5V_SEC（去耦 C_DEC_U8 在 5V_SEC）；RQ7G/RQ8GS 10k；J3-1/2 NC | ECO-005 §2.1、EDA README §2 |
+| 隔离边界 | **仅 T1、U4（ADuM1200）、PS1（B2412S-2WR3）跨隔离**；初/次级地 `PGND`（27 脚）与 `GND`（67 脚）完全分开 | netlist、EDA README §2 |
+| 尚未锁定的封装项（PCB 阶段必须回填，见 ORDER_CHECKLIST_v1.4 §B） | **T1** 现为 EE19 符号（Value 标 EE30/PC40 20:20 0.6mm）须换 EE30 卧式实封（5+5 或 6+6，先买 1 套骨架量针距 5.0/行距 25.0mm）；**L1** T106-26 磁环 Ø26.9/ID14.5 插件；**L2/L3** T157-26 磁环 Ø39.9/ID24.1 插件（两处，面积大）；**F2** EDA 符号仍为 MF-R110 径向，Value `60R150` → 须换 **2920 贴片**焊盘（C49326266：7.98×5.44mm）+ 铺铜散热；**F1** 轴向 0251002.MXL 占位 → **5×20 保险丝座（C206887）**封装；**C0** 符号库 MPN 仍标 35V → **Ø10×12.5 固态（C3291472）**焊盘；**C1** → Ø10×13（C46550472）；**C2/C3** → D16×20 P=7.5mm（C5178523）；**C8** 1206（C3040898）；**C_DC1/C_DC2** 薄膜 P=15mm（CAP-TH_L18.0-W7.0-P15.00，C3767651）；**L4** 5.0×5.0（C84608）或 6×6；**R9** R2512；**R_DC** R0805；**D13** SOD-123；**C_BKIN** C0805；**TVS6** SMA；**J1/J2** C430457（Ø1.7mm 孔/针 1.0mm）；**K1/K2** CAX 6×6 SMD；**HS/TPAD/ST/BASE1** 结构件随布局 —— 均须在 PCB 阶段落定并重跑 DRC（R-07） | `hardware/eda/main_power/README.md` §7、`ORDER_CHECKLIST_v1.4.md` §B |
 
 ---
 
 ## 1. 叠层、铜厚与板子结构
 
-### 1.1 叠层（按 docs/10 §5，嘉立创 4 层 1.6mm 标准工艺）
+### 1.1 叠层（嘉立创 4 层 1.6mm 标准工艺）
 
 | 层 | 用途 | 具体约束 |
 | --- | --- | --- |
-| **L1 Top** | 功率器件 + 主功率铜皮 + 关键模拟（分压/Kelvin/INA240 输入） | 主功率走线/铜皮优先走 L1；开关节点铜皮小而短；MOS/二极管就近铺铜；模拟采样线（`VOUT_F`/`VOUT` 的 Kelvin 线、`VOUT_ADC`/`IOUT_ADC` 等）单独短走并远离开关节点 |
+| **L1 Top** | 功率器件 + 主功率铜皮 + 关键模拟（分压/Kelvin/INA240 输入） | 主功率走线/铜皮优先走 L1；开关节点铜皮小而短；MOS/二极管就近铺铜；模拟采样线（`VOUT_F`/`VOUT` 的 Kelvin 线、`VOUT_ADC`/`IOUT_ADC` 等）单独短走并远离开关节点；T157 磁环（L2/L3）、EE30（T1）与薄膜电容 C_DC 大开窗/大焊盘区优先布置 |
 | **L2 Inner1** | **GND 参考平面**：初级区只属 `PGND`，次级区只属 `GND`；隔离带处 L2 掏空（无铜） | 禁止在 L2 上用走线切割出长槽；禁止 `PGND` 与 `GND` 在 L2 有任何连接；允许在次级侧为 `VBOOST`/`VOUT_F` 等留少量短跳线（优先不切 L2，必要时走 L3）；散热/大电流器件通过过孔阵列就近接本侧平面 |
-| **L3 Inner2** | 电源分配与辅助走线：`VIN_PROT`（初级）/`VBOOST`、`VOUT_F`、`12V_SEC`、`5V_SEC`、`3V3`（次级）分区铜皮；远程采样/驱动长线 | 与 L2 保持介质隔离（不跨区）；`PGND` 器件（U9/U10/PS1 输入）与 `GND` 器件不得在 L3 相连；辅助电源走线远离 Kelvin/分压线 |
+| **L3 Inner2** | 电源分配与辅助走线：`VIN_PROT`、`VIN_U9`（初级）/`VBOOST`、`VOUT_PRE`、`VOUT_F`、`VOUT`、`12V_SEC`、`5V_SEC`、`3V3`（次级）分区铜皮；远程采样/驱动长线 | 与 L2 保持介质隔离（不跨区）；`PGND` 器件（U9/U10/PS1 输入）与 `GND` 器件不得在 L3 相连；辅助电源走线远离 Kelvin/分压线 |
 | **L4 Bottom** | 辅助电源、控制/通信走线、阻容、次级模拟地岛；可整层铺本侧 GND（多点过孔缝合到 L2） | 初级区 L4 仅 `PGND` 铺铜；次级区 L4 仅 `GND`；模拟地岛（见 §4.2）经单点桥接至次级功率地；禁止跨隔离带铜皮 |
 
 **铜厚**：外层 1oz（35µm）+ 内层 1oz；若嘉立创工艺可加价选外层 2oz 更利于 25W 散热（非必须）。板厚 1.6mm，表面处理按打样默认（沉金/喷锡均可；`Rsh`/`U7` 周边选沉金更利于 Kelvin 焊接，非硬性）。
@@ -36,28 +37,31 @@
 
 | 网络（真实名） | 工作电流 | 最小铜宽/做法 |
 | --- | --- | --- |
-| `VIN`、`VIN_F`、`VIN_PROT` | ≤1.5A（22V 满载 1.44A） | 走线 ≥2.5mm 或 L1 铺铜 ≥8mm 宽；`J1→F1→Q7→C0/C0B/Q1/Q3` 短直 |
-| `SW_A`、`SW_B`、`G1`–`G4` 相邻功率区 | Irms≈1.3–1.5A，峰值 1.5–1.6A | 铜皮"够流不铺大"：每桥臂开关节点岛 ≤ 约 6×6mm，铜宽 ≥2mm；`C4/C5` 的 `VS` 回流靠岛 |
+| `VIN`、`VIN_F`、`VIN_PROT` | ≤1.5A（22V 满载 1.44A） | 走线 ≥2.5mm 或 L1 铺铜 ≥8mm 宽；`J1→F1→TVS1→Q7→C0/C0B/Q1/Q3` 短直 |
+| `SW_A`、`SW_B`、`G1`–`G4` 相邻功率区 | Irms≈1.3–1.5A，峰值 1.5–1.6A | 铜皮"够流不铺大"：每桥臂开关节点岛 ≤ 约 6×6mm，铜宽 ≥2mm；`C4/C5` 的 `VS` 回流靠岛；`SW_A` 经 C_DC1/C_DC2 到 `T1_P` 的区段按交流 1.4A 处理（≥2.5mm 短走） |
+| `T1_P` | 原边交流 1.4A | 仅 `{C_DC1-2,C_DC2-2,R_DC-1,T1-1}`，C_DC 紧贴 T1-1，回路 ≤10mm，≥2mm 宽 |
 | `PGND` / `GND` 功率回流 | ≤1.5A/1A | L2 完整平面 + 器件焊盘就近 ≥8–12 个过孔/或 THT 脚直连；C0/C1/C2/C3 负端就近入平面 |
-| `V_NTC`、`RECT_P` | 1.3A | 走线 ≥2mm；`RECT_P→NTC1/Q8` 与 `V_NTC→L1` 紧邻 |
+| `V_NTC`、`RECT_P` | 1.3A | 走线 ≥2mm；`RECT_P→NTC1/Q8` 与 `V_NTC→L1` 紧邻；D13 阴极与 RQ8GS 上端直接接 `RECT_P`（Q8 源极）焊盘 |
 | `VBUS` | ≈1.4A | `L1→C1→L2` 铜皮 ≥3mm 宽或小铺铜（含 C1 正极、L2 1 脚、R2 1 脚） |
-| `SW_BOOST` | Q5 峰值 1.5–1.61A（ECO-003 25W iLpk 1.61A） | 小岛（L2-2、Q5-2、D5-2、TVS 无）≤ 约 6×6mm；铜宽 ≥2mm；不铺大面积散热铜 |
-| `VBOOST`（最高 65V） | 0.385A（25W）+ 电容纹波电流 | 铜皮 ≥2.5mm 宽；与相邻低压网络间距 ≥0.5mm（见 §7） |
+| `SW_BOOST` | Q5 峰值 1.5–1.61A（ECO-003 25W iLpk 1.61A；ECO-005 复核最坏 1.87A@Vbus 19.2V） | 小岛（L2-2、Q5-2、D5-2）≤ 约 6×6mm；铜宽 ≥2mm；不铺大面积散热铜 |
+| `VBOOST`（最高 65V） | 0.385A（25W）+ 电容纹波电流 | 铜皮 ≥2.5mm 宽；与相邻低压网络间距 ≥0.5mm（见 §9） |
 | `SW_BUCK` | 峰值 ≤1.1A（Iout 1A + ΔIL/2） | 小岛（Q6-3、D6-1、L3-1、U5-5、C6-2、RGS6-2、RG6-2）≤ 约 6×6mm；铜宽 ≥1.5mm |
-| `VOUT_F`、`VOUT`、`VOUT_TERM` | 0–1A（OCP 1.16A 级） | 铜宽 ≥2mm；`VOUT_F`（C3 正端→Rsh-1）、`VOUT`（Rsh-2→F2/R5/R1）、`VOUT_TERM`（F2→J2）分开短粗 |
-| `12V_PRI`、`12V_SEC`、`12V_RAW`、`5V_PRI`、`5V_SEC`、`3V3` | ≤0.1A 级 | ≥0.4–0.6mm；去耦电容先经过再进 IC |
-| 栅极（`HO_A/LO_A/HO_B/LO_B/DRV_BOOST/DRV_BUCK`） | 脉冲 130–270mA（IR2104）/1.5A 峰（TC4427/IR2110） | ≥0.4mm，尽量短（见 §5） |
+| `VOUT_PRE`（L3-2/C3+/C3B+/C3C+/C3D+/F2-1） | 0–1A（OCP 1.16A 级） | 铜宽 ≥2mm；C3 正端→F2-1 短粗；F2 2920 两焊盘 7.98×5.44mm 内侧留铺铜散热 |
+| `VOUT_F`（F2-2/Rsh-1/U7-8） | 0–1A | 铜宽 ≥2mm；F2-2→Rsh-1 短直；U7-8 仅 Kelvin 引线，不做大电流路径 |
+| `VOUT`（Rsh-2/U7-1/R1-1/R5-1/J2-1） | 0–1A | 铜宽 ≥2mm；Rsh-2→J2-1 短粗；R1 取点/R5 返流同在此铜皮 |
+| `12V_PRI`、`12V_SEC`、`12V_RAW`、`5V_PRI`、`5V_SEC`、`3V3` | ≤0.1A 级 | ≥0.4–0.6mm；去耦电容先经过再进 IC（`C8` 先于 `PS1-1`；`C_DEC_U8` 先于 `U8-8`；`C_A5` 先于 `U4-1`） |
+| 栅极（`HO_A/LO_A/HO_B/LO_B/DRV_BOOST/DRV_BUCK`、`G1`–`G6`） | 脉冲 130–270mA（IR2104）/1.5A 峰（TC4427/IR2110） | ≥0.4mm，尽量短（见 §5） |
 | 采样/模拟（`VOUT_DIV`、`VOUT_ADC`、`VBUS_DIV`、`VBUS_ADC`、`VBOOST_DIV`、`VBOOST_ADC`、`I_SENSE`、`IOUT_ADC`、`OCP_TH`、`BKIN`） | 信号 | 0.2–0.3mm，短、远离开关节点（见 §4） |
 
 > 与 docs/10 §5 的"≥40mil（约 1.0mm）for 2A 级"相比，上表对 1.5A 主功率取 ≥2.5mm / 铺铜，是更保守的余量；最终以铺铜后温升实测为准。
 
-### 1.2 板框、安装孔与机械
+### 1.2 板框、安装孔与机械（ECO-005 / CR-01：120×90mm）
 
-- 板框：**100×70mm**（docs/10 §4、BOM `PCB1`），四角 R2 圆角；如需 110×80mm 以放宽隔离/散热，须先确认外壳/亚克力底板并记录变更（本计划以 100×70 为基准，layout 面积紧张时优先压缩 L4 走线而不是压缩隔离带）。
-- 安装孔：4×M3（BOM v1.3 `MECH1`：M3 六角铜柱/隔离柱 + 螺母/螺丝，选配），位于四角、距板边 ≥3mm；**不接任何网络**（非金属化或金属化但四周 ≥3mm 无铜禁布，L1–L4 全层），距隔离带 ≥6mm；配 M3 铜柱 + 绝缘垫片/亚克力底板。
-- 核心板插座：U1 用 2×20P 2.54mm 直插母座（BOM v1.3 `H1,H2`，立高 8.5mm，母座投影 53.3×22.9mm）；插座与核心板高度计入限高。
-- 外形与高度：Q1–Q6 TO-220 立式（可加小散热片，限高按外壳确认）；T1 EE30 卧式；C0/C1/C2/C3 电解电容为最高件之一；OLED 模块（J5）通过排母/排针安装，需预留模块投影区（约 27×27mm）不与其他高件打架；J1/J2 接线端子朝板边，便于接线。
-- 禁布区：4 个安装孔周边；隔离带 6mm（§2）；T1 本体下方（仅磁芯/胶带可覆）；板边 0.5mm 内不铺铜不走线。
+- 板框：**120×90mm**（CR-01 修订；BOM v1.4 `PCB1–PCB5` 4 层 1.6mm 外层 1oz，5 片/套），四角 R2 圆角；加宽理由：容纳 EE30 卧式 T1、2 只 T157-26 磁环（Ø39.9mm）、D16×20 的 C2/C3、Ø10 的 C0/C1、2920 F2、TO-220 立式+散热片、6mm 隔离带及核心板（53×23mm）。**不得压缩隔离带/模拟采样区/功率回路**；若仍放不下，优先优化 L4 走线与器件朝向，再走变更（需确认外壳/底板）。
+- 安装孔：4×M3，位于四角、距板边 ≥4mm；**不接任何网络**（非金属化或金属化但四周 ≥3mm 无铜禁布，L1–L4 全层），距隔离带 ≥6mm；配 M3 尼龙柱（ST1–ST4 10+6、ST5–ST8 5+6）+ 尼龙螺丝/垫圈 + 亚克力底板 120×90×3mm（BASE1，四角 M3 孔）。
+- 核心板插座：U1 用 2×20P 2.54mm 直插母座（H1,H2，C2977589，立高 8.5mm，母座投影 53.3×22.9mm）；插座与核心板高度计入限高。
+- 外形与高度：Q1–Q6 TO-220 立式（加 HS1–HS8 15×10×20mm 散热片 + TPAD1–8 导热矽胶片，装配间隙 ≥1mm，限高按外壳确认）；T1 EE30 卧式；L2/L3 为插件磁环（Ø39.9×H14.5mm，立式/卧式安装需与散热片/核心板核对高度与直径方向间距）；C0/C1/C2/C3 电解电容为最高件之一；OLED 模块（J5）预留约 27×27mm 投影区；J1/J2 接线端子朝板边，便于接线。
+- 禁布区：4 个安装孔周边；隔离带 6mm（§2）；T1 本体下方（仅磁芯/胶带可覆）；板边 0.5mm 内不铺铜不走线；L2/L3 磁环本体内圈下方不布敏感模拟线（磁环漏磁）。
 
 ---
 
@@ -65,109 +69,110 @@
 
 ### 2.1 隔离边界
 
-- 初/次级之间设 **6mm 宽隔离带**（docs/10 §5、docs/14 §2.3）：**L1–L4 全层无铜、无过孔、无器件、无未隔离丝印金属**；优先沿隔离带中心开 **铣槽（槽宽 2mm，贯穿板厚）**，槽边到任何铜 ≥1.5mm（即 6mm 带内两侧各留 ≥2mm 无铜边）。嘉立创 4 层工艺支持铣槽，下单时在工艺备注中写明槽的坐标/图形层。
+- 初/次级之间设 **6mm 宽隔离带**：**L1–L4 全层无铜、无过孔、无器件、无未隔离丝印金属**；优先沿隔离带中心开 **铣槽（槽宽 2mm，贯穿板厚）**，槽边到任何铜 ≥1.5mm（即 6mm 带内两侧各留 ≥2mm 无铜边）。嘉立创 4 层工艺支持铣槽，下单时在工艺备注中写明槽的坐标/图形层。
 - 隔离带跨越**全部板高**（从一边板边到另一边板边），把板子分成初级区与次级区；仅在 T1、U4、PS1 三个器件本体处被器件焊盘/本体"骑跨"，其余任何网络铜皮、过孔、丝印框均不得进入隔离带。
-- L2 平面在隔离带处**完全断开**：`PGND` 平面（初级）与 `GND` 平面（次级）在 L2 上无任何连接；L4 铺铜同样分区断开；L3 的 `VIN_PROT`/`12V_PRI`/`5V_PRI` 等初级电源铜皮与次级 `VBOOST`/`VOUT_F`/`12V_SEC` 等之间的最近铜距 ≥6mm。
-- 任何测试点/过孔/焊盘（含 TP、散热过孔、NC 焊盘、屏蔽铜）不得把初/次级间距缩小到 6mm 以下；NC 引脚（如 T1-2/5、U5 NC 脚）的焊盘如属某侧网络，按该侧处理，不得伸入隔离带。
+- L2 平面在隔离带处**完全断开**：`PGND` 平面（初级）与 `GND` 平面（次级）在 L2 上无任何连接；L4 铺铜同样分区断开；L3 的 `VIN_PROT`/`VIN_U9`/`12V_PRI`/`5V_PRI` 等初级电源铜皮与次级 `VBOOST`/`VOUT_PRE`/`VOUT_F`/`VOUT`/`12V_SEC` 等之间的最近铜距 ≥6mm。
+- 任何测试点/过孔/焊盘（含 TP 裸焊盘、散热过孔、NC 焊盘、屏蔽铜）不得把初/次级间距缩小到 6mm 以下；NC 引脚（如 T1-2/5、U5 NC 脚、J3-1/2、U8-7）焊盘按所在侧处理，不得伸入隔离带。
 - 说明：6mm 为本项目设计约束（对应 docs/10/14），不等同于安规认证结论；ADuM1200（2.5kVrms）与 B2412S（1.5kV）自身额定由器件保证，PCB 只需保证器件本体下方无额外铜、两侧焊盘不引入其他网络。
 
 ### 2.2 三个跨隔离器件（仅此三个）
 
 | 器件 | 初级侧引脚/网络 | 次级侧引脚/网络 | 布局要求 |
 | --- | --- | --- | --- |
-| **T1**（EE30/PC40 20:20，占位符号 EE19） | 1=`SW_A`、3=`SW_B`（2、5 = NC） | 4=`SEC_A`、6=`SEC_B` | 卧式骑带：原边脚朝初级区（左），副边脚朝次级区（右）；磁芯本体跨带且下方 L1–L4 无铜；本体下沿隔离带开槽；同名端丝印圆点（原边 1 脚、副边 4 脚） |
-| **U4**（ADuM1200，SOIC-8） | 5=`PGND`、6=`PWM_B`、7=`PWM_A`、8=`5V_PRI` | 1=`5V_SEC`、2=`PWM_A_MCU`、3=`PWM_B_MCU`、4=`GND` | 焊盘 1–4 完全落在次级区、5–8 完全落在初级区，器件体跨带居中；体下方 L1–L4 无铜、不走线；两排焊盘间不铺铜不放过孔；带内除这 8 个焊盘外无其他铜 |
-| **PS1**（B2412S-2WR3，SIP 19.7×7.1mm） | 1=`VIN_PROT`、2=`PGND` | 4=`GND`、6=`12V_RAW` | 骑带放置，输入脚朝初级区、输出脚朝次级区；体下隔离带开槽、全层无铜；输入去耦 `C8`/`C_A7`（`VIN_PROT↔PGND`）贴 PS1 输入脚，输出去耦 `C7`/`C_A8`/`C_A10` 与 `L4` 在次级侧紧邻 PS1 输出脚 |
+| **T1**（EE30/PC40 20:20，当前符号 EE19 占位） | 1=`T1_P`（经 C_DC1∥C_DC2 接 `SW_A`，R_DC 跨接）、3=`SW_B`（2、5 = NC） | 4=`SEC_A`、6=`SEC_B` | 卧式骑带：原边脚朝初级区（左），副边脚朝次级区（右）；磁芯本体跨带且下方 L1–L4 无铜；本体下沿隔离带开槽；同名端丝印圆点（原边 1 脚、副边 4 脚）；**C_DC1/C_DC2/R_DC 紧贴 T1-1（初级侧）**，距 T1-1 ≤10mm |
+| **U4**（ADuM1200，SOIC-8） | 5=`PGND`、6=`PWM_B`、7=`PWM_A`、8=`5V_PRI`（VDD2=5V_PRI） | 1=`3V3`（VDD1=3V3，E5-02）、2=`PWM_A_MCU`、3=`PWM_B_MCU`、4=`GND` | 焊盘 1–4 完全落在次级区、5–8 完全落在初级区，器件体跨带居中；体下方 L1–L4 无铜、不走线；两排焊盘间不铺铜不放过孔；带内除这 8 个焊盘外无其他铜；**C_A5（3V3↔GND）贴 U4-1 次级侧**，C_A6 贴 U4-8 初级侧 |
+| **PS1**（B2412S-2WR3，SIP 19.7×7.1mm） | 1=`VIN_PROT`、2=`PGND` | 4=`GND`、6=`12V_RAW` | 骑带放置，输入脚朝初级区、输出脚朝次级区；体下隔离带开槽、全层无铜；输入去耦 **`C8`（10µF/50V 1206）+ `C_A7`（100nF）** 贴 PS1 输入脚（`VIN_PROT↔PGND`），输出去耦 `C7`/`C_A8`/`C_A10` 与 `L4` 在次级侧紧邻 PS1 输出脚 |
 
-### 2.3 两侧网络清单（用于铺铜分区/DRC 分区核对）
+### 2.3 两侧网络清单（用于铺铜分区/DRC 分区核对，v1.4）
 
-- **初级侧（参考 `PGND`）**：`VIN`、`VIN_F`、`VIN_PROT`、`SW_A`、`SW_B`、`G1`–`G4`、`HO_A`、`HO_B`、`LO_A`、`LO_B`、`BST_A`、`BST_B`、`SD_A`、`SD_B`、`Q7_G`、`12V_PRI`、`5V_PRI`、`PWM_A`、`PWM_B`、`PGND`（对应位号：`J1` 的 2 脚、`F1`、`TVS1`、`Q7`、`D12`、`RQ7G`、`C0`/`C0B`、`C_A1`–`C_A4`、`C_A6`、`C_A7`、`C8`、`Q1`–`Q4`、`RG1`–`RG4`、`RGS1`–`RGS4`、`RIN1`/`RIN2`、`RSD1`/`RSD2`、`TVS2`–`TVS5`、`U2`/`U3`、`D7`/`D8`、`C4`/`C5`、`U9`/`U10`、`T1` 的 1/3 脚、`U4` 的 5–8 脚、`PS1` 的 1/2 脚）。
-- **次级侧（参考 `GND`）**：`SEC_A`、`SEC_B`、`RECT_P`、`V_NTC`、`VBUS`、`VBUS_DIV`、`VBUS_ADC`、`SW_BOOST`、`VBOOST`、`VBOOST_DIV`、`VBOOST_ADC`、`SW_BUCK`、`VOUT_F`、`VOUT`、`VOUT_TERM`、`VOUT_DIV`、`VOUT_ADC`、`I_SENSE`、`IOUT_ADC`、`OCP_TH`、`BKIN`、`DRV_BOOST`、`DRV_BUCK`、`BST_BUCK`、`SD_BUCK`、`PWM_BUCK`、`PWM_BOOST`、`PWM_A_MCU`、`PWM_B_MCU`、`G5`、`G6`、`Q8_G`、`Q9_G`、`PB14`、`PC13`、`KEY_SET`、`NRST`、`LED10_A`、`LED11_A`、`OLED_SCL`、`OLED_SDA`、`USART2_TX`、`USART2_RX`、`SWDIO`、`SWCLK`、`12V_RAW`、`12V_SEC`、`5V_SEC`、`3V3`、`GND`。
+- **初级侧（参考 `PGND`）**：`VIN`、`VIN_F`、`VIN_PROT`、`VIN_U9`、`SW_A`、`SW_B`、`T1_P`、`G1`–`G4`、`HO_A`、`HO_B`、`LO_A`、`LO_B`、`BST_A`、`BST_B`、`SD_A`、`SD_B`、`Q7_G`、`12V_PRI`、`5V_PRI`、`PWM_A`、`PWM_B`、`PGND`（对应位号：`J1` 的 2 脚、`F1`、`TVS1`、`Q7`、`D12`、`RQ7G`、`C0`/`C0B`、`C8`、`C_A7`、`R9`、`U9` 输入侧、`TVS6`、`C_A1`、`C_A2`、`C_A3`、`C_A4`、`C_A6`、`Q1`–`Q4`、`RG1`–`RG4`、`RGS1`–`RGS4`、`RIN1`/`RIN2`、`RSD1`/`RSD2`、`TVS2`–`TVS5`、`C_DC1`/`C_DC2`、`R_DC`、`U2`/`U3`、`D7`/`D8`、`C4`/`C5`、`U10`、`T1` 的 1/3 脚、`U4` 的 5–8 脚、`PS1` 的 1/2 脚）。
+- **次级侧（参考 `GND`）**：`SEC_A`、`SEC_B`、`RECT_P`、`V_NTC`、`VBUS`、`VBUS_DIV`、`VBUS_ADC`、`SW_BOOST`、`VBOOST`、`VBOOST_DIV`、`VBOOST_ADC`、`SW_BUCK`、`VOUT_PRE`、`VOUT_F`、`VOUT`、`VOUT_DIV`、`VOUT_ADC`、`I_SENSE`、`IOUT_ADC`、`OCP_TH`、`BKIN`、`DRV_BOOST`、`DRV_BUCK`、`BST_BUCK`、`SD_BUCK`、`PWM_BUCK`、`PWM_BOOST`、`PWM_A_MCU`、`PWM_B_MCU`、`G5`、`G6`、`Q8_G`、`Q9_G`、`PB14`、`PC13`、`KEY_SET`、`NRST`、`LED10_A`、`LED11_A`、`OLED_SCL`、`OLED_SDA`、`USART2_TX`、`USART2_RX`、`12V_RAW`、`12V_SEC`、`5V_SEC`、`3V3`、`GND`。（`SWDIO`/`SWCLK` 已取消——J3-1/J3-2 为 NC。）
 - 核对方法：布局完成后按上表逐网检查所在区域（可在 EDA 中按网络高亮 + 隔离带 keepout 规则区检查）。
 
 ---
 
-## 3. 分区与摆放计划（floorplan）
+## 3. 分区与摆放计划（floorplan，120×90mm）
 
-板子 100（宽 X）×70（高 Y）mm，隔离带竖直位于 **X≈40–46mm**，全高贯通。初级区 40mm 宽（左），次级区 54mm 宽（右）。
+板子 120（宽 X）×90（高 Y）mm，隔离带竖直位于 **X≈50–56mm**，全高贯通。初级区 50mm 宽（左），次级区 64mm 宽（右）。相对 v1.3（100×70，隔离带 X≈40–46）总面积 +54%，用于释放 T157 磁环、EE30、D16×20 电容与散热片空间。
 
 ```
-            X=0                   X=40   X=46                          X=100
-Y=70  +---------------------------+  :  +------------------------------------+
-      | J1→F1→TVS1→Q7→C0/C0B      |  :  | D1-D4  | NTC1/Q8/Q9 | L1 | C1     |
-      |   (输入/防反接区)          | T1 : | (整流)  |  (预充旁路) | (LC →VBUS) |
-      |                           |  :  +---------+-------------+----------+
-      | Q1  Q2     Q3  Q4         |  :  | L2  Q5  D5  C2  C2B  R4  (Boost)   |
-      | U2(U3) 自举 D7/D8 C4/C5   |  :  | U6  RG5  RGS5  C_DEC_U6            |
-      | TVS2-TV5 贴各管           |  :  +------------------------------------+
-      | (全桥逆变区)               |  :  | Q6  D6  L3  C3/C3B/C3C/C3D  U5     |
-      |                           +--+  | D9 C6 RG6 RGS6 RIN3 RSD3 (Buck)    |
-      | U9(78M12) U10(78M05)      |PS1:  | Rsh → F2 → J2(输出)  R5            |
-      | C_A1–C_A4 去耦           |  :  |                                    |
-      | (初级辅助电源)             +--+  | U7(INA240) U8(LM393) RP1 紧邻Rsh   |
-      |                           |U4 :  |                                    |
-      |                           |  :  | R1/R6 R2/R7 R3/R8 RS1-4 C31-34     |
-      |                           |  :  | (分压/滤波贴 MCU ADC 脚)           |
-      |                           |  :  | U1 核心板(2×20P, 约53×23mm)        |
-      |                           |  :  | J3 SWD  J4 UART  J5 OLED  K1 K2    |
-      +---------------------------+  :  +------------------------------------+
-      : = 6mm 隔离带（全层无铜，中心开槽）    [ ] = 近似分区，非精确坐标
+            X=0                         X=50 X=56                                  X=120
+Y=90  +---------------------------------+  :  +------------------------------------------+
+      | J1→F1→TVS1→Q7(D12/RQ7G)→C0/C0B |  :  | D1-D4 | NTC1/Q8(Q9,D13,RQ8GS) | L1 | C1   |
+      |   (输入/防反接区)                | T1 : | (整流)  |  (预充旁路)          | (LC→VBUS)|
+      | C8/C_A7 贴 PS1 输入脚            |  :  +--------+----------------------+----------+
+      | Q1  Q2      Q3  Q4  (4×TO-220)  |  :  | L2(Ø40)  Q5 D5  C2(D16×20)  R4  (Boost)   |
+      | U2(U3) 自举 D7/D8 C4/C5         |  :  | U6 RG5 RGS5 C_DEC_U6 C2B                  |
+      | C_DC1/C_DC2/R_DC 贴 T1-1        |  :  +------------------------------------------+
+      | TVS2-TV5 贴各管                 |  :  | Q6 D6 L3(Ø40) C3(D16×20) C3B/C3C/C3D  U5  |
+      | (全桥逆变区)                    +--+  | D9 C6 RG6 RGS6 RIN3 RSD3(10k 下拉) (Buck) |
+      | R9/TVS6→VIN_U9→U9(78M12)        |PS1:  | VOUT_PRE → F2(2920) → VOUT_F → Rsh → VOUT  |
+      | U10(78M05) C_A1-C_A4/A6 去耦    +--+  | R5/R1  →  J2(输出)   U7(INA240) U8(LM393)  |
+      | (初级辅助电源)                  |U4 :  | U7 Kelvin 紧贴 Rsh；U8/C_BKIN(100pF)/RP1   |
+      |                                 |  :  | R1/R6 R2/R7 R3/R8(4.3k) RS1-4 C31-34       |
+      |                                 |  :  | (分压/滤波贴 U1 ADC 脚)                    |
+      |                                 |  :  | U1 核心板(2×20P, 约53×23mm)  H1/H2         |
+      |                                 |  :  | J3(3V3/GND) J4 UART J5 OLED K1 K2 D10/D11  |
+      +---------------------------------+  :  +------------------------------------------+
+      : = 6mm 隔离带（X≈50–56，全层无铜，中心开槽 2mm）   [ ] = 近似分区，非精确坐标
 ```
 
-> 尺寸校核：次级区 54×70mm 内需容纳 整流/预充/LC（约 54×18）、Boost（约 54×14）、Buck+输出（约 54×16）、采样+MCU 核心板+接口（约 54×22）。核心板 2×20P 约 53×23mm 几乎占满次级区宽度——**若实测排布冲突，优先把核心板沿板下沿横放并把 J3/J4/J5 置于其两侧/上方**；必要时把板宽增至 110mm（需确认外壳），但不得压缩隔离带、模拟采样区和功率回路。布局阶段先在 EDA 中按器件实际封装（含 T1 EE30、电解电容直径、TO-220 占位）做 1:1 摆位核对。
+> 尺寸校核：次级区 64×90mm 内需容纳 整流/预充/LC（约 64×24）、Boost（约 64×18，含 Ø40 L2 与 D16 C2）、Buck+输出（约 64×22，含 Ø40 L3、D16 C3、2920 F2、Rsh/U7/U8）、采样+MCU 核心板+接口（约 64×26）。核心板 53×23mm 在 64mm 宽度内可居中放置；L2/L3 两只 Ø39.9mm 磁环为最大占位（建议 L2 置次级区中上偏左、L3 置中下偏左，离 T1 与核心板 ≥5mm，二者间距 ≥2mm 并保证磁环本体不压隔离带/安装孔禁布）；若与散热片/电解冲突，优先把 L3 与 Buck 区互换左右，**不得压缩隔离带、模拟采样区和功率回路**。布局阶段先在 EDA 中按实封做 1:1 摆位核对（`ORDER_CHECKLIST_v1.4.md` §B）。
 
-### 3.1 各功能区摆放规则（含真实位号/网络）
+### 3.1 各功能区摆放规则（含真实位号/网络，v1.4）
 
 **A. 输入保护（初级区左上，靠 J1）**
-- `J1`（1=`VIN`，2=`PGND`）贴板边；`F1`（`VIN`↔`VIN_F`）紧邻 J1 且在其后；`TVS1`（`VIN_F`↔`PGND`）紧贴 F1/J1 入口、回流到 `PGND`（≤3mm）；`Q7`（D=`VIN_F`，S=`VIN_PROT`，G=`Q7_G`）在 F1 后；`RQ7G`（`Q7_G`↔`PGND`）与 `D12`（C=`VIN_PROT`，A=`Q7_G`）**紧贴 Q7 的栅/源引脚**（与 Q7 同面 ≤3mm，避免栅极长线耦合）；`C0`、`C0B`（`VIN_PROT`↔`PGND`）紧邻 `Q1/Q3` 漏极与 `Q2/Q4` 源极回路；`C_A1`、`C_A7`、`C8`（`VIN_PROT`↔`PGND`）就近 U9/PS1 输入。
+- `J1`（1=`VIN`，2=`PGND`，DB2EVC-5.08-2P-BK 板端座）贴板边；`F1`（5×20 座，`VIN`↔`VIN_F`）紧邻 J1 且在其后；`TVS1`（**SMBJ28A**：1=A→`PGND`、2=K→`VIN_F`）紧贴 F1/J1 入口、回流到 `PGND`（≤3mm）；`Q7`（D=`VIN_F`，S=`VIN_PROT`，G=`Q7_G`）在 F1 后；`RQ7G`（**10k**，`Q7_G`↔`PGND`）与 `D12`（C=`VIN_PROT`，A=`Q7_G`）**紧贴 Q7 的栅/源引脚**（与 Q7 同面 ≤3mm）；`C0`（**220µF/50V 固态 Ø10×12.5**）、`C0B`（100nF）紧邻 `Q1/Q3` 漏极与 `Q2/Q4` 源极回路；`C8`（**10µF/50V 1206**）与 `C_A7` 贴 PS1 输入脚（`VIN_PROT↔PGND`），不放在输入端远处。
 
-**B. 全桥逆变（初级区中上，X≈8–36mm）**
-- `Q1`（D=`VIN_PROT`，S=`SW_A`，G=`G1`）、`Q2`（D=`SW_A`，S=`PGND`，G=`G2`）上下相邻组成 A 桥臂；`Q3`（D=`VIN_PROT`，S=`SW_B`）、`Q4`（D=`SW_B`，S=`PGND`）组成 B 桥臂；两桥臂并排，使 `SW_A`、`SW_B` 各自到 `T1` 的 1/3 脚路径等长且短（建议 `SW_A`/`SW_B` 到 T1 引脚 ≤15mm，两路长度差 ≤5mm）。
+**B. 全桥逆变（初级区中上，X≈8–44mm）**
+- `Q1`（D=`VIN_PROT`，S=`SW_A`，G=`G1`）、`Q2`（D=`SW_A`，S=`PGND`，G=`G2`）上下相邻组成 A 桥臂；`Q3`（D=`VIN_PROT`，S=`SW_B`，G=`G3`）、`Q4`（D=`SW_B`，S=`PGND`，G=`G4`）组成 B 桥臂；两桥臂并排，使 `SW_A`/`SW_B` 各自到 `T1` 的 1/3 脚路径等长且短（`SW_A`→C_DC→`T1_P`→T1-1 与 `SW_B`→T1-3 路径 ≤20mm，两路长度差 ≤5mm）。
 - `U2`（IR2104，IN=`PWM_A`，SD=`SD_A`，COM=`PGND`，LO=`LO_A`，HO=`HO_A`，VS=`SW_A`，VB=`BST_A`）紧贴 Q1/Q2（≤10mm）；`U3` 紧贴 Q3/Q4。`C4`（`BST_A`↔`SW_A`）与 `D7`（A=`12V_PRI`，C=`BST_A`）贴 U2 的 VB/VS；`C5`/`D8` 贴 U3；**自举电容-二极管回路 ≤5mm 见 §5**。
-- `RG1`（`HO_A`→`G1`）、`RG2`（`LO_A`→`G2`）、`RG3`、`RG4` 均放在对应 MOS 栅极脚旁（≤5mm），不要放在驱动 IC 旁；`RGS1`（`G1`↔`SW_A`）紧贴 Q1 栅-源，`RGS2`（`G2`↔`PGND`）紧贴 Q2，`RGS3`/`RGS4` 同理。
-- `RIN1`（`PWM_A`↔`PGND`）、`RIN2`（`PWM_B`↔`PGND`）放 U2/U3 IN 脚旁；`RSD1`（`12V_PRI`↔`SD_A`）、`RSD2` 放 SD 脚旁；`U2/U3` 的 `12V_PRI` 去耦 `C_A2`/`C_A3` 先过电容再进 VCC。
-- `TVS2`（`VIN_PROT`↔`SW_A`）、`TVS3`（`SW_A`↔`PGND`）贴 Q1/Q2 的 D-S 焊盘（≤3mm）；`TVS4`/`TVS5` 贴 Q3/Q4；`TVS2–TVS5` 均用短宽铜直接跨到对应 D/S，避免长支线（见 §6）。
+- `RG1`–`RG4` 均放在对应 MOS 栅极脚旁（≤5mm）；`RGS1`–`RGS4` 紧贴各 MOS 栅-源。
+- `RIN1`（`PWM_A`↔`PGND`）、`RIN2`（`PWM_B`↔`PGND`）放 U2/U3 IN 脚旁；`RSD1`（`12V_PRI`↔`SD_A`）、`RSD2` 放 SD 脚旁（上拉使能，IR2104 SD# 低有效）；`C_A2`/`C_A3` 先去耦 `12V_PRI` 再进 U2/U3 VCC。
+- `TVS2`（`VIN_PROT`↔`SW_A`）、`TVS3`（`SW_A`↔`PGND`）贴 Q1/Q2 的 D-S 焊盘（≤3mm）；`TVS4`/`TVS5` 贴 Q3/Q4。
+- **隔直电容（ECO-005 E5-09）**：`C_DC1`、`C_DC2`（4.7µF/63V 薄膜，P=15mm，THT，本体约 18×7mm）并排放在 `SW_A` 小岛与 `T1-1` 之间，紧贴 T1-1（≤10mm）；`R_DC`（100k 0805）跨接在 C_DC1/2 的 2 脚（`T1_P`）与 1 脚（`SW_A`）之间，贴电容本体；`T1_P` 铜皮仅覆盖 C_DC 2 脚、R_DC-1、T1-1，不与 `SW_A` 混铜。
 
-**C. 隔离变压器 T1（骑带，X≈40–46 中心，Y≈42–62）**
-- 原边 1=`SW_A`、3=`SW_B` 朝左，副边 4=`SEC_A`、6=`SEC_B` 朝右；磁芯跨带、本体下方全层无铜。
-- 原边接 `SW_A`/`SW_B` 小岛；副边引脚到 `D1–D4` 的 `SEC_A`/`SEC_B` 走线 ≤10mm。
+**C. 隔离变压器 T1（骑带，X≈50–56 中心，Y≈48–76）**
+- 原边 1=`T1_P`（经 C_DC 接 `SW_A`）、3=`SW_B` 朝左，副边 4=`SEC_A`、6=`SEC_B` 朝右；磁芯跨带、本体下方全层无铜（T1-2/5 NC 焊盘不接入任何网络）。
+- 原边接 `T1_P`/`SW_B` 小岛；副边引脚到 `D1–D4` 的 `SEC_A`/`SEC_B` 走线 ≤10mm。
 
-**D. 整流 + 预充旁路 + LC（次级区上方，X≈46–82mm）**
-- `D1`（A=`SEC_A`，K=`RECT_P`）、`D2`（A=`SEC_B`，K=`RECT_P`）、`D3`（A=`GND`，K=`SEC_A`）、`D4`（A=`GND`，K=`SEC_B`）聚成一团紧邻 T1 副边脚（≤10mm）；`RECT_P` 铜皮连接 D1/D2 阴极、`NTC1` 1 脚、`Q8` 源极、`RQ8GS` 一端，面积紧凑。
-- `NTC1`（1=`RECT_P`，2=`V_NTC`）与 `Q8`（S=`RECT_P`，D=`V_NTC`，G=`Q8_G`）紧邻并联摆放（Q8 漏/源短路径跨 NTC1，回路面积最小）；`Q9`（D=`Q8_G`，S=`GND`，G=`Q9_G`）、`RQ8GS`（`Q8_G`↔`RECT_P`）、`RQ9G`（`PB14`↔`Q9_G`）、`RQ9PD`（`Q9_G`↔`GND`）贴 Q8 与 Q9，`RQ8GS` 必须直接接 `RECT_P`（Q8 源极），**不是 12V**（BOM 备注勘误，见 `hardware/eda/main_power/README.md` §3）。
-- `L1`（1=`V_NTC`，2=`VBUS`）紧接 NTC1/Q8 输出；`C1`（1=`VBUS`，2=`GND`）紧贴 L1 输出与 Boost 输入，C1 负端就近 ≥6 个过孔/L2 平面与 THT 脚直连。
-- `VBUS` 节点处放置 `R2`（1=`VBUS`）上臂电阻（分压链见 §4.2）与 `L2` 1 脚。
+**D. 整流 + 预充旁路 + LC（次级区上方，X≈56–112mm）**
+- `D1`（A=`SEC_A`，K=`RECT_P`）、`D2`（A=`SEC_B`，K=`RECT_P`）、`D3`（A=`GND`，K=`SEC_A`）、`D4`（A=`GND`，K=`SEC_B`）聚成一团紧邻 T1 副边脚（≤10mm）；`RECT_P` 铜皮连接 D1/D2 阴极、`NTC1` 1 脚、`Q8` 源极、`RQ8GS` 上端、**`D13` 阴极**，面积紧凑。
+- `NTC1`（1=`RECT_P`，2=`V_NTC`，MF72 15D-15 Ø17.5mm）与 `Q8`（S=`RECT_P`，D=`V_NTC`，G=`Q8_G`）紧邻并联摆放（Q8 漏/源短路径跨 NTC1，回路面积最小）；`Q9`（D=`Q8_G`，S=`GND`，G=`Q9_G`）、`RQ8GS`（**10k**，`Q8_G`↔`RECT_P`）、**`D13`（C=`RECT_P`、A=`Q8_G`）贴 Q8 栅-源引脚（≤3mm）**、`RQ9G`（10k，`PB14`↔`Q9_G`）、`RQ9PD`（100k，`Q9_G`↔`GND`）贴 Q8 与 Q9；**`RQ8GS`/D13 必须直接接 `RECT_P`（Q8 源极），不是 12V**。
+- `L1`（1=`V_NTC`，2=`VBUS`，T106-26 Ø26.9 插件磁环）紧接 NTC1/Q8 输出；`C1`（**470µF/35V 固态 Ø10×13**，1=`VBUS`，2=`GND`）紧贴 L1 输出与 Boost 输入，C1 负端就近 ≥6 个过孔/L2 平面或 THT 脚直连。
+- `VBUS` 节点处放置 `R2`（1=`VBUS`）上臂电阻与 `L2` 1 脚。
 
-**E. Boost（次级区中段，X≈70–97mm，Y≈24–40mm）**
-- 功率回路 `VBUS → L2(1→2) → SW_BOOST → Q5(D) / D5(A)`；`Q5`（D=`SW_BOOST`，S=`GND`，G=`G5`）与 `D5`（A=`SW_BOOST`，K=`VBOOST`）紧邻，`SW_BOOST` 岛小；`C2`、`C2B`（`VBOOST`↔`GND`）紧贴 D5 阴极与 Q5 源极回流（D5  cathode → C2/C2B + → C2/C2B − → Q5 源极 形成的热环路面积最小）；`R4`（`VBOOST`↔`GND`，22k/1W）在 C2 旁。
-- `U6`（TC4427，VDD=`12V_SEC`，INA=`PWM_BOOST`，OUTA=`DRV_BOOST`）、`RG5`（`DRV_BOOST`→`G5`）、`RGS5`（`G5`↔`GND`）、`RBP1`（`PWM_BOOST`↔`GND`）、`C_DEC_U6`（`12V_SEC`↔`GND`）紧邻 Q5 栅极（U6 距 Q5 ≤15mm，RG5 距 Q5 栅极 ≤5mm）；`PWM_BOOST` 来自 MCU，远离 `SW_BOOST`/`SW_BUCK` 开关岛。
+**E. Boost（次级区中段，X≈66–118mm，Y≈42–62mm）**
+- 功率回路 `VBUS → L2(1→2) → SW_BOOST → Q5(D) / D5(A)`；`L2` 为 **T157-26 Ø39.9×H14.5 插件磁环**（1 脚=`VBUS`、2 脚=`SW_BOOST`），立式或卧式需与核心板/散热片核对高度；`Q5`（D=`SW_BOOST`，S=`GND`，G=`G5`）与 `D5`（A=`SW_BOOST`，K=`VBOOST`）紧邻，`SW_BOOST` 岛小；`C2`（**D16×20，P=7.5mm**，`VBOOST`↔`GND`）、`C2B`（10µF/100V 5×11）紧贴 D5 阴极与 Q5 源极回流（D5 cathode → C2/C2B + → C2/C2B − → Q5 源极 热环路面积最小）；`R4`（22k/1W 2512，`VBOOST`↔`GND`）在 C2 旁。
+- `U6`（TC4427，VDD=`12V_SEC`，INA=`PWM_BOOST`，OUTA=`DRV_BOOST`）、`RG5`（`DRV_BOOST`→`G5`）、`RGS5`（`G5`↔`GND`）、`RBP1`（`PWM_BOOST`↔`GND`）、`C_DEC_U6` 紧邻 Q5 栅极（U6 距 Q5 ≤15mm，RG5 距 Q5 栅极 ≤5mm）；`PWM_BOOST` 来自 MCU，远离 `SW_BOOST`/`SW_BUCK` 开关岛。
 
-**F. Buck（次级区中下，X≈70–97mm，Y≈10–24mm）**
-- `VBOOST`（C2 正端）→ `Q6`（D=`VBOOST`，S=`SW_BUCK`，G=`G6`）→ `SW_BUCK` → `L3`（1=`SW_BUCK`，2=`VOUT_F`）→ `VOUT_F`；`D6`（A=`GND`，K=`SW_BUCK`）紧贴 Q6 源极与 L3 1 脚，`SW_BUCK` 岛小；`C3`、`C3B`、`C3C`、`C3D`（`VOUT_F`↔`GND`）紧贴 L3 输出与 Rsh 前，先大电容后小电容、负端就近入 GND。
-- `U5`（IR2110，VDD=`3V3`，VCC=`12V_SEC`，HIN=`PWM_BUCK`，SD=`SD_BUCK`，HO=`DRV_BUCK`，VS=`SW_BUCK`，VB=`BST_BUCK`，LIN/VSS/COM 接 `GND`）紧贴 Q6（≤10mm）；`D9`（A=`12V_SEC`，C=`BST_BUCK`）与 `C6`（`BST_BUCK`↔`SW_BUCK`）贴 U5 的 VB/VS 且 ≤5mm；`RG6`（`DRV_BUCK`→`G6`）贴 Q6 栅极，`RGS6`（`G6`↔`SW_BUCK`）贴 Q6 栅-源；`RIN3`（`PWM_BUCK`↔`GND`）、`RSD3`（`3V3`↔`SD_BUCK`）贴 U5；`C_DEC_U5`（`12V_SEC`↔`GND`）靠 U5 的 VCC。
-- 输出链：`VOUT_F`（C3 正端）→ `Rsh`（1=`VOUT_F`，2=`VOUT`）→ `VOUT`（`R5`、`R1`、`F2`）→ `VOUT_TERM` → `J2`。`Rsh` 紧邻 C3 正端与 F2，Kelvin 见 §4.1。
+**F. Buck（次级区中下，X≈66–118mm，Y≈24–42mm）**
+- `VBOOST`（C2 正端）→ `Q6`（D=`VBOOST`，S=`SW_BUCK`，G=`G6`）→ `SW_BUCK` → `L3`（**T157-26 Ø39.9×H14.5**，1=`SW_BUCK`，2=`VOUT_PRE`）→ `VOUT_PRE`；`D6`（A=`GND`，K=`SW_BUCK`）紧贴 Q6 源极与 L3 1 脚，`SW_BUCK` 岛小；`C3`（**D16×20，P=7.5mm**）、`C3B`、`C3C`（10µF/100V 5×11）、`C3D` 紧贴 L3 输出（`VOUT_PRE`↔`GND`），先大电容后小电容、负端就近入 GND。
+- `U5`（IR2110，VDD=`3V3`，VCC=`12V_SEC`，HIN=`PWM_BUCK`，**SD=`SD_BUCK` 经 RSD3 10k 下拉到 GND（E5-01，SD=0 使能）**，HO=`DRV_BUCK`，VS=`SW_BUCK`，VB=`BST_BUCK`，LIN/VSS/COM 接 `GND`）紧贴 Q6（≤10mm）；`D9`（A=`12V_SEC`，C=`BST_BUCK`）与 `C6`（1µF/50V，`BST_BUCK`↔`SW_BUCK`）贴 U5 的 VB/VS 且 ≤5mm；`RG6` 贴 Q6 栅极，`RGS6` 贴 Q6 栅-源；`RIN3`（`PWM_BUCK`↔`GND`）、**`RSD3`（1=GND、2=`SD_BUCK`，10k 下拉）** 贴 U5；`C_DEC_U5`（`12V_SEC`↔`GND`）靠 U5 的 VCC。
+- **输出链（ECO-005 E5-08）**：`VOUT_PRE`（L3-2/C3+/C3B+/C3C+/C3D+）→ **`F2`（2920 贴片 PTC，7.98×5.44mm；1=`VOUT_PRE` 入、2=`VOUT_F` 出）** → `VOUT_F`（`Rsh-1`、`U7-8 IN+`）→ `Rsh`（0.05Ω 2512）→ `VOUT`（`Rsh-2`、`U7-1 IN−`、`R1-1`、`R5-1`、`J2-1`）。**F2 放 C3 正端与 Rsh 之间，紧邻 C3 正端与 Rsh（≤8mm），2920 两焊盘宽铜 ≥2mm 且内缘留散热铺铜**；`Rsh` 紧邻 F2 与 C3 正端；`VOUT` 铜皮从 Rsh-2 短直到 J2-1；**`VOUT_PRE` 与 `VOUT` 不可混铜**。
 
-**G. 输出与采样/控制（次级区右下，X≈46–100mm，Y≈0–24mm）**
-- `J2`（1=`VOUT_TERM`，2=`GND`）贴右/下板边（与 `J1` 分置两侧，端子/线序防呆见 §10.1）；`F2`（`VOUT`↔`VOUT_TERM`）与 `R5`（`VOUT`↔`GND`，10k/1W）紧邻 J2；`Rsh`、`U7`、`U8`、`RP1` 靠近 Rsh 与 J2 一侧（见 §4）。
-- `U1` 核心板（2×20P 2.54mm 母座，BOM v1.3 `H1,H2`）放在远离 T1/Boost/Buck 开关节点的右下安静区；其 `5V_SEC`（U1-18）、`3V3`（U1-20/38）、`GND`（U1-19/39/40）就近去耦 `C_D1`、`C_D2`、`C_D3`。
-- 分压/滤波（`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8/RS3/C33`、`RS4/C34`）全部放在 U1 的 ADC 引脚（`VOUT_ADC`/`VBUS_ADC`/`VBOOST_ADC`/`IOUT_ADC`）附近 ≤8mm（见 §4.2）。
-- `U8`（LM393）、`RP1`（3296W）、`C_OCP`、`R_OCP`、`C_BKIN`：见 §4.3；`J3`（SWD）、`J4`（USART2）、`J5`（OLED）、`K1`（SET）、`K2`（RESET）、`D10`/`RL10`（电源灯）、`D11`/`RL11`（`PC13` 运行灯）环绕 U1 布置在可操作/可见侧；`K1`/`K2` 靠板边，`J5` 靠近 OLED 模块安装位。
+**G. 输出与采样/控制（次级区右下，X≈56–120mm，Y≈0–24mm）**
+- `J2`（1=`VOUT`，2=`GND`，DB2EVC-5.08-2P-BK + 插头）贴右/下板边（与 `J1` 分置两侧，端子/线序防呆见 §10.1）；`F2` 在 C3 与 Rsh 间（见上）；`R5`（10k/1W，`VOUT`↔`GND`）紧邻 J2；`Rsh`、`U7`、`U8`、`RP1` 靠近 Rsh 与 J2 一侧（见 §4）。
+- `U1` 核心板（2×20P 2.54mm 母座，BOM v1.4 `H1,H2` C2977589）放在远离 T1/Boost/Buck 开关节点的右下安静区（但距 L3 磁环 ≥5mm 并避免磁环漏磁穿核心板）；其 `5V_SEC`（U1-18）、`3V3`（U1-20/38）、`GND`（U1-19/39/40）就近去耦 `C_D1`、`C_D2`、`C_D3`。
+- 分压/滤波（`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8/RS3/C33`、`RS4/C34`）全部放在 U1 的 ADC 引脚（`VOUT_ADC`/`VBUS_ADC`/`VBOOST_ADC`/`IOUT_ADC`）附近 ≤8mm（见 §4.2）；**`R8` 为 4.3k 1%**。
+- `U8`（LM393，**VCC=5V_SEC**）、`C_DEC_U8`（**5V_SEC↔GND**，贴 U8-8）、`RP1`（3296W，1=`3V3`、2=`OCP_TH`、3=`GND`）、`C_OCP`、`R_OCP`（`3V3`↔`BKIN` 10k）、**`C_BKIN`（100pF/50V C0G 0805，`BKIN`↔`GND`，贴 U8-1/U1 BKIN 入口）**：见 §4.3；`J3`（1/2 NC、3=`GND`、4=`3V3`，仅作电源/地测试；SWD 用核心板自带 4P 排针）、`J4`（USART2）、`J5`（OLED）、`K1`（SET）、`K2`（RESET）、`D10`/`RL10`（电源灯）、`D11`/`RL11`（`PC13` 运行灯）环绕 U1 布置在可操作/可见侧；`K1`/`K2` 靠板边，`J5` 靠近 OLED 模块安装位。
 
 **H. 辅助隔离电源（骑带 + 两侧）**
-- 初级：`U9`（`VIN_PROT`→`12V_PRI`）、`U10`（`12V_PRI`→`5V_PRI`）在初级区下段；去耦 `C_A1`/`C_A2`/`C_A3`/`C_A4`/`C_A6` 贴各自引脚。
-- 次级：`L4`（`12V_RAW`→`12V_SEC`）、`C7`/`C_A8`/`C_A10`、`U11`（`12V_SEC`→`5V_SEC`）、`C_A11`/`C_A12`/`C_A5` 紧邻 PS1 输出脚；`C_A5`、`C_D1`、`C_DEC_U7` 靠 `5V_SEC` 负载（U4-1、U1-18、U7-6、U11-3）。
+- 初级：`R9`（**22Ω/1W 2512**，`VIN_PROT`→`VIN_U9`）贴 `U9`（78M12，`VIN_U9`→`12V_PRI`）输入脚；**`TVS6`（SMAJ33A，1=K→`VIN_U9`、2=A→`PGND`）与 `C_A1`（100nF）贴 `VIN_U9`/U9-1（≤3mm）**；`U10`（78M05，`12V_PRI`→`5V_PRI`）在初级区下段；去耦 `C_A2`/`C_A3`/`C_A4`/`C_A6` 贴各自引脚。`VIN_PROT` 到 R9-1 的走线可较长，但 `VIN_U9` 节点必须短小。
+- 次级：`L4`（10µH 5.0×5.0，`12V_RAW`→`12V_SEC`）、`C7`/`C_A8`/`C_A10`、`U11`（78M05，`12V_SEC`→`5V_SEC`，散热铺铜 ≥100mm² 在 `5V_SEC` 网络）、`C_A11`/`C_A12` 紧邻 PS1 输出脚；`C_A5`（3V3↔GND）贴 U4-1；`C_DEC_U8` 贴 U8-8（5V_SEC）；`C_D1`/`C_DEC_U7` 靠 `5V_SEC` 负载（U1-18、U7-6、U11-3）。
 
 ---
 
 ## 4. 采样、Kelvin 与模拟地（关键）
 
-### 4.1 Rsh 0.05Ω 开尔文到 INA240（U7）
+### 4.1 Rsh 0.05Ω Kelvin 到 INA240（U7）——强制 PCB 规则 + EVT 四线验收（R-02）
 
-- 网络与引脚（以网表为准）：`Rsh` **1 脚 = `VOUT_F`**（C3 侧）、**2 脚 = `VOUT`**（F2 侧）；`U7`（INA240A2）**8 脚 IN+ = `VOUT_F`**、**1 脚 IN− = `VOUT`**、5 脚 OUT = `I_SENSE`、6 脚 VS = `5V_SEC`、2/3/7 脚 = `GND`（REF1/REF2 接地 → 输出以 GND 为零点，2.5V/A）。
-- 大电流铜：`VOUT_F` 与 `VOUT` 用 ≥2mm 宽铜（或小铺铜）直接进出 `Rsh` 2512 两焊盘，焊盘内不穿孔（避免把过孔放在焊盘内形成电流拥挤）。
-- **Kelvin 取点**：从 `Rsh` 两焊盘**内侧边缘（远离大电流流入方向的一侧）**各引一条 0.2–0.25mm 的独立采样线：`VOUT_F`→U7-8、`VOUT`→U7-1；两条线紧耦合平行走（同层、间距 0.25–0.3mm）、长度尽量短且等长（U7 距 Rsh ≤10mm），中途**不得**与 `VOUT_F`/`VOUT` 大电流铜或 `SW_BUCK`/`L3`/`D6` 相邻/相交，也不得接任何其他网络。Kelvin 线不经过 `R5`/`R1`/`F2` 的大电流路径。
-- U7 就近放置：`C_DEC_U7`（`5V_SEC`↔`GND`）紧贴 U7 的 VS 脚；U7 的 GND 脚（2/3/7）直接连到局部模拟地（§4.2）；U7 远离 Q6/D6/L3 与 T1，避免磁场耦合；INA240 的 PWM 抑制依赖对称输入走线，两条 Kelvin 线尽量等长等宽、避免单侧绕行。
-- U7 输出 `I_SENSE`→`RS4`（100Ω）→`IOUT_ADC`，`C34`（1nF）贴 U7 输出/RS4 附近并回到模拟地（`C34-2` 接 `GND`，物理上落在模拟地岛），再进 U1-26（PA1）与 `U8` 3 脚（1IN+）。`IOUT_ADC` 走线 0.2mm，避开开关节点，可在两侧包地（同一 GND 网络的模拟地岛铜皮）但不得形成大环。
+- 网络与引脚（以 v1.4 网表为准）：**`Rsh` 1 脚 = `VOUT_F`（F2 之后、Rsh 前）**、**2 脚 = `VOUT`（Rsh 后、J2 侧）**；`U7`（INA240A2）**8 脚 IN+ = `VOUT_F`**、**1 脚 IN− = `VOUT`**、5 脚 OUT = `I_SENSE`、6 脚 VS = `5V_SEC`、2/3/7 脚 = `GND`（REF1/REF2 接地 → 输出以 GND 为零点，2.5V/A）。
+- 大电流铜：`VOUT_F`（F2-2→Rsh-1）与 `VOUT`（Rsh-2→J2-1）用 ≥2mm 宽铜（或小铺铜）直接进出 `Rsh` 2512 两焊盘，**焊盘内不穿孔**（避免把过孔放在焊盘内形成电流拥挤）。
+- **强制 Kelvin 规则（ECO-005 R-02，PCB 阶段逐条签核）**：从 `Rsh` 两焊盘**内侧边缘（远离大电流流入方向的一侧）**各引一条 0.2–0.25mm 的独立采样线：`VOUT_F`→U7-8、`VOUT`→U7-1；两条线紧耦合平行走（同层、间距 0.25–0.3mm）、长度尽量短且等长（**U7 距 Rsh ≤10mm、两条 Kelvin 线长度差 ≤1mm**），中途**不得**与 `VOUT_F`/`VOUT` 大电流铜或 `SW_BUCK`/`L3`/`D6` 相邻/相交，也不得接任何其他网络；Kelvin 线不经过 `R5`/`R1`/`F2` 的大电流路径；Kelvin 线两侧包地（GND 模拟地岛铜皮）但不形成大环。
+- U7 就近放置：`C_DEC_U7`（`5V_SEC`↔`GND`）紧贴 U7 的 VS 脚；U7 的 GND 脚（2/3/7）直接连到局部模拟地（§4.2）；U7 远离 Q6/D6/L3（磁环）与 T1，避免磁场耦合；INA240 的 PWM 抑制依赖对称输入走线，两条 Kelvin 线尽量等长等宽、避免单侧绕行。
+- U7 输出 `I_SENSE`→`RS4`（100Ω）→`IOUT_ADC`，`C34`（1nF）贴 U7 输出/RS4 附近并回到模拟地（`C34-2` 接 `GND`，物理上落在模拟地岛），再进 U1-26（PA1）与 `U8-3`（1IN+）。`IOUT_ADC` 走线 0.2mm，避开开关节点，可在两侧包地（同一 GND 网络的模拟地岛铜皮）但不得形成大环。
+- **EVT 四线验收（四线毫欧计/微欧计，四线开尔文夹具）**：Rsh 到料抽测阻值 50mΩ±1%；上板后验 **U7 采样回路（Rsh 焊盘内缘→U7 输入路径）寄生电阻 <1 mΩ**；输出 0–1.2A 范围误差目标 **±1.5%**（两点校准后）；记录于 `hardware/test/`。
 
 ### 4.2 电压分压与地参考（`VOUT` / `VBUS` / `VBOOST`）
 
@@ -175,19 +180,19 @@ Y=70  +---------------------------+  :  +------------------------------------+
 | --- | --- | --- | --- | --- | --- |
 | Vout | `R1` 100k：`VOUT`→`VOUT_DIV` | `R6` 5.1k：`VOUT_DIV`→`GND` | `VOUT_DIV` | `RS1` 100Ω→`VOUT_ADC`，`C31` 10nF 到地 | `VOUT_ADC` → U1-25（PA0） |
 | Vbus | `R2` 100k：`VBUS`→`VBUS_DIV` | `R7` 10k：`VBUS_DIV`→`GND` | `VBUS_DIV` | `RS2` 100Ω→`VBUS_ADC`，`C32` 10nF 到地 | `VBUS_ADC` → U1-29（PA4） |
-| Vboost | `R3` 100k：`VBOOST`→`VBOOST_DIV` | `R8` 4.7k：`VBOOST_DIV`→`GND` | `VBOOST_DIV` | `RS3` 100Ω→`VBOOST_ADC`，`C33` 10nF 到地 | `VBOOST_ADC` → U1-30（PA5） |
+| Vboost | `R3` 100k：`VBOOST`→`VBOOST_DIV` | **`R8` 4.3k**：`VBOOST_DIV`→`GND`（E5-11，比 24.2558，满量程 80.04V） | `VBOOST_DIV` | `RS3` 100Ω→`VBOOST_ADC`，`C33` 10nF 到地 | `VBOOST_ADC` → U1-30（PA5） |
 
-- **分压电阻靠近 MCU ADC 脚**（docs/10 §5 规则 4）：`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8/RS3/C33` 成组放在 U1 对应 ADC 引脚 ≤8mm 内；使 `VOUT_DIV`/`VBUS_DIV`/`VBOOST_DIV` 及 `*_ADC` 节点走线极短（≤5mm）；`C31–C33`（10nF）贴 U1 引脚放置（先经 RS 再到 ADC 脚与电容）。
-- **被测点引出**：`VOUT`、`VBUS`、`VBOOST` 到各自 100k 上臂（`R1/R2/R3` 的 1 脚）的走线是"高阻输入"，走 0.2–0.25mm 细线，沿安静区域走（远离 `SW_A/SW_B/SW_BOOST/SW_BUCK/L2/L3` 至少 3mm，必要时用地铜包围并只在被测点端单点接出）；`R2` 的 `VBUS` 取点在 `C1` 正极焊盘处（C1-1），`R3` 的 `VBOOST` 取点在 `C2/C2B` 正极焊盘处，`R1` 的 `VOUT` 取点在 `Rsh-2` 之后的 `VOUT` 铜皮处（不是在 `VOUT_F` 侧）。
+- **分压电阻靠近 MCU ADC 脚**：`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8/RS3/C33` 成组放在 U1 对应 ADC 引脚 ≤8mm 内；使 `VOUT_DIV`/`VBUS_DIV`/`VBOOST_DIV` 及 `*_ADC` 节点走线极短（≤5mm）；`C31–C33`（10nF）贴 U1 引脚放置（先经 RS 再到 ADC 脚与电容）。
+- **被测点引出**：`VOUT`、`VBUS`、`VBOOST` 到各自 100k 上臂（`R1/R2/R3` 的 1 脚）的走线是"高阻输入"，走 0.2–0.25mm 细线，沿安静区域走（远离 `SW_A/SW_B/SW_BOOST/SW_BUCK/L2/L3` 磁环至少 5mm，必要时用地铜包围并只在被测点端单点接出）；`R2` 的 `VBUS` 取点在 `C1` 正极焊盘处（C1-1），`R3` 的 `VBOOST` 取点在 `C2/C2B` 正极焊盘处，`R1` 的 `VOUT` 取点在 `Rsh-2` 之后的 `VOUT` 铜皮处（**不是在 `VOUT_F` 侧**，也不是 F2 之前）。
 - **地参考（单点模拟地）**：`R6`/`R7`/`R8` 下端、`C31`/`C32`/`C33`/`C34` 地端、`U7` 的 GND（2/3/7）、`U8` 的 GND（4）、`C_OCP`/`C_BKIN`/`C_DEC_U8`/`C_DEC_U7` 地端、`U1` 的 GND（19/39/40，核心板）——在 L1/L4 形成**局部模拟地岛（同属 `GND` 网络）**，位置在 U1/U7/U8 下方，**仅在 C3 负端（`C3-2`）附近一点**用短宽铜桥接到次级功率地（与 docs/10 §5 规则 6 一致："次级模拟地（分压/INA240/ADC）单点汇到 C3 负极；MCU 地经单点接次级功率地"）。
 - 注意：网表中没有单独的 `AGND` 网络（只有 `GND` 与 `PGND`），所以"模拟地岛/单点"必须靠**布局与铺铜形状**实现（岛与主 GND 铜皮在非单点处留 0.5mm 隔离缝、不铺铜），不能靠新增网络；DRC 不会报错，需在评审时按本表人工核对。
 - `3V3`/`5V_SEC` 的数字/MCU 回流不得穿过模拟地岛；`U1` 的 `3V3` 去耦 `C_D2`/`C_D3` 贴核心板 3V3 引脚。
 
-### 4.3 硬件 OCP（U8 LM393）与 BKIN
+### 4.3 硬件 OCP（U8 LM393）与 BKIN（v1.4 接线）
 
-- 连接（网表）：`U8` 1 脚 OUT=`BKIN`、2 脚 1IN−=`OCP_TH`、3 脚 1IN+=`IOUT_ADC`、4 脚 GND、5 脚 2IN+=`GND`、6 脚 2IN−=`3V3`、8 脚 VCC=`3V3`、7 脚 2OUT 悬空；`RP1`（1=`3V3`，2=`OCP_TH`，3=`GND`，3296W 10k 多圈）；`C_OCP`（`OCP_TH`↔`GND`，100nF）；`R_OCP`（`3V3`↔`BKIN`，10k 上拉）；`C_BKIN`（`BKIN`↔`GND`，100nF）；`BKIN` 同时接 U1-1 与 U1-2（核心板 40P 符号的两个脚；按硬件/固件约定为 PB12 与 PB13，见 `hardware/eda/main_power/README.md` §2 与 `firmware/README.md`），`C_BKIN` 贴 U1 的 BKIN 引脚放置。
-- 布局：`U8` 紧邻 `U7` 输出与 `RS4`（`IOUT_ADC` 到 U8-3 的支线 ≤10mm）；`RP1` 靠近 `U8` 2 脚，便于调试时用螺丝刀调节（周围留 ≥2mm 操作空间，不靠高件）；`C_OCP` 贴 U8 2 脚；`R_OCP` 贴 U8 1 脚/U1 入口；`BKIN` 走线 0.2mm、短、远离 `SW_BUCK`/`SW_BOOST`/`SW_A`/`SW_B`，不经过 T1 或 Q5/Q6 附近；`U8` 的 5 脚接 GND、6 脚接 3V3、7 脚悬空（焊盘可保留但按 NC 处理，勿接其他网络）。
-- **风险提示（不改电路，交评审/ECO-004 确认）**：按现网表 `BKIN` 上有 `R_OCP` 10k 上拉 + `C_BKIN` 100nF 对地。LM393 开漏拉低时需对 100nF 放电：按 LM393 灌电流（典型 6mA、最小 16mA 级）估算，3.3V→阈值下降时间约 20–55µs 量级，**与 docs/14 §2.8 的"硬件 OCP 封波 ≤3µs"口径存在矛盾**（R 上拉+100nF 若在主动下拉之外还有 RC 常数 1ms）。本文件不修改网表，建议在 EVT 前复核 `C_BKIN` 是否应减小/空焊（DNP），或实测 BKIN 下降沿后再定；布局上 `C_BKIN` 贴 U1、地回流最短，便于后续更换/拆焊。
+- 连接（v1.4 网表）：`U8` 1 脚 OUT=`BKIN`、2 脚 1IN−=`OCP_TH`、3 脚 1IN+=`IOUT_ADC`、4 脚 GND、**5 脚 2IN+=`GND`、6 脚 2IN−=`GND`**（未用比较器输入接地，E5-03）、7 脚 2OUT 悬空（NC）、**8 脚 VCC=`5V_SEC`**（E5-03）；**`C_DEC_U8`（`5V_SEC`↔`GND`）贴 U8-8**；`RP1`（1=`3V3`、2=`OCP_TH`、3=`GND`，3296W 10k 多圈，顶端仍 3V3）；`C_OCP`（`OCP_TH`↔`GND`，100nF）；`R_OCP`（`3V3`↔`BKIN`，10k 上拉）；**`C_BKIN`（100pF/50V C0G 0805，C273672，`BKIN`↔`GND`）**；`BKIN` 同时接 U1-1 与 U1-2（核心板 40P 符号的两个脚；按硬件/固件约定为 PB12 与 PB13，见 `hardware/eda/main_power/README.md` §2 与 `firmware/README.md`）。
+- 布局：`U8` 紧邻 `U7` 输出与 `RS4`（`IOUT_ADC` 到 U8-3 的支线 ≤10mm）；`RP1` 靠近 `U8` 2 脚，便于调试时用螺丝刀调节（周围留 ≥2mm 操作空间，不靠高件）；`C_OCP` 贴 U8 2 脚；`R_OCP` 贴 U8 1 脚/U1 入口；`BKIN` 走线 0.2mm、短、远离 `SW_BUCK`/`SW_BOOST`/`SW_A`/`SW_B`/L2/L3 磁环，不经过 T1 或 Q5/Q6 附近；`U8` 的 5/6 脚接 GND、7 脚悬空。
+- **C_BKIN 100pF 布局要点（E5-06）**：C_BKIN 必须贴 U8-1 与 U1 BKIN 入口放置（≤5mm），地回流最短；**切勿装成 100nF**（BOM v1.4 C273672 100pF/50V C0G 0805；同封装 0805 与 100nF 易混，贴片前核对料号/丝印）。v1.4 封波总延迟预算 ≈0.6–1.7µs（LM393 0.3–1.3µs + 放电 ≤0.04µs + IR2110 关断 0.13µs + 栅放 ~0.1µs），满足 ≤3µs；恢复 τ=10k×100pF=1µs；封波实测为 EVT 项。
 
 ---
 
@@ -195,28 +200,31 @@ Y=70  +---------------------------+  :  +------------------------------------+
 
 | 驱动 | 输出/栅极网络 | 自举/去耦 | 布局硬约束 |
 | --- | --- | --- | --- |
-| `U2`（IR2104，A 桥臂） | `HO_A`→`RG1`→`G1`（Q1）；`LO_A`→`RG2`→`G2`（Q2） | `D7`（`12V_PRI`→`BST_A`）+ `C4`（`BST_A`↔`SW_A`）；`C_A2`/`C_A3` 去耦 `12V_PRI` | `C4`/`D7` 到 U2 的 VB/VS 及 `SW_A` 引脚总长 ≤5mm，回路 `U2-VB→C4→SW_A→U2-VS` 面积最小；`U2` 距 Q1/Q2 ≤10mm；`U2` COM 用短宽线（≥0.8mm）直接连到 Q2 源极（`PGND`）焊盘，再接入 PGND 铺铜（Kelvin 式，不让桥臂大电流穿过 COM 走线）；`RG1`/`RG2` 贴 Q1/Q2 栅极 |
-| `U3`（IR2104，B 桥臂） | `HO_B`→`RG3`→`G3`（Q3）；`LO_B`→`RG4`→`G4`（Q4） | `D8`（`12V_PRI`→`BST_B`）+ `C5`（`BST_B`↔`SW_B`） | 同 U2；`C5`/`D8` ≤5mm 贴 U3 的 VB/VS；COM 短宽线直接到 Q4 源极（`PGND`）焊盘 |
+| `U2`（IR2104，A 桥臂） | `HO_A`→`RG1`→`G1`（Q1）；`LO_A`→`RG2`→`G2`（Q2） | `D7`（`12V_PRI`→`BST_A`）+ `C4`（1µF/50V，`BST_A`↔`SW_A`）；`C_A2`/`C_A3` 去耦 `12V_PRI` | `C4`/`D7` 到 U2 的 VB/VS 及 `SW_A` 引脚总长 ≤5mm，回路 `U2-VB→C4→SW_A→U2-VS` 面积最小；`U2` 距 Q1/Q2 ≤10mm；`U2` COM 用短宽线（≥0.8mm）直接连到 Q2 源极（`PGND`）焊盘，再接入 PGND 铺铜（Kelvin 式）；`RG1`/`RG2` 贴 Q1/Q2 栅极 |
+| `U3`（IR2104，B 桥臂） | `HO_B`→`RG3`→`G3`（Q3）；`LO_B`→`RG4`→`G4`（Q4） | `D8`（`12V_PRI`→`BST_B`）+ `C5`（1µF/50V，`BST_B`↔`SW_B`） | 同 U2；`C5`/`D8` ≤5mm 贴 U3 的 VB/VS；COM 短宽线直接到 Q4 源极（`PGND`）焊盘 |
 | `U6`（TC4427，Boost） | `DRV_BOOST`→`RG5`→`G5`（Q5） | `C_DEC_U6`（`12V_SEC`↔`GND`）贴 U6 VDD | `U6` 距 Q5 ≤15mm；`RG5` 贴 Q5 栅极（≤5mm）；`RGS5` 紧贴 Q5 栅-源；`G5` 走线 ≤10mm、≥0.4mm，回流经 Q5 源极（`GND`）到 U6 GND，回路面积最小；`PWM_BOOST` 走线远离 `SW_BOOST` |
-| `U5`（IR2110，Buck 高边） | `HO`=`DRV_BUCK`→`RG6`→`G6`（Q6） | `D9`（`12V_SEC`→`BST_BUCK`）+ `C6`（`BST_BUCK`↔`SW_BUCK`）；`C_DEC_U5` 贴 VCC | `U5` 距 Q6 ≤10mm；`C6`/`D9` 到 U5 的 VB/VS 及 `SW_BUCK` 总长 ≤5mm；`RG6` 贴 Q6 栅极；`RGS6` 贴 Q6 栅-源（`SW_BUCK`）；`PWM_BUCK`（来自 U1）与 `SD_BUCK` 走线避开 `SW_BUCK`/`L3`；`U5` 的 VDD（`3V3`）去耦就近核心板 3V3；`U5` 的 GND（LIN/VSS/COM）短接到 `D6` 阳极/`C3` 负端附近的功率地 |
+| `U5`（IR2110，Buck 高边） | `HO`=`DRV_BUCK`→`RG6`→`G6`（Q6） | `D9`（`12V_SEC`→`BST_BUCK`）+ `C6`（1µF/50V，`BST_BUCK`↔`SW_BUCK`）；`C_DEC_U5` 贴 VCC | `U5` 距 Q6 ≤10mm；`C6`/`D9` 到 U5 的 VB/VS 及 `SW_BUCK` 总长 ≤5mm；`RG6` 贴 Q6 栅极；`RGS6` 贴 Q6 栅-源（`SW_BUCK`）；`PWM_BUCK`（来自 U1）与 **`SD_BUCK`（RSD3 10k 下拉到 GND）** 走线避开 `SW_BUCK`/`L3`；`U5` 的 VDD（`3V3`）去耦就近核心板 3V3；`U5` 的 GND（LIN/VSS/COM）短接到 `D6` 阳极/`C3` 负端附近的功率地 |
 
 通用要求：
-- 栅极走线：`HO_A`/`LO_A`/`HO_B`/`LO_B`/`DRV_BOOST`/`DRV_BUCK` 及 `G1`–`G6` 走线宽度 ≥0.4mm、长度 ≤10mm（尽量）；不与采样线（`VOUT_ADC`、`IOUT_ADC`、`*_DIV`、`I_SENSE`、`OCP_TH`、`BKIN`）平行长走，交叉时尽量垂直。
-- 自举电容必须是低 ESL 的 0805 MLCC（C4/C5/C6，1µF/25V 或 50V，EDA 现为 1uF/50V），焊盘到 IC 引脚用短宽铜，不换层（若必须换层，每侧 ≥2 个 0.3mm 过孔）；自举二极管 `D7`/`D8`/`D9`（1N4148 DO-35）同样贴 IC。
+- 栅极走线：`HO_A`/`LO_A`/`HO_B`/`LO_B`/`DRV_BOOST`/`DRV_BUCK` 及 `G1`–`G6` 走线宽度 ≥0.4mm、长度 ≤10mm（尽量）；不与采样线（`VOUT_ADC`、`IOUT_ADC`、`*_DIV`、`I_SENSE`、`OCP_TH`、`BKIN`、Kelvin 线）平行长走，交叉时尽量垂直。
+- 自举电容必须是低 ESL 的 0805 MLCC（C4/C5/C6，1µF/50V，EDA 实产 C141772），焊盘到 IC 引脚用短宽铜，不换层（若必须换层，每侧 ≥2 个 0.3mm 过孔）；自举二极管 `D7`/`D8`/`D9`（1N4148 DO-35）同样贴 IC。
 - 开关节点铜皮（`SW_A`、`SW_B`、`SW_BOOST`、`SW_BUCK`）"小而短"：每个岛面积建议 ≤ 约 36mm²（6×6mm，含器件焊盘在内），不铺散热铜、不打多余测试过孔；`TVS2–TVS5`、`C4/C5/C6` 等必须挂在岛上的器件尽量贴近 MOS 引脚。
 
 ---
 
-## 6. RC 吸收位与 SMAJ33A / TVS 就近
+## 6. TVS 钳位、RC 吸收位（DNP）与 TVS6
 
-- **已有 TVS（在网表内，必须落位）**：
-  - `TVS1` SMBJ30A（`VIN_F`↔`PGND`）：贴 J1/F1 入口 ≤3mm，回流端直接进 PGND 铺铜。
+- **已有 TVS（在 v1.4 网表内，必须落位）**：
+  - `TVS1` **SMBJ28A**（1=A→`PGND`、2=K→`VIN_F`）：贴 J1/F1 入口 ≤3mm，回流端直接进 PGND 铺铜（E5-10）。
   - `TVS2`（`VIN_PROT`↔`SW_A`，跨 Q1 D-S）、`TVS3`（`SW_A`↔`PGND`，跨 Q2 D-S）、`TVS4`（`VIN_PROT`↔`SW_B`，跨 Q3）、`TVS5`（`SW_B`↔`PGND`，跨 Q4）：**每个 SMAJ33A 紧贴对应 MOS 的 D/S 引脚/铜皮（≤3mm）**；接 `SW_A`/`SW_B` 的焊盘落在小岛上，接 `VIN_PROT`/`PGND` 的焊盘就近入铺铜；不得用长细支线（寄生电感会使钳位失效）。
-- **预留 RC 吸收位（不在网表内；BOM v1.2 `KIT-G4`=10Ω/1W ×4、`KIT-G5`=1nF/100V ×4、`KIT-G6`=1nF/100V ×4 为可选件）**：
-  - 设计依据 docs/14 §2.2 / ECO-001 E4/E10：Q1–Q4 各预留 1 套 `10Ω/1W + 1nF/100V` 串联 RC 吸收位（跨 D-S）；D1–D4 各预留 1 个 1nF/100V 缓冲位（跨二极管或副边）；Q5/D5、Q6/D6 可各预留 1 套 RC 位（跨 D-S，文档未强制，列为可选预留）。
-  - **PCB 处理方式**：吸收位是"跨接在既有网络铜皮上的预留焊盘"（例如 Q1 的 D=`VIN_PROT` 与 S=`SW_A` 之间串联 R+C 的 0805/2512 焊盘），默认空焊（DNP）；**不得因此新增网络或改变现有网表的 73 网/131 器件**。若在 EDA 中作为元件位号放置（如 `RSN1`/`CSN1`），须在 ECO-004 中登记进 BOM（DNP 行）并在 `verify_main` 中说明其不影响现有网络；否则仅作纯铜焊盘预留（不产生网络表条目）。
-  - 位置：每套 RC 焊盘紧邻对应 MOS/D 的 D-S 焊盘（≤3mm），走线短而对称；Q1–Q4 的 4 套分别随 Q1–Q4；D1–D4 的 4 个缓冲位随 D1–D4（SEC_A/SEC_B 到 GND/RECT_P 一侧）。
-- **栅极钳位/稳压**：`D12`（BZT52C12，C=`VIN_PROT`，A=`Q7_G`）紧贴 `Q7` 栅-源（见 §3.1 A）。
+  - `TVS6` **SMAJ33A（E5-10 新增）**：1=K→`VIN_U9`、2=A→`PGND`，贴 U9-1/R9-2/C_A1 组成的小节点（≤3mm），回流到 U9 的 PGND 脚/铺铜；`VIN_U9` 节点铜皮短小（R9 之后），不得与 `VIN_PROT` 大铜混在一起。
+  - 钳位损耗注：TVS2–TVS5 平均损耗上限 ≤0.56W（½Lk·I²=5.6µJ×2/20µs），按 SMA 封装与铺铜核对，EVT 测温升。
+- **DNP 预留位（BOM v1.4 DNP 4 行/30 位，Qty=0，不买、不进网表、不引新网络）**：
+  - RC 吸收位：`SNBR1–SNBR4`（10Ω/1W）+ `SNBC1–SNBC4`（1nF/100V）= 4 套，Q1–Q4 各一套跨 D-S，焊盘串接在既有网络铜皮间（如 Q1 的 `VIN_PROT`↔`SW_A`），**默认空焊（DNP）**；布局时紧邻对应 MOS 的 D-S 焊盘（≤3mm），走线短对称。
+  - D1–D4 整流缓冲位：不在 BOM v1.4 的 30 位 DNP 内单独计数；如实测反向恢复振铃超标，经下一 ECO 登记补位/复用空焊盘，不擅自在 PCB 加料。
+  - 环路注入位：`INJ_VOUT`（串在 `VOUT` 与 `R1-1` 之间）、`INJ_VBOOST`（串在 `VBOOST` 与 `R3-1` 之间）——BOM v1.4 DNP 登记，PCB 预留 0805 串联焊盘（默认短接/空焊），测环路时按需选阻值；**不改变现有 73 网**（在 EDA 中为纯焊盘预留或在后续 ECO 中以 0Ω 进网表）。
+  - TP1–TP20：DNP 预留焊盘（见 §8），不买 Keystone 4952。
+- **栅极钳位/稳压**：`D12`（BZT52C12，C=`VIN_PROT`、A=`Q7_G`）紧贴 `Q7` 栅-源（见 §3.1 A）；`D13`（BZT52C12，C=`RECT_P`、A=`Q8_G`）紧贴 `Q8` 栅-源（见 §3.1 D）。
 
 ---
 
@@ -225,44 +233,45 @@ Y=70  +---------------------------+  :  +------------------------------------+
 | 器件 | 损耗（估算，docs/14 §4） | 铜皮/散热要求 |
 | --- | --- | --- |
 | `D1`–`D4`（SS36，SMA） | 合计 1.20W（每管约 0.3W） | 每个二极管焊盘（阴极 `RECT_P` 或阳极 `SEC_A`/`SEC_B`/`GND`）铺铜 **≥100mm²**（可用 L1 铺铜；`RECT_P` 铺铜尽量紧凑但仍满足面积）；`GND`/`SEC_*` 铺铜通过过孔阵列（≥4×0.3mm/焊盘）连 L2 |
-| `U11`（78M05，`12V_SEC`→`5V_SEC`） | 0.46W | TO-252 散热焊盘/输出脚铺铜 **≥100mm²**；**注意：TO-252 散热片电位是输出脚（`5V_SEC`），不是 GND**，散热铜皮只能铺在 `5V_SEC`（L1/L4 均可），**严禁**把散热焊盘/过孔接到 `GND` 平面；散热过孔只能连到同属 `5V_SEC` 的铜层（若 L3 有 5V_SEC 铺铜可打 2×2 过孔） |
-| `U9`/`U10`（78M12/78M05，TO-252） | 0.17W / 0.035W | 同 U11：散热铜皮 ≥100mm²，电位分别为 `12V_PRI` / `5V_PRI`，不得接地；`U9` 去耦 `C_A2`/`C_A3` 就近 |
-| `Q1`–`Q6`（IRF540N，TO-220 立式） | Q1–Q4 合计 0.60W；Q5 0.30W；Q6 0.12W | 立式安装，tab（漏极）朝上可加小散热片；`Q1`/`Q3` 的 tab（`VIN_PROT`）可铺铜 ≥80–100mm²；`Q2`/`Q4`（`SW_A`/`SW_B`）与 `Q5`（`SW_BOOST`）的 tab 是开关节点，**不铺大铜**（靠立式封装 + 可选散热片）；`Q6` 的 tab 为 `VBOOST`（安静高压节点），可小面积铺铜并满足 0.5mm 间距，`Q6` 源极 `SW_BUCK` 走小岛 |
+| `U11`（78M05，`12V_SEC`→`5V_SEC`） | 0.46W | TO-252 散热焊盘/输出脚铺铜 **≥100mm²**；**注意：TO-252 散热片电位是输出脚（`5V_SEC`），不是 GND**，散热铜皮只能铺在 `5V_SEC`（L1/L4 均可），**严禁**把散热焊盘/过孔接到 `GND` 平面；散热过孔只能连到同属 `5V_SEC` 的铜层 |
+| `U9`/`U10`（78M12/78M05，TO-252） | 0.17W / 0.035W | 同 U11：散热铜皮 ≥100mm²，电位分别为 `12V_PRI` / `5V_PRI`，不得接地；`U9` 输入去耦 `C_A1`（VIN_U9）、`C_A2`/`C_A3`（12V_PRI）就近 |
+| `Q1`–`Q6`（IRF540N，TO-220 立式）+ `HS1`–`HS8` + `TPAD1`–`TPAD8` | Q1–Q4 合计 0.60W；Q5 0.30W；Q6 0.12W | 立式安装加 15×10×20mm 散热片 + 导热矽胶片（装配间隙 ≥1mm）；`Q1`/`Q3` 的 tab（`VIN_PROT`）可铺铜 ≥80–100mm²；`Q2`/`Q4`（`SW_A`/`SW_B`）与 `Q5`（`SW_BOOST`）的 tab 是开关节点，**不铺大铜**；`Q6` 的 tab 为 `VBOOST`，可小面积铺铜并满足 0.5mm 间距 |
 | `D5`/`D6`（SS310） | D5 0.21W；D6 0.37W | `D5` 阴极（`VBOOST`）与 `D6` 阳极（`GND`）焊盘可铺铜 ≥60–100mm²；开关节点侧（`SW_BOOST`/`SW_BUCK`）保持小岛 |
-| `L2`/`L3`/`L1` | 0.66W / 0.46W / 0.25W | 磁件本体远离 Q5/Q6/D6 等热源 ≥8mm；引脚焊盘铺铜按 §1.1 电流宽度；L2/L3 自绕/成品件高度与引脚间距在布局前确认 |
-| `T1`（EE30） | 0.73W | 远离 Q5/Q6/D6 ≥10mm；周围不放大体积电解电容紧贴；本体下无铜；自然对流散热（可选散热胶/风道不入 PCB） |
-| `R4`（22k/1W）、`R5`（10k/1W） | 0.19W / 0.06W | 2512/直插焊盘 2× 铜皮（≥30mm²）并在 `VBOOST`→`R4`→`GND` 短路径；`R4` 远离电解电容热区 |
+| `L1`/`L2`/`L3`（T106-26 / T157-26×2 自绕磁环）、`T1`（EE30） | L1 0.25W 预算；L2 0.66W 预算；L3 0.46W 预算；T1 0.73W | 磁件本体远离 Q5/Q6/D6 等热源 ≥10mm（T157 磁环与散热片/电解留 ≥3mm 装配间隙）；引脚焊盘铺铜按 §1.1 电流宽度；磁环立式/卧式安装需固定（尼龙扎带/胶），不得靠引脚承重；T1 本体下无铜 |
+| `R4`（22k/1W 2512）、`R5`（10k/1W 2512） | 0.19W / 0.06W | 2512 焊盘 2× 铜皮（≥30mm²）并在 `VBOOST`→`R4`→`GND` 短路径；`R4` 远离电解电容热区 |
+| `F2`（2920 PTC，60V/2.0A） | ≤0.05W（1A，Rmin 20mΩ） | 2920 两焊盘各接 ≥2mm 宽铜并向外铺铜散热（7.98×5.44mm 焊盘，周围 ≥1mm 无高件）；PTC 对温度敏感，**远离 Q5/Q6/D5/D6/R4/散热片（≥8mm）**，避免 60℃ 降额（1.32A）被局部温升吃掉 |
+| `C0`/`C1`/`C2`/`C3`（固态/电解）、`C_DC1`/`C_DC2`（薄膜） | 见 docs/14 §4（电容 ESR 损耗小） | 大电容本体远离热源 ≥8mm；`C_DC1/2` 薄膜电容（P=15mm，THT）紧贴 T1-1 且避开散热片热风道；`C0`/`C1`/`C2`/`C3` 负端就近入平面（每脚 ≥4 个过孔或直插） |
 | `Rsh`（0.05Ω 1W 2512） | ≤0.05W（1A） | 双焊盘接 ≥2mm 宽铜，焊盘不打过孔；Kelvin 见 §4.1 |
 | `PS1`（B2412S） | 0.16W | 本体下无铜/开槽；输入/输出去耦贴近引脚 |
 
 **过孔与缝合**：
 - 信号换层过孔：0.3mm 钻孔 / 0.6mm 焊盘（嘉立创 4 层标准免费孔）。
-- 功率/散热过孔：0.3mm/0.6mm 成阵列（1A 级 ≥4 个，2A 级 ≥8 个），或 0.45mm/0.8mm（若工艺允许）；过孔不放在 2512 `Rsh` 焊盘内；TO-220/电解等 THT 引脚本身贯穿各层，可直接连 L2。
+- 功率/散热过孔：0.3mm/0.6mm 成阵列（1A 级 ≥4 个，2A 级 ≥8 个），或 0.45mm/0.8mm（若工艺允许）；过孔不放在 2512 `Rsh` 焊盘内。
 - GND/PGND 缝合：沿板边与功率区每 5–8mm 打一组 GND（或 PGND）缝合过孔（0.3/0.6mm），把 L1/L4 的本侧铺铜缝到 L2 平面；**隔离带两侧各 ≥2mm 内不打任何缝合过孔**；模拟地岛只在单点（C3-2 附近）与主 GND 铜皮相连，其余边界留 0.5mm 隔离缝（不铺铜）。
 - 禁止"孤立死铜"：铺铜后对所有孤岛做删除/接同一网络处理（EDA 铺铜选项关闭孤立铜）；禁止在隔离带、板边、安装孔周边 0.5mm 内留铜。
 
 ---
 
-## 8. 测试点清单（TP1–TP20 + 预留）
+## 8. 测试点清单（TP1–TP20 为 DNP 预留焊盘/短针）
 
-> 说明：BOM v1.2/v1.3 列有 `TP1–TP20`（BOM v1.3：1mm 直插测试点/测试针，穿板 Keystone 4952 类，20 个），但**当前原理图网表（131 器件/73 网）不含 TP 位号**（BOM v1.3 的 `TP1–TP20`、`H1/H2`、`MECH1`、`PCB1` 均属非 EDA 行）。PCB 阶段按"网络上的焊盘/测试针孔"实现即可（不新增网络）；若要在原理图/网表中带位号，随 ECO-004 一并登记。
+> 说明：BOM v1.4 将 `TP1–TP20`、`SNBR/SNBC×4`、`INJ_VOUT/INJ_VBOOST` 列为 **DNP 行（Qty=0，不买、不进网表、不引新网络，共 30 个预留位号，E5-25）**；PCB 阶段按"网络上的裸焊盘（1.0mm 左右）/可选 1mm 短针"实现，位号丝印标注；若要在原理图/网表中带位号，随下一 ECO 登记。
 
-### 8.1 TP1–TP20（建议分配，全部为真实网络名）
+### 8.1 TP1–TP20（建议分配，全部为真实 v1.4 网络名）
 
 | TP | 网络 | 位置/用途 | 类别 |
 | --- | --- | --- | --- |
 | TP1 | `VBUS` | C1 正极旁 | 关键波形/电压 |
 | TP2 | `VBOOST` | C2 正极旁（注意 65V，间距按 §9 高压规则） | 关键波形/电压 |
-| TP3 | `VOUT` | Rsh-2 之后 / F2 前 | 输出 |
+| TP3 | `VOUT` | Rsh-2 之后 / J2 前 | 输出 |
 | TP4 | `PGND` | 初级区 C0 负端旁 | 参考地（初级） |
 | TP5 | `GND` | 次级区 C3 负端旁 | 参考地（次级） |
 | TP6 | `SW_A` | Q1/Q2 中点（小岛边缘） | 逆变开关节点波形 |
 | TP7 | `SW_B` | Q3/Q4 中点（小岛边缘） | 逆变开关节点波形 |
 | TP8 | `SW_BOOST` | Q5 漏极小岛边缘 | Boost 开关节点 |
 | TP9 | `SW_BUCK` | Q6 源极小岛边缘 | Buck 开关节点 |
-| TP10 | `PWM_A` | U2 IN 脚/RIN1 处（隔离后初级侧 PWM） | 驱动波形 |
+| TP10 | `PWM_A` | U2 IN 脚/RIN1 处（隔离后初级 PWM） | 驱动波形 |
 | TP11 | `PWM_B` | U3 IN 脚/RIN2 处 | 驱动波形 |
-| TP12 | `PWM_BUCK` | U5 HIN/RIN3 处 | 驱动波形 |
+| TP12 | `PWM_BUCK` | U5 HIN/RIN3 处（次级侧） | 驱动波形 |
 | TP13 | `PWM_BOOST` | U6 INA/RBP1 处 | 驱动波形 |
 | TP14 | `12V_PRI` | U9 输出/C_A2 旁 | 辅助电源 |
 | TP15 | `5V_PRI` | U10 输出/C_A4 旁 | 辅助电源 |
@@ -274,128 +283,131 @@ Y=70  +---------------------------+  :  +------------------------------------+
 
 > TP 焊盘均 1.0mm 左右、丝印标注位号；TP2/TP6–TP9 为高压/开关节点，测试环不引长线、不靠近手指可触区域；TP 位置不得破坏 §2 隔离带与 §4 Kelvin 走线。
 
-### 8.2 超出 TP1–TP20 的预留观测/注入焊盘（需 ECO-004 或作纯焊盘）
+### 8.2 超出 TP1–TP20 的预留观测/注入焊盘（DNP，不引新网络）
 
 | 名称/建议位号 | 网络/位置 | 用途 | 备注 |
 | --- | --- | --- | --- |
-| 栅极观测焊盘 ×6 | `G1`–`G6`（Q1–Q6 栅极/栅阻后） | 驱动波形/死区/振铃测试（探针点，可用小圆焊盘，不占 TP 编号） | 仅短引线焊盘，不改变网络 |
+| 栅极观测焊盘 ×6 | `G1`–`G6`（Q1–Q6 栅极/栅阻后） | 驱动波形/死区/振铃测试 | 仅短引线焊盘，不改变网络 |
 | `I_SENSE` 焊盘 | `I_SENSE`（U7-5/RS4-1） | INA240 原始输出（环路/OCP 调试） | 与 `IOUT_ADC` 分开观测 |
 | `OCP_TH` 焊盘 | `OCP_TH`（U8-2/RP1-2） | 调 RP1 时测阈值（2.9V≈1.16A） | 贴 U8-2 |
 | `VOUT_DIV`、`VBUS_DIV`、`VBOOST_DIV` 焊盘 | 分压中点 | 分压比核对/校准 | 贴分压电阻 |
-| **环路注入点 INJ-VOUT** | `VOUT` 与 `R1-1` 之间 | Buck 环路 Bode（注入电阻串在分压上臂顶端） | 现网表 `R1-1` 直连 `VOUT`，直接串联会改网表：建议 **ECO-004** 在原理图加 `R_INJ_VOUT`（0Ω/0805，默认短接，测环路时换 49.9Ω）+ 两端各一个测试焊盘；ECO 落地前 PCB 先在该处预留 0805 串联焊盘位置（不改网表）。 |
-| **环路注入点 INJ-VBOOST** | `VBOOST` 与 `R3-1` 之间 | Boost 环路 Bode | 同上，建议 `R_INJ_VBOOST`（0Ω/0805，默认短接） |
-| 输出纹波/负载阶跃测试 | `VOUT_TERM`（J2-1）与 `GND`（J2-2） | 纹波/负载调整实测（可用 J2 端子 + 短地弹簧） | 与 TP3 配合 |
-| 预充旁路波形 | `PB14`（U1-3 / RQ9G-1）与 `Q8_G` | 预充/旁路时序（PB14 高→Q8 导通） | 可选焊盘 |
+| **环路注入点 INJ_VOUT** | `VOUT` 与 `R1-1` 之间 | Buck 环路 Bode（注入电阻串在分压上臂顶端） | **BOM v1.4 DNP 已登记 `INJ_VOUT`（Qty=0）**；PCB 预留 0805 串联焊盘（默认短接/空焊），不代表已进网表；测环路时按需选阻值（49.9Ω 级） |
+| **环路注入点 INJ_VBOOST** | `VBOOST` 与 `R3-1` 之间 | Boost 环路 Bode | **BOM v1.4 DNP 已登记 `INJ_VBOOST`（Qty=0）**，同上 |
+| 输出纹波/负载阶跃测试 | `VOUT`（J2-1）与 `GND`（J2-2） | 纹波/负载调整实测（可用 J2 端子 + 短地弹簧） | 与 TP3 配合；F2 在采样点前，纹波测点取 J2 端 |
+| 预充旁路波形 | `PB14`（U1-3/RQ9G-1）与 `Q8_G` | 预充/旁路时序（PB14 高→Q8 导通） | 可选焊盘 |
+| Rsh 四线 Kelvin 验收点 | `VOUT_F`/`VOUT`（Rsh 焊盘内缘） | EVT 四线毫欧计/微欧计验 U7 采样回路 <1mΩ | 焊盘内缘小焊盘（可与 Kelvin 线同点），不挂长线 |
 
 ---
 
 ## 9. DRC 规则建议（EDA 约束设置，单位 mm）
 
-> 建议在嘉立创 EDA 专业版 PCB 中以"设计规则/约束管理器"设置以下最小值，DRC 以 0 error 为目标；warn 逐条评估豁免并记录。
+> 建议在嘉立创 EDA 专业版 PCB 中以"设计规则/约束管理器"设置以下最小值，DRC 以 0 error 为目标；warn 逐条评估豁免并记录。当前原理图 DRC 为 0 error / 4 warn（v1.4；PCB 级 DRC 尚未运行）。
 
 | 类别 | 规则 | 建议值 | 适用范围/说明 |
 | --- | --- | --- | --- |
 | 线宽 | 最小信号线宽 | **0.20mm（≈8mil）** | 所有网络默认；采样/模拟线用 0.2–0.25mm |
 | 线宽 | 栅极驱动 | ≥0.40mm | `HO_A/LO_A/HO_B/LO_B/DRV_BOOST/DRV_BUCK`、`G1`–`G6` |
-| 线宽 | 功率线宽（1A 级） | ≥1.0–2.0mm | `VOUT_F`、`VOUT`、`VOUT_TERM`、`SEC_A`、`SEC_B`、`RECT_P`、`V_NTC`、`SW_BUCK`、`VBUS` |
+| 线宽 | 功率线宽（1A 级） | ≥1.0–2.0mm | `VOUT_PRE`、`VOUT_F`、`VOUT`、`SEC_A`、`SEC_B`、`RECT_P`、`V_NTC`、`SW_BUCK`、`VBUS`、`T1_P` |
 | 线宽 | 功率线宽（1.5A 级） | ≥2.5mm 或铺铜 | `VIN`、`VIN_F`、`VIN_PROT`、`SW_A`、`SW_B`、`PGND` 主回路 |
 | 间距 | 默认铜-铜间距 | **0.20mm** | 所有网络 |
-| 间距 | ≥65V 高压网络对相邻网络 | **≥0.50mm**（焊盘间 ≥0.3mm 按工艺；Q5/Q6/D5/D6 焊盘周边 ≥1.0mm 更佳） | `VBOOST`、`SW_BOOST`、`VOUT_F`、`VOUT`、`VOUT_TERM`、`BST_BUCK`（自举最高 ≈65+12V）、`C6`/`D9` 相关网络、`SW_BUCK` 按 ≥0.5mm 处理；与低压模拟区（U1/U7/U8/分压区）≥2mm |
-| 间距 | 初/次级隔离 | **≥6.0mm（全层，含过孔/焊盘/铺铜）** | 隔离带规则 keepout 区（X 带）；仅 T1/U4/PS1 本体焊盘例外（§2.2） |
+| 间距 | ≥65V 高压网络对相邻网络 | **≥0.50mm**（焊盘间 ≥0.3mm 按工艺；Q5/Q6/D5/D6 焊盘周边 ≥1.0mm 更佳） | `VBOOST`、`SW_BOOST`、`VOUT_PRE`、`VOUT_F`、`VOUT`、`BST_BUCK`（自举最高 ≈65+12V）、`C6`/`D9` 相关网络、`SW_BUCK` 按 ≥0.5mm 处理；与低压模拟区（U1/U7/U8/分压区）≥2mm |
+| 间距 | 初/次级隔离 | **≥6.0mm（全层，含过孔/焊盘/铺铜）** | 隔离带规则 keepout 区（X≈50–56mm 带）；仅 T1/U4/PS1 本体焊盘例外（§2.2） |
 | 间距 | 铜到板边 | ≥0.5mm | 全层 |
-| 间距 | 安装孔禁布 | 孔边 ≥3.0mm 无铜 | 4×M3 |
+| 间距 | 安装孔禁布 | 孔边 ≥3.0mm 无铜 | 4×M3（距板边 ≥4mm） |
 | 过孔 | 默认过孔 | **0.30mm 钻孔 / 0.60mm 焊盘** | 信号与缝合；功率/散热阵列 ≥4 个（1A）/≥8 个（2A） |
-| 过孔 | 焊盘内过孔 | 禁止（`Rsh` 2512 焊盘、`TVS`、`D1–D4` 散热焊盘内不打孔；若需盘中孔须树脂塞孔，不采用） | — |
+| 过孔 | 焊盘内过孔 | 禁止（`Rsh` 2512 焊盘、`TVS`、`D1–D4` 散热焊盘、`F2` 2920 焊盘内不打孔；若需盘中孔须树脂塞孔，不采用） | — |
 | 过孔 | 隔离带内过孔 | 禁止 | 含缝合孔/散热孔 |
 | 铺铜 | 铺铜到铜皮间距 | ≥0.25mm（同网络间距按连铸处理） | 铺铜后删除孤立死铜 |
-| 铺铜 | 热焊盘连接 | THT 焊盘用热释（4 辐条，辐条宽 0.3–0.4mm）；功率焊盘（C0/C1/C2/C3 负端、Rsh、D 焊盘）用直连/全连接 | 兼顾可焊性与载流 |
+| 铺铜 | 热焊盘连接 | THT 焊盘用热释（4 辐条，辐条宽 0.3–0.4mm）；功率焊盘（C0/C1/C2/C3 负端、Rsh、D 焊盘、F2）用直连/全连接 | 兼顾可焊性与载流 |
 | 铺铜 | 平面分割 | L2 在隔离带处断开；`PGND` 与 `GND` 无跨区连接；模拟地岛单点桥接 | 人工核对 + 规则区 |
 | 丝印 | 丝印到焊盘/开窗 | ≥0.15mm（丝印不压焊盘）；最小字高 0.8mm、线宽 0.12–0.15mm | — |
-| 器件 | 封装/ courtyard 重叠 | 不允许（含 3D/装配层核对 TO-220 立式与电解高度） | EDA"器件重叠/间距"DRC |
-| 连通 | 未布通网络（unrouted） | **0** | 布局后/出 Gerber 前必须为 0（`SWDIO`/`SWCLK` 单脚网见 §11 特例处理） |
+| 器件 | 封装/ courtyard 重叠 | 不允许（含 3D/装配层核对 TO-220 立式+散热片、T157 磁环、EE30、薄膜电容、电解高度、OLED 模块） | EDA"器件重叠/间距"DRC |
+| 连通 | 未布通网络（unrouted） | **0** | 布局后/出 Gerber 前必须为 0（v1.4 无单脚网；J3-1/J3-2 为有意 NC，不建网） |
 | 检查 | 短路/开路 DRC | 0 error | 允许的 warn（如丝印裁剪提示）逐条记录 |
 
 ---
 
 ## 10. 连接器、结构、丝印与防呆
 
-### 10.1 连接器与按键（网络核对自网表）
+### 10.1 连接器与按键（网络核对自 v1.4 网表）
 
-| 位号 | 类型（BOM/EDA） | 引脚网络 | 位置与防呆 |
+| 位号 | 类型（BOM v1.4） | 引脚网络 | 位置与防呆 |
 | --- | --- | --- | --- |
-| `J1` | KF2EDGK-5.08-2P（BOM 备选 XT30） | 1=`VIN`（+），2=`PGND`（−） | 左侧板边，端子开口朝外；丝印 `24V IN 22-26V`、`+`/`−`、`F1 2A`；与 J2 用不同丝印框/颜色区分 |
-| `J2` | KF2EDGK-5.08-2P（BOM 备选 XT30） | 1=`VOUT_TERM`（+），2=`GND`（−） | 右侧/下侧板边；丝印 `OUT 0.5-55V 25W max`、`+`/`−`、`勿反接/勿外灌`；与 J1 分处板子两侧，避免插错 |
-| `J3` | 1×4P 2.54mm | 1=`SWDIO`、2=`SWCLK`、3=`GND`、4=`3V3` | 靠 U1，丝印 `SWD` 及 1 脚标记；**注意 `SWDIO`/`SWCLK` 在现网表中是单脚网（仅 J3-1/J3-2），因为核心板 40P 符号无 SWD 引脚** → PCB 上须把 J3-1/J3-2 直接连到核心板 SWD 焊盘（见 §11），需在 EDA 中处理并记录 |
-| `J4` | 1×4P 2.54mm | 1=`USART2_TX`、2=`USART2_RX`、3=`GND`、4=`5V_SEC` | 靠 U1/板边；丝印 `TX RX GND 5V`；5V 脚注意勿与 3.3V 逻辑短接 |
-| `J5` | 1×4P 2.54mm | 1=`3V3`、2=`GND`、3=`OLED_SCL`、4=`OLED_SDA` | 靠近 OLED 模块安装位；丝印 `OLED` 与 1 脚标记；与高件留出模块投影空间 |
-| `K1` | 6×6 轻触 | 1=`KEY_SET`，2=`GND` | 靠板边可操作；丝印 `SET` |
-| `K2` | 6×6 轻触 | 1=`NRST`，2=`GND` | 靠板边；丝印 `RESET`；远离 K1 防误触（≥10mm） |
-| `D10`/`RL10`、`D11`/`RL11` | 0805 LED + 限流电阻 | `D10` A=`LED10_A`/K=`GND`（电源灯，`3V3→RL10→D10`）；`D11` A=`LED11_A`/K=`GND`（`PC13→RL11→D11`） | 板边可见处；丝印 `PWR`/`RUN` |
+| `J1` | **DB2EVC-5.08-2P-BK 板端座（C430457）+ KF2EDGK-5.08-2P-AA 插头（C440880）** | 1=`VIN`（+），2=`PGND`（−） | 左侧板边，端子开口朝外（Ø1.7mm 孔/针 1.0mm）；丝印 `24V IN 22-26V`、`+`/`−`、`F1 2A T`；与 J2 用不同丝印框/颜色区分 |
+| `J2` | **DB2EVC-5.08-2P-BK 板端座（C430457）+ 插头（C440880）** | 1=`VOUT`（+），2=`GND`（−） | 右侧/下侧板边；丝印 `OUT 0.5-55V 25W max`、`+`/`−`、`F2 60V 2A`、`勿反接/勿外灌`；与 J1 分处板子两侧，避免插错 |
+| `J3` | 1×4P 2.54mm 排针（C2691448） | **1=NC、2=NC**、3=`GND`、4=`3V3` | 靠 U1；丝印 `3V3 GND NC NC` 与 1 脚标记；**SWD 烧录用核心板自带 4P SWD 排针（PA13/PA14）**，J3 仅 3V3/GND 测试（E5-12，J3-1/2 不建网、不布线到其他网络） |
+| `J4` | 1×4P 2.54mm 排针 | 1=`USART2_TX`、2=`USART2_RX`、3=`GND`、4=`5V_SEC` | 靠 U1/板边；丝印 `TX RX GND 5V`；5V 脚注意勿与 3.3V 逻辑短接 |
+| `J5` | 1×4P 2.54mm 排针 | 1=`3V3`、2=`GND`、3=`OLED_SCL`、4=`OLED_SDA` | 靠近 OLED 模块安装位；丝印 `OLED` 与 1 脚标记；与高件留出模块投影空间 |
+| `K1` | 6×6×5 贴片轻触（C49023391） | 1=`KEY_SET`，2=`GND` | 靠板边可操作；丝印 `SET` |
+| `K2` | 6×6×5 贴片轻触（C49023391） | 1=`NRST`，2=`GND` | 靠板边；丝印 `RESET`；远离 K1 防误触（≥10mm） |
+| `D10`/`RL10`、`D11`/`RL11` | 0805 LED（D10 C2295 红 / D11 C2297 绿）+ 1k 限流 | `D10` A=`LED10_A`/K=`GND`（电源灯，`3V3→RL10→D10`）；`D11` A=`LED11_A`/K=`GND`（`PC13→RL11→D11`） | 板边可见处；丝印 `PWR`/`RUN`；D11 亮度偏暗为 O-08（改 RL11=470Ω 需评审） |
 
 ### 10.2 丝印要求
 
 - 位号：全部器件标位号（阻容可省略值，但 IC/连接器/电解/二极管/MOS/磁件必须标位号）；极小焊盘区（0805 密集区）可把位号放 L4/背面对应或集中丝印表，但装配层需完整。
-- 极性/方向：`J1`/`J2` 的 `+`/`−` 与 1 脚标记；所有电解电容（`C0`、`C1`、`C2`、`C3`、`C7`、`C_A1…`? 电解为 `C0`/`C1`/`C2`/`C3` 等）标 `+`；`D1`–`D12` 标阴极横线/符号；`Q7`/`Q8`（P-MOS）与 `Q1`–`Q6` 标 G/D/S 或 1 脚；`U2/U3/U4/U5/U6/U7/U8/U9/U10/U11` 标 1 脚圆点；`T1` 标同名端圆点（原边 1 脚、副边 4 脚）与"EE30 20:20 自绕"。
-- 安全/警示：隔离带位置印"隔离带 6mm 禁止铺铜/走线/放器件（仅 T1/U4/PS1 跨接）"；`VBOOST`/`SW_BOOST`/`VOUT_F` 区域印 `HV ≤65V` 与闪电符号；`Rsh 0.05Ω 1%`；`F1 2A`；板名与版本 `MainPower v1.3`、日期 `2026-12`；`TP1`–`TP20` 功能标注（如 `TP2 VBOOST`）。
+- 极性/方向：`J1`/`J2` 的 `+`/`−` 与 1 脚标记；所有电解/固态电容（`C0`、`C1`、`C2`、`C3` 等）标 `+`；`D1`–`D13` 标阴极横线/符号（**D12/D13 为稳压管，C 阴极=横线**）；`Q7`/`Q8`（P-MOS）与 `Q1`–`Q6` 标 G/D/S 或 1 脚；`U2/U3/U4/U5/U6/U7/U8/U9/U10/U11` 标 1 脚圆点；`T1` 标同名端圆点（原边 1 脚、副边 4 脚）与"EE30/PC40 20:20 自绕"；`L1`/`L2`/`L3` 标"T106-26 49T 0.8 / T157-26 98T 1.2 / T157-26 145T 1.2"。
+- 安全/警示：隔离带位置印"隔离带 6mm 禁止铺铜/走线/放器件（仅 T1/U4/PS1 跨接）"；`VBOOST`/`SW_BOOST`/`VOUT_PRE`/`VOUT_F`/`VOUT` 区域印 `HV ≤65V` 与闪电符号；`Rsh 0.05Ω 1%`；`F1 2A/250V T`；`F2 60V 2A PTC`；`C_BKIN 100pF`；板名与版本 `MainPower v1.4`、日期 `2026-12`；TP 若落位则标功能（如 `TP2 VBOOST`）。
 - 丝印不压焊盘/开窗；铣槽位置在机械层/边框层画出并在丝印标注"铣槽 2mm"（如选开槽）。
 
 ### 10.3 防呆/可维护性
 
-- `J1` 与 `J2` 同为 2P 端子：位置分置两侧 + 丝印 `IN`/`OUT` + 不同丝印框；若采购 XT30，按公/母头防呆（输入母/输出公或反之，按线束定并写进 README）。
-- `F1` 只在输入侧，`F2`（PTC）只在输出侧；`Q7` 防反接在 J1 后；`F2`/`Rsh`/`C3` 紧邻输出；
-- TO-220（Q1–Q6）立式安装留散热片空间；`RP1` 可调孔朝向可及；`K1`/`K2` 可按键；`J3`/`J4`/`J5` 排针方向与板边平行/垂直统一；
-- 预留跳线/0Ω（docs/10 风险对策）：在吸收位/调试点处已预留空焊盘；不额外增加网表元件。
+- `J1` 与 `J2` 同为 5.08mm 2P 板端座+插头：位置分置两侧 + 丝印 `IN`/`OUT` + 不同丝印框；输入/输出插头分色/标签防呆（按线束定并写进 README）。
+- `F1` 只在输入侧，`F2`（PTC）只在输出侧采样点前；`Q7` 防反接在 J1 后；`F2`/`Rsh`/`C3` 紧邻输出；
+- TO-220（Q1–Q6）立式安装留散热片空间（HS1–8/TPAD1–8）；`RP1` 可调孔朝向可及；`K1`/`K2` 可按键；`J3`/`J4`/`J5` 排针方向与板边平行/垂直统一；
+- 预留跳线/0Ω（docs/10 风险对策）：吸收位（SNBR/SNBC）/注入位（INJ_VOUT/INJ_VBOOST）/TP 已按 DNP 预留空焊盘；不额外增加网表元件。
 
 ---
 
 ## 11. 已知缺口 / 需 ECO 或评审确认的事项（布局前/下单前）
 
-1. **封装占位替换**：T1（EE19 符号 → EE30/PC40 20:20 卧式 6 脚，2/5 脚 NC）、L2/L3（2 脚符号 → 实测 Isat/DCR 合格的自绕磁环或成品）、`Rsh`（2512 合金 1%/1W/≤50ppm）、`C2B`/`C3B`/`C3C`（直插 10µF/100V → BOM 要求的 1210 MLCC 或保留直插并确认高度）、`F1`（轴向 0251002.MXL vs BOM 的 5×20 保险丝座）、`F2`（MF-R110 1.1A vs BOM"1A 级"）、`NTC1`（15D-15 vs 15D-9）、`D12`（BZT52C12 未在 BOM v1.2）——以 BOM v1.3 / ECO-004 定稿为准，布局前映射到真实封装，封装变更需重跑 DRC。
-2. **`SWDIO`/`SWCLK` 单脚网**：`J3-1`/`J3-2` 在现网表中只连 J3 自己（核心板符号无 SWD 引脚）；PCB 需在 J3 与核心板 SWD 焊盘之间直接连线。该连接不在网表内，EDA 中可能报未布通/单脚网——需在 ECO-004 中明确处理方式（如原理图把 J3 的 SWDIO/SWCLK 映射到核心板对应焊盘，或 PCB 手工加同网络铜皮并记录），本文件不改网表。
-   - 相关：`BOM v1.3` 另列 `H1/H2`（2×20P 母座）供核心板插装；`Q8` 栅极钳位（Q9 导通时 `Q8_G` 拉至次级 `GND`，Vsg 可能超过 ±20V 额定）在 BOM v1.3 中标注为 ECO-004 待评审，布局时 `Q8_G`/`Q9_G` 走线短、`RQ8GS` 贴 Q8，便于后续加 G-S 钳位（若评审通过）。
-3. **TP1–TP20 与预留位**：测试点未在网表中（见 §8）；RC 吸收位（KIT-G4/G5/G6）未在网表中；环路注入电阻 `R_INJ_VOUT`/`R_INJ_VBOOST` 需 ECO-004 在原理图串入 0Ω（见 §8.2）。
-4. **`C_BKIN` 100nF 对 OCP 响应时间的影响**（§4.3）：建议 EVT 前复核/实测；布局已将 `C_BKIN` 放 U1 旁，便于改焊/空焊。
-5. **`Q8` 栅源上拉 `RQ8GS` 接 `RECT_P` 而非 12V**（BOM 备注勘误，见 `hardware/eda/main_power/README.md` §3）；`Q9` 栅极 `RQ9PD` 100k 接 `GND`、`RQ9G` 10k 接 `PB14`（网表为准）。
-6. **EDA DRC 现状**：v2 栅格对齐重生成后为 **0 error / 6 warn**（`ATTRMATCHCODE` 3 组 83 器件、`SHOWDANDLING` 2、`CHECKFLOATPIN` 27 个有意 NC；`NETOBJECTONGRID` 0；v1 为 438 warn），均为库属性/符号图元/有意 NC 提示，与 PCB 无关；网表仍为 131 器件/73 网/346 引脚、`verify_main.json` pass。
-7. **板子尺寸/核心板占位风险**：100×70mm 下核心板（约 53×23mm）+ 隔离带 + 功率级较紧；布局时若 1:1 摆位放不下，先优化 L4 走线与器件朝向，必要时按变更流程加大板框（需确认外壳/底板）。
+1. **封装占位替换（PCB 阶段必须，R-07）**：T1（EE19 符号 → EE30 卧式 5+5/6+6，2/5 脚 NC）、L1（CDRR157 → T106-26 插件）、L2/L3（AIAP-03/LGA0410 符号 → T157-26 插件）、`F2`（MF-R110 径向符号 → **2920 贴片** C49326266）、`F1`（轴向 0251002.MXL → **5×20 座** C206887）、`C0`（符号库 MPN 仍 35V → 50V 固态 Ø10×12.5 C3291472）、`C1`（→ Ø10×13 C46550472）、`C2/C3`（→ D16×20 P=7.5mm C5178523）、`C2B/C3B/C3C`（10µF/100V 直插 5×11 确认保留或改 1210 MLCC 需评审）、`C8`（→ 1206 C3040898）、`C_DC1/C_DC2`（薄膜 P=15mm C3767651 已为系统库 TH 符号，需核实测封装）、`L4`（5.0×5.0 C84608）、`K1/K2`（6×6 SMD C49023391）、`J1/J2`（C430457 Ø1.7mm 孔）、`R9` 等 —— 以 BOM v1.4 / ORDER_CHECKLIST_v1.4 §B 为准，替换后重跑 DRC 与网表校验。
+2. **Q7/Q8 型号**：EDA 现用库件 `C2984007`（ISC，缺货）；BOM v1.4 采购 **C400894（AOS 原厂 AOD4185）**，引脚/封装兼容（TO-252），PCB 阶段核对丝印/焊盘；EDA 不改网络（E5-22）。
+3. **TP1–TP20、RC 吸收（SNBR/SNBC×4）、INJ（×2）**：BOM v1.4 已登记 DNP（Qty=0，不买、不进网表、不引新网络，E5-25）；PCB 仅作裸焊盘/空焊盘预留（§6/§8）。
+4. **Rsh Kelvin**：Rsh 为 2 脚 2512，原理图无独立 Kelvin 网络 → 执行 §4.1 强制 PCB 规则，EVT 四线毫欧计验 U7 采样回路 <1 mΩ、0–1.2A ±1.5%（R-02）。
+5. **SWD**：J3-1/J3-2 已置 NC（不建网），烧录用核心板自带 4P SWD 排针（PA13/PA14）；J3 仅 3V3/GND（E5-12）。
+6. **EDA 原理图 DRC 现状（v1.4）**：**0 error / 4 warn**（`drc_summary.json`：`ATTRMATCHCODE` 3 组 30+30+29=89 件、`CHECKFLOATPIN` 1 组 29 脚 [NC：T1-2/5、U5/U6/U7/U8 未用脚 9 个、U1 未用 IO 16 个、J3-1/J3-2]；`NETOBJECTONGRID=0`）；均为库属性/有意 NC 提示，与 PCB 无关；网表 137 器件/73 网/356 连接、`verify_main.json` **61/61** 关键网 pass。**PCB 级 DRC 尚未运行**（无 PCB 布局）。
+7. **布局风险**：120×90mm 下 T157×2（Ø39.9）+ EE30 + D16×20 电解 + 核心板（53×23mm）仍较紧；布局时若 1:1 摆位冲突，先优化 L4 走线/磁环朝向/散热片方向，必要时按变更流程再调板框（需确认外壳/底板），不得压缩隔离带/模拟区/Kelvin 规则。
+8. **F2 降额（O-02）**：2.0A 档 60℃ 保持 1.32A（>1A 余量 32%）；若实测 F2 环境 >55℃ 且要求 ≥1.4A，须放宽 Itrip 至 2.5A 档或降环温 → 回负责人确认。
+9. **C_DEC_U8**：已随 U8 VCC 迁到 `5V_SEC`（EDA v1.4 已核对无遗留）；D11 亮度偏暗（O-08，RL11 1k→470Ω 需评审）。
+10. **不改项声明**：本文件只给约束/计划；v1.4 的电气/器件/网络以 `hardware/eda/main_power/Netlist_main_power.net` 与 `verify_main.json` 为准，本文不修改网表/BOM。
 
-> 本文件只读引用 `docs/10`、`docs/14`、`docs/ECO/*`、`hardware/eda/main_power/*`、`hardware/bom/BOM_v1.2.csv`；不改 `docs/14`、`hardware/` 与网表。
+> 本文件只读引用 `docs/10`、`docs/14`、`docs/ECO/*`、`hardware/eda/main_power/*`、`hardware/bom/BOM_v1.4.csv`、`hardware/bom/ORDER_CHECKLIST_v1.4.md`；不改 `docs/14`、`hardware/` 与网表。
 
 ---
 
-## 12. PCB 完成判据（下单前 checklist）
+## 12. PCB 完成判据（下单前 checklist，v1.4）
 
 > 全部勾选并经负责人确认后，才可交甲方确认打样下单（Skill 不采购、不付款）。
 
 **A. 网表与可制造性**
-- [ ] PCB 与原理图同步：网络/器件与 `hardware/eda/main_power/Netlist_main_power.net` 一致（73 网；131 器件 + 已登记的 DNP/测试焊盘清单），**未布通网络 = 0**，无新增未登记网络；
-- [ ] 封装已按 BOM v1.3/ECO-004 落定：T1(EE30)、L2/L3、Rsh(2512 合金)、C2B/C3B/C3C、F1/F2、NTC1、D12 等占位/替代件全部替换为真实封装并核对引脚/极性/尺寸；
+- [ ] PCB 与原理图同步：网络/器件与 `hardware/eda/main_power/Netlist_main_power.net` 一致（**73 网 / 137 器件 / 356 连接**，外加已登记的 DNP 焊盘/TP 清单），**未布通网络 = 0**，无新增未登记网络；
+- [ ] 封装已按 BOM v1.4 / ORDER_CHECKLIST_v1.4 §B 落定：T1（EE30 5+5/6+6）、L1（T106-26）、L2/L3（T157-26×2）、F2（2920 贴片）、F1（5×20 座）、C0（Ø10×12.5）/C1（Ø10×13）/C2/C3（D16×20）、C8（1206）、C_DC1/2（薄膜 P=15mm）、L4（5.0×5.0）、Rsh（2512 合金）、R9（2512）、D13（SOD-123）、C_BKIN（0805 100pF）、TVS6（SMA）、Q7/Q8（TO-252）、K1/K2（6×6 SMD）、J1/J2（C430457）等，替换后重跑 DRC 与网表校验；
 - [ ] DRC：0 error；warn 逐条记录/豁免（含丝印、courtyard、单脚网特例说明）；
-- [ ] 板厂工艺可做：线宽/间距/孔径/槽宽 ≥ 嘉立创 4 层标准工艺能力；工艺备注写明叠层（L1 Top / L2 GND / L3 Power / L4 Bottom）、板厚 1.6mm、外层 1oz、是否开槽及槽图形。
+- [ ] 板厂工艺可做：线宽/间距/孔径/槽宽 ≥ 嘉立创 4 层标准工艺能力；工艺备注写明叠层（L1 Top / L2 分区地 / L3 电源 / L4 Bottom）、板厚 1.6mm、外层 1oz、**板框 120×90mm**、是否开槽及槽图形。
 
 **B. 隔离与安全**
-- [ ] 隔离带 6mm 在 L1–L4 全层无铜、无过孔、无器件（除 T1/U4/PS1）；L2/L3/L4 分区核对通过（按 §2.3 网络清单逐网高亮）；
-- [ ] T1：原边 1/3=`SW_A`/`SW_B`、副边 4/6=`SEC_A`/`SEC_B`，体下无铜，同名端清晰；U4：1–4 脚在次级（`5V_SEC`/`PWM_A_MCU`/`PWM_B_MCU`/`GND`）、5–8 脚在初级（`PGND`/`PWM_B`/`PWM_A`/`5V_PRI`），体下无铜；PS1：1/2 脚初级、4/6 脚次级，体下无铜/开槽；
+- [ ] 隔离带 6mm 在 L1–L4 全层无铜、无过孔、无器件（除 T1/U4/PS1）；L2/L3/L4 分区核对通过（按 §2.3 v1.4 网络清单逐网高亮）；
+- [ ] T1：原边 1=`T1_P`（经 C_DC1∥C_DC2 接 `SW_A`）、3=`SW_B`，副边 4=`SEC_A`/6=`SEC_B`，体下无铜，同名端清晰；U4：1–4 脚在次级（`3V3`/`PWM_A_MCU`/`PWM_B_MCU`/`GND`）、5–8 脚在初级（`PGND`/`PWM_B`/`PWM_A`/`5V_PRI`），体下无铜；PS1：1/2 脚初级、4/6 脚次级，体下无铜/开槽；
 - [ ] 若开槽：槽图形在机械/边框层，槽边到铜 ≥1.5mm，槽不穿过任何焊盘/过孔；
-- [ ] 高压间距：`VBOOST`/`SW_BOOST`/`VOUT_F`/`VOUT`/`BST_BUCK` 等 ≥0.5mm 到邻网、与低压模拟区 ≥2mm；`VOUT_TERM`/`J2` 周边爬电满足 ≥0.5mm。
+- [ ] 高压间距：`VBOOST`/`SW_BOOST`/`VOUT_PRE`/`VOUT_F`/`VOUT`/`BST_BUCK` 等 ≥0.5mm 到邻网、与低压模拟区 ≥2mm；`J2` 周边爬电满足 ≥0.5mm。
 
 **C. 功率回路与采样/驱动**
-- [ ] 热回路面积核对（§3、§5）：`C0/C0B—Q1–Q4—T1`、`T1—D1–D4—L1—C1`、`L2—Q5—D5—C2/C2B`、（经 L3）`Q6—D6—C3/C3B/C3C/C3D` 的铜皮短宽、开关岛 ≤ 约 6×6mm；
-- [ ] `Rsh` Kelvin：从焊盘内侧取点、独立差分线等长 ≤10mm 到 U7-8（`VOUT_F`）/U7-1（`VOUT`），不与大电流铜/开关节点并行；`U7` 输出经 `RS4`/`C34` 到 `IOUT_ADC`；
-- [ ] 分压：`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8/RS3/C33` 贴 U1 ADC 引脚；`C31–C33` 10nF 就近；模拟地岛（`R6/R7/R8`、`C31–C34`、U7/U8 地、MCU 地）单点汇到 `C3-2`，数字回流不穿越；
-- [ ] `U8`/`RP1`/`C_OCP`/`R_OCP`/`C_BKIN` 就近（§4.3）；`BKIN` 走线短且远离开关节点；
-- [ ] 自举：`C4`/`D7`（U2）、`C5`/`D8`（U3）、`C6`/`D9`（U5）到 VB/VS ≤5mm；`RG1–RG6` 贴 MOS 栅极；`U2/U3` COM 短宽线直连 Q2/Q4 源极焊盘；`U6` 距 Q5 ≤15mm；
-- [ ] `TVS1`–`TVS5` 紧贴对应位置（≤3mm）；4 套 RC 吸收位（Q1–Q4）+ D1–D4 缓冲位已预留（DNP，不引入新增网络）。
+- [ ] 热回路面积核对（§3、§5）：`C0/C0B—Q1–Q4—C_DC—T1`、`T1—D1–D4—NTC1/Q8—L1—C1`、`L2—Q5—D5—C2/C2B`、（经 L3）`Q6—D6—C3/C3B/C3C/C3D—F2—Rsh—J2` 的铜皮短宽、开关岛 ≤ 约 6×6mm；
+- [ ] `Rsh` Kelvin 强制规则：从 Rsh 焊盘内缘取点、独立差分线等长（差 ≤1mm）≤10mm 到 U7-8（`VOUT_F`）/U7-1（`VOUT`），不与大电流铜/开关节点并行，焊盘内不打孔；`U7` 输出经 `RS4`/`C34` 到 `IOUT_ADC`；EVT 四线验收（<1 mΩ、0–1.2A ±1.5%）列入测试计划；
+- [ ] 分压：`R1/R6/RS1/C31`、`R2/R7/RS2/C32`、`R3/R8(4.3k)/RS3/C33` 贴 U1 ADC 引脚；`C31–C33` 10nF 就近；模拟地岛（`R6/R7/R8`、`C31–C34`、U7/U8 地、MCU 地）单点汇到 `C3-2`，数字回流不穿越；
+- [ ] `U8`（VCC=5V_SEC、2IN±=GND、`C_DEC_U8` 5V_SEC↔GND）/`RP1`（顶端 3V3）/`C_OCP`/`R_OCP`（上拉 3V3）/`C_BKIN`（**100pF**，非 100nF）就近（§4.3）；`BKIN` 走线短且远离开关节点/磁环；
+- [ ] 自举：`C4`/`D7`（U2）、`C5`/`D8`（U3）、`C6`/`D9`（U5）到 VB/VS ≤5mm；`RG1–RG6` 贴 MOS 栅极；`U2/U3` COM 短宽线直连 Q2/Q4 源极焊盘；`U6` 距 Q5 ≤15mm；`U5` 的 `RSD3` 10k 下拉到 GND；
+- [ ] `TVS1`（SMBJ28A）–`TVS5` 紧贴对应位置（≤3mm）；`TVS6`（SMAJ33A）+ `R9`（22Ω/1W）+ `C_A1` 紧贴 U9-1 组成短小 `VIN_U9` 节点；4 套 RC 吸收位（SNBR/SNBC）+ D1–D4 缓冲位 + INJ 焊盘已预留（DNP，不引入新增网络）；`D12`/`D13` 紧贴 Q7/Q8 栅-源；`C_DC1/C_DC2/R_DC` 紧贴 T1-1。
 
 **D. 散热与结构**
-- [ ] 散热铜皮达标：`D1–D4` 焊盘铺铜 ≥100mm²/管量级；`U11`（`5V_SEC`）≥100mm² 且未接 GND；`U9`/`U10` 散热铜皮在各自输出网络；`Q1`/`Q3` tab 可铺铜（`VIN_PROT`）；开关节点不铺大铜；
+- [ ] 散热铜皮达标：`D1–D4` 焊盘铺铜 ≥100mm²/管量级；`U11`（`5V_SEC`）≥100mm² 且未接 GND；`U9`/`U10` 散热铜皮在各自输出网络；`Q1`/`Q3` tab 可铺铜（`VIN_PROT`）；开关节点不铺大铜；`F2` 远离主要热源 ≥8mm；
 - [ ] 过孔/缝合：GND/PGND 缝合过孔按 5–8mm 间距；功率换层 ≥4/8 个；隔离带两侧 2mm 内无过孔；无孤立死铜；
-- [ ] 机械：板框 100×70mm（或已批准变更）、4×M3 安装孔禁布 ≥3mm 且不接网络；J1/J2/J3/J4/J5/K1/K2 位置与外壳/线束/OLED/核心板无干涉；TO-220 立式+散热片、T1 EE30、电解高度已核对；
-- [ ] 丝印：全部位号、极性、`+`/`−`、隔离带警示、`HV` 标识、T1 同名端、版本号 `MainPower v1.3`、TP 标注；丝印不压焊盘；
-- [ ] 防呆：J1 `IN` / J2 `OUT` 分置两侧并标注；K1 `SET` / K2 `RESET`；J4 5V 脚标注。
+- [ ] 机械：**板框 120×90mm**（或已批准变更）、4×M3 安装孔禁布 ≥3mm 且不接网络；`HS1–8`/`TPAD1–8`/`ST1–8`/`BASE1`（120×90×3mm）装配核对；J1/J2/J3/J4/J5/K1/K2 位置与外壳/线束/OLED/核心板无干涉；TO-220 立式+散热片、T1 EE30、T157 磁环×2、D16×20 电解、C_DC 薄膜高度已核对；
+- [ ] 丝印：全部位号、极性、`+`/`−`、隔离带警示、`HV` 标识、T1 同名端、版本号 `MainPower v1.4`、TP/磁件规格标注；丝印不压焊盘；
+- [ ] 防呆：J1 `IN` / J2 `OUT` 分置两侧并标注；K1 `SET` / K2 `RESET`；J4 5V 脚标注；J3 标明 `NC`/SWD 用核心板排针。
 
 **E. 输出与评审**
-- [ ] 制造文件包：Gerber（RS-274X，含 L1–L4、丝印、阻焊、边框/槽）、钻孔文件、坐标文件、BOM（v1.3 定稿）、装配图/位号图、叠层与工艺说明表；
-- [ ] 料号与库存核对：BOM v1.3 中磁件（T1/L2/L3/L1 自绕或成品）、接插件、`Rsh`、`F1/F2/NTC1` 库存与替代料已确认（另备关键 IC 1 套）；
-- [ ] 评审签署：负责人按本 checklist 复核并记录（含已知缺口 §11 的处理结论）；甲方确认打样/下单（Skill 不采购、不付款）；
-- [ ] 打样回来后按 `docs/14` 分级上电与 `docs/15` 调试顺序执行 EVT（先辅助→逆变→Boost→Buck→保护→采样），实测结果回写验收表与 `docs/验收表.md`。
+- [ ] 制造文件包：Gerber（RS-274X，含 L1–L4、丝印、阻焊、边框/槽）、钻孔文件、坐标文件、BOM（v1.4 定稿）、装配图/位号图、叠层与工艺说明表；
+- [ ] 料号与库存核对：BOM v1.4 中磁件（T1/L1–L3 自绕材料包）、接插件、`Rsh`、`F1/F2/NTC1`、TVS、D12/D13、PS1 库存与替代料已确认（另备关键 IC 1 套）；§F 不买清单逐项确认购物车无旧料号；
+- [ ] 评审签署：负责人按本 checklist 复核并记录（含已知缺口 §11 的处理结论）；甲方/负责人确认打样/下单（Skill 不采购、不付款）；
+- [ ] 打样回来后按 `docs/14` 分级上电与 `docs/15` 调试顺序执行 EVT（先辅助→逆变→Boost→Buck→保护→采样；含 Rsh 四线、ISR 时长、ADC 相位校准），实测结果回写验收表与 `docs/验收表.md`。
