@@ -37,7 +37,14 @@
 | v1 小模型定义 / 方案定稿 / 60V 量程与升降压分析 | [docs/07](docs/07-v1小模型定义.md) · [docs/08](docs/08-v1方案定稿.md) · [docs/06](docs/06-输出量程扩展到60V与升降压方案分析.md) |
 | 变更记录 | [ECO-001](docs/ECO/ECO-001.md)（v1.0→v1.1 设计校核修订） · [ECO-002](docs/ECO/ECO-002.md)（v1.1→v1.2 环路定稿与 PR-07 修订） |
 | 计算内核（纯标准库，7/7 单测通过） | [tools/calc/power_calc.py](tools/calc/power_calc.py) · 输出 [summary.md](tools/calc/out/summary.md) |
-| 环路/工况仿真（numpy/scipy；统一脚本） | [tools/sim/sim_loops.py](tools/sim/sim_loops.py) · [报告](tools/sim/out/sim_report.md) |
+| 环路仿真（小信号 41/41、时域 11/11） | [tools/sim/sim_loops.py](tools/sim/sim_loops.py) · [报告](tools/sim/out/sim_report.md) |
+| **系统补充仿真（预充/软启/包络/容差/DCM；发现 ECO-003 问题）** | [tools/sim/out/system_report.md](tools/sim/out/system_report.md) |
+| **夜间工作成果与晨会摘要** | [docs/17-夜间工作成果.md](docs/17-夜间工作成果.md) |
+| ECO-003 草案（轻载/空载 DCM、满载启动、环路容差，**待批准**） | [docs/ECO/ECO-003-草案.md](docs/ECO/ECO-003-草案.md) |
+| **Skill v0.1（23 条规则 / 改规格影响面 / 案例 3）** | [tools/skill/power-design-skill/SKILL.md](tools/skill/power-design-skill/SKILL.md) |
+| **BOM v1.2（含 ECO-001 生效改动）** | [hardware/bom/BOM_v1.2_summary.md](hardware/bom/BOM_v1.2_summary.md) · [CSV](hardware/bom/BOM_v1.2.csv) |
+| **EDA CLI 案例 1：555 呼吸灯（实测跑通）** | [hardware/eda/case1_555/README.md](hardware/eda/case1_555/README.md) · 工程 `.eprj3` 同目录 |
+| **固件参数头 + 主机可测控制核心（25/25 单测）** | [firmware/README.md](firmware/README.md) · [app_ctrl_params.h](firmware/app/app_ctrl_params.h) |
 | 归档初稿（0–30V/60W 两级方案，仅作储备） | docs/01–05 |
 
 ## 目录结构
@@ -60,9 +67,9 @@ AI_EDA/
 
 | # | 案例 | 考什么 | 状态 |
 | --- | --- | --- | --- |
-| 1 | 555 呼吸灯 | 打通嘉立创 EDA CLI 全链路（原理图/PCB/BOM/制造文件、ERC/DRC） | ⏳ 待做 |
-| 2 | **24V 隔离宽输出数控电源（主案例）** | 全工作流：计算→选型→EDA 生成→校验→固件→实测回流 | 🔄 方案/计算/环路仿真完成；原理图/PCB/固件/样机待做 |
-| 3 | 改规格增量改版 | 锁约束、依赖图增量重算、只改受影响子图/BOM 并输出 ECO | ⏳ 待做（计算内核依赖图已具备） |
+| 1 | 555 呼吸灯 | 打通嘉立创 EDA CLI 全链路（原理图/PCB/BOM/制造文件、ERC/DRC） | ✅ 原理图/网表/DRC/SVG/BOM 已跑通（`hardware/eda/case1_555/`；DRC 0 error/1 warn） |
+| 2 | **24V 隔离宽输出数控电源（主案例）** | 全工作流：计算→选型→EDA 生成→校验→固件→实测回流 | 🔄 方案/计算/环路仿真/系统仿真/BOM v1.2/固件控制核心完成；**ECO-003 待批准**；原理图/PCB/样机待做 |
+| 3 | 改规格增量改版 | 锁约束、依赖图增量重算、只改受影响子图/BOM 并输出 ECO | ✅ 计算/影响面/ECO 草案完成（`cases/case3_iout_0p5A`、`case3_vout_36V`）；EDA 增量改版待 ECO-003 后做 |
 
 ## 里程碑（详见 docs/12）
 
@@ -75,12 +82,13 @@ S0 立项(G0 12/21) → S1 方案冻结(G1 12/28) → S2 详细设计+投板批�
 
 - [x] 赛事解读与定位、v1 方案定稿、招投标式文件包、详细设计计算书、固件详细设计、执行总纲
 - [x] ECO-001（v1.1）、ECO-002（v1.2）；计算内核 + 单测；环路仿真全通过
-- [x] GitHub 公开仓库与首次提交（2026-12-18）
-- [ ] 赛事报名立项（待提交，材料见 docs/13）
-- [ ] 补充仿真：启动时序 / CC-CV / 容差 / DCM 边界
-- [ ] `easyeda-cli` 验证环境 + 原理图/PCB 模块生成 + ERC/DRC
-- [ ] 固件（战舰调通 → Blue Pill 装板）+ 打样焊接 + 分级上电 + 实测记录
-- [ ] Skill 打包、多模型对比、演示视频、提交材料
+- [x] GitHub 公开仓库与首次提交（2026-12-18）；报名立项材料已提交（审核中）
+- [x] 夜间工作（docs/17）：EDA CLI 案例1 跑通、系统仿真、Skill v0.1 + 案例3、BOM v1.2、固件参数与控制核心（25/25）
+- [ ] **ECO-003 草案评审**（轻载/空载 DCM、满载启动、Buck 环路容差、Boost 软启增益/OVP 守卫）→ 批准生效为 v1.3
+- [ ] 主电源原理图/PCB 模块化生成（`easyeda-cli`）+ ERC/DRC
+- [ ] 固件 HAL 实现（需 ARM 工具链：arm-none-eabi-gcc 或 Keil license）+ 战舰调通 → Blue Pill 装板
+- [ ] 打样焊接、分级上电、实测记录（`hardware/test/`）
+- [ ] 多模型对比、演示视频、完整 Skill 打包与提交材料
 
 ## 许可
 
