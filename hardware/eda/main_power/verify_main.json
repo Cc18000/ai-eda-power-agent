@@ -1,7 +1,7 @@
 {
   "source": "hardware/eda/main_power/Netlist_main_power.net",
   "schematic": {
-    "uuid": "81d7f79ee8c0262b",
+    "uuid": "d9b4ae60d72deebb",
     "name": "Schematic_main_power",
     "pages": [
       "01_Input_Inv_T1",
@@ -26,10 +26,9 @@
   "intent_net_diff": [],
   "drc": {
     "errors": 0,
-    "warnings": 438,
+    "warnings": 6,
     "byRule": {
       "SHOWDANDLING": 2,
-      "NETOBJECTONGRID": 432,
       "ATTRMATCHCODE": 3,
       "CHECKFLOATPIN": 1
     }

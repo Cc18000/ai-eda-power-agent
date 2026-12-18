@@ -4,10 +4,10 @@
 
 ## 1. 实测环境与工程
 
-- 日期：2026-12-18；客户端：JLCEDA Pro 4.1.128，`HALF_OFFLINE`，`open --path <...>.eprj3 --headless true`。
+- 日期：2026-12-18（v1）；2026-12-19 **v2 栅格对齐重生成**（同工程/同网表）；客户端：JLCEDA Pro 4.1.128，`HALF_OFFLINE`，`open --path <...>.eprj3 --headless true`。
 - 生成工作区工程：`D:/work/YJ/Lceda_Pro/projects/MainPower_24V_Isolated/`（由 `dmt_Project.createProject` 创建），随后**整体复制**到本目录：`MainPower_24V_Isolated/`（含 `.eprj3`、`sch/`、`pcb/`、`panel/`，约 3.4 MB）。
 - 工程结构：1 个原理图 `Schematic_main_power`，**4 张图页**（同原理图多 page，同名网络标签跨页互连——已用 CLI 实测验证：`probe/probe_xpage.js`，`XPAGE_TEST` 跨 P1/P2 合并为同一网络）。
-- 仓库内 `.eprj3` 重新打开验证（`reopen_report.json`，新 session 打开 `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`）：`pageOpen: true`，4 页名称正确，网表 **73 网 / 131 器件**，DRC 438 warn 与生成时一致 → 可重新打开并复现。
+- 仓库内 `.eprj3` 重新打开验证（`reopen_report.json`，**新 session** 打开 `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`）：`pageOpen: true`，4 页名称正确，网表 **73 网 / 131 器件**，DRC **6 warn（0 error）** 与生成时一致 → 可重新打开并复现。
 - `lceda-pro format validate` 检查 `01_Input_Inv_T1.esch2`：`ok: true`（1 warning `COMPANION_MISSING` 缺省 CANVAS + 1 info，为编辑器自身落盘格式）。
 
 ## 2. 图页 / 模块清单
@@ -59,12 +59,31 @@
 
 | 项 | 结果 |
 | --- | --- |
-| Protel2 网表 | `Netlist_main_power.net`（151,532 B）—— **131 器件 / 73 网络 / 346 个引脚连接** |
+| Protel2 网表 | `Netlist_main_power.net`（151,532 B）—— **131 器件 / 73 网络 / 346 个引脚连接**；与 v1 网表**逐字节相同**（`cmp` 无差异，`compare_netlists.py` 语义等价） |
 | 连通性校验 `verify_main.py` | `verify_main.json`：**pass: true**；59 个手写关键网（输入/全桥/自举/栅极/隔离地/整流/预充旁路/Boost/Buck/采样/OCP/辅助电源轨/隔离 PWM）**59/59 精确匹配**；与生成器意图（`gen_report.json`）73 网 **0 差异**；其余 14 网也被网表完整解析并逐脚比对通过（3 个分压中点 `VOUT_DIV/VBUS_DIV/VBOOST_DIV`、`LED10_A/LED11_A`、`PC13`、`KEY_SET`、`NRST`、`USART2_TX/RX`、`OLED_SCL/SDA`、单脚网 `SWDIO/SWCLK`） |
-| 原理图 DRC `sch_Drc.check(false,false,true)` | **0 error / 438 warning**（`drc_summary.json`）：`NETOBJECTONGRID` 432（图元/网络标签未落在默认栅格，纯版面提示）；`ATTRMATCHCODE` 3 组共 90 个器件（库件 Value 属性与目录属性不一致提示，与案例 1 同类）；`SHOWDANDLING` 2（悬空符号名，库符号自身）；`CHECKFLOATPIN` 1 组 27 脚（**有意悬空**的 NC 脚：T1-2/5、U5 LO/NC×3、U6 NC/OUTB、U7 NC、U8 2OUT、U1 未用 IO 16 脚） |
-| SVG | `Schematic_main_power_svg.zip`（`getSvgFile` 对多页原理图返回 zip 包，内含 4 页 SVG）→ `verify_main.py` 解包为 `Schematic_main_power_<页名>.svg`（135–239 KB/页，XML 校验通过） |
-| BOM | 客户端 `getBomFile` 仍抛 `TypeError: Cannot read properties of undefined (reading 'uuid')`（headless 已知问题，`export_report.json` 记录）；`BOM_main_power.csv` 由**真实网表**解析生成：56 行（按型号+值+封装+LCSC+MPN 归并），全部 131 器件均有真实 LCSC/MPN/封装 |
+| 原理图 DRC `sch_Drc.check(false,false,true)` | **0 error / 6 warning**（`drc_summary.json`，v1 为 438 warn）：`NETOBJECTONGRID` **0**（v1 432）；`ATTRMATCHCODE` 3 组共 83 个器件（30+30+23，系统库 Value 属性与目录属性不一致提示，与案例 1 同类，不影响网表）；`SHOWDANDLING` 2（`$4N70`/`$4N71`，第 4 页系统库符号图形内部图元名，与 v1 完全相同）；`CHECKFLOATPIN` 1 组 27 脚（**有意悬空**的 NC 脚：T1-2/5、U5 LO/NC×3、U6 NC/OUTB、U7 NC、U8 2OUT、U1 未用 IO 16 脚，清单见 `gen_report.json` `ncPins`） |
+| SVG | `Schematic_main_power_svg.zip`（`getSvgFile` 对多页原理图返回 zip 包，内含 4 页 SVG）→ `verify_main.py` 解包为 `Schematic_main_power_<页名>.svg`（按新栅格坐标重新渲染） |
+| BOM | 客户端 `getBomFile` 仍抛 `TypeError: Cannot read properties of undefined (reading 'uuid')`（headless 已知问题，`export_report.json` 记录）；`BOM_main_power.csv` 由**真实网表**解析生成：56 行（按型号+值+封装+LCSC+MPN 归并），全部 131 器件均有真实 LCSC/MPN/封装（与 v1 相同） |
 | BOM 对照 BOM v1.2 | `bom_crosscheck.csv`：`exact_lcsc` 21、`substitute` 63（BOM 未给 LCSC 的规格件/替代件）、`not_in_bom` 47（通用 KIT 阻容与去耦，按位号展开后 BOM 行未逐个列出） |
+
+### 栅格对齐（v2）与 v1 对比
+
+- 根因：v1 放置坐标为 `x=100+142*col, y=95+96*row`，两者均非 10 单位栅格整数倍，导致所有器件锚点/引出线/网络标签落在栅格外，产生 432 条 `NETOBJECTONGRID`。
+- 修复：`gen_main_power.js` 改为两阶段——先按名义栅格 `x=100+140*col, y=100+100*row` 放置并读取真实引脚几何，计算引脚余数后对可由 0/5 单位平移对齐的器件调用 `sch_SourcePrimitiveComponent.update` 微调，再按最终几何重新取引脚坐标画 20 单位引出线与网络标签。共 130 件完全对齐；10 件（J1/J2/J3/J4/J5、U1/U6/U7/U8、C3D，其库符号引脚为 5 单位偏移）各平移 5 单位；Q9（2N7002，G 脚相对锚点 −25 与其他脚余数混合）标记为 `grid.partialParts`（1 脚 `1:G` 余数 5），DRC 实际未再报告该件 `NETOBJECTONGRID`。
+- 前后对比：
+
+| 指标 | v1 | v2（栅格对齐） |
+| --- | --- | --- |
+| DRC error | 0 | 0 |
+| DRC warn 总数 | 438 | **6** |
+| NETOBJECTONGRID | 432 | **0** |
+| ATTRMATCHCODE（组/器件数） | 3 / 83 | 3 / 83 |
+| SHOWDANDLING | 2 | 2 |
+| CHECKFLOATPIN（组/脚数） | 1 / 27 | 1 / 27 |
+| 器件 / 网络 / 连接脚 | 131 / 73 / 346 | 131 / 73 / 346 |
+| Protel2 网表 | 151,532 B | 151,532 B，**与 v1 逐字节相同** |
+
+剩余告警说明：`ATTRMATCHCODE` 来自系统库器件 Value/目录属性差异（库件自带，不改变连接）；`SHOWDANDLING` 为第 4 页系统库符号内部图元（两版完全相同）；`CHECKFLOATPIN` 为设计上有意悬空的 27 个 NC 脚（T1 占位符号 2/5、U5/U6/U7/U8 未用脚、U1 未用 IO），不画线不贴标签，属预期。无 `NETOBJECTONGRID` 剩余。
 
 ## 5. 复现命令
 
@@ -78,11 +97,13 @@ CLI="D:/tool/soft/lceda/lceda-pro/lceda-pro.exe"
 "$CLI" invoke --session <sid> --code-file tools/eda/main_power/gen_main_power.js --timeout 420000 > tools/eda/main_power/gen_report.json
 # 3) 导出网表 / SVG(zip) / DRC / 尝试 BOM
 "$CLI" invoke --session <sid> --code-file tools/eda/main_power/export_main_power.js --timeout 180000 > tools/eda/main_power/export_report.json
-# 4) 复制工程进仓库（生成完成后）
-cp -r "D:/work/YJ/Lceda_Pro/projects/MainPower_24V_Isolated" hardware/eda/main_power/
+# 4) 同步工程进仓库（覆盖已有目录内容，保持目录结构不嵌套）
+cp -r "D:/work/YJ/Lceda_Pro/projects/MainPower_24V_Isolated/." hardware/eda/main_power/MainPower_24V_Isolated/
 # 5) 校验 + 生成 BOM/对照/DRC 摘要 + 解包 SVG
 python tools/eda/main_power/verify_main.py
-# 6)（可选）仓库内工程重新打开验证
+# 5b) 网表等价性对比（v1 基线已存 logs/v1_baseline；git HEAD 也可取）
+python tools/eda/main_power/compare_netlists.py tools/eda/main_power/logs/v1_baseline/Netlist_main_power.net hardware/eda/main_power/Netlist_main_power.net
+# 6)（可选）仓库内工程重新打开验证（新 session，脚本内含等待工程 ready）
 "$CLI" open --path "D:/work/AI_EDA/hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3" --headless true
 "$CLI" invoke --session <newSid> --code-file tools/eda/main_power/reopen_check.js --timeout 90000 > tools/eda/main_power/reopen_report.json
 ```
@@ -94,11 +115,11 @@ python tools/eda/main_power/verify_main.py
 - `MainPower_24V_Isolated/`：可被嘉立创 EDA 专业版打开的文件夹工程（`.eprj3` + `sch/Schematic_main_power/*.esch2` ×4 + `pcb/` + `panel/`）
 - `Netlist_main_power.net`、`Schematic_main_power_svg.zip`、`Schematic_main_power_<页>.svg` ×4、`drc_summary.json`
 - `BOM_main_power.csv`、`bom_crosscheck.csv`、`verify_main.json`、`reopen_report.json`
-- 生成/导出/校验脚本与原始报告：`tools/eda/main_power/`（`gen_main_power.js`、`gen_report.json`、`export_main_power.js`、`export_report.json`、`verify_main.py`、`probe/`）
+- 生成/导出/校验脚本与原始报告：`tools/eda/main_power/`（`gen_main_power.js`、`gen_report.json`、`export_main_power.js`、`export_report.json`、`verify_main.py`、`compare_netlists.py`、`reopen_check.js`、`reopen_report.json`、`probe/`、`logs/`）
 
 ## 7. 已知问题与下一步
 
-1. **DRC 仅有 warning、无 error**：`NETOBJECTONGRID` 为版面栅格提示（坐标 100+142c/95+96r 非 10 单位栅格），若评审要求可统一对齐栅格重生成；`ATTRMATCHCODE` 为系统库 Value 属性差异，与案例 1 一致，不影响网表。
+1. **DRC 仅剩 6 条 warning、0 error**：v2 已把 `NETOBJECTONGRID` 从 432 清零；剩余 `ATTRMATCHCODE`（3 组 83 器件，系统库 Value/目录属性差异，与案例 1 一致）、`SHOWDANDLING`（2，系统库符号内部图元）、`CHECKFLOATPIN`（1 组 27 个有意 NC 脚），均不影响网表连接，详见 §4。
 2. **占位/替代件需在 PCB/下单前落实**：T1（EE30 20:20 自绕，现为 EE19 600:600 符号）、L2/L3（Isat/DCR 未达 BOM 要求，需自绕或换料）、Rsh（需合金 1%/50ppm）、C2B/C3B/C3C（现为直插 10µF/100V）、F1（无保险丝座）、NTC1（15D-15 vs 15D-9）。
 3. **无 PCB**：`pcb/PCB1.epcb2` 为工程默认空板，未做布局布线/封装映射；所有器件封装来自系统库默认。
 4. **细节网络简化**：Q9 栅极 100k 下拉（RQ9PD）与 BOM "10k 串栅 + 100k 下拉"一致；U8 第 2 路比较器未用（2IN+=GND、2IN−=3V3、2OUT 悬空）；Q7 栅极钳位二极管 D12 为新增件；SWDIO/SWCLK 在核心板 40P 符号中无对应脚，J3-1/2 为单脚网（`verify_main.json` 可见），PCB 上需直接连核心板 SWD 4P 焊盘。

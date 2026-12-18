@@ -61,7 +61,8 @@ report.stages.push({ pages: pageNames });
 
 // ---------------------------------------------------------------------------
 // Parts: d=designator, id=LCSC, v=value, p=page(0..3), c=column(0..10), r=row(0..10)
-// x = 100 + 142*c, y = 95 + 96*r  (A4 landscape 1655 x 1170)
+// nominal placement x = 100 + 140*c, y = 100 + 100*r  (A4 landscape 1655 x 1170),
+// then per-part 0/5-unit nudge so pins land on the 10-unit grid (see Phase 1).
 // ---------------------------------------------------------------------------
 const PARTS = [
   // ===== PAGE 1: input protection + full bridge inverter + drivers + T1 =====
@@ -366,17 +367,30 @@ async function resolve(id) {
 }
 
 // ---------------------------------------------------------------------------
-// Place + wire + label
+// Place + grid-align + wire + label (two phases)
+// Phase 1: place at nominal lattice (x=100+140c, y=100+100r, all multiples of 10),
+//          read real pin geometry, then shift the component by 0/5 units via
+//          sch_SourcePrimitiveComponent.update so every pin lands on the 10-unit
+//          grid. System-library symbols have pin offsets on a 10- or 5-unit
+//          lattice; symbols with mixed pin residues (e.g. Q9 2N7002 G pin at -25)
+//          cannot be fully aligned and are recorded in report.grid.partialParts.
+// Phase 2: draw 20-unit stubs + net labels from the final aligned geometry.
 // ---------------------------------------------------------------------------
+const GRID = 10;
+const mod10 = v => ((Math.round(v) % GRID) + GRID) % GRID;
 const norm = s => String(s == null ? '' : s).toUpperCase().replace(/#+$/, '');
 const endpointMap = {};
 const placedInfo = [];
 let pageNamesFinal = pageNames;
+const gridReport = { grid: GRID, alignedParts: 0, shiftedParts: 0, partialParts: [], nominal: 'x=100+140c, y=100+100r' };
+const staged = [];
 
+// ----- Phase 1: place, measure, align -----
 for (const part of PARTS) {
   const pageName = pageNamesFinal[part.p];
   const identity = { projectId: proj.uuid, schematicName: sch.name, pageName };
-  const x = 100 + 142 * part.c, y = 95 + 96 * part.r;
+  const nominalX = 100 + 140 * part.c, nominalY = 100 + 100 * part.r;
+  let x = nominalX, y = nominalY;
   let dev;
   try { dev = await resolve(part.id); } catch (e) { report.errors.push({ step: 'resolve', des: part.d, id: part.id, err: String(e && e.message || e) }); continue; }
   const res = await eda.sch_SourcePrimitiveComponent.add({
@@ -386,13 +400,48 @@ for (const part of PARTS) {
   });
   if (!res || !res.ok) { report.errors.push({ step: 'place', des: part.d, err: res && res.error }); continue; }
   const pid = res.value.primitiveId;
+  let geoRes = await eda.sch_SourcePin.getGeometry({ ...identity, primitiveId: pid });
+  if (!geoRes || !geoRes.ok) { report.errors.push({ step: 'geometry', des: part.d, err: geoRes && geoRes.error }); continue; }
+  let pins = geoRes.value || [];
+  const dxs = new Set(pins.map(g => mod10(g.x - x)));
+  const dys = new Set(pins.map(g => mod10(g.y - y)));
+  let partial = false, dx = 0, dy = 0;
+  if (dxs.size === 1 && dys.size === 1) {
+    const ox = [...dxs][0], oy = [...dys][0];
+    dx = mod10(-(x + ox));
+    dy = mod10(-(y + oy));
+  } else {
+    partial = true; // mixed pin residues inside the library symbol: align the majority (shift 0)
+  }
+  if (dx || dy) {
+    const up = await eda.sch_SourcePrimitiveComponent.update({ ...identity, primitiveId: pid, x: x + dx, y: y + dy });
+    if (!up || !up.ok) {
+      report.errors.push({ step: 'gridShift', des: part.d, dx, dy, err: up && up.error });
+    } else {
+      x += dx; y += dy;
+      gridReport.shiftedParts++;
+      geoRes = await eda.sch_SourcePin.getGeometry({ ...identity, primitiveId: pid });
+      if (!geoRes || !geoRes.ok) { report.errors.push({ step: 'geometry2', des: part.d, err: geoRes && geoRes.error }); continue; }
+      pins = geoRes.value || [];
+    }
+  }
+  const offgridPins = pins.filter(g => mod10(g.x) !== 0 || mod10(g.y) !== 0).map(g => g.pinNumber + ':' + g.pinName);
+  if (partial || offgridPins.length) {
+    gridReport.partialParts.push({ des: part.d, page: pageName, x, y, pins: pins.length, offgridPins });
+  } else {
+    gridReport.alignedParts++;
+  }
+  staged.push({ part, pageName, identity, x, y, nominalX, nominalY, pid, pins, dev });
+}
+
+// ----- Phase 2: stubs + net labels from final geometry -----
+for (const st of staged) {
+  const { part, pageName, identity, x, y, pid, pins, dev } = st;
   const np = NETS[part.d] || {};
   const normNets = {};
   for (const k of Object.keys(np)) normNets[norm(k)] = np[k];
-  const geoRes = await eda.sch_SourcePin.getGeometry({ ...identity, primitiveId: pid });
-  if (!geoRes || !geoRes.ok) { report.errors.push({ step: 'geometry', des: part.d, err: geoRes && geoRes.error }); continue; }
   const pinLog = [];
-  for (const g of geoRes.value) {
+  for (const g of pins) {
     const pn = norm(g.pinName), num = String(g.pinNumber);
     const net = normNets[pn] || normNets['#' + num] || normNets[num];
     if (!net) { report.ncPins.push(part.d + '.' + g.pinNumber + '(' + g.pinName + ')'); pinLog.push(g.pinNumber + ':' + g.pinName + '=NC'); continue; }
@@ -416,10 +465,13 @@ for (const part of PARTS) {
       endpointMap[key] = { net, des: part.d, pin: g.pinNumber };
     }
   }
-  const info = { des: part.d, lcsc: part.id, name: dev.name, mpn: dev.mpn, value: part.v, page: pageName, x, y, pid, pins: pinLog };
+  const info = { des: part.d, lcsc: part.id, name: dev.name, mpn: dev.mpn, value: part.v, page: pageName,
+                 x, y, nominalX: st.nominalX, nominalY: st.nominalY, pid, pins: pinLog };
   placedInfo.push(info);
-  report.placed.push({ des: part.d, lcsc: part.id, name: dev.name, mpn: dev.mpn, value: part.v, page: pageName, x, y, pid });
+  report.placed.push({ des: part.d, lcsc: part.id, name: dev.name, mpn: dev.mpn, value: part.v, page: pageName,
+                       x, y, nominalX: st.nominalX, nominalY: st.nominalY, pid });
 }
+report.grid = gridReport;
 
 report.parts = placedInfo;
 report.devices = devCache;

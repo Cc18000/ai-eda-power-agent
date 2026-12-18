@@ -1,5 +1,7 @@
 // Reopen check: run in a session opened on hardware/eda/main_power/MainPower_24V_Isolated.eprj3
 const out = {};
+await eda.dmt_Project.waitForReady(undefined, 30000).catch(() => null);
+await new Promise(r => eda.sys_Timer.setTimeoutTimer('reopen' + Math.random(), 2500, r));
 const proj = await eda.dmt_Project.getCurrentProjectInfo();
 out.project = { uuid: proj.uuid, name: proj.friendlyName };
 const schs = await eda.dmt_Schematic.getAllSchematicsInfo();
@@ -13,8 +15,9 @@ await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 30000 }).catch(() =
 try {
   const drc = await eda.sch_Drc.check(false, false, true);
   const arr = Array.isArray(drc) ? drc : [];
-  const byType = {}; for (const d of arr) byType[d.type] = (byType[d.type] || 0) + 1;
-  out.drc = { total: arr.length, byType };
+  const byType = {}; const byRule = {};
+  for (const d of arr) { byType[d.type] = (byType[d.type] || 0) + 1; byRule[d.rule] = (byRule[d.rule] || 0) + 1; }
+  out.drc = { total: arr.length, byType, byRule };
 } catch (e) { out.drcErr = String(e && e.message || e); }
 try {
   const nl = await eda.sch_Netlist.getNetlist('Protel2');

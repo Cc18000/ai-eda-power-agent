@@ -1,0 +1,19 @@
+{
+  "old": "tools\\eda\\main_power\\logs\\v1_baseline\\Netlist_main_power.net",
+  "new": "hardware\\eda\\main_power\\Netlist_main_power.net",
+  "byte_identical": true,
+  "line_diffs_ignoring_crlf": 0,
+  "old_components": 131,
+  "new_components": 131,
+  "components_missing_in_new": [],
+  "components_extra_in_new": [],
+  "component_attr_diffs": [],
+  "old_nets": 73,
+  "new_nets": 73,
+  "old_pin_connections": 346,
+  "new_pin_connections": 346,
+  "nets_missing_in_new": [],
+  "nets_extra_in_new": [],
+  "net_pin_diffs": [],
+  "equivalent": true
+}
