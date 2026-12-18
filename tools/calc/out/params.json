@@ -1,0 +1,847 @@
+{
+  "meta": {
+    "project": "24V isolated wide-output digital power supply",
+    "baseline": "v1.1 (ECO-001)",
+    "generator": "tools/calc/power_calc.py"
+  },
+  "spec": {
+    "Vin_min": 22.0,
+    "Vin_nom": 24.0,
+    "Vin_max": 26.0,
+    "Vout_min": 0.5,
+    "Vout_max": 55.0,
+    "Iout_max": 1.0,
+    "Pout_max": 25.0,
+    "f_sw": 50000.0,
+    "t_dead_inv": 5.2e-07,
+    "Vf_rect": 0.55,
+    "rect_Vf": 0.48,
+    "T1_Np": 20.0,
+    "T1_Ns": 20.0,
+    "T1_Ae_mm2": 60.0,
+    "T1_AL_nH": 3000.0,
+    "Bsat_T": 0.38,
+    "Rds_hot": 0.066,
+    "Qg": 7.1e-08,
+    "tr_tf_sw": 2e-07,
+    "Vg": 12.0,
+    "Isec_dc": 1.24,
+    "L1_H": 0.00022,
+    "C1_F": 0.00047,
+    "L1_DCR": 0.15,
+    "C1_ESR": 0.08,
+    "Vboost_default": 65.0,
+    "Vboost_min": 30.0,
+    "Vboost_max": 65.0,
+    "L2_H": 0.001,
+    "C2_F": 0.00023,
+    "L2_DCR": 0.3,
+    "boost_eta": 0.93,
+    "Coss": 2.5e-10,
+    "L3_H": 0.0022,
+    "C3_F": 0.00024,
+    "L3_DCR": 0.35,
+    "C3_ESR": 0.3,
+    "tr_tf_buck": 6e-08,
+    "R_vout_top": 100000.0,
+    "R_vout_bot": 5100.0,
+    "R_vbus_top": 100000.0,
+    "R_vbus_bot": 10000.0,
+    "R_vboost_top": 100000.0,
+    "R_vboost_bot": 4700.0,
+    "Rsh": 0.05,
+    "INA_gain": 50.0,
+    "Vadc_ref": 3.3,
+    "adc_full": 4095.0,
+    "ocp_vth": 2.9,
+    "R4_bleed": 22000.0,
+    "R5_bleed": 10000.0,
+    "P_aux": 1.44,
+    "P_misc": 0.05,
+    "eta_est": 0.79
+  },
+  "nodes": {
+    "T_sw_period_us": {
+      "value": 20.0,
+      "unit": "us",
+      "formula": "1/f_sw",
+      "deps": [
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "T_half_us": {
+      "value": 10.0,
+      "unit": "us",
+      "formula": "T_sw/2",
+      "deps": [
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "D_eff": {
+      "value": 0.948,
+      "unit": "1",
+      "formula": "1 - t_dead/(T/2)",
+      "deps": [
+        "f_sw",
+        "t_dead_inv"
+      ],
+      "note": ""
+    },
+    "Vbus_noload_min_V": {
+      "value": 19.756,
+      "unit": "V",
+      "formula": "D_eff*Vin - 2*Vf_rect",
+      "deps": [
+        "D_eff",
+        "Vin_min",
+        "Vf_rect"
+      ],
+      "note": ""
+    },
+    "Vbus_noload_nom_V": {
+      "value": 21.652,
+      "unit": "V",
+      "formula": "D_eff*Vin - 2*Vf_rect",
+      "deps": [
+        "D_eff",
+        "Vin_nom",
+        "Vf_rect"
+      ],
+      "note": ""
+    },
+    "Vbus_noload_max_V": {
+      "value": 23.548,
+      "unit": "V",
+      "formula": "D_eff*Vin - 2*Vf_rect",
+      "deps": [
+        "D_eff",
+        "Vin_max",
+        "Vf_rect"
+      ],
+      "note": ""
+    },
+    "Pout_ref_W": {
+      "value": 25.0,
+      "unit": "W",
+      "formula": "Pout_max",
+      "deps": [
+        "Pout_max"
+      ],
+      "note": ""
+    },
+    "Pin_ref_W": {
+      "value": 31.64557,
+      "unit": "W",
+      "formula": "Pout/eta_est",
+      "deps": [
+        "Pout_max",
+        "eta_est"
+      ],
+      "note": ""
+    },
+    "Iin_nom_A": {
+      "value": 1.318565,
+      "unit": "A",
+      "formula": "Pin/Vin_nom",
+      "deps": [
+        "Pin_ref_W",
+        "Vin_nom"
+      ],
+      "note": ""
+    },
+    "Iin_max_A": {
+      "value": 1.438435,
+      "unit": "A",
+      "formula": "Pin/Vin_min",
+      "deps": [
+        "Pin_ref_W",
+        "Vin_min"
+      ],
+      "note": ""
+    },
+    "Irms_pri_A": {
+      "value": 1.477359,
+      "unit": "A",
+      "formula": "Iin_max/sqrt(D_eff)",
+      "deps": [
+        "Iin_max_A",
+        "D_eff"
+      ],
+      "note": ""
+    },
+    "P_inv_cond_W": {
+      "value": 0.288102,
+      "unit": "W",
+      "formula": "2*Irms^2*Rds_hot",
+      "deps": [
+        "Irms_pri_A",
+        "Rds_hot"
+      ],
+      "note": ""
+    },
+    "P_inv_sw_W": {
+      "value": 0.354566,
+      "unit": "W",
+      "formula": "Vin*Irms*tr_tf*f_sw",
+      "deps": [
+        "Vin_nom",
+        "Irms_pri_A",
+        "tr_tf_sw",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "P_gate_inv_W": {
+      "value": 0.1704,
+      "unit": "W",
+      "formula": "4*Qg*Vg*f_sw",
+      "deps": [
+        "Qg",
+        "Vg",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "T1_ton_us": {
+      "value": 9.48,
+      "unit": "us",
+      "formula": "D_eff/(2*f_sw)",
+      "deps": [
+        "D_eff",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "T1_dB_T": {
+      "value": 0.2054,
+      "unit": "T",
+      "formula": "Vin_max*ton/(Np*Ae)",
+      "deps": [
+        "Vin_max",
+        "T1_ton_us",
+        "T1_Np",
+        "T1_Ae_mm2"
+      ],
+      "note": ""
+    },
+    "T1_Bpk_T": {
+      "value": 0.1027,
+      "unit": "T",
+      "formula": "dB/2",
+      "deps": [
+        "T1_dB_T"
+      ],
+      "note": ""
+    },
+    "T1_sat_margin": {
+      "value": 3.700097,
+      "unit": "x",
+      "formula": "Bsat/Bpk",
+      "deps": [
+        "Bsat_T",
+        "T1_Bpk_T"
+      ],
+      "note": ""
+    },
+    "T1_Lm_mH": {
+      "value": 1.2,
+      "unit": "mH",
+      "formula": "AL*Np^2",
+      "deps": [
+        "T1_AL_nH",
+        "T1_Np"
+      ],
+      "note": ""
+    },
+    "T1_Im_pk_A": {
+      "value": 0.2054,
+      "unit": "A",
+      "formula": "Vin_max*ton/Lm",
+      "deps": [
+        "Vin_max",
+        "T1_ton_us",
+        "T1_Lm_mH"
+      ],
+      "note": ""
+    },
+    "D_rect_PIV_V": {
+      "value": 26.0,
+      "unit": "V",
+      "formula": "Vin_max*Ns/Np",
+      "deps": [
+        "Vin_max",
+        "T1_Ns",
+        "T1_Np"
+      ],
+      "note": ""
+    },
+    "D_rect_Iavg_A": {
+      "value": 0.62,
+      "unit": "A",
+      "formula": "Isec_dc/2",
+      "deps": [
+        "Isec_dc"
+      ],
+      "note": ""
+    },
+    "P_rect_W": {
+      "value": 1.1904,
+      "unit": "W",
+      "formula": "4*Iavg_per_diode*Vf",
+      "deps": [
+        "D_rect_Iavg_A",
+        "rect_Vf"
+      ],
+      "note": ""
+    },
+    "LC_f0_Hz": {
+      "value": 494.948329,
+      "unit": "Hz",
+      "formula": "1/(2*pi*sqrt(L1*C1))",
+      "deps": [
+        "L1_H",
+        "C1_F"
+      ],
+      "note": ""
+    },
+    "L1_dIL_A": {
+      "value": 0.0948,
+      "unit": "A",
+      "formula": "(Vrect-Vbus)*D*T/L1",
+      "deps": [
+        "Vbus_noload_nom_V",
+        "D_eff",
+        "f_sw",
+        "L1_H"
+      ],
+      "note": ""
+    },
+    "P_L1_W": {
+      "value": 0.23064,
+      "unit": "W",
+      "formula": "Isec_dc^2*DCR",
+      "deps": [
+        "Isec_dc",
+        "L1_DCR"
+      ],
+      "note": ""
+    },
+    "Vbus_ripple_esr_mV": {
+      "value": 7.584,
+      "unit": "mV",
+      "formula": "dIL*ESR",
+      "deps": [
+        "L1_dIL_A",
+        "C1_ESR"
+      ],
+      "note": ""
+    },
+    "Boost_D_max": {
+      "value": 0.696062,
+      "unit": "1",
+      "formula": "1 - Vbus_min/Vboost",
+      "deps": [
+        "Vbus_noload_min_V",
+        "Vboost_default"
+      ],
+      "note": ""
+    },
+    "Boost_Iout_max_A": {
+      "value": 0.384615,
+      "unit": "A",
+      "formula": "Pout/Vboost",
+      "deps": [
+        "Pout_max",
+        "Vboost_default"
+      ],
+      "note": ""
+    },
+    "Boost_IL_avg_A": {
+      "value": 1.360686,
+      "unit": "A",
+      "formula": "Pout/(eta_b*Vbus_min)",
+      "deps": [
+        "Pout_max",
+        "boost_eta",
+        "Vbus_noload_min_V"
+      ],
+      "note": ""
+    },
+    "Boost_dIL_A": {
+      "value": 0.275028,
+      "unit": "A",
+      "formula": "Vbus_min*D/(L2*f)",
+      "deps": [
+        "Vbus_noload_min_V",
+        "Boost_D_max",
+        "L2_H",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "Boost_IL_pk_A": {
+      "value": 1.4982,
+      "unit": "A",
+      "formula": "IL_avg + dIL/2",
+      "deps": [
+        "Boost_IL_avg_A",
+        "Boost_dIL_A"
+      ],
+      "note": ""
+    },
+    "Boost_IL_rms_A": {
+      "value": 1.363,
+      "unit": "A",
+      "formula": "sqrt(Iavg^2+dIL^2/12)",
+      "deps": [
+        "Boost_IL_avg_A",
+        "Boost_dIL_A"
+      ],
+      "note": ""
+    },
+    "Boost_RHPZ_Hz": {
+      "value": 2484.716471,
+      "unit": "Hz",
+      "formula": "(1-D)^2*R/(2*pi*L2)",
+      "deps": [
+        "Boost_D_max",
+        "Pout_max",
+        "Vboost_default",
+        "L2_H"
+      ],
+      "note": ""
+    },
+    "Boost_f0_Hz": {
+      "value": 331.860997,
+      "unit": "Hz",
+      "formula": "1/(2*pi*sqrt(L2*C2))",
+      "deps": [
+        "L2_H",
+        "C2_F"
+      ],
+      "note": ""
+    },
+    "P_boost_Q_W": {
+      "value": 0.288642,
+      "unit": "W",
+      "formula": "Irms^2*D*Rds + 0.5*V*I*tr*f + 0.5*Coss*V^2*f",
+      "deps": [
+        "Boost_IL_rms_A",
+        "Boost_D_max",
+        "Rds_hot",
+        "Vboost_default",
+        "Boost_IL_avg_A",
+        "f_sw",
+        "Coss"
+      ],
+      "note": ""
+    },
+    "P_boost_D_W": {
+      "value": 0.211538,
+      "unit": "W",
+      "formula": "Iout*Vf",
+      "deps": [
+        "Boost_Iout_max_A"
+      ],
+      "note": ""
+    },
+    "P_boost_L_W": {
+      "value": 0.657331,
+      "unit": "W",
+      "formula": "IL_rms^2*DCR + Pcore(0.10)",
+      "deps": [
+        "Boost_IL_rms_A",
+        "L2_DCR"
+      ],
+      "note": ""
+    },
+    "Buck_D_max": {
+      "value": 0.846154,
+      "unit": "1",
+      "formula": "Vout_max/Vboost",
+      "deps": [
+        "Vout_max",
+        "Vboost_default"
+      ],
+      "note": ""
+    },
+    "Buck_D_min": {
+      "value": 0.007692,
+      "unit": "1",
+      "formula": "Vout_min/Vboost",
+      "deps": [
+        "Vout_min",
+        "Vboost_default"
+      ],
+      "note": ""
+    },
+    "Buck_dIL_max_A": {
+      "value": 0.147727,
+      "unit": "A",
+      "formula": "Vout(1-Vout/Vb)/(L3*f) @ Vout=Vb/2",
+      "deps": [
+        "Vboost_default",
+        "L3_H",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "Buck_D_at_25V": {
+      "value": 0.384615,
+      "unit": "1",
+      "formula": "25/Vboost",
+      "deps": [
+        "Vboost_default"
+      ],
+      "note": ""
+    },
+    "Buck_dIL_at_25V_A": {
+      "value": 0.13986,
+      "unit": "A",
+      "formula": "V(1-D)/(L3*f)",
+      "deps": [
+        "Vboost_default",
+        "L3_H",
+        "f_sw"
+      ],
+      "note": ""
+    },
+    "Buck_f0_Hz": {
+      "value": 219.029782,
+      "unit": "Hz",
+      "formula": "1/(2*pi*sqrt(L3*C3))",
+      "deps": [
+        "L3_H",
+        "C3_F"
+      ],
+      "note": ""
+    },
+    "Buck_fz_esr_Hz": {
+      "value": 2210.485321,
+      "unit": "Hz",
+      "formula": "1/(2*pi*ESR*C3)",
+      "deps": [
+        "C3_ESR",
+        "C3_F"
+      ],
+      "note": ""
+    },
+    "Buck_ripple_esr_mV": {
+      "value": 44.3181,
+      "unit": "mV",
+      "formula": "dIL_max*ESR",
+      "deps": [
+        "Buck_dIL_max_A",
+        "C3_ESR"
+      ],
+      "note": ""
+    },
+    "P_buck_Q_W": {
+      "value": 0.149291,
+      "unit": "W",
+      "formula": "Irms^2*Rds + 0.5*V*I*tr*f + 0.5*Coss*V^2*f",
+      "deps": [
+        "Pout_max",
+        "Vboost_default",
+        "Rds_hot",
+        "tr_tf_buck",
+        "f_sw",
+        "Coss"
+      ],
+      "note": ""
+    },
+    "P_buck_D_W": {
+      "value": 0.369231,
+      "unit": "W",
+      "formula": "(1-D)*Iout*Vf(0.6)",
+      "deps": [
+        "Buck_D_at_25V",
+        "Pout_max"
+      ],
+      "note": ""
+    },
+    "P_buck_L_W": {
+      "value": 0.45,
+      "unit": "W",
+      "formula": "Iout^2*DCR + Pcore(0.10)",
+      "deps": [
+        "L3_DCR",
+        "Pout_max"
+      ],
+      "note": ""
+    },
+    "Vout_div_ratio": {
+      "value": 20.607843,
+      "unit": "1",
+      "formula": "(R_vout_top+R_vout_bot)/R_vout_bot",
+      "deps": [
+        "R_vout_top",
+        "R_vout_bot"
+      ],
+      "note": ""
+    },
+    "Vout_fullscale_V": {
+      "value": 68.005882,
+      "unit": "V",
+      "formula": "Vref*ratio",
+      "deps": [
+        "Vadc_ref",
+        "Vout_div_ratio"
+      ],
+      "note": ""
+    },
+    "Vout_lsb_mV": {
+      "value": 16.607053,
+      "unit": "mV",
+      "formula": "Vref/4095*ratio",
+      "deps": [
+        "Vadc_ref",
+        "adc_full",
+        "Vout_div_ratio"
+      ],
+      "note": ""
+    },
+    "Vbus_div_ratio": {
+      "value": 11.0,
+      "unit": "1",
+      "formula": "(R_vbus_top+R_vbus_bot)/R_vbus_bot",
+      "deps": [
+        "R_vbus_top",
+        "R_vbus_bot"
+      ],
+      "note": ""
+    },
+    "Vbus_fullscale_V": {
+      "value": 36.3,
+      "unit": "V",
+      "formula": "Vref*ratio",
+      "deps": [
+        "Vadc_ref",
+        "Vbus_div_ratio"
+      ],
+      "note": ""
+    },
+    "Vbus_lsb_mV": {
+      "value": 8.864469,
+      "unit": "mV",
+      "formula": "Vref/4095*ratio",
+      "deps": [
+        "Vadc_ref",
+        "adc_full",
+        "Vbus_div_ratio"
+      ],
+      "note": ""
+    },
+    "Vboost_div_ratio": {
+      "value": 22.276596,
+      "unit": "1",
+      "formula": "(R_vboost_top+R_vboost_bot)/R_vboost_bot",
+      "deps": [
+        "R_vboost_top",
+        "R_vboost_bot"
+      ],
+      "note": ""
+    },
+    "Vboost_fullscale_V": {
+      "value": 73.512766,
+      "unit": "V",
+      "formula": "Vref*ratio",
+      "deps": [
+        "Vadc_ref",
+        "Vboost_div_ratio"
+      ],
+      "note": ""
+    },
+    "Vboost_lsb_mV": {
+      "value": 17.951835,
+      "unit": "mV",
+      "formula": "Vref/4095*ratio",
+      "deps": [
+        "Vadc_ref",
+        "adc_full",
+        "Vboost_div_ratio"
+      ],
+      "note": ""
+    },
+    "Iout_V_per_A": {
+      "value": 2.5,
+      "unit": "V/A",
+      "formula": "Rsh*gain",
+      "deps": [
+        "Rsh",
+        "INA_gain"
+      ],
+      "note": ""
+    },
+    "Iout_fullscale_A": {
+      "value": 1.32,
+      "unit": "A",
+      "formula": "Vref/(Rsh*gain)",
+      "deps": [
+        "Vadc_ref",
+        "Rsh",
+        "INA_gain"
+      ],
+      "note": ""
+    },
+    "Iout_lsb_mA": {
+      "value": 0.322344,
+      "unit": "mA",
+      "formula": "Vref/4095/(Rsh*gain)",
+      "deps": [
+        "Vadc_ref",
+        "adc_full",
+        "Rsh",
+        "INA_gain"
+      ],
+      "note": ""
+    },
+    "OCP_threshold_A": {
+      "value": 1.16,
+      "unit": "A",
+      "formula": "Vth/(Rsh*gain)",
+      "deps": [
+        "ocp_vth",
+        "Rsh",
+        "INA_gain"
+      ],
+      "note": ""
+    },
+    "P_bleed_vboost_W": {
+      "value": 0.192045,
+      "unit": "W",
+      "formula": "Vboost^2/R4",
+      "deps": [
+        "Vboost_default",
+        "R4_bleed"
+      ],
+      "note": ""
+    },
+    "P_bleed_out_W": {
+      "value": 0.0625,
+      "unit": "W",
+      "formula": "Vout^2/R5",
+      "deps": [
+        "R5_bleed"
+      ],
+      "note": ""
+    },
+    "P_aux_W": {
+      "value": 1.44,
+      "unit": "W",
+      "formula": "辅助电源预算 (docs/14 §2.9)",
+      "deps": [
+        "P_aux"
+      ],
+      "note": ""
+    },
+    "P_misc_W": {
+      "value": 0.05,
+      "unit": "W",
+      "formula": "采样/显示/LED 等",
+      "deps": [
+        "P_misc"
+      ],
+      "note": ""
+    },
+    "P_trafo_W": {
+      "value": 0.73,
+      "unit": "W",
+      "formula": "Pcu(0.38)+Pcore(0.35)",
+      "deps": [],
+      "note": "估算，见 docs/14 §2.3"
+    },
+    "P_inv_total_W": {
+      "value": 0.642668,
+      "unit": "W",
+      "formula": "P_cond+P_sw",
+      "deps": [
+        "P_inv_cond_W",
+        "P_inv_sw_W"
+      ],
+      "note": ""
+    },
+    "P_boost_total_W": {
+      "value": 1.15751,
+      "unit": "W",
+      "formula": "P_Q+P_D+P_L",
+      "deps": [
+        "P_boost_Q_W",
+        "P_boost_D_W",
+        "P_boost_L_W"
+      ],
+      "note": ""
+    },
+    "P_buck_total_W": {
+      "value": 0.968522,
+      "unit": "W",
+      "formula": "P_Q+P_D+P_L",
+      "deps": [
+        "P_buck_Q_W",
+        "P_buck_D_W",
+        "P_buck_L_W"
+      ],
+      "note": ""
+    },
+    "P_loss_total_W": {
+      "value": 6.664285,
+      "unit": "W",
+      "formula": "sum(loss items)",
+      "deps": [
+        "P_inv_total_W",
+        "P_trafo_W",
+        "P_rect_W",
+        "P_L1_W",
+        "P_boost_total_W",
+        "P_buck_total_W",
+        "P_bleed_vboost_W",
+        "P_bleed_out_W",
+        "P_aux_W",
+        "P_misc_W"
+      ],
+      "note": ""
+    },
+    "efficiency_est": {
+      "value": 0.789533,
+      "unit": "1",
+      "formula": "Pout/(Pout+Ploss)",
+      "deps": [
+        "P_loss_total_W",
+        "Pout_max"
+      ],
+      "note": ""
+    },
+    "Pin_calc_W": {
+      "value": 31.664285,
+      "unit": "W",
+      "formula": "Pout/eff",
+      "deps": [
+        "efficiency_est",
+        "Pout_max"
+      ],
+      "note": ""
+    },
+    "Iin_calc_nom_A": {
+      "value": 1.319345,
+      "unit": "A",
+      "formula": "Pin/Vin_nom",
+      "deps": [
+        "Pin_calc_W",
+        "Vin_nom"
+      ],
+      "note": ""
+    },
+    "Iin_calc_max_A": {
+      "value": 1.439286,
+      "unit": "A",
+      "formula": "Pin/Vin_min",
+      "deps": [
+        "Pin_calc_W",
+        "Vin_min"
+      ],
+      "note": ""
+    }
+  }
+}

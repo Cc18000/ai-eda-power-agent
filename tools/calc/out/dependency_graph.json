@@ -1,0 +1,634 @@
+{
+  "T_sw_period_us": {
+    "deps": [
+      "f_sw"
+    ],
+    "value": 20.0,
+    "unit": "us"
+  },
+  "T_half_us": {
+    "deps": [
+      "f_sw"
+    ],
+    "value": 10.0,
+    "unit": "us"
+  },
+  "D_eff": {
+    "deps": [
+      "f_sw",
+      "t_dead_inv"
+    ],
+    "value": 0.948,
+    "unit": "1"
+  },
+  "Vbus_noload_min_V": {
+    "deps": [
+      "D_eff",
+      "Vin_min",
+      "Vf_rect"
+    ],
+    "value": 19.756,
+    "unit": "V"
+  },
+  "Vbus_noload_nom_V": {
+    "deps": [
+      "D_eff",
+      "Vin_nom",
+      "Vf_rect"
+    ],
+    "value": 21.652,
+    "unit": "V"
+  },
+  "Vbus_noload_max_V": {
+    "deps": [
+      "D_eff",
+      "Vin_max",
+      "Vf_rect"
+    ],
+    "value": 23.548,
+    "unit": "V"
+  },
+  "Pout_ref_W": {
+    "deps": [
+      "Pout_max"
+    ],
+    "value": 25.0,
+    "unit": "W"
+  },
+  "Pin_ref_W": {
+    "deps": [
+      "Pout_max",
+      "eta_est"
+    ],
+    "value": 31.64557,
+    "unit": "W"
+  },
+  "Iin_nom_A": {
+    "deps": [
+      "Pin_ref_W",
+      "Vin_nom"
+    ],
+    "value": 1.318565,
+    "unit": "A"
+  },
+  "Iin_max_A": {
+    "deps": [
+      "Pin_ref_W",
+      "Vin_min"
+    ],
+    "value": 1.438435,
+    "unit": "A"
+  },
+  "Irms_pri_A": {
+    "deps": [
+      "Iin_max_A",
+      "D_eff"
+    ],
+    "value": 1.477359,
+    "unit": "A"
+  },
+  "P_inv_cond_W": {
+    "deps": [
+      "Irms_pri_A",
+      "Rds_hot"
+    ],
+    "value": 0.288102,
+    "unit": "W"
+  },
+  "P_inv_sw_W": {
+    "deps": [
+      "Vin_nom",
+      "Irms_pri_A",
+      "tr_tf_sw",
+      "f_sw"
+    ],
+    "value": 0.354566,
+    "unit": "W"
+  },
+  "P_gate_inv_W": {
+    "deps": [
+      "Qg",
+      "Vg",
+      "f_sw"
+    ],
+    "value": 0.1704,
+    "unit": "W"
+  },
+  "T1_ton_us": {
+    "deps": [
+      "D_eff",
+      "f_sw"
+    ],
+    "value": 9.48,
+    "unit": "us"
+  },
+  "T1_dB_T": {
+    "deps": [
+      "Vin_max",
+      "T1_ton_us",
+      "T1_Np",
+      "T1_Ae_mm2"
+    ],
+    "value": 0.2054,
+    "unit": "T"
+  },
+  "T1_Bpk_T": {
+    "deps": [
+      "T1_dB_T"
+    ],
+    "value": 0.1027,
+    "unit": "T"
+  },
+  "T1_sat_margin": {
+    "deps": [
+      "Bsat_T",
+      "T1_Bpk_T"
+    ],
+    "value": 3.700097,
+    "unit": "x"
+  },
+  "T1_Lm_mH": {
+    "deps": [
+      "T1_AL_nH",
+      "T1_Np"
+    ],
+    "value": 1.2,
+    "unit": "mH"
+  },
+  "T1_Im_pk_A": {
+    "deps": [
+      "Vin_max",
+      "T1_ton_us",
+      "T1_Lm_mH"
+    ],
+    "value": 0.2054,
+    "unit": "A"
+  },
+  "D_rect_PIV_V": {
+    "deps": [
+      "Vin_max",
+      "T1_Ns",
+      "T1_Np"
+    ],
+    "value": 26.0,
+    "unit": "V"
+  },
+  "D_rect_Iavg_A": {
+    "deps": [
+      "Isec_dc"
+    ],
+    "value": 0.62,
+    "unit": "A"
+  },
+  "P_rect_W": {
+    "deps": [
+      "D_rect_Iavg_A",
+      "rect_Vf"
+    ],
+    "value": 1.1904,
+    "unit": "W"
+  },
+  "LC_f0_Hz": {
+    "deps": [
+      "L1_H",
+      "C1_F"
+    ],
+    "value": 494.948329,
+    "unit": "Hz"
+  },
+  "L1_dIL_A": {
+    "deps": [
+      "Vbus_noload_nom_V",
+      "D_eff",
+      "f_sw",
+      "L1_H"
+    ],
+    "value": 0.0948,
+    "unit": "A"
+  },
+  "P_L1_W": {
+    "deps": [
+      "Isec_dc",
+      "L1_DCR"
+    ],
+    "value": 0.23064,
+    "unit": "W"
+  },
+  "Vbus_ripple_esr_mV": {
+    "deps": [
+      "L1_dIL_A",
+      "C1_ESR"
+    ],
+    "value": 7.584,
+    "unit": "mV"
+  },
+  "Boost_D_max": {
+    "deps": [
+      "Vbus_noload_min_V",
+      "Vboost_default"
+    ],
+    "value": 0.696062,
+    "unit": "1"
+  },
+  "Boost_Iout_max_A": {
+    "deps": [
+      "Pout_max",
+      "Vboost_default"
+    ],
+    "value": 0.384615,
+    "unit": "A"
+  },
+  "Boost_IL_avg_A": {
+    "deps": [
+      "Pout_max",
+      "boost_eta",
+      "Vbus_noload_min_V"
+    ],
+    "value": 1.360686,
+    "unit": "A"
+  },
+  "Boost_dIL_A": {
+    "deps": [
+      "Vbus_noload_min_V",
+      "Boost_D_max",
+      "L2_H",
+      "f_sw"
+    ],
+    "value": 0.275028,
+    "unit": "A"
+  },
+  "Boost_IL_pk_A": {
+    "deps": [
+      "Boost_IL_avg_A",
+      "Boost_dIL_A"
+    ],
+    "value": 1.4982,
+    "unit": "A"
+  },
+  "Boost_IL_rms_A": {
+    "deps": [
+      "Boost_IL_avg_A",
+      "Boost_dIL_A"
+    ],
+    "value": 1.363,
+    "unit": "A"
+  },
+  "Boost_RHPZ_Hz": {
+    "deps": [
+      "Boost_D_max",
+      "Pout_max",
+      "Vboost_default",
+      "L2_H"
+    ],
+    "value": 2484.716471,
+    "unit": "Hz"
+  },
+  "Boost_f0_Hz": {
+    "deps": [
+      "L2_H",
+      "C2_F"
+    ],
+    "value": 331.860997,
+    "unit": "Hz"
+  },
+  "P_boost_Q_W": {
+    "deps": [
+      "Boost_IL_rms_A",
+      "Boost_D_max",
+      "Rds_hot",
+      "Vboost_default",
+      "Boost_IL_avg_A",
+      "f_sw",
+      "Coss"
+    ],
+    "value": 0.288642,
+    "unit": "W"
+  },
+  "P_boost_D_W": {
+    "deps": [
+      "Boost_Iout_max_A"
+    ],
+    "value": 0.211538,
+    "unit": "W"
+  },
+  "P_boost_L_W": {
+    "deps": [
+      "Boost_IL_rms_A",
+      "L2_DCR"
+    ],
+    "value": 0.657331,
+    "unit": "W"
+  },
+  "Buck_D_max": {
+    "deps": [
+      "Vout_max",
+      "Vboost_default"
+    ],
+    "value": 0.846154,
+    "unit": "1"
+  },
+  "Buck_D_min": {
+    "deps": [
+      "Vout_min",
+      "Vboost_default"
+    ],
+    "value": 0.007692,
+    "unit": "1"
+  },
+  "Buck_dIL_max_A": {
+    "deps": [
+      "Vboost_default",
+      "L3_H",
+      "f_sw"
+    ],
+    "value": 0.147727,
+    "unit": "A"
+  },
+  "Buck_D_at_25V": {
+    "deps": [
+      "Vboost_default"
+    ],
+    "value": 0.384615,
+    "unit": "1"
+  },
+  "Buck_dIL_at_25V_A": {
+    "deps": [
+      "Vboost_default",
+      "L3_H",
+      "f_sw"
+    ],
+    "value": 0.13986,
+    "unit": "A"
+  },
+  "Buck_f0_Hz": {
+    "deps": [
+      "L3_H",
+      "C3_F"
+    ],
+    "value": 219.029782,
+    "unit": "Hz"
+  },
+  "Buck_fz_esr_Hz": {
+    "deps": [
+      "C3_ESR",
+      "C3_F"
+    ],
+    "value": 2210.485321,
+    "unit": "Hz"
+  },
+  "Buck_ripple_esr_mV": {
+    "deps": [
+      "Buck_dIL_max_A",
+      "C3_ESR"
+    ],
+    "value": 44.3181,
+    "unit": "mV"
+  },
+  "P_buck_Q_W": {
+    "deps": [
+      "Pout_max",
+      "Vboost_default",
+      "Rds_hot",
+      "tr_tf_buck",
+      "f_sw",
+      "Coss"
+    ],
+    "value": 0.149291,
+    "unit": "W"
+  },
+  "P_buck_D_W": {
+    "deps": [
+      "Buck_D_at_25V",
+      "Pout_max"
+    ],
+    "value": 0.369231,
+    "unit": "W"
+  },
+  "P_buck_L_W": {
+    "deps": [
+      "L3_DCR",
+      "Pout_max"
+    ],
+    "value": 0.45,
+    "unit": "W"
+  },
+  "Vout_div_ratio": {
+    "deps": [
+      "R_vout_top",
+      "R_vout_bot"
+    ],
+    "value": 20.607843,
+    "unit": "1"
+  },
+  "Vout_fullscale_V": {
+    "deps": [
+      "Vadc_ref",
+      "Vout_div_ratio"
+    ],
+    "value": 68.005882,
+    "unit": "V"
+  },
+  "Vout_lsb_mV": {
+    "deps": [
+      "Vadc_ref",
+      "adc_full",
+      "Vout_div_ratio"
+    ],
+    "value": 16.607053,
+    "unit": "mV"
+  },
+  "Vbus_div_ratio": {
+    "deps": [
+      "R_vbus_top",
+      "R_vbus_bot"
+    ],
+    "value": 11.0,
+    "unit": "1"
+  },
+  "Vbus_fullscale_V": {
+    "deps": [
+      "Vadc_ref",
+      "Vbus_div_ratio"
+    ],
+    "value": 36.3,
+    "unit": "V"
+  },
+  "Vbus_lsb_mV": {
+    "deps": [
+      "Vadc_ref",
+      "adc_full",
+      "Vbus_div_ratio"
+    ],
+    "value": 8.864469,
+    "unit": "mV"
+  },
+  "Vboost_div_ratio": {
+    "deps": [
+      "R_vboost_top",
+      "R_vboost_bot"
+    ],
+    "value": 22.276596,
+    "unit": "1"
+  },
+  "Vboost_fullscale_V": {
+    "deps": [
+      "Vadc_ref",
+      "Vboost_div_ratio"
+    ],
+    "value": 73.512766,
+    "unit": "V"
+  },
+  "Vboost_lsb_mV": {
+    "deps": [
+      "Vadc_ref",
+      "adc_full",
+      "Vboost_div_ratio"
+    ],
+    "value": 17.951835,
+    "unit": "mV"
+  },
+  "Iout_V_per_A": {
+    "deps": [
+      "Rsh",
+      "INA_gain"
+    ],
+    "value": 2.5,
+    "unit": "V/A"
+  },
+  "Iout_fullscale_A": {
+    "deps": [
+      "Vadc_ref",
+      "Rsh",
+      "INA_gain"
+    ],
+    "value": 1.32,
+    "unit": "A"
+  },
+  "Iout_lsb_mA": {
+    "deps": [
+      "Vadc_ref",
+      "adc_full",
+      "Rsh",
+      "INA_gain"
+    ],
+    "value": 0.322344,
+    "unit": "mA"
+  },
+  "OCP_threshold_A": {
+    "deps": [
+      "ocp_vth",
+      "Rsh",
+      "INA_gain"
+    ],
+    "value": 1.16,
+    "unit": "A"
+  },
+  "P_bleed_vboost_W": {
+    "deps": [
+      "Vboost_default",
+      "R4_bleed"
+    ],
+    "value": 0.192045,
+    "unit": "W"
+  },
+  "P_bleed_out_W": {
+    "deps": [
+      "R5_bleed"
+    ],
+    "value": 0.0625,
+    "unit": "W"
+  },
+  "P_aux_W": {
+    "deps": [
+      "P_aux"
+    ],
+    "value": 1.44,
+    "unit": "W"
+  },
+  "P_misc_W": {
+    "deps": [
+      "P_misc"
+    ],
+    "value": 0.05,
+    "unit": "W"
+  },
+  "P_trafo_W": {
+    "deps": [],
+    "value": 0.73,
+    "unit": "W"
+  },
+  "P_inv_total_W": {
+    "deps": [
+      "P_inv_cond_W",
+      "P_inv_sw_W"
+    ],
+    "value": 0.642668,
+    "unit": "W"
+  },
+  "P_boost_total_W": {
+    "deps": [
+      "P_boost_Q_W",
+      "P_boost_D_W",
+      "P_boost_L_W"
+    ],
+    "value": 1.15751,
+    "unit": "W"
+  },
+  "P_buck_total_W": {
+    "deps": [
+      "P_buck_Q_W",
+      "P_buck_D_W",
+      "P_buck_L_W"
+    ],
+    "value": 0.968522,
+    "unit": "W"
+  },
+  "P_loss_total_W": {
+    "deps": [
+      "P_inv_total_W",
+      "P_trafo_W",
+      "P_rect_W",
+      "P_L1_W",
+      "P_boost_total_W",
+      "P_buck_total_W",
+      "P_bleed_vboost_W",
+      "P_bleed_out_W",
+      "P_aux_W",
+      "P_misc_W"
+    ],
+    "value": 6.664285,
+    "unit": "W"
+  },
+  "efficiency_est": {
+    "deps": [
+      "P_loss_total_W",
+      "Pout_max"
+    ],
+    "value": 0.789533,
+    "unit": "1"
+  },
+  "Pin_calc_W": {
+    "deps": [
+      "efficiency_est",
+      "Pout_max"
+    ],
+    "value": 31.664285,
+    "unit": "W"
+  },
+  "Iin_calc_nom_A": {
+    "deps": [
+      "Pin_calc_W",
+      "Vin_nom"
+    ],
+    "value": 1.319345,
+    "unit": "A"
+  },
+  "Iin_calc_max_A": {
+    "deps": [
+      "Pin_calc_W",
+      "Vin_min"
+    ],
+    "value": 1.439286,
+    "unit": "A"
+  }
+}
