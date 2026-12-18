@@ -84,5 +84,5 @@ S0 立项(G0 12/21) → S1 方案冻结(G1 12/28) → S2 详细设计+投板批�
 
 ## 许可
 
-- 代码（`tools/`、`firmware/` 等）：MIT License
-- 文档（`docs/`、`README.md`）：CC-BY-4.0
+- 代码（`tools/`、`firmware/` 等）：MIT License（根目录 `LICENSE`）
+- 文档（`docs/`、`README.md`）：CC-BY-4.0（见 [docs/LICENSE.md](docs/LICENSE.md)）
