@@ -1,0 +1,528 @@
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/calc/power_calc.py ===
+## power_calc v1.1 关键结果
+
+| 项 | 值 |
+| --- | --- |
+| D_eff | 0.9480 1 |
+| Vbus (22/24/26V, 空载) | 19.76 V / 21.65 V / 23.55 V |
+| 变压器 ΔB / Bpk / 饱和裕量 | 0.205 T / 0.103 T / 3.70 x |
+| Lm / Im_pk | 1.200 mH / 0.205 A |
+| 逆变 Irms / P_cond / P_sw | 1.48 A / 0.29 W / 0.35 W |
+| 整流 PIV / Iavg/管 / P_rect | 26.0 V / 0.620 A / 1.19 W |
+| LC f0 / L1_dIL | 495 Hz / 0.095 A |
+| Boost D_max / IL_avg / dIL / IL_pk | 0.696 1 / 1.36 A / 0.275 A / 1.50 A |
+| Boost f0 / RHPZ | 332 Hz / 2485 Hz |
+| Buck D_min..D_max / dIL_max | 0.0077 1..0.846 1 / 0.148 A |
+| Buck f0 / ESR零点 / 纹波(ESR) | 219 Hz / 2210 Hz / 44.3 mV |
+| Vout 比 / 满量程 / LSB | 20.61 1 / 68.0 V / 16.61 mV |
+| Iout V/A / 满量程 / LSB | 2.50 V/A / 1.32 A / 0.32 mA |
+| OCP 阈值 | 1.160 A |
+| 损耗合计 (25W) / η | 6.66 W / 0.790 1 |
+| Pin / Iin(24V) / Iin(22V) | 31.66 W / 1.32 A / 1.44 A |
+
+written: D:\work\AI_EDA\tools\calc\out/params.json, dependency_graph.json, summary.md
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/calc -p test_*.py ===
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/skill/power-design-skill/scripts/rule_check.py ===
+rule_check: 23/23 PASS
+[PASS] T1_dB<=0.25T: 0.2054 (<=0.25) ΔB 磁通密度
+[PASS] T1_sat_margin>=2.0: 3.700097 (>=2.0) Bsat/Bpk
+[PASS] T1_Im_pk<=0.6A: 0.2054 (<=0.6) 励磁峰值
+[PASS] Rect_PIV<=0.8*60V: 26.0 (<=48) SS36 反压
+[PASS] Vbus_max<=C1/1.3: 23.548 (<=26.9) C1 35V 降额
+[PASS] Vboost_max<=C2/1.3: 65.0 (<=76.9) C2/C3 100V 降额
+[PASS] Vboost_max<=0.8*100V(MOS): 65.0 (<=80) Q5/Q6 100V 降额
+[PASS] D5_PIV<=0.7*100V: 65.0 (<=70) SS310 反压
+[PASS] Vout_max<=0.6*100V: 55.0 (<=60) C3 100V 降额
+[PASS] Boost_Dmax<=0.85: 0.696062 (<=0.85) CCM 最大占空比
+[PASS] Boost_IL_pk<=0.8*L2_Isat: 1.4982 (<=2.00) L2 饱和
+[PASS] Buck_Dmax<=0.90: 0.846154 (<=0.90) Buck 最大占空比
+[PASS] Buck_dIL_max<=0.3*Iout: 0.147727 (<=0.30) L3 纹波
+[PASS] Buck_dIL_max<=0.8*L3_Isat: 0.147727 (<=1.20) L3 饱和
+[PASS] OCP in [1.05,1.35]*Iout: 1.16 ([1.05,1.35]xIout) 硬件 OCP 1.16A
+[PASS] Vout_FS>=1.15*Vout_max: 68.005882 (>=63.2) ADC 余量
+[PASS] Iout_FS>=1.05*OCP: 1.32 (>=1.218) ADC 不饱和
+[PASS] Vout_LSB<=20mV: 16.607053 (<=20) 0.5V 时约 30 LSB
+[PASS] Iout_LSB<=1mA: 0.322344 (<=1.0) 电流分辨率
+[PASS] Buck_ripple<=100mV: 44.3181 (<=100) ESR 纹波估算
+[PASS] eff>=0.70: 0.789533 (>=0.70) 效率估算
+[PASS] Iin_max<=1.5A: 1.439286 (<=1.5) 22V 输入电流
+[PASS] L1_dIL<=1.0A: 0.0948 (<=1.0) L1 纹波
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/skill/power-design-skill/tests -p test_*.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/bom/gen_bom.py ===
+BOM v1.2 rows=76 pass=True locked=65 warnings=3
+BOM v1.3 rows=63 qty=155 pass=True eda=131/131 lcsc_filled=59 lcsc_missing=4 checks=20/20 warnings=6
+BOM v1.4 rows=78 qty=211 pass=True eda=137/137 lcsc_rows=65 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=35/35 budget=242.18-414.64 cap=500 within=True warnings=19
+BOM v1.5 rows=79 qty=211 pass=True eda=137/137 lcsc_rows=66 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=34/34 budget=257.61-441.23 cap=500 within=True map_ok=True warnings=23
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/gen_fw_params.py ===
+written D:\work\AI_EDA\firmware\app\app_ctrl_params.h
+=== compile & run core host test ===
+== ps_ctrl_core host tests ==
+[PASS] Biquad Q31 matches double reference (Buck, 200 steps, err<0.01 duty)
+       max_err=0.000490
+[PASS] Biquad Q31 matches double reference (Boost)
+[PASS] ps_biquad_reset clears history
+       max_err_boost=0.000340
+[PASS] Ilimit 12V, Iset=1A -> 1000mA
+[PASS] Ilimit 24V -> 1000mA
+[PASS] Ilimit 30V -> 833mA
+[PASS] Ilimit 36V -> 694mA
+[PASS] Ilimit 48V -> 520mA
+[PASS] Ilimit 55V -> 454mA
+[PASS] Ilimit 12V, Iset=0.5A -> 500mA
+[PASS] Ilimit 0.5V -> 1000mA (capped by 1A)
+[PASS] Buck K_eff @65V == K_nom
+[PASS] Buck K_eff scales 65/Vboost
+[PASS] Boost K_eff @21.5V/65V == K_nom
+[PASS] Boost K_eff scales (65/Vref)^2
+[PASS] Boost K_eff scales Vbus/21.5
+[PASS] protect: normal -> none
+[PASS] protect: Vout OVP (Vset+2V)
+[PASS] protect: Vout OVP absolute 58V
+[PASS] protect: Vboost 67.5V with 65V set ok
+[PASS] protect: Vboost OVP > Vset+3V
+[PASS] protect: Vboost absolute 72V
+[PASS] protect: Vbus UVLO <17.5V
+[PASS] protect: Vbus OVP >27.5V
+[PASS] protect: Iout >1.25A -> OCP_SW
+== 25 checks, 0 failed ==
+=== compile & run app logic host test ===
+== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03) ==
+macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
+[PASS] INIT: 4ms 时仍在 INIT（自检 50ms 未到）
+[PASS] INIT: 全部输出关闭、PB14=0
+[PASS] INIT: 49.9ms 仍未进入 INV_START
+[PASS] INIT: 50ms 自检通过 -> INV_START
+[PASS] INV_START: 使能逆变 50% 与 MOE，PB14=0
+[PASS] INV_START: Vbus 稳定 19.9ms 仍在 INV_START
+[PASS] INV_START: Vbus 稳定 20ms -> BYPASS
+[PASS] BYPASS: PB14=1 旁路吸合（逆变保持）
+[PASS] BYPASS: 19.9ms 仍在 BYPASS
+[PASS] BYPASS: 20ms 复核 Vbus 通过 -> BOOST_SOFT
+[PASS] BOOST_SOFT: 参考到位且 Vboost 就绪 10ms -> BUCK_SOFT
+[PASS] BUCK_SOFT: |Vout-Vset|<=0.15V 持续 20ms -> RUN
+[PASS] 状态迁移顺序: INIT->INV_START->BYPASS->BOOST_SOFT->BUCK_SOFT->RUN
+[PASS] RUN: 逆变/Buck/Boost/MOE/PB14/运行灯全部使能
+[PASS] 正常启动全程无故障回调
+[PASS] 正常启动总时长 < 500ms（约 50+20+20+117+... ms）
+[PASS] INIT: Vbus=5V 时持续等待放电（200ms 仍 INIT、无故障），输出保持全关
+[PASS] INIT: Vout=0.3V 时仍等待放电
+[PASS] INIT: Vbus/Vout 放电完成后 50ms -> INV_START
+[PASS] INV_START 超时用例: 已进入 INV_START
+[PASS] INV_START: 298ms 未超时，预充期间屏蔽 Vbus UVLO
+[PASS] INV_START: 超时 300ms -> FAULT(BOOT_INV_FAIL)
+[PASS] INV_START 超时: 输出全关、PB14=0、故障回调 0x06
+[PASS] BYPASS 复核用例: 已进入 INV_START
+[PASS] BYPASS 复核用例: 20ms 稳定 -> BYPASS
+[PASS] BYPASS: Vbus=17V 仅 0.8ms 未达 UVLO 10 次，暂不触发
+[PASS] BYPASS: 20ms 复核 Vbus 不在 18..25.5V -> FAULT(BOOT_INV_FAIL)
+[PASS] BYPASS 复核失败: 逆变/MOE/PB14 全关
+[PASS] Vout OVP 用例: 到达 RUN
+[PASS] Vout OVP: Vout==Vset+2.0V 不触发（严格大于）
+[PASS] Vout OVP: 第 1 次越限仅计数
+[PASS] Vout OVP: 恢复到阈值内计数清零
+[PASS] Vout OVP: 连续第 1 次不触发
+[PASS] Vout OVP: 连续 2 次（200us）-> FAULT(VOUT_OVP)
+[PASS] Vout OVP: FAULT 立即关 Buck/Boost/逆变、PB14=0（含回调）
+[PASS] Vboost OVP 用例: 到达 RUN
+[PASS] Vboost OVP: Vboost==Vbset+3V 不触发
+[PASS] Vboost OVP: 连续 2 次仅计数
+[PASS] Vboost OVP: 连续 3 次（300us）-> FAULT(VBOOST_OVP)
+[PASS] Vboost OVP: FAULT 全关、PB14=0
+[PASS] Vbus 保护用例: 到达 RUN
+[PASS] Vbus UVLO: Vbus==17.5V 不触发（严格小于）
+[PASS] Vbus UVLO: 连续 9 次（0.9ms）不触发
+[PASS] Vbus UVLO: 连续 10 次（1ms）-> FAULT(VBUS_UVLO)
+[PASS] Vbus OVP 用例: 再次到达 RUN
+[PASS] Vbus OVP: Vbus==27.5V 不触发
+[PASS] Vbus OVP: 连续 9 次不触发
+[PASS] Vbus OVP: 连续 10 次（1ms）-> FAULT(VBUS_OVP)
+[PASS] OCP_SW 用例: 到达 RUN
+[PASS] OCP_SW: Iout==1.25A 不触发（严格大于）
+[PASS] OCP_SW: 越限 3ms 后回落，计数清零不触发
+[PASS] OCP_SW: 连续 49 次（4.9ms）不触发
+[PASS] OCP_SW: 连续 50 次（5ms）-> FAULT(OCP_SW_ABN)
+[PASS] OCP_SW: FAULT 全关
+[PASS] BKIN 用例: 到达 RUN
+[PASS] BKIN: 立即 -> FAULT(HW_OCP) 并锁存
+[PASS] BKIN: 输出全关/PB14=0（输出端口）
+[PASS] BKIN: 回调已按关断写硬件（Buck/Boost/逆变/PB14/MOE）
+[PASS] BKIN: on_fault 回调 0x01 一次
+[PASS] FAULT: 锁存保持（200 tick 无输入仍 FAULT）
+[PASS] RESET: Vbus=21V 未放电 -> 拒绝（reset_blocked=1，仍 FAULT）
+[PASS] FAULT: 拒绝后保持锁存
+[PASS] RESET: Vbus<3V 且 Vout<0.2V -> INIT，故障码清除
+[PASS] RESET 后: INIT 50ms 自检 -> 重走 INV_START
+[PASS] STANDBY 用例: 到达 RUN
+[PASS] OUT OFF: RUN -> STANDBY
+[PASS] STANDBY: Buck/Boost/逆变/MOE/PB14 全部关断（当拍生效）
+[PASS] STANDBY: 保持全关（100 tick）
+[PASS] STANDBY: RESET 但 Vbus=21V 未放电 -> 拒绝
+[PASS] STANDBY: OUT ON -> INV_START（重走全流程）
+[PASS] STANDBY->INV_START: 逆变使能、PB14 保持 0
+[PASS] STANDBY->INV_START: Vbus=21V 已满足，20ms 后进 BYPASS
+[PASS] STANDBY RESET 用例: 再次到达 RUN
+[PASS] STANDBY: RESET 且已放电 -> INIT
+[PASS] BOOST_SOFT 超时用例: 到达 BOOST_SOFT
+[PASS] BOOST_SOFT: 398ms 未超时
+[PASS] BOOST_SOFT: 超时 400ms -> FAULT(BOOST_FAIL)
+[PASS] BOOST_FAIL: 输出全关/PB14=0
+[PASS] BUCK_SOFT 超时用例: 到达 BUCK_SOFT
+[PASS] BUCK_SOFT: 498ms 未超时
+[PASS] BUCK_SOFT: 超时 500ms -> FAULT(BUCK_FAIL)
+[PASS] BUCK_FAIL: 输出全关/PB14=0
+[PASS] Buck 软启用例: 到达 BUCK_SOFT
+[PASS] D2: BUCK_SOFT 斜坡 1ms 后 Vref == BUCK_SOFT_RAMP_MV_PER_MS（0.5V/ms 宏）
+[PASS] D2: BUCK_SOFT 限流上限 == BUCK_SOFT_ILIM_MA（0.8A 宏）
+[PASS] BUCK_SOFT: 逆变/Boost/Buck/MOE/PB14 均在位
+[PASS] D2: BUCK_SOFT 斜坡可达 55V 设定
+[PASS] D2 宏检查: 25W/55V=454mA 包络（软启上限 800mA >=454mA）
+[PASS] D2: Vref=55V 时限流 = min(Iset, 1A, 25W/55V=454mA, BUCK_SOFT_ILIM_MA)
+[PASS] Buck 软启用例2: 到达 BUCK_SOFT
+[PASS] D2: Iset=200mA 时软启限流 = 200mA（min 取到 Iset）
+[PASS] Buck burst 用例: 到达 RUN
+[PASS] D1: i_load_est≈0 <40mA -> 进入 burst（进入先暂停，与 sim burst_on=False 一致）
+[PASS] D1: Vout<Vref-33mV -> 恢复 burst 脉冲（duty>0）
+[PASS] D1: 封波后自适应脉冲 dp=min(dff,sqrt(i_tgt/kc))（i_tgt=5mA -> ≈4057 Q16）
+[PASS] D1: 自适应脉冲占空比远小于前馈 dff（不是完整 Type III）
+[PASS] D1: Vout=Vref+32mV 不封波（未到 +33mV 边界）
+[PASS] D1: Vout=Vref+33mV -> 暂停 Buck 脉冲（duty=0，回调写 0）
+[PASS] D1: Vout=Vref-32mV 仍在滞回带内，保持封波
+[PASS] D1: Vout=Vref-33mV -> 退出封波，恢复 burst 脉冲（duty>0）
+[PASS] Buck burst 用例2: 到达 RUN
+[PASS] D1: i_load_est=41mA（>40mA 进入阈值）不进入 burst
+[PASS] D1: i_load_est=40mA 不进入（严格小于 40mA）
+[PASS] D1: i_load_est=39mA < 40mA -> 进入 burst
+[PASS] D1: 进入 burst 当拍先暂停（待 Vout 跌破下带）
+[PASS] D1: i_load_est=60mA 保持 burst（严格大于 60mA 才退出）
+[PASS] D1: i_load_est=61mA > 60mA -> 退出 burst 回 Type III
+[PASS] Buck EMA 用例: 到达 RUN
+[PASS] D1 EMA: τ=5ms，0.5τ(2.5ms) 后 i_load_est≈39mA（30..50mA）
+[PASS] D1 EMA: 50ms(10τ) 后 i_load_est 收敛到 100mA ±5%
+[PASS] Boost 软启增益用例: 到达 BOOST_SOFT
+[PASS] BOOST_SOFT: CH4 使能
+[PASS] D4/E5-28: BOOST_SOFT 有效增益 = ps_boost_k_q16(Vbus, 65V 冻结参考) × APP_BOOST_SOFT_K_MULT(18)
+[PASS] D4/E5-28: 软启增益冻结 65V 参考，不是运行中的 Vbref
+[PASS] D4/E5-28: 与旧实现(运行 Vbref 调度×18，最高 8.2× 偏差)不同
+[PASS] D4/E5-28: 软启超调 K×18 明显高于 65V 稳态调度增益
+[PASS] Boost 软启: Vbref 斜坡 ≈ 0.4V/ms（1ms 推进 BOOST_SOFT_RAMP_MV_PER_MS）
+[PASS] D4/E5-28: Vbref 上升过程中软启增益仍为冻结 65V ×18
+[PASS] Boost 增益用例: 到达 RUN
+[PASS] D4: RUN 中 Boost 增益 = 调度 K_nom（Vbus=21V, Vbref=65V），不再乘 18
+[PASS] Boost 交接用例: 到达 BOOST_SOFT
+[PASS] E5-30: Vboost=Vset-1.6V 持续 250ms 不切 K_nom、不切 BUCK_SOFT（仍 BOOST_SOFT）
+[PASS] E5-30: Vboost=Vset-1.6V 时软启增益仍为冻结65V×18
+[PASS] E5-30: |Vboost−Vset|=290mV 连续 10ms(≈100 tick) -> soft_gain_off=1
+[PASS] E5-30: 交接后 k_eff 回调度 K_nom（Vbref=65V），状态仍 BOOST_SOFT
+[PASS] E5-30: 交接后 Vboost≥Vset−1.5V 稳定 10ms -> BUCK_SOFT（K_nom 段约 10ms）
+[PASS] Boost 守卫用例: 到达 RUN
+[PASS] Boost 守卫用例: 2.4W 负载已退出轻载 burst
+[PASS] D4 边界: Vboost==Vset+1.5V 不触发守卫
+[PASS] D4: Vboost=Vset+1.5V+1mV -> 守卫置位，Boost 脉冲立即封 0
+[PASS] D4: 守卫封波不触发 FAULT（未到 Vboost OVP 连续 3 次阈值）
+[PASS] D4: Vboost 回落到 Vset+1.3V 仍保持守卫（回差 0.2V）
+[PASS] D4: Vboost 跌破 Vset+1.3V -> 守卫解除
+[PASS] D4: 守卫解除后 Vboost 偏低 -> 恢复 Boost 脉冲（duty>0）
+[PASS] Boost 守卫用例2: 到达 BOOST_SOFT
+[PASS] D4: BOOST_SOFT 期间 Vboost>Vset+1.5V 同样立即封脉冲
+[PASS] Boost burst 用例: 到达 RUN
+[PASS] D4: p_est≈0.19W（Vboost²/22k）<1.0W -> 进入 Boost 轻载 DCM burst（先暂停）
+[PASS] D4: Vboost=Vset-300mV -> 恢复 burst 自适应脉冲（duty>0）
+[PASS] D4: burst 脉冲 dp=min(dff,sqrt(p_tgt/kp))（p_tgt=clamp(2·p_est,0.35,2.0)W，与 sim 一致）
+[PASS] D4 边界: Vboost=Vset+299mV 不封波
+[PASS] D4: Vset+299mV 不触发 OVP 守卫
+[PASS] D4: Vboost=Vset+300mV -> 暂停 Boost 脉冲（duty=0，回调写0）
+[PASS] D4: Vboost=Vset-299mV 仍在滞回带内，保持封波
+[PASS] D4: Vboost=Vset-300mV -> 恢复 burst 脉冲（duty>0）
+[PASS] D4: p_est=1.512W（含 22k 泄放 0.192W）> 1.5W -> 退出 Boost burst 回 Type III
+[PASS] D4 边界: p_est=1.500W 保持 burst（严格大于 1.5W 才退出）
+[PASS] D4 边界: p_est=1.008W 不进入 burst（严格小于 1.0W）
+[PASS] D4: p_est=0.996W < 1.0W -> 进入 Boost burst
+[PASS] Boost EMA 用例: 到达 RUN
+[PASS] D4 EMA: τ=2ms，1ms(0.5τ) 后 p_est≈549mW（450..650mW）
+[PASS] D4 EMA: 20ms(10τ) 后 p_est 收敛到 1.392W ±1%
+[PASS] D4 脉冲: p_est≈0 -> p_tgt clamp 下限 0.35W，dp=sqrt(0.35/kp)
+[PASS] D4 脉冲: p_est=1.2W -> p_tgt clamp 上限 2.0W，dp=sqrt(2.0/kp)
+[PASS] 包络用例: 30V 到达 RUN
+[PASS] 包络: Vref=30V, Iset=1A -> Ilim=833mA（25W/30V）
+[PASS] CC 用例: 12V/0.3A 到达 RUN
+[PASS] CC 用例: i_load_est=600mA 不进入 burst
+[PASS] CC: Iout>Ilim -> 电流环接管（mode_cv=0）
+[PASS] CC: 期间电压环 biquad 状态完全冻结（防积分饱和）
+[PASS] CC: 持续过流时 CC PI 下调占空比
+[PASS] CC: 持续过流最终占空比下限钳位 0（无下溢回绕）
+[PASS] CC: Iout<Ilim 后 CC 环回升并退出 CC
+[PASS] CC->CV: 无扰切换（占空比连续不下降；RUN 态不限制 slew，E6-03）
+[PASS] CC->CV: 回到 CV 模式
+[PASS] 抗饱和用例: 到达 RUN
+[PASS] 抗饱和用例: 未进入 burst（i_load_est 高）
+[PASS] 电压环抗饱和: 输出饱和（Vout=6.5V 大误差）时条件冻结 biquad 状态
+[PASS] 电压环抗饱和: 占空比饱和在上限 BUCK_DUTY_MAX_Q16 且不越界
+[PASS] 抗饱和用例: 未误入 CC 模式
+[PASS] RUN 斜坡用例: 到达 RUN
+[PASS] RUN: 初始 Vref=12V、Vbref=65V
+[PASS] RUN: Vset 提高后 Vref 按 BUCK_SET_RAMP_MV_PER_MS（0.5V/ms）斜坡
+[PASS] RUN: Vref 4ms 后到达 14V 设定
+[PASS] RUN: VBset 降低后 Vbref 按 VBOOST_SET_RAMP_MV_PER_MS（0.1V/ms）斜坡
+[PASS] RUN: VBset 降到 60V 时 Vbref 按 0.1V/ms 经 50ms 到 60V
+[PASS] RUN: VBset 恢复 65V 并完成斜坡（Vref 保持 14V）
+[PASS] RUN 联锁: Vboost_meas < Vref+1V 时禁止提高 Vref（保持 14V）
+[PASS] RUN 联锁: Vboost 恢复余量后 Vref 继续按斜坡上升
+[PASS] 下调设定用例: 24V 到达 RUN
+[PASS] 下调 Vset 24V->12V（空载输出仍 24V）50ms 不误触 Vout OVP（衰减包络）
+[PASS] 下调设定: Vref 按 0.5V/ms 斜坡到 12V
+[PASS] 下调后输出卡在 24V 不泄放: 包络衰减约 0.3s 后超限 -> FAULT(VOUT_OVP)
+[PASS] 下调 VBset 用例: 到达 RUN
+[PASS] 下调 VBset 65V->60V（Vboost 跟随 Vbref 斜坡）: 不误触 Vboost OVP
+[PASS] 下调 VBset: 50ms 后 Vbref=60V，Vboost 跟随，全程无 Vboost OVP
+[PASS] 下调VBset物理泄放用例: 到达 RUN
+[PASS] 下调VBset物理泄放用例: 空载已进入 Boost burst
+[PASS] E5-31: 下调初期基准=max(vbref,vbset)（仍≈64V），守卫不按新 VBset=60V 提前触发
+[PASS] E5-31: 下调 VBset 50ms 后 Vbref=60V，状态仍 RUN、无故障（基准 max(vbref,vbset)）
+[PASS] E5-31: Vboost 仍 ≈64.5V > 60V+1.5V -> OVP 守卫封波（duty=0）
+[PASS] E5-31: burst 基准 max(vbref,vbset)=60V，Vboost 超上带 300mV -> burst 暂停
+[PASS] E5-31: Vboost 按物理泄放仍 > 新 VBset+3V（不跟随斜坡）
+[PASS] E5-31: Vboost 物理泄放全程状态保持 RUN、无 VOUT_OVP/VBOOST_OVP（衰减包络）
+[PASS] E5-31: Vboost 泄放到 <Vbset+1.3V 后守卫解除、burst 恢复自适应小脉冲
+[PASS] E5-31: 期望行为：Vboost 已物理泄放到新 VBset 以下（界面短时高于设定/不跟随斜坡）
+[PASS] E6-02 LOFC 12V/1A: 到达 RUN 带载 1A
+[PASS] E6-02: 12V/1A 稳态无 LOFC（Vout=12V ≥0.5×Vref）
+[PASS] E6-02: Vout=0 且 duty 饱和 -> 连续 30 tick 仅计数（未到 5ms）
+[PASS] E6-02: 中途条件解除 -> cnt_loop_open 清零
+[PASS] E6-02: 连续 49 tick（4.9ms）不触发 LOOP_OPEN
+[PASS] E6-02: 第 50 tick（5ms）-> FAULT(0x0C LOOP_OPEN) 锁存
+[PASS] E6-02: LOOP_OPEN 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）
+[PASS] E6-02: LOOP_OPEN 回调全关（含 PB14=0）且 on_fault 0x0C 一次
+[PASS] E6-02: 故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN
+[PASS] E6-02: OLED 故障行 'FAULT 0C LOOP_OPEN'
+[PASS] E6-02: OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）
+[PASS] E6-02: FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）
+[PASS] E6-02: RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）
+[PASS] E6-02: RESET 且已放电 -> INIT，0x0C 故障清除
+[PASS] E6-02: RESET 后 50ms 自检 -> 重走 INV_START
+[PASS] E6-02 LOFC 55V/0.45A: 到达 RUN
+[PASS] E6-02: 55V/0.45A 稳态正常（无 LOFC/OVP）
+[PASS] E6-02: 55V/0.45A 下 Vout=0 + duty 饱和 5ms -> FAULT(LOOP_OPEN)
+[PASS] E6-02 LOFC BUCK_SOFT: 到达 BUCK_SOFT
+[PASS] E6-02: BUCK_SOFT 末段（Vref≥0.9×Vset）Vout=0 -> LOOP_OPEN，早于 500ms BUCK_FAIL
+[PASS] E6-02: BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开
+[PASS] E6-02 冷启卡死用例: 到达 BUCK_SOFT
+[PASS] E6-02: 12V/1A 冷启卡死 Vout=9.58V（>6V）300ms 不误触发 LOOP_OPEN
+[PASS] E6-02: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN
+[PASS] E6-02 正常软启用例: 到达 RUN
+[PASS] E6-02: 正常 12V 软启全程不误触发 LOOP_OPEN
+[PASS] E6-02: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN
+[PASS] E6-02 下调设定用例: 24V 到达 RUN
+[PASS] E6-02: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN
+[PASS] E6-02 CC 限流用例: 到达 RUN
+[PASS] E6-02: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN
+[PASS] E6-02 空载 burst LOFC 用例: 到达 RUN
+[PASS] E6-02: 空载 RUN 进入 Buck burst
+[PASS] E6-02: burst 模式 Vout=0 连续 49 tick 不触发
+[PASS] E6-02: burst 模式 Vout=0 第 50 tick -> FAULT(LOOP_OPEN)（F2 开路轻载场景）
+[PASS] E6-03 slew用例: 到达 RUN
+[PASS] E6-03: 2.4W 负载已退出 Boost burst
+[PASS] E6-03: RUN 态 Boost 占空比相邻 tick 直接跟随到 0.88（不受 slew 限制）
+[PASS] E6-03: RUN 态 Boost 占空比回落同样直接跟随（非 0.005/tick）
+[PASS] E6-03 BOOST_SOFT slew用例: 到达 BOOST_SOFT
+[PASS] E6-03: BOOST_SOFT 软启期首拍占空比受 slew 限为 0.005（328 Q16）
+[PASS] E6-03: BOOST_SOFT 第二拍仍按 BOOST_DUTY_SLEW_Q16 递增
+[PASS] E6-03 Buck RUN slew用例: 到达 RUN
+[PASS] E6-03: RUN 态 Buck 占空比相邻 tick 直接跟随到 0.95（不受 slew 限制）
+[PASS] E6-03 BUCK_SOFT slew用例: 到达 BUCK_SOFT
+[PASS] E6-03: BUCK_SOFT 软启期占空比受 slew 限为 0.02（1311 Q16）
+[PASS] E6-03: BUCK_SOFT 第二拍仍按 BUCK_DUTY_SLEW_Q16 递增
+[PASS] OLED 用例: 到达 RUN
+[PASS] OLED: 行0 实测电压/电流格式
+[PASS] OLED: 行1 设定值格式
+[PASS] OLED: 行2 Vboost/状态/CV 格式
+[PASS] OLED: 行3 不超过 21 字符（128px/6px）
+[PASS] OLED: 故障行 'FAULT 01 HW_OCP'
+[PASS] OLED: 全部 4 行均 ≤21 字符
+[PASS] 名称: 状态/故障字符串表
+[PASS] 强制故障用例: 到达 RUN
+[PASS] app_logic_fault: 外部置 FAULT 并锁存故障码
+[PASS] app_logic_fault: 回调立即全关
+[PASS] app_logic_fault: 已锁存时保留原故障码
+== 255 checks, 0 failed ==
+=== compile & run bsp/cmd/control/adc host test (HAL 桩: 非真实 HAL) ===
+== bsp/cmd/control/adc host tests (ECO-005 E5-27/32/33/34) ==
+[PASS] bsp_uart_parse: 33 例边界/非法值全部匹配（GET/SET V/I/VB/RATE/OUT/CSV/空行/超精度）
+[PASS] bsp_uart_parse: 超长行(60 字符>47) -> ERR_CMD
+[PASS] app_control_init: 默认 12.0V/0.50A/65.0V
+[PASS] app_cmd GET: 默认设定回显格式
+[PASS] app_cmd STAT: 遥测格式与 DUTY 千分比换算
+[PASS] app_cmd SET V=24.0 -> OK / 24000mV
+[PASS] app_cmd SET V=24.05（超 0.1V 步进）-> ERR RANGE，设定不变
+[PASS] app_cmd SET V=0.4（<0.5V 下限）-> ERR RANGE
+[PASS] app_cmd SET V=56.0（>55V 上限）-> ERR RANGE
+[PASS] app_cmd SET V=54.0 -> OK
+[PASS] app_cmd SET V=55.0（上限边界）-> OK
+[PASS] app_cmd SET VB=57.0（57V < Vset 55V+3V 联锁）-> ERR INTERLOCK，设定不变
+[PASS] app_cmd SET V=12.0 -> OK（恢复）
+[PASS] app_cmd SET I=0.50 -> OK / 500mA
+[PASS] app_cmd SET I=1.00 -> OK / 1000mA（上限边界）
+[PASS] app_cmd SET I=1.01（>1A）-> ERR RANGE
+[PASS] app_cmd SET I=0.04（<0.05A 下限）-> ERR RANGE
+[PASS] app_cmd SET I=0.505（>2 位小数）-> ERR RANGE
+[PASS] app_cmd SET I=0.50 -> OK（恢复）
+[PASS] app_cmd SET VB=60.0 -> OK / 60000mV
+[PASS] app_cmd SET VB=60.3（非 0.5V 步进）-> ERR RANGE，设定不变
+[PASS] app_cmd SET VB=65.5（>65V 上限）-> ERR RANGE
+[PASS] app_cmd SET VB=65.0 -> OK（恢复）
+[PASS] app_cmd SET V=30.0 -> OK
+[PASS] app_cmd SET VB=30.0（VBset < Vset+3V 联锁）-> ERR INTERLOCK
+[PASS] app_cmd SET V=12.0 -> OK（恢复）
+[PASS] app_cmd RATE=10 -> OK
+[PASS] app_cmd RATE=0 -> ERR RANGE
+[PASS] app_cmd RATE=101 -> ERR RANGE
+[PASS] app_cmd OUT ON（INIT 非 STANDBY）-> ERR STATE
+[PASS] app_cmd OUT OFF（INIT 非 RUN）-> ERR STATE
+[PASS] app_cmd RESET（INIT 非 FAULT/STANDBY）-> ERR STATE
+[PASS] app_cmd SAVE（未实现 Flash）-> ERR NOT_SUPPORTED
+[PASS] app_cmd HELP -> 命令列表
+[PASS] app_cmd 未知命令 -> ERR CMD
+[PASS] app_cmd SET X=1 -> ERR CMD
+[PASS] app_cmd CSV ON -> OK
+[PASS] app_cmd CSV OFF -> OK
+[PASS] app_cmd_task: CSV 默认关闭不输出
+[PASS] app_cmd_task: CSV ON 后输出 t,Vout,Iout,Vbus,Vboost,duty‰,mode,fault
+[PASS] app_cmd_task: 10Hz 周期内（+50ms）不重复输出
+[PASS] set_vset(12000) 0.1V 整数倍 -> OK
+[PASS] set_vset(12050) 非 100mV 步进 -> ERR_RANGE
+[PASS] set_vset(12001) 非 100mV 步进 -> ERR_RANGE
+[PASS] set_vset(400) < 0.5V 下限 -> ERR_RANGE
+[PASS] set_vset(55100) > 55V 上限 -> ERR_RANGE
+[PASS] set_vset(55000) 上限边界 -> OK
+[PASS] set_vset(12000) 恢复
+[PASS] set_vbset(30000) 下界 OK（用于联锁测试）
+[PASS] set_vset(28000) 与 Vbset=30V 联锁不满足 -> ERR_INTERLOCK
+[PASS] set_vbset(65000) 恢复
+[PASS] set_iset(500) 10mA 整数倍 -> OK
+[PASS] set_iset(505) 非 10mA 步进 -> ERR_RANGE
+[PASS] set_iset(45) < 50mA 下限 -> ERR_RANGE
+[PASS] set_iset(1000) 上限边界 -> OK
+[PASS] set_iset(1010) > 1A 上限 -> ERR_RANGE
+[PASS] set_iset(1001) 非 10mA 步进 -> ERR_RANGE
+[PASS] set_vbset(60000) 0.5V 整数倍 -> OK
+[PASS] set_vbset(60300) 非 500mV 步进 -> ERR_RANGE
+[PASS] set_vbset(65500) > 65V 上限 -> ERR_RANGE
+[PASS] set_vbset(29500) < 30V 下限 -> ERR_RANGE
+[PASS] set_vbset(65000) 上限边界 -> OK
+[PASS] set_vbset(65000) 边界再次 OK
+[PASS] set_vset(30000) 用于联锁测试
+[PASS] set_vbset(32000) < Vset+3V 联锁 -> ERR_INTERLOCK
+[PASS] E5-27: ADC handle DMA_Handle 已链接（__HAL_LINKDMA）后再 HAL_ADC_Start_DMA，非空且指向 s_hdma_adc1
+[PASS] E5-27: DMA1_Channel1_IRQn 已使能，抢占优先级 2
+[PASS] E5-27: HAL_DMA_Init 使用 s_hdma_adc1 句柄
+[PASS] adc_scale: raw=0 -> 0
+[PASS] adc_scale: K=1(Q16) 线性
+[PASS] adc_scale: 负值钳 0
+[PASS] E5-34: K_VBOOST=1281020（100k/4.3k=24.2558）满量程 ≈80044mV（80.04V）
+[PASS] E5-34: 72V 对应 ADC 约 2.968V（raw≈3683）-> 换算 ≈72.0V（旧 4.7k 将饱和到 ~73.5V 满量程）
+[PASS] E5-34: 分压比 104.3/4.3 满量程 80.044V 复算
+[PASS] bsp_adc_convert: Vout 满量程 ≈68.00V（K=1088368）
+[PASS] bsp_adc_convert: Iout 满量程 ≈1.32A（K=21125）
+[PASS] bsp_adc_convert: Vbus 满量程 ≈36.3V（K=580942）
+[PASS] bsp_adc_convert: Vboost 满量程 ≈80.04V（E5-34 新分压）
+[PASS] bsp_adc_convert: 12.00V 附近（raw=723）
+[PASS] bsp_adc_convert: 0.50A 附近（raw=1552）
+[PASS] bsp_adc_convert: 21.65V 附近（raw=2442）
+[PASS] bsp_adc_convert: 65.0V 附近（raw=3325，R8=4.3k）
+[PASS] bsp_adc_read_avg: 启动后读取最近 5 组（桩缓冲为 0）不越界
+[PASS] E5-32: app_control_fault 仅写请求码（不直接改 logic/寄存器，主循环无竞争）
+[PASS] E5-32: 下一 10kHz tick 内处理故障请求 -> FAULT(VBUS_OVP) 并清请求码
+[PASS] E5-32: bsp_gpio_fault_in() 读 PB13 低=故障有效
+[PASS] E5-32: PB13 恢复高=无故障
+[PASS] E5-32: tick 将 PB13 故障 OR 进 bkin_flag -> 立即锁存 FAULT(HW_OCP)
+== 88 checks, 0 failed ==
+=== syntax_check (非真实 HAL 桩，仅语法检查) ===
+=== syntax_check (非真实 HAL 桩，仅语法检查；不等价于 ARM 真实 HAL 编译/上板) ===
+syntax_check: PASS (非真实 HAL，仅语法检查)
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_loops.py ===
+Bode pass 65/65; Step pass 13/13
+written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_system.py ===
+[precharge] 1.4433333333333331 32.5509619223214
+[envelope] True
+[D1] no-load pass True cases 5
+    Buck 1V no-load (10k) OS 0.0411 ts 2.8 pp 69.5 pass True
+    Buck 5V no-load (10k) OS 0.0456 ts 18.9 pp 71.6 pass True
+    Buck 12V no-load (10k) OS 0.0395 ts 34.0 pp 74.6 pass True
+    Buck 36V no-load (10k) OS 0.0405 ts 71.0 pp 84.2 pass True
+    Buck 55V no-load (10k) OS 0.0408 ts 108.0 pp 82.0 pass True
+   quant12 {'with_quant_pp_mV': 74.6, 'no_quant_pp_mV': 74.4, 'delta_mV': 0.2}
+   loaded [('Buck 12V / 0.1A', 23.6, True), ('Buck 5V / 0.1A', 10.5, True), ('Buck 36V / 0.1A', 70.4, True)]
+   mode_switch [('Buck 12V no-load -> 0.1A @60ms', 0.548, True), ('Buck 12V 0.1A -> no-load @60ms', 0.032, True)]
+[D2] required pass True
+    Buck 55V / 0.45A (ext + 10k bleed) OS -0.097 ts 153.6 final 54.881 ILpk 0.59 cc 0.8 pass True reached True
+    Buck 55V / 0.45A total (incl bleed) OS 0.025 ts 140.9 final 54.995 ILpk 0.58 cc 0.16 pass True reached True
+    Buck 12V / 0.1A OS 0.102 ts 23.3 final 12.001 ILpk 0.46 cc 0.0 pass True reached True
+    Buck 12V / 0.75A OS 0.088 ts 23.5 final 11.998 ILpk 0.85 cc 0.01 pass True reached True
+    Buck 12V / 1.0A (0.8A limit demo) OS -2.402 ts None final 9.577 ILpk 0.84 cc 0.95 pass False reached False
+[D4] all required pass True
+    Boost 65V light (22k bleed) pk 66.339 OS 1.339 ts 158.3 mean 64.999 pp 621.1 ILpk 0.49 guard 0 pass True
+    Boost 65V 6.5W (650Ω) pk 65.157 OS 0.157 ts 107.7 mean 64.971 pp 130.9 ILpk 0.78 guard 0 pass True
+    Boost 65V 25W (169Ω) pk 65.112 OS 0.112 ts 108.5 mean 64.778 pp 394.5 ILpk 1.61 guard 0 pass True
+    Boost 45V light (10k) pk 46.197 OS 1.197 ts 97.2 mean 45.004 pp 642.1 ILpk 0.38 guard 0 pass True
+    Boost 30V light (22k) pk 30.835 OS 0.835 ts 60.6 mean 30.01 pp 611.9 ILpk 0.24 guard 0 pass True
+    Boost 60V 6.5W (554Ω) pk 60.159 OS 0.159 ts 95.3 mean 59.976 pp 124.5 ILpk 0.75 guard 0 pass True
+   burst {'vmin_V': 64.705, 'vmax_V': 65.326, 'pp_mV': 621.1, 'mean_V': 65.006, 'period_ms_mean': 44.7, 'freq_Hz': 22.4, 'n_cycles': 6, 'no_5V_overshoot': True}
+   guard {'guard_on_peak_V': 66.577, 'guard_off_peak_V': 67.376, 'guard_trigger_samples': 2070, 'guard_on_fault': False, 'threshold_V': 66.5, 'guard_clamped': True, 'reaction_overshoot_mV': 76.7} abs_ovp {'peak_with_guard_off_V': 72.4, 'fault_latched': True, 'fault_time_ms': 116.7, 'abs_threshold_V': 72.0}
+   sw Boost light -> 6.5W @250ms peak 65.146 min 64.489 IL 0.52 guard 0 True
+   sw Boost light -> 25W @250ms peak 65.092 min 63.281 IL 1.7 guard 0 True
+   sw Boost 6.5W -> light @250ms peak 66.002 min 64.705 IL 0.43 guard 0 True
+   sw Boost 25W -> light @250ms peak 66.577 min 64.706 IL 1.31 guard 2070 True
+[ripple] {'vboost_burst_pp_mV': 620.9, 'vboost_burst_period_ms': 44.7, 'buck_12V_0p1A_cv': {'vboost_const_ripple_mV': 35.34, 'vboost_burst_ripple_mV': 38.62, 'delta_mV': 3.28, 'mean_const_V': 12.0144, 'mean_burst_V': 12.0139, 'mean_shift_mV': -0.45}, 'buck_12V_no_load_burst': {'vboost_const_pp_mV': 74.6, 'vboost_burst_pp_mV': 74.4, 'delta_mV': -0.2, 'mean_const_V': 11.9983, 'mean_burst_V': 11.9983}, 'pass': True, 'note': 'Boost 轻载 burst 0.6Vpp/~43ms 注入 Buck 的 Vboost；Buck 12V/0.1A CV 纹波增量与 12V 空载 burst 纹波见上'}
+[tol buck] {'n': 48, 'pass': 40, 'pass_fc460': 48, 'single': 48, 'pm_ok': 48, 'worst_PM': 40.6, 'worst_GM': 12.53, 'fc_TOL_min': 235.6, 'fc_TOL_max': 459.9, 'fails': [{'Vg': 35.0, 'R': 25.0, 'corner': 'L-20,C-20,delay+30%', 'n_cross': 1, 'fc': [455.0], 'pm': [50.4], 'GM': 13.82, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 35.0, 'R': 25.0, 'corner': 'all worst (L-20,C-20,ESR+50,RL+50,delay+30%)', 'n_cross': 1, 'fc': [455.8], 'pm': [57.7], 'GM': 12.61, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 35.0, 'R': 121.0, 'corner': 'L-20,C-20,delay+30%', 'n_cross': 1, 'fc': [458.1], 'pm': [45.5], 'GM': 13.76, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 35.0, 'R': 121.0, 'corner': 'all worst (L-20,C-20,ESR+50,RL+50,delay+30%)', 'n_cross': 1, 'fc': [459.9], 'pm': [53.0], 'GM': 12.53, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 65.0, 'R': 25.0, 'corner': 'L-20,C-20,delay+30%', 'n_cross': 1, 'fc': [455.0], 'pm': [50.4], 'GM': 13.82, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 65.0, 'R': 25.0, 'corner': 'all worst (L-20,C-20,ESR+50,RL+50,delay+30%)', 'n_cross': 1, 'fc': [455.8], 'pm': [57.7], 'GM': 12.61, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 65.0, 'R': 121.0, 'corner': 'L-20,C-20,delay+30%', 'n_cross': 1, 'fc': [458.1], 'pm': [45.5], 'GM': 13.76, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}, {'Vg': 65.0, 'R': 121.0, 'corner': 'all worst (L-20,C-20,ESR+50,RL+50,delay+30%)', 'n_cross': 1, 'fc': [459.9], 'pm': [53.0], 'GM': 12.53, 'single': True, 'pm_ok': True, 'fc_150_450': False, 'fc_150_460': True, 'pass': False, 'pass_fc_tol460': True}]}
+[tol boost] {'n': 192, 'pass': 192, 'pass_fc460': 192, 'single': 192, 'pm_ok': 192, 'worst_PM': 41.9, 'worst_GM': 9.61, 'fc_TOL_min': 104.1, 'fc_TOL_max': 519.5, 'fails': []}
+[ECO-005 Vbus recheck] pass True worst 25W iLpk 1.87
+    cdc Vin 22.0 Vbus 19.2 dV 0.5 Dmax 0.7046 UVLO margin 1.7 pass True
+    cdc Vin 24.0 Vbus 21.1 dV 0.459 Dmax 0.6754 UVLO margin 3.6 pass True
+    cdc Vin 26.0 Vbus 23.1 dV 0.423 Dmax 0.6446 UVLO margin 5.6 pass True
+    tol Vbus 19.76 48/48 PMmin 42.0 GMmin 10.72 fc 107.8 - 459.6
+    tol Vbus 21.5 48/48 PMmin 42.6 GMmin 9.61 fc 119.0 - 519.5
+    tol Vbus 21.1 48/48 PMmin 42.5 GMmin 9.86 fc 116.4 - 505.4
+    tol Vbus 19.2 48/48 PMmin 41.9 GMmin 11.08 fc 104.1 - 441.2
+    bode Vbus 19.2 12/12 PMmin 49.7 GMmin 15.55 fc 125.5 - 327.6
+    bode Vbus 21.1 12/12 PMmin 49.9 GMmin 14.43 fc 141.0 - 371.7
+    bode Vbus 23.1 12/12 PMmin 50.4 GMmin 13.25 fc 157.4 - 420.9
+    time Vbus 19.2 Boost 65V light (22k bleed) pk 66.347 ts 167.6 mean 65.017 pp 635.3 iLpk 0.51 pass True
+    time Vbus 19.2 Boost 65V 6.5W (650Ω) pk 65.167 ts 113.6 mean 64.961 pp 145.7 iLpk 0.83 pass True
+    time Vbus 19.2 Boost 65V 25W (169Ω) pk 65.223 ts 114.4 mean 64.701 pp 425.8 iLpk 1.87 pass True
+    time Vbus 19.2 Boost 30V light (22k) pk 31.037 ts 84.8 mean 29.975 pp 615.9 iLpk 0.23 pass True
+    time Vbus 21.1 Boost 65V light (22k bleed) pk 66.34 ts 159.8 mean 65.002 pp 624.1 iLpk 0.51 pass True
+    time Vbus 21.1 Boost 65V 6.5W (650Ω) pk 65.13 ts 108.8 mean 64.969 pp 133.6 iLpk 0.75 pass True
+    time Vbus 21.1 Boost 65V 25W (169Ω) pk 65.236 ts 109.5 mean 64.773 pp 401.9 iLpk 1.63 pass True
+    time Vbus 21.1 Boost 30V light (22k) pk 30.87 ts 64.6 mean 29.999 pp 611.7 iLpk 0.22 pass True
+    time Vbus 23.1 Boost 65V light (22k bleed) pk 66.326 ts 151.9 mean 64.994 pp 639.1 iLpk 0.46 pass True
+    time Vbus 23.1 Boost 65V 6.5W (650Ω) pk 65.281 ts 103.7 mean 64.976 pp 121.0 iLpk 0.72 pass True
+    time Vbus 23.1 Boost 65V 25W (169Ω) pk 65.145 ts 104.4 mean 64.797 pp 367.2 iLpk 1.51 pass True
+    time Vbus 23.1 Boost 30V light (22k) pk 30.688 ts 43.1 mean 30.023 pp 609.5 iLpk 0.2 pass True
+[ECO-006] core fixed pass True counterfactual pass False extended deadband pass False
+   eco006 21.5V light->25W fixed vmin 63.281 vmax 65.092 iLpk 1.699 guard_ms 0.0 rec 11.3 pass True
+   eco006 21.5V light->25W counterfactual vmin 56.048 vmax 66.902 iLpk 6.585 guard_ms 0.68 rec 36.8 pass False
+   eco006 21.5V 25W->light fixed vmin 64.706 vmax 66.577 iLpk 1.311 guard_ms 4.14 rec 45.6 pass True
+   eco006 21.5V 25W->light counterfactual vmin 64.705 vmax 66.577 iLpk 1.311 guard_ms 4.4 rec 45.6 pass True
+   eco006 19.2V light->25W fixed vmin 63.006 vmax 65.11 iLpk 1.944 guard_ms 0.0 rec 13.2 pass True
+   eco006 19.2V light->25W counterfactual vmin 55.943 vmax 66.875 iLpk 6.911 guard_ms 0.42 rec 37.0 pass False
+   eco006 19.2V 25W->light fixed vmin 64.706 vmax 66.58 iLpk 1.473 guard_ms 4.45 rec 45.6 pass True
+   eco006 19.2V 25W->light counterfactual vmin 64.705 vmax 66.58 iLpk 1.473 guard_ms 4.34 rec 45.5 pass True
+   eco006-db 1.2W->25W fixed vmin 51.19 vmax 65.053 iLpk 2.203 guard_ms 0.0 rec 43.9 pass False
+   eco006-db 1.2W->25W counterfactual vmin 51.191 vmax 65.053 iLpk 2.203 guard_ms 0.0 rec 43.9 pass False
+   eco006-db 25W->1.2W fixed vmin 63.948 vmax 66.577 iLpk 1.311 guard_ms 39.59 rec 430.7 pass False
+   eco006-db 25W->1.2W counterfactual vmin 63.949 vmax 66.577 iLpk 1.311 guard_ms 39.26 rec 430.7 pass False
+report written: D:\work\AI_EDA\tools\sim\out\system_report.md
+report written: D:\work\AI_EDA\tools\sim\out\eco003_report.md
+report written: D:\work\AI_EDA\tools\sim\out\eco005_vbus_recheck.md
+report written: D:\work\AI_EDA\tools\sim\out\eco006_report.md
+================ RESULT: ALL_PASS ================

@@ -1,7 +1,7 @@
 {
   "source": "hardware/eda/main_power/Netlist_main_power.net",
   "schematic": {
-    "uuid": "5932dc16a4385387",
+    "uuid": "73dcd14c8a478a8d",
     "name": "Schematic_main_power",
     "pages": [
       "01_Input_Inv_T1",
@@ -20,30 +20,117 @@
   "nets_total": 73,
   "pin_connections": 356,
   "expected_pin_connections": 356,
-  "key_nets_checked": 61,
-  "key_nets_pass": 61,
+  "key_nets_checked": 63,
+  "key_nets_pass": 63,
   "key_net_failures": {},
   "intent_net_diff": [],
   "drc": {
     "errors": 0,
-    "warnings": 4,
+    "warnings": 5,
     "byRule": {
-      "ATTRMATCHCODE": 3,
+      "ATTRMATCHCODE": 4,
       "CHECKFLOATPIN": 1
     }
   },
-  "bom_rows": 60,
+  "bom_rows": 59,
   "bom_crosscheck": {
-    "exact_lcsc": 21,
+    "exact_lcsc": 133,
+    "placeholder_lcsc": 4,
     "exact_mpn": 0,
-    "substitute": 63,
-    "not_in_bom": 53
+    "substitute": 0,
+    "not_in_bom": 0
+  },
+  "bom15_lcsc_match": 137,
+  "bom15_lcsc_mismatch": [],
+  "legacy_c99_hits": [],
+  "lcsc_sync": {
+    "source": "hardware/bom/LCSC_MAP_v1.5.json",
+    "map_version": "v1.5",
+    "total": 137,
+    "matched": 112,
+    "replaced_from_lib": 15,
+    "placeholder_count": 10,
+    "placeholder": [
+      {
+        "des": "F1",
+        "reason": "MAP C142702 不在客户端系统库；保留原 C3165649（0251002.MXL 轴向）符号占位，属性按 MAP；PCB 阶段换 5×20 玻璃管+座(C206887)",
+        "lib_lcsc": "C3165649",
+        "map_lcsc": "C142702"
+      },
+      {
+        "des": "C_DC1",
+        "reason": "MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装",
+        "lib_lcsc": "C3767651",
+        "map_lcsc": "C3775356"
+      },
+      {
+        "des": "C_DC2",
+        "reason": "MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装",
+        "lib_lcsc": "C3767651",
+        "map_lcsc": "C3775356"
+      },
+      {
+        "des": "T1",
+        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.5（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
+        "lib_lcsc": "C9900292356",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "L1",
+        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.5（T106-26 49T 0.8mm）；严禁按占位料号采购",
+        "lib_lcsc": "C17442802",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "L2",
+        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.5（T157-26 98T 1.2mm）；严禁按占位料号采购",
+        "lib_lcsc": "C186779",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "C2",
+        "reason": "MAP C5178523 不在客户端系统库；采用系统库同规格 220µF/100V 16×25 P7.5（C150382）符号占位，属性按 MAP；PCB 阶段锁实封装",
+        "lib_lcsc": "C150382",
+        "map_lcsc": "C5178523"
+      },
+      {
+        "des": "C3",
+        "reason": "MAP C5178523 不在客户端系统库；采用系统库同规格 220µF/100V 16×25 P7.5（C150382）符号占位，属性按 MAP；PCB 阶段锁实封装",
+        "lib_lcsc": "C150382",
+        "map_lcsc": "C5178523"
+      },
+      {
+        "des": "L3",
+        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.5（T157-26 145T 1.2mm）；严禁按占位料号采购",
+        "lib_lcsc": "C723860",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "TVS6",
+        "reason": "MAP C49242706 不在客户端系统库；采用系统库同型号 1SMA4752A（C48580927，SMA，1=K/2=A）符号占位，属性按 MAP；封装 SMA 与 MAP 一致",
+        "lib_lcsc": "C48580927",
+        "map_lcsc": "C49242706"
+      }
+    ],
+    "diff": []
   },
   "svgs": [
-    "Schematic_main_power_01_Input_Inv_T1.svg",
-    "Schematic_main_power_02_Rect_Boost_Buck_Out.svg",
-    "Schematic_main_power_03_Aux_Isolated_Power.svg",
-    "Schematic_main_power_04_Sense_Protect_MCU.svg"
+    {
+      "file": "Schematic_main_power_01_Input_Inv_T1.svg",
+      "bytes": 197851
+    },
+    {
+      "file": "Schematic_main_power_02_Rect_Boost_Buck_Out.svg",
+      "bytes": 210905
+    },
+    {
+      "file": "Schematic_main_power_03_Aux_Isolated_Power.svg",
+      "bytes": 141596
+    },
+    {
+      "file": "Schematic_main_power_04_Sense_Protect_MCU.svg",
+      "bytes": 239760
+    }
   ],
   "nets": {
     "12V_PRI": [
@@ -193,8 +280,8 @@
       "C_DEC_U7-2",
       "C_DEC_U8-2",
       "C_OCP-2",
-      "D10-1",
-      "D11-1",
+      "D10-2",
+      "D11-2",
       "D3-2",
       "D4-2",
       "D6-2",
@@ -258,11 +345,11 @@
       "U1-33"
     ],
     "LED10_A": [
-      "D10-2",
+      "D10-1",
       "RL10-2"
     ],
     "LED11_A": [
-      "D11-2",
+      "D11-1",
       "RL11-2"
     ],
     "LO_A": [
@@ -317,7 +404,7 @@
       "RIN1-2",
       "RIN2-2",
       "RQ7G-2",
-      "TVS1-1",
+      "TVS1-2",
       "TVS3-2",
       "TVS5-2",
       "TVS6-2",
@@ -491,7 +578,7 @@
     "VIN_F": [
       "F1-2",
       "Q7-2",
-      "TVS1-2"
+      "TVS1-1"
     ],
     "VIN_PROT": [
       "C0-1",

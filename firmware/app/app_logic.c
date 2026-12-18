@@ -18,7 +18,11 @@
  *          - Buck 轻载 burst（D1）：i_load_est=EMA(Iout 采样,τ=5ms) <40mA 进入、>60mA 退出；
  *            ±33mV 滞回；脉冲目标 i_tgt=max(2×i_load_est,5mA)、dp=sqrt(i_tgt/kc)
  *            （kc=(Vboost−Vref)Vboost/(2L)·TSW/Vref，E5-29）。
- *          - 保护：ps_protect_mask 连续计数 + 软件 OCP（>1.25A 持续 5ms）+ BKIN 立即锁存。
+ *          - 保护：ps_protect_mask 连续计数 + 软件 OCP（>1.25A 持续 5ms）+ E6-02 LOFC
+ *            （BUCK_SOFT 后段/RUN 占空比≥0.90 且 Vout<0.5×Vref 连续 5ms → 0x0C LOOP_OPEN）
+ *            + BKIN 立即锁存。
+ *          - E6-03 slew 策略：Boost 仅 BOOST_SOFT 交接前软启期限斜率；Buck 仅 BUCK_SOFT
+ *            软启期限斜率；RUN 态 Boost/Buck 占空比按 tick 直接跟随（与 sim_system.py 一致）。
  */
 #include "app_logic.h"
 #include <string.h>
@@ -159,6 +163,7 @@ static void clear_control_state(app_logic_ctx_t *c)
     c->cnt_vbus_uv = 0;
     c->cnt_vbus_ov = 0;
     c->cnt_ocp = 0;
+    c->cnt_loop_open = 0;
     c->vout_ovp_env_mv = 0;
     c->vout_ovp_env_acc = 0;
     c->vboost_ovp_env_mv = 0;
@@ -186,6 +191,7 @@ static void enter_state(app_logic_ctx_t *c, app_state_t s)
     c->stable_ms = 0;
     c->ramp_acc_v = 0;
     c->ramp_acc_vb = 0;
+    c->cnt_loop_open = 0;   /* E6-02：状态切换重新计 LOFC 连续时间 */
     switch (s) {
     case APP_ST_INIT:
         c->fault = APP_FLT_NONE;
@@ -381,6 +387,32 @@ static app_fault_t protect_check(app_logic_ctx_t *c, const app_logic_in_t *in,
         c->cnt_ocp = 0;
     }
     return APP_FLT_NONE;
+}
+
+/**
+ * @brief E6-02 LOFC（输出失反馈 / F2 保险开路）单 tick 条件判定
+ * @details 条件：Buck 占空比命令饱和（≥0.90，Q16 58982）或处于轻载 burst（小脉冲模式无
+ *          Type III 饱和占空比，F2 开路/失反馈时 Vout 无法建立）且实测 Vout < 0.5×Vref；
+ *          BUCK_SOFT 还要求 Vref ≥ 90%×Vset（软启后段才判，避免 vref 从 0 斜坡误触发）。
+ *          RUN 使用斜坡后的 Vref：下调 Vset 时 Vref 下降而 Vout 跟随（Vout < 0.5×Vref 不成立）。
+ *          12V/1A 冷启卡死 vout≈9.58V > 0.5×12V=6V → 不误触发（走 500ms BUCK_FAIL）；
+ *          F2 开路时 Vout≈0 < 0.5×Vref 且 duty 饱和 → 连续 50 tick（5ms）→ FAULT(0x0C)。
+ * @param c        逻辑上下文（取 vref_mv）
+ * @param in       输入（取 vout_mv）
+ * @param vset     限幅后的 Vset（mV，软启后段占比判定）
+ * @param duty_q16 本 tick Buck 占空比命令（Q16）
+ * @param burst    1=轻载 burst 激活（不走 Type III，无“饱和占空比”；Vout<0.5×Vref 视为同条件）
+ * @param soft     1=BUCK_SOFT 软启期；0=RUN
+ * @return 1=本 tick 满足 LOFC 条件；0=不满足
+ */
+static uint8_t loop_open_cond(const app_logic_ctx_t *c, const app_logic_in_t *in,
+                              uint32_t vset, uint32_t duty_q16, uint8_t burst, uint8_t soft)
+{
+    if (!(duty_q16 >= APP_LOOP_OPEN_DUTY_Q16 || burst != 0u)) return 0u;
+    if (soft &&
+        (c->vref_mv * 100u < vset * APP_LOOP_OPEN_SOFT_VREF_PCT)) return 0u;
+    if ((in->vout_mv * 2u) >= c->vref_mv) return 0u;
+    return 1u;
 }
 
 /* ====================================================================== */
@@ -596,9 +628,15 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         }
     }
 
-    /* ---- 限幅 + 变化率限制 + 最小脉宽钳位 ---- */
+    /* ---- 限幅 + 变化率限制 + 最小脉宽钳位 ----
+     * E6-03：slew 仅在 BUCK_SOFT 软启期（allow_burst=0）生效；RUN 态按 tick 直接跟随
+     * （与 sim_system.py Buck cv/cc 路径无 slew 一致；burst 路径此前已直接输出 dp）。 */
     target = (d_cmd > dmax) ? (uint32_t)dmax : (uint32_t)d_cmd;
-    duty = slew_u32(c->buck_duty_prev_q16, target, BUCK_DUTY_SLEW_Q16);
+    if (allow_burst) {
+        duty = target;
+    } else {
+        duty = slew_u32(c->buck_duty_prev_q16, target, BUCK_DUTY_SLEW_Q16);
+    }
     if (duty < APP_BUCK_MIN_PULSE_Q16) duty = 0u;
     c->buck_duty_prev_q16 = duty;
     o->buck_duty_q16 = duty;
@@ -804,7 +842,14 @@ static void boost_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logi
         } else {
             target = (uint32_t)raw;
         }
-        duty = slew_u32(c->boost_duty_prev_q16, target, BOOST_DUTY_SLEW_Q16);
+        /* E6-03：与 sim_system.py `if not soft: d = d_cmd else: slew(...)` 一致：
+         * 仅 BOOST_SOFT 软启期（soft_gain=1，即交接完成前）限斜率；
+         * 交接后 / BUCK_SOFT / RUN 均按 tick 直接跟随目标占空比（不限制）。 */
+        if (soft_gain) {
+            duty = slew_u32(c->boost_duty_prev_q16, target, BOOST_DUTY_SLEW_Q16);
+        } else {
+            duty = target;
+        }
         c->boost_duty_prev_q16 = duty;
         o->boost_duty_q16 = duty;
     }
@@ -1012,6 +1057,16 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
             if (ilim > BUCK_SOFT_ILIM_MA) ilim = BUCK_SOFT_ILIM_MA;
             buck_control(c, in, o, vset, ilim, 0u);
         }
+        /* E6-02 LOFC：软启后段（Vref≥90%×Vset）占空比饱和且 Vout<0.5×Vref 连续 5ms
+         * → LOOP_OPEN（优先于 500ms BUCK_FAIL；正常软启 Vout 跟随 Vref 不满足） */
+        if (loop_open_cond(c, in, vset, o->buck_duty_q16, 0u, 1u)) {
+            if (++c->cnt_loop_open >= APP_LOOP_OPEN_COUNT) {
+                enter_fault(c, out, APP_FLT_LOOP_OPEN);
+                return;
+            }
+        } else {
+            c->cnt_loop_open = 0;
+        }
         if (abs_diff_u32(in->vout_mv, vset) <= APP_BUCK_SOFT_READY_TOL_MV) {
             if (ms_tick) c->stable_ms++;
         } else {
@@ -1050,6 +1105,16 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
         }
         boost_control(c, in, o, vbset, 0u, 1u);
         buck_control(c, in, o, vset, (uint32_t)ps_ilimit_ma(c->vref_mv, (uint16_t)iset), 1u);
+        /* E6-02 LOFC：RUN 中占空比饱和（≥0.90）且 Vout<0.5×Vref 连续 5ms → LOOP_OPEN
+         * （F2 开路/失反馈；适配器 12V/1A 冷启 vout≈9.58V>6V 不误触发） */
+        if (loop_open_cond(c, in, vset, o->buck_duty_q16, c->buck_burst, 0u)) {
+            if (++c->cnt_loop_open >= APP_LOOP_OPEN_COUNT) {
+                enter_fault(c, out, APP_FLT_LOOP_OPEN);
+                return;
+            }
+        } else {
+            c->cnt_loop_open = 0;
+        }
         break;
 
     case APP_ST_STANDBY:
@@ -1162,6 +1227,7 @@ const char *app_logic_fault_str(app_fault_t f)
     case APP_FLT_BOOST_FAIL: return "BST_FAIL";
     case APP_FLT_BUCK_FAIL: return "BUCK_FAIL";
     case APP_FLT_OCP_SW_ABN: return "OCP_SW";
+    case APP_FLT_LOOP_OPEN: return "LOOP_OPEN";
     default: return "UNKNOWN";
     }
 }

@@ -1,6 +1,7 @@
 // Export real artifacts from the generated MainPower schematic:
 // Protel2 netlist, multi-page SVG bundle (zip), DRC (full + summary), BOM attempt.
 const base = 'D:/work/AI_EDA/hardware/eda/main_power/';
+const svgTmp = 'D:/work/AI_EDA/tools/eda/main_power/logs/svg_bundle_tmp.zip'; // temp only; extract_svgs.py writes 4 standalone SVGs and removes it (E6-08)
 const out = { files: [], drc: null, drcSummary: null, bom: null, errs: [], pages: [] };
 const proj = await eda.dmt_Project.getCurrentProjectInfo();
 await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 30000 }).catch(() => null);
@@ -40,8 +41,8 @@ try {
 try {
   const svg = await eda.sch_ManufactureData.getSvgFile('Schematic_main_power');
   if (svg) {
-    const ok = await eda.sys_FileSystem.saveFileToFileSystem(base + 'Schematic_main_power_svg.zip', svg);
-    out.files.push({ name: 'Schematic_main_power_svg.zip', size: svg.size, type: svg.type, ok });
+    const ok = await eda.sys_FileSystem.saveFileToFileSystem(svgTmp, svg);
+    out.files.push({ name: 'svg_bundle_tmp.zip', size: svg.size, type: svg.type, ok });
   } else out.errs.push('svg undefined');
 } catch (e) { out.errs.push('svg:' + (e && e.message || e)); }
 

@@ -1,0 +1,368 @@
+{
+  "old_rev": "00f5992",
+  "new_source": "hardware/eda/main_power/Netlist_main_power.net",
+  "components_old": 137,
+  "components_new": 137,
+  "nets_old": 73,
+  "nets_new": 73,
+  "pins_old": 356,
+  "pins_new": 356,
+  "raw_net_diff_count": 5,
+  "raw_net_diff": [
+    {
+      "net": "GND",
+      "removed_members": [
+        "D10-1",
+        "D11-1"
+      ],
+      "added_members": [
+        "D10-2",
+        "D11-2"
+      ],
+      "old_members": [
+        "C1-2",
+        "C2-2",
+        "C2B-2",
+        "C3-2",
+        "C31-2",
+        "C32-2",
+        "C33-2",
+        "C34-2",
+        "C3B-2",
+        "C3C-2",
+        "C3D-2",
+        "C7-2",
+        "C_A10-2",
+        "C_A11-2",
+        "C_A12-2",
+        "C_A5-2",
+        "C_A8-2",
+        "C_BKIN-2",
+        "C_D1-2",
+        "C_D2-2",
+        "C_D3-2",
+        "C_DEC_U5-2",
+        "C_DEC_U6-2",
+        "C_DEC_U7-2",
+        "C_DEC_U8-2",
+        "C_OCP-2",
+        "D10-1",
+        "D11-1",
+        "D3-2",
+        "D4-2",
+        "D6-2",
+        "J2-2",
+        "J3-3",
+        "J4-3",
+        "J5-2",
+        "K1-2",
+        "K2-2",
+        "PS1-4",
+        "Q5-3",
+        "Q9-2",
+        "R4-2",
+        "R5-2",
+        "R6-2",
+        "R7-2",
+        "R8-2",
+        "RBP1-2",
+        "RGS5-2",
+        "RIN3-2",
+        "RP1-3",
+        "RQ9PD-2",
+        "RSD3-1",
+        "U1-19",
+        "U1-39",
+        "U1-40",
+        "U11-2",
+        "U4-4",
+        "U5-12",
+        "U5-13",
+        "U5-2",
+        "U6-3",
+        "U6-4",
+        "U7-2",
+        "U7-3",
+        "U7-7",
+        "U8-4",
+        "U8-5",
+        "U8-6"
+      ],
+      "new_members": [
+        "C1-2",
+        "C2-2",
+        "C2B-2",
+        "C3-2",
+        "C31-2",
+        "C32-2",
+        "C33-2",
+        "C34-2",
+        "C3B-2",
+        "C3C-2",
+        "C3D-2",
+        "C7-2",
+        "C_A10-2",
+        "C_A11-2",
+        "C_A12-2",
+        "C_A5-2",
+        "C_A8-2",
+        "C_BKIN-2",
+        "C_D1-2",
+        "C_D2-2",
+        "C_D3-2",
+        "C_DEC_U5-2",
+        "C_DEC_U6-2",
+        "C_DEC_U7-2",
+        "C_DEC_U8-2",
+        "C_OCP-2",
+        "D10-2",
+        "D11-2",
+        "D3-2",
+        "D4-2",
+        "D6-2",
+        "J2-2",
+        "J3-3",
+        "J4-3",
+        "J5-2",
+        "K1-2",
+        "K2-2",
+        "PS1-4",
+        "Q5-3",
+        "Q9-2",
+        "R4-2",
+        "R5-2",
+        "R6-2",
+        "R7-2",
+        "R8-2",
+        "RBP1-2",
+        "RGS5-2",
+        "RIN3-2",
+        "RP1-3",
+        "RQ9PD-2",
+        "RSD3-1",
+        "U1-19",
+        "U1-39",
+        "U1-40",
+        "U11-2",
+        "U4-4",
+        "U5-12",
+        "U5-13",
+        "U5-2",
+        "U6-3",
+        "U6-4",
+        "U7-2",
+        "U7-3",
+        "U7-7",
+        "U8-4",
+        "U8-5",
+        "U8-6"
+      ]
+    },
+    {
+      "net": "LED10_A",
+      "removed_members": [
+        "D10-2"
+      ],
+      "added_members": [
+        "D10-1"
+      ],
+      "old_members": [
+        "D10-2",
+        "RL10-2"
+      ],
+      "new_members": [
+        "D10-1",
+        "RL10-2"
+      ]
+    },
+    {
+      "net": "LED11_A",
+      "removed_members": [
+        "D11-2"
+      ],
+      "added_members": [
+        "D11-1"
+      ],
+      "old_members": [
+        "D11-2",
+        "RL11-2"
+      ],
+      "new_members": [
+        "D11-1",
+        "RL11-2"
+      ]
+    },
+    {
+      "net": "PGND",
+      "removed_members": [
+        "TVS1-1"
+      ],
+      "added_members": [
+        "TVS1-2"
+      ],
+      "old_members": [
+        "C0-2",
+        "C0B-2",
+        "C8-2",
+        "C_A1-2",
+        "C_A2-2",
+        "C_A3-2",
+        "C_A4-2",
+        "C_A6-2",
+        "C_A7-2",
+        "J1-2",
+        "PS1-2",
+        "Q2-3",
+        "Q4-3",
+        "RGS2-2",
+        "RGS4-2",
+        "RIN1-2",
+        "RIN2-2",
+        "RQ7G-2",
+        "TVS1-1",
+        "TVS3-2",
+        "TVS5-2",
+        "TVS6-2",
+        "U10-2",
+        "U2-4",
+        "U3-4",
+        "U4-5",
+        "U9-2"
+      ],
+      "new_members": [
+        "C0-2",
+        "C0B-2",
+        "C8-2",
+        "C_A1-2",
+        "C_A2-2",
+        "C_A3-2",
+        "C_A4-2",
+        "C_A6-2",
+        "C_A7-2",
+        "J1-2",
+        "PS1-2",
+        "Q2-3",
+        "Q4-3",
+        "RGS2-2",
+        "RGS4-2",
+        "RIN1-2",
+        "RIN2-2",
+        "RQ7G-2",
+        "TVS1-2",
+        "TVS3-2",
+        "TVS5-2",
+        "TVS6-2",
+        "U10-2",
+        "U2-4",
+        "U3-4",
+        "U4-5",
+        "U9-2"
+      ]
+    },
+    {
+      "net": "VIN_F",
+      "removed_members": [
+        "TVS1-2"
+      ],
+      "added_members": [
+        "TVS1-1"
+      ],
+      "old_members": [
+        "F1-2",
+        "Q7-2",
+        "TVS1-2"
+      ],
+      "new_members": [
+        "F1-2",
+        "Q7-2",
+        "TVS1-1"
+      ]
+    }
+  ],
+  "pin_number_remaps": [
+    {
+      "designator": "TVS1",
+      "old_pins": {
+        "2": [
+          "K",
+          "VIN_F"
+        ],
+        "1": [
+          "A",
+          "PGND"
+        ]
+      },
+      "new_pins": {
+        "1": [
+          "C",
+          "VIN_F"
+        ],
+        "2": [
+          "A",
+          "PGND"
+        ]
+      },
+      "old_parttype": "SMBJ28A",
+      "new_parttype": "SMBJ28A_C178227",
+      "old_lcsc": "C356769",
+      "new_lcsc": "C178227"
+    },
+    {
+      "designator": "D10",
+      "old_pins": {
+        "1": [
+          "K",
+          "GND"
+        ],
+        "2": [
+          "A",
+          "LED10_A"
+        ]
+      },
+      "new_pins": {
+        "2": [
+          "K",
+          "GND"
+        ],
+        "1": [
+          "A",
+          "LED10_A"
+        ]
+      },
+      "old_parttype": "KO-0805",
+      "new_parttype": "KT-0805R",
+      "old_lcsc": "C9900066565",
+      "new_lcsc": "C2295"
+    },
+    {
+      "designator": "D11",
+      "old_pins": {
+        "2": [
+          "A",
+          "LED11_A"
+        ],
+        "1": [
+          "K",
+          "GND"
+        ]
+      },
+      "new_pins": {
+        "2": [
+          "K",
+          "GND"
+        ],
+        "1": [
+          "A",
+          "LED11_A"
+        ]
+      },
+      "old_parttype": "绿色0805封装贴片LED灯",
+      "new_parttype": "KT-0805G",
+      "old_lcsc": "C9900017027",
+      "new_lcsc": "C2297"
+    }
+  ],
+  "semantic_net_diff_count": 0,
+  "semantic_net_diff": [],
+  "semantic_equal": true
+}

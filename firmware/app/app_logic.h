@@ -52,7 +52,7 @@ typedef enum {
     APP_ST_FAULT         /**< 锁存故障，封全部 PWM，PB14=0；需 RESET（且已放电）回 INIT */
 } app_state_t;
 
-/** @brief 故障码（与 docs/15 §5 一致） */
+/** @brief 故障码（docs/15 §5 + ECO-006 E6-02：0x0C LOOP_OPEN） */
 typedef enum {
     APP_FLT_NONE = 0x00,        /**< 无故障 */
     APP_FLT_HW_OCP = 0x01,      /**< TIM1 BKIN 硬件过流触发（硬件已封波） */
@@ -63,7 +63,8 @@ typedef enum {
     APP_FLT_BOOT_INV_FAIL = 0x06, /**< 逆变预充/旁路复核失败或超时 */
     APP_FLT_BOOST_FAIL = 0x07,  /**< Boost 软启超时 400ms */
     APP_FLT_BUCK_FAIL = 0x08,   /**< Buck 软启超时 500ms */
-    APP_FLT_OCP_SW_ABN = 0x0B   /**< Iout>1.25A 持续 5ms（硬件 OCP 未触发，属异常） */
+    APP_FLT_OCP_SW_ABN = 0x0B,  /**< Iout>1.25A 持续 5ms（硬件 OCP 未触发，属异常） */
+    APP_FLT_LOOP_OPEN = 0x0C    /**< E6-02 LOFC：Buck 占空比饱和(≥0.90) 且 Vout<0.5×Vref 连续 5ms（F2 开路/失反馈） */
 } app_fault_t;
 
 /* ====================================================================== */
@@ -120,10 +121,10 @@ typedef enum {
 #define BOOST_DUTY_MAX_Q16 57672u            /**< 0.88 */
 #endif
 #ifndef BUCK_DUTY_SLEW_Q16
-#define BUCK_DUTY_SLEW_Q16 1311u             /**< 0.02 / 100us */
+#define BUCK_DUTY_SLEW_Q16 1311u             /**< 0.02 / 100us（仅 BUCK_SOFT 软启期生效；RUN 直接跟随，E6-03） */
 #endif
 #ifndef BOOST_DUTY_SLEW_Q16
-#define BOOST_DUTY_SLEW_Q16 328u             /**< 0.005 / 100us */
+#define BOOST_DUTY_SLEW_Q16 328u             /**< 0.005 / 100us（仅 BOOST_SOFT 交接前软启期生效；RUN/交接后直接跟随，E6-03，与 sim `if not soft` 一致） */
 #endif
 
 /* ---- 固定策略参数（ECO-003 D1/D2/D4；均可在编译命令行 -D 覆盖） ---- */
@@ -268,6 +269,17 @@ typedef enum {
 #define APP_VBUS_FLT_COUNT      10u          /**< Vbus UVLO/OVP 连续 10 次（1ms） */
 #define APP_OCP_SW_COUNT        50u          /**< 软件 OCP >1.25A 连续 50 次（5ms） */
 
+/* ---- E6-02 LOFC（输出失反馈/保险开路 F2 开路）保护参数 ---- */
+#ifndef APP_LOOP_OPEN_DUTY_Q16
+#define APP_LOOP_OPEN_DUTY_Q16  58982u       /**< 占空比饱和阈值 0.90×65536（62259=0.95 上限） */
+#endif
+#ifndef APP_LOOP_OPEN_COUNT
+#define APP_LOOP_OPEN_COUNT     50u          /**< 连续 50 tick（5ms）→ FAULT(0x0C LOOP_OPEN) */
+#endif
+#ifndef APP_LOOP_OPEN_SOFT_VREF_PCT
+#define APP_LOOP_OPEN_SOFT_VREF_PCT 90u      /**< BUCK_SOFT 仅在 Vref≥90%×Vset（软启后段）才判 LOFC */
+#endif
+
 /* CC 电流环 PI（增量式）：d_i += (KP_Q8·Δe + KI_Q8·e)/256，e 单位 mA，d 单位 Q16
  * 由 tools/sim/sim_system.py 的 kp_i=0.15 [duty/A]、ki_i=300 [1/s]（Ts=100us）换算：
  *   KP = 0.15*65536/1000 = 9.83 Q16/mA → Q8 = 2516
@@ -368,6 +380,7 @@ typedef struct {
     uint16_t cnt_vbus_uv;          /**< Vbus UVLO 连续计数 */
     uint16_t cnt_vbus_ov;          /**< Vbus OVP 连续计数 */
     uint16_t cnt_ocp;              /**< 软件 OCP 连续计数（tick） */
+    uint16_t cnt_loop_open;        /**< E6-02 LOFC 连续计数（tick；条件解除清零） */
     uint32_t vout_ovp_env_mv;      /**< Vout OVP 相对阈值衰减包络（mV，≥当前 Vset） */
     uint32_t vout_ovp_env_acc;     /**< 包络衰减小数累加器 */
     uint32_t vboost_ovp_env_mv;    /**< Vboost OVP 相对阈值衰减包络（mV，≥max(vbref,vbset)） */
@@ -382,7 +395,7 @@ typedef struct {
     uint8_t buck_in_cc;            /**< 1=CC 接管中（电压环冻结） */
     uint8_t buck_burst;            /**< 1=轻载 burst 模式 */
     uint8_t buck_suspend;          /**< 1=burst 内暂停脉冲 */
-    uint32_t buck_duty_prev_q16;   /**< 上一 tick Buck 占空比（变化率限制） */
+    uint32_t buck_duty_prev_q16;   /**< 上一 tick Buck 占空比（BUCK_SOFT 斜率限制用；RUN 直接跟随） */
     int32_t buck_i_load_est_q8;    /**< D1 负载电流估计 EMA（mA×256，τ=5ms，由 iout 采样滤波） */
 
     /* Boost 控制 */
@@ -390,7 +403,7 @@ typedef struct {
     uint8_t boost_burst;           /**< 1=轻载 DCM burst 模式 */
     uint8_t boost_suspend;         /**< 1=burst 内暂停脉冲 */
     uint8_t boost_guard;           /**< 1=OVP 守卫封脉冲 */
-    uint32_t boost_duty_prev_q16;  /**< 上一 tick Boost 占空比 */
+    uint32_t boost_duty_prev_q16;  /**< 上一 tick Boost 占空比（仅 BOOST_SOFT 交接前软启 slew 用） */
     int32_t boost_p_est_q8;        /**< D4 Boost 输出功率估计 EMA（mW×256，τ=2ms） */
     uint16_t boost_handoff_ms;     /**< E5-30：交接带（|Vboost−Vset|<300mV）内连续毫秒计数 */
     uint8_t boost_handoff_done;    /**< E5-30：1=已切回调度 K（soft_gain_off，状态仍 BOOST_SOFT） */

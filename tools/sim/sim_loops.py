@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sim_loops.py -- v1.4 电源控制环路平均模型仿真（Buck / Boost，数字 10kHz 控制；ECO-003 系数 + ECO-005 Vbus 21.1/19.2V 复核）
+sim_loops.py -- v1.5 电源控制环路平均模型仿真（Buck / Boost，数字 10kHz 控制；ECO-003 系数 + ECO-005 Vbus 21.1/19.2V 复核；ECO-006 未改环路零极点）
 
 功能：
   1) 小信号校核：对 Buck / Boost 在多个工作点（Vboost、Vout、负载、Vin）计算
@@ -424,12 +424,12 @@ def main():
     bode_pass = sum(1 for r in results["bode"] if r["pass"])
     step_pass = sum(1 for r in results["step"] if r["pass"])
     lines = []
-    lines.append("# v1.4 环路仿真报告（平均模型；ECO-003 系数 + ECO-005 隔直电容 Vbus 复核）\n")
+    lines.append("# v1.5 环路仿真报告（平均模型；ECO-003 系数 + ECO-005 Vbus 复核；ECO-006 未改环路零极点）\n")
     lines.append("- 控制：10kHz 数字控制 + 1 拍计算延迟（+ ZOH ≈ 1.5Ts ≈150µs）；被控对象为 CCM 平均模型（含 ESR/Rds/DCR）\n")
     lines.append(f"- 小信号：{bode_pass}/{len(results['bode'])} 工况通过（单穿越、PM≥45°、GM≥8dB）\n")
     lines.append(f"- 时域：{step_pass}/{len(results['step'])} 工况通过（Buck：|ΔV|≤1.3V（<12V 放宽到 ≤1.5V）、回±0.5V≤3ms、回±0.2V≤5ms；Boost：|ΔV|≤2V、回±0.5V≤5ms、回±0.25V≤12ms）\n")
     lines.append("- ECO-005（E5-09）隔直电容：Boost 新增 Vbus=21.1V（24V 输入满载）与 19.2V（22V 输入满载）Bode 工况（Vin 列）与时域阶跃工况；环路系数未改。\n")
-    lines.append("\n## 设计参数（ECO-003 生效，v1.4 沿用；写入固件 app_ctrl_params.h）\n")
+    lines.append("\n## 设计参数（ECO-003 生效，v1.5 沿用；写入固件 app_ctrl_params.h）\n")
     lines.append("```json\n" + json.dumps(P, ensure_ascii=False, indent=2) + "\n```\n")
     lines.append("**增益调度**：`Buck: K_eff = K_nom*(65/Vboost_meas)`；`Boost: K_eff = K_nom*(Vbus_meas/21.5)*(65/Vboost_ref)^2`\n")
     lines.append("\n## 小信号校核（Buck）\n")

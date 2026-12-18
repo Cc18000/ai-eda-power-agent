@@ -164,6 +164,19 @@ static int rig_to_run(rig_t *r, uint32_t vset, uint32_t vbset, uint16_t iset)
     return (r->out.state == APP_ST_RUN) ? 1 : 0;
 }
 
+/** @brief 到达 RUN 后带载运行一拍（设置 iout/负载估计，避免误入轻载 burst） */
+static int rig_enter_run_loaded(rig_t *r, uint32_t vset, uint32_t vbset, uint16_t iset, uint32_t iout_ma)
+{
+    if (!rig_to_run(r, vset, vbset, iset)) return 0;
+    r->in.vout_mv = vset;
+    r->in.iout_ma = iout_ma;
+    r->in.vboost_mv = vbset;
+    r->in.vbus_mv = 21000u;
+    r->c.buck_i_load_est_q8 = (int32_t)iout_ma * 256;
+    rig_step(r);
+    return (r->out.state == APP_ST_RUN) ? 1 : 0;
+}
+
 /** @brief 推进到 BOOST_SOFT（vbus=21000，vboost 仍为 0；测试软启增益/超时/守卫） */
 static int rig_to_boost_soft(rig_t *r)
 {
@@ -558,7 +571,7 @@ static void test_soft_timeouts(void)
           "BOOST_FAIL: 输出全关/PB14=0");
 
     CHECK(rig_to_buck_soft(&r), "BUCK_SOFT 超时用例: 到达 BUCK_SOFT");
-    r.in.vout_mv = 0u;         /* 卡住：Vout 不上升 */
+    r.in.vout_mv = 6000u;      /* 卡在 0.5×Vset（不满足 LOFC 的 Vout<0.5×Vref，仅测 500ms 超时） */
     rig_steps(&r, 4980);
     CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.fault == APP_FLT_NONE,
           "BUCK_SOFT: 498ms 未超时");
@@ -574,7 +587,8 @@ static void test_buck_soft_ramp_ilim(void)
 {
     rig_t r;
     CHECK(rig_to_buck_soft(&r), "Buck 软启用例: 到达 BUCK_SOFT");
-    r.in.vout_mv = 0u;
+    r.in.vset_mv = 55000u;   /* 目标直接 55V（OVP 包络随 Vset 到 55V+2V，不误报） */
+    r.in.vout_mv = 30000u;   /* 高于 0.5×Vref(≤27.5V)，避免 E6-02 LOFC 干扰本用例 */
 
     rig_steps(&r, 10);   /* 1ms */
     CHECK(r.out.vref_mv == BUCK_SOFT_RAMP_MV_PER_MS,
@@ -994,25 +1008,24 @@ static void test_cc_and_envelope(void)
             if (r.out.mode_cv == 1) { switched = 1; break; }
         }
         CHECK(switched == 1, "CC: Iout<Ilim 后 CC 环回升并退出 CC");
-        CHECK(r.out.buck_duty_q16 > 0 && r.out.buck_duty_q16 >= duty_before &&
-              (r.out.buck_duty_q16 - duty_before) <= BUCK_DUTY_SLEW_Q16,
-              "CC->CV: 无扰切换（占空比连续，变化 ≤ 斜率限制）");
+        CHECK(r.out.buck_duty_q16 > 0 && r.out.buck_duty_q16 >= duty_before,
+              "CC->CV: 无扰切换（占空比连续不下降；RUN 态不限制 slew，E6-03）");
         CHECK(r.c.buck_in_cc == 0 && r.out.mode_cv == 1, "CC->CV: 回到 CV 模式");
     }
 
-    /* --- 电压环抗饱和：Vout=0 大误差持续，占空比饱和在上限且 biquad 冻结 --- */
+    /* --- 电压环抗饱和：大误差持续，占空比饱和在上限且 biquad 冻结 --- */
     CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "抗饱和用例: 到达 RUN");
-    r.in.vout_mv = 12000u;
+    r.in.vout_mv = 6500u;                 /* >0.5×Vref(6V)，不触发 LOFC；误差仍足够使环饱和 */
     r.in.iout_ma = 200u;                  /* 200mA < Ilim=1A：不进 CC；同时保持 >60mA 禁 burst */
     r.c.buck_i_load_est_q8 = 200 * 256;
     rig_step(&r);
     CHECK(r.out.buck_burst == 0, "抗饱和用例: 未进入 burst（i_load_est 高）");
-    r.in.vout_mv = 0u;
+    r.in.vout_mv = 6500u;
     rig_step(&r);
     sv = r.c.buck_v;
     rig_steps(&r, 80);
     CHECK(memcmp(&sv, &r.c.buck_v, sizeof(sv)) == 0,
-          "电压环抗饱和: 输出饱和（Vout=0 大误差）时条件冻结 biquad 状态");
+          "电压环抗饱和: 输出饱和（Vout=6.5V 大误差）时条件冻结 biquad 状态");
     CHECK(r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
           "电压环抗饱和: 占空比饱和在上限 BUCK_DUTY_MAX_Q16 且不越界");
     CHECK(r.out.mode_cv == 1, "抗饱和用例: 未误入 CC 模式");
@@ -1150,6 +1163,236 @@ static void test_downward_vbset_physical_bleed(void)
           "E5-31: 期望行为：Vboost 已物理泄放到新 VBset 以下（界面短时高于设定/不跟随斜坡）");
 }
 
+/* 18d) E6-02 LOFC（输出失反馈/F2 开路）：占空比饱和≥0.90 且 Vout<0.5×Vref 连续 5ms -> 0x0C */
+static void test_lofc_run_12v_1a(void)
+{
+    rig_t r;
+    char lines[4][24];
+
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 1000u, 1000u),
+          "E6-02 LOFC 12V/1A: 到达 RUN 带载 1A");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
+    rig_steps(&r, 20);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
+          "E6-02: 12V/1A 稳态无 LOFC（Vout=12V ≥0.5×Vref）");
+
+    /* 模拟 F2 开路/失反馈：Vout=0、Iout=0；RUN 占空比直接饱和到 0.95 */
+    r.in.vout_mv = 0u; r.in.iout_ma = 0u;
+    rig_steps(&r, 30);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 30 &&
+          r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
+          "E6-02: Vout=0 且 duty 饱和 -> 连续 30 tick 仅计数（未到 5ms）");
+
+    /* 条件解除：计数清零 */
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
+          "E6-02: 中途条件解除 -> cnt_loop_open 清零");
+
+    /* 49 tick 不触发，第 50 tick 触发 */
+    r.in.vout_mv = 0u; r.in.iout_ma = 0u;
+    rig_steps(&r, 49);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 49,
+          "E6-02: 连续 49 tick（4.9ms）不触发 LOOP_OPEN");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
+          r.out.state == APP_ST_FAULT && r.c.cnt_loop_open == 0,
+          "E6-02: 第 50 tick（5ms）-> FAULT(0x0C LOOP_OPEN) 锁存");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 &&
+          r.out.moe == 0 && r.out.bypass == 0 && r.out.buck_duty_q16 == 0 &&
+          r.out.boost_duty_q16 == 0,
+          "E6-02: LOOP_OPEN 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）");
+    CHECK(g_m_buck.en == 0 && g_m_buck.duty == 0 && g_m_boost.en == 0 && g_m_boost.duty == 0 &&
+          g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0 && g_m_fault_calls == 1 &&
+          g_m_fault_code == APP_FLT_LOOP_OPEN,
+          "E6-02: LOOP_OPEN 回调全关（含 PB14=0）且 on_fault 0x0C 一次");
+
+    /* 故障字符串 / OLED 行宽 */
+    CHECK(strcmp(app_logic_fault_str(APP_FLT_LOOP_OPEN), "LOOP_OPEN") == 0,
+          "E6-02: 故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN");
+    app_logic_format_oled(&r.c, &r.in, lines);
+    CHECK(strcmp(lines[3], "FAULT 0C LOOP_OPEN") == 0,
+          "E6-02: OLED 故障行 'FAULT 0C LOOP_OPEN'");
+    CHECK(strlen(lines[0]) <= 21 && strlen(lines[1]) <= 21 &&
+          strlen(lines[2]) <= 21 && strlen(lines[3]) <= 21,
+          "E6-02: OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）");
+
+    /* 锁存保持 */
+    rig_steps(&r, 200);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
+          g_m_fault_calls == 1,
+          "E6-02: FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）");
+
+    /* RESET：未放电拒绝；放电后回 INIT */
+    r.in.reset_req = 1u; r.in.vbus_mv = 21000u; r.in.vout_mv = 0u;
+    rig_step(&r);
+    r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.reset_blocked == 1,
+          "E6-02: RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）");
+    r.in.vbus_mv = 1000u; r.in.vout_mv = 100u; r.in.reset_req = 1u;
+    rig_step(&r);
+    r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE,
+          "E6-02: RESET 且已放电 -> INIT，0x0C 故障清除");
+    rig_steps(&r, 500);
+    CHECK(r.out.state == APP_ST_INV_START, "E6-02: RESET 后 50ms 自检 -> 重走 INV_START");
+}
+
+static void test_lofc_other_cases(void)
+{
+    rig_t r;
+
+    /* ② 55V/0.45A 稳态后 F2 开路 -> LOOP_OPEN */
+    CHECK(rig_enter_run_loaded(&r, 55000u, 65000u, 450u, 450u),
+          "E6-02 LOFC 55V/0.45A: 到达 RUN");
+    r.in.vout_mv = 55000u; r.in.iout_ma = 450u;
+    rig_steps(&r, 10);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
+          "E6-02: 55V/0.45A 稳态正常（无 LOFC/OVP）");
+    r.in.vout_mv = 0u; r.in.iout_ma = 0u;
+    rig_steps(&r, 50);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
+          r.out.bypass == 0 && r.out.moe == 0,
+          "E6-02: 55V/0.45A 下 Vout=0 + duty 饱和 5ms -> FAULT(LOOP_OPEN)");
+
+    /* ③ BUCK_SOFT 末段 Vout=0 -> LOOP_OPEN（优先于 500ms BUCK_FAIL） */
+    {
+        uint32_t ticks = 0;
+        CHECK(rig_to_buck_soft(&r), "E6-02 LOFC BUCK_SOFT: 到达 BUCK_SOFT");
+        r.in.vout_mv = 0u; r.in.iout_ma = 0u;
+        while (r.out.state == APP_ST_BUCK_SOFT && ticks < 1000u) {
+            rig_step(&r);
+            ticks++;
+        }
+        CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
+              ticks < 1000u && ticks > 50u,
+              "E6-02: BUCK_SOFT 末段（Vref≥0.9×Vset）Vout=0 -> LOOP_OPEN，早于 500ms BUCK_FAIL");
+        CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 &&
+              r.out.moe == 0 && r.out.bypass == 0,
+              "E6-02: BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开");
+    }
+
+    /* ④-a 12V/1A 冷启卡在 9.58V（>0.5×12V=6V）不误触发，走 500ms BUCK_FAIL */
+    CHECK(rig_to_buck_soft(&r), "E6-02 冷启卡死用例: 到达 BUCK_SOFT");
+    r.in.vout_mv = 9580u; r.in.iout_ma = 800u;   /* 软启限流 0.8A 卡死 ≈9.58V */
+    rig_steps(&r, 3000);   /* 300ms */
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.fault == APP_FLT_NONE &&
+          r.c.cnt_loop_open == 0,
+          "E6-02: 12V/1A 冷启卡死 Vout=9.58V（>6V）300ms 不误触发 LOOP_OPEN");
+    rig_steps(&r, 2100);   /* 累计 510ms */
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BUCK_FAIL,
+          "E6-02: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN");
+
+    /* ④-b 正常 12V 软启不误触发 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-02 正常软启用例: 到达 RUN");
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
+          "E6-02: 正常 12V 软启全程不误触发 LOOP_OPEN");
+
+    /* ④-b2 RUN 加载（轻载 -> 1A 阶跃，Vout 保持 12V）不误触发 */
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;   /* i_load_est 从 0 经 EMA 收敛 */
+    rig_steps(&r, 300);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0 &&
+          r.out.buck_burst == 0,
+          "E6-02: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN");
+
+    /* ④-c RUN 下调设定（24V->12V，Vout 缓慢泄放不跟随）不误触发 */
+    CHECK(rig_enter_run_loaded(&r, 24000u, 65000u, 500u, 100u),
+          "E6-02 下调设定用例: 24V 到达 RUN");
+    r.in.vout_mv = 24000u; r.in.iout_ma = 100u;
+    r.in.vset_mv = 12000u;
+    rig_steps(&r, 500);    /* 50ms：Vref 0.5V/ms 降到 12V，Vout 仍 24V */
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.vref_mv == 12000u && r.c.cnt_loop_open == 0,
+          "E6-02: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN");
+
+    /* ④-d CC 限流不误触发（Vout=9.58V > 0.5×12V；CC 接管 mode_cv=0） */
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 300u, 600u),
+          "E6-02 CC 限流用例: 到达 RUN");
+    r.in.vout_mv = 9580u; r.in.iout_ma = 600u;
+    r.c.buck_i_load_est_q8 = 600 * 256;
+    rig_steps(&r, 200);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.mode_cv == 0 && r.c.cnt_loop_open == 0,
+          "E6-02: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN");
+
+    /* ④-e 空载 burst 模式下 F2 开路（Vout=0）：burst 激活视为同条件，5ms 触发 LOOP_OPEN */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-02 空载 burst LOFC 用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "E6-02: 空载 RUN 进入 Buck burst");
+    r.in.vout_mv = 0u;
+    rig_steps(&r, 49);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 49,
+          "E6-02: burst 模式 Vout=0 连续 49 tick 不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN,
+          "E6-02: burst 模式 Vout=0 第 50 tick -> FAULT(LOOP_OPEN)（F2 开路轻载场景）");
+}
+
+/* 18e) E6-03 slew 仅在软启期生效；RUN 态 Boost/Buck 占空比相邻 tick 直接跟随 */
+static void test_slew_soft_only(void)
+{
+    rig_t r;
+    uint32_t d0, d1;
+
+    /* Boost RUN：大误差一步到上限 0.88，不被 0.005/tick slew 拖延 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-03 slew用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 200u;
+    rig_steps(&r, 60);   /* p_est 收敛 >1.5W 退出轻载 burst */
+    CHECK(r.out.boost_burst == 0 && r.out.state == APP_ST_RUN,
+          "E6-03: 2.4W 负载已退出 Boost burst");
+    d0 = r.out.boost_duty_q16;
+    r.in.vboost_mv = 30000u;    /* 误差 +35V：Type III 目标饱和 0.88 */
+    rig_step(&r);
+    d1 = r.out.boost_duty_q16;
+    CHECK(r.out.state == APP_ST_RUN && d1 == BOOST_DUTY_MAX_Q16 &&
+          d1 > d0 + 10u * BOOST_DUTY_SLEW_Q16,
+          "E6-03: RUN 态 Boost 占空比相邻 tick 直接跟随到 0.88（不受 slew 限制）");
+    r.in.vboost_mv = 65000u;    /* 误差回零：直接回前馈量级（下降也不受 slew 限制） */
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN &&
+          r.out.boost_duty_q16 + 10u * BOOST_DUTY_SLEW_Q16 < d1,
+          "E6-03: RUN 态 Boost 占空比回落同样直接跟随（非 0.005/tick）");
+
+    /* BOOST_SOFT 软启期（交接前）：仍受 BOOST_DUTY_SLEW_Q16 限制 */
+    CHECK(rig_to_boost_soft(&r), "E6-03 BOOST_SOFT slew用例: 到达 BOOST_SOFT");
+    r.in.vboost_mv = 0u;        /* 大误差：目标饱和 0.88 */
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT &&
+          r.out.boost_duty_q16 == BOOST_DUTY_SLEW_Q16,
+          "E6-03: BOOST_SOFT 软启期首拍占空比受 slew 限为 0.005（328 Q16）");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BOOST_SOFT &&
+          r.out.boost_duty_q16 == 2u * BOOST_DUTY_SLEW_Q16,
+          "E6-03: BOOST_SOFT 第二拍仍按 BOOST_DUTY_SLEW_Q16 递增");
+
+    /* Buck RUN：相邻 tick 直接跟随到 0.95 上限 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-03 Buck RUN slew用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 200u;
+    r.c.buck_i_load_est_q8 = 200 * 256;
+    rig_steps(&r, 5);
+    d0 = r.out.buck_duty_q16;
+    r.in.vout_mv = 6500u;       /* >0.5×Vref(6V)：不触发 LOFC */
+    rig_step(&r);
+    d1 = r.out.buck_duty_q16;
+    CHECK(r.out.state == APP_ST_RUN && d1 == BUCK_DUTY_MAX_Q16 &&
+          d1 > d0 + 10u * BUCK_DUTY_SLEW_Q16,
+          "E6-03: RUN 态 Buck 占空比相邻 tick 直接跟随到 0.95（不受 slew 限制）");
+
+    /* BUCK_SOFT 软启期：仍受 BUCK_DUTY_SLEW_Q16 限制 */
+    CHECK(rig_to_buck_soft(&r), "E6-03 BUCK_SOFT slew用例: 到达 BUCK_SOFT");
+    r.c.vref_mv = 12000u;      /* 固定 Vref=12V，Vout=0 大误差使目标饱和 */
+    r.in.vout_mv = 0u; r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BUCK_SOFT &&
+          r.out.buck_duty_q16 == BUCK_DUTY_SLEW_Q16,
+          "E6-03: BUCK_SOFT 软启期占空比受 slew 限为 0.02（1311 Q16）");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BUCK_SOFT &&
+          r.out.buck_duty_q16 == 2u * BUCK_DUTY_SLEW_Q16,
+          "E6-03: BUCK_SOFT 第二拍仍按 BUCK_DUTY_SLEW_Q16 递增");
+}
+
 /* 19) OLED 文本格式化 */
 static void test_oled_format(void)
 {
@@ -1197,7 +1440,7 @@ static void test_force_fault(void)
 
 int main(void)
 {
-    printf("== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28/29/30/31) ==\n");
+    printf("== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03) ==\n");
     printf("macros: BUCK_SOFT_RAMP=%umV/ms BUCK_SOFT_ILIM=%umA BOOST_SOFT_K_MULT=%u\n",
            (unsigned)BUCK_SOFT_RAMP_MV_PER_MS, (unsigned)BUCK_SOFT_ILIM_MA,
            (unsigned)APP_BOOST_SOFT_K_MULT);
@@ -1224,6 +1467,9 @@ int main(void)
     test_run_ramps_interlock();
     test_downward_setpoint_ovp();
     test_downward_vbset_physical_bleed();
+    test_lofc_run_12v_1a();
+    test_lofc_other_cases();
+    test_slew_soft_only();
     test_oled_format();
     test_force_fault();
 

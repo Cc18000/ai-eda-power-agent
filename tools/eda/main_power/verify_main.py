@@ -3,17 +3,17 @@
 
 Inputs (all produced by the real client, no hand editing):
   hardware/eda/main_power/Netlist_main_power.net      Protel2 netlist (sch_ManufactureData.getNetlistFile)
-  hardware/eda/main_power/Schematic_main_power_svg.zip  multi-page SVG bundle (sch_ManufactureData.getSvgFile)
-  tools/eda/main_power/gen_report.json                  generator report (placed parts + resolved pin->net)
+  hardware/eda/main_power/Schematic_main_power_<page>.svg  4 standalone page SVGs (ECO-006 E6-08: no zip dependency)
+  tools/eda/main_power/gen_report.json                  generator report (placed parts + resolved pin->net + lcsc_sync)
   tools/eda/main_power/export_report.json               export/DRC report
-  hardware/bom/BOM_v1.2.csv                             BOM under ECO-001/ECO-002
+  hardware/bom/BOM_v1.5.csv                             BOM v1.5 authoritative (137 designators)
+  hardware/bom/LCSC_MAP_v1.5.json                       LCSC map v1.5 (source of lcsc_sync)
 
 Outputs:
-  hardware/eda/main_power/verify_main.json   pass/fail, key-net checks, net diff vs generator intent, stats
+  hardware/eda/main_power/verify_main.json   pass/fail, key-net checks, net diff vs generator intent, stats, BOM v1.5 LCSC checks
   hardware/eda/main_power/BOM_main_power.csv  BOM derived from the exported netlist (client getBomFile fails headless)
-  hardware/eda/main_power/bom_crosscheck.csv  BOM_main_power vs BOM_v1.2
+  hardware/eda/main_power/bom_crosscheck.csv  BOM_main_power vs BOM_v1.5
   hardware/eda/main_power/drc_summary.json    compact DRC summary
-  hardware/eda/main_power/Schematic_main_power_<page>.svg  per-page SVGs extracted from the zip bundle
 """
 from __future__ import annotations
 
@@ -21,14 +21,14 @@ import csv
 import json
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 OUT_DIR = REPO / "hardware" / "eda" / "main_power"
 NETLIST = OUT_DIR / "Netlist_main_power.net"
-BOM_V12 = REPO / "hardware" / "bom" / "BOM_v1.2.csv"
+BOM_V15 = REPO / "hardware" / "bom" / "BOM_v1.5.csv"
+LCSC_MAP = REPO / "hardware" / "bom" / "LCSC_MAP_v1.5.json"
 PAGES = ["01_Input_Inv_T1", "02_Rect_Boost_Buck_Out", "03_Aux_Isolated_Power", "04_Sense_Protect_MCU"]
 
 # ---------------------------------------------------------------------------
@@ -39,7 +39,7 @@ PAGES = ["01_Input_Inv_T1", "02_Rect_Boost_Buck_Out", "03_Aux_Isolated_Power", "
 KEY_NETS: dict[str, set[str]] = {
     # ---- input protection / reverse polarity ----
     "VIN":        {"J1-1", "F1-1"},
-    "VIN_F":      {"F1-2", "TVS1-2", "Q7-2"},
+    "VIN_F":      {"F1-2", "TVS1-1", "Q7-2"},
     "VIN_PROT":   {"Q7-3", "D12-1", "Q1-2", "Q3-2", "TVS2-1", "TVS4-1", "C0-1", "C0B-1", "C8-1",
                    "C_A7-1", "R9-1", "PS1-1"},
     "Q7_G":       {"Q7-1", "D12-2", "RQ7G-1"},
@@ -62,7 +62,7 @@ KEY_NETS: dict[str, set[str]] = {
     "SD_A":       {"RSD1-2", "U2-3"},
     "SD_B":       {"RSD2-2", "U3-3"},
     # ---- isolated domains ----
-    "PGND":       {"J1-2", "TVS1-1", "RQ7G-2", "C0-2", "C0B-2", "Q2-3", "Q4-3", "TVS3-2", "TVS5-2", "RGS2-2", "RGS4-2",
+    "PGND":       {"J1-2", "TVS1-2", "RQ7G-2", "C0-2", "C0B-2", "Q2-3", "Q4-3", "TVS3-2", "TVS5-2", "RGS2-2", "RGS4-2",
                    "U2-4", "U3-4", "RIN1-2", "RIN2-2", "U9-2", "U10-2", "C_A1-2", "C_A2-2", "C_A3-2", "C_A4-2",
                    "C_A6-2", "C_A7-2", "C8-2", "PS1-2", "U4-5", "TVS6-2"},
     "GND":        {"D3-2", "D4-2", "C1-2", "Q5-3", "RGS5-2", "C2-2", "C2B-2", "R4-2", "RBP1-2", "C3-2", "C3B-2", "C3C-2",
@@ -70,7 +70,7 @@ KEY_NETS: dict[str, set[str]] = {
                    "C_DEC_U5-2", "C_DEC_U6-2", "U6-3", "U6-4", "PS1-4", "C7-2", "C_A8-2", "C_A10-2", "C_A11-2",
                    "C_A12-2", "C_A5-2", "U4-4", "R6-2", "C31-2", "R7-2", "C32-2", "R8-2", "C33-2", "U7-2", "U7-3",
                    "U7-7", "C34-2", "C_DEC_U7-2", "U8-4", "U8-5", "C_DEC_U8-2", "C_OCP-2", "C_BKIN-2", "RQ9PD-2", "RP1-3",
-                   "D10-1", "D11-1", "C_D1-2", "C_D2-2", "C_D3-2", "J3-3", "J4-3", "J5-2", "K1-2", "K2-2",
+                   "D10-2", "D11-2", "C_D1-2", "C_D2-2", "C_D3-2", "J3-3", "J4-3", "J5-2", "K1-2", "K2-2",
                    "U1-19", "U1-39", "U1-40", "Q9-2", "U11-2", "RSD3-1", "U8-6"},
     # ---- transformer secondary + rectifier + precharge bypass (NTC1 / Q8 / Q9) ----
     "SEC_A":      {"T1-4", "D1-2", "D3-1"},
@@ -106,6 +106,8 @@ KEY_NETS: dict[str, set[str]] = {
     # ---- hardware OCP (INA240 -> LM393 -> BKIN) ----
     "OCP_TH":     {"RP1-2", "C_OCP-1", "U8-2"},
     "BKIN":       {"U8-1", "R_OCP-2", "C_BKIN-1", "U1-1", "U1-2"},
+    "LED10_A":    {"RL10-2", "D10-1"},
+    "LED11_A":    {"RL11-2", "D11-1"},
     # ---- auxiliary supplies + digital isolation ----
     "12V_RAW":    {"PS1-6", "L4-1"},
     "12V_SEC":    {"L4-2", "C7-1", "C_A8-1", "C_A10-1", "U11-1", "U5-3", "U6-6", "D9-1", "C_DEC_U5-1", "C_DEC_U6-1"},
@@ -185,18 +187,21 @@ def expand_designators(cell: str) -> set[str]:
     return out
 
 
-def extract_svgs() -> list[str]:
-    zpath = OUT_DIR / "Schematic_main_power_svg.zip"
-    extracted = []
-    if not zpath.exists():
-        return extracted
-    with zipfile.ZipFile(zpath) as z:
-        for n in z.namelist():
-            for idx, pg in enumerate(PAGES, 1):
-                if f"_{idx}-{pg}_" in n and n.lower().endswith(".svg"):
-                    (OUT_DIR / f"Schematic_main_power_{pg}.svg").write_bytes(z.read(n))
-                    extracted.append(f"Schematic_main_power_{pg}.svg")
-    return extracted
+def check_svgs() -> tuple[list[dict], list[str]]:
+    """ECO-006 E6-08: read the 4 standalone SVG files (never depends on any zip bundle)."""
+    svgs = []
+    errors = []
+    for pg in PAGES:
+        fp = OUT_DIR / f"Schematic_main_power_{pg}.svg"
+        if not fp.exists():
+            errors.append(f"missing standalone SVG: {fp.name}")
+            continue
+        txt = fp.read_text(encoding="utf-8", errors="replace")
+        if len(txt) < 1000 or "<svg" not in txt:
+            errors.append(f"invalid standalone SVG: {fp.name}")
+            continue
+        svgs.append({"file": fp.name, "bytes": fp.stat().st_size})
+    return svgs, errors
 
 
 def main() -> int:
@@ -233,8 +238,8 @@ def main() -> int:
                "items": drc.get("items"), "errors": (drc.get("byType") or {}).get("error", 0)}
     (OUT_DIR / "drc_summary.json").write_text(json.dumps(drc_out, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # --- 4. SVG extraction --------------------------------------------------
-    svgs = extract_svgs()
+    # --- 4. SVG check (4 standalone files; ECO-006 E6-08) -------------------
+    svgs, svg_errors = check_svgs()
 
     # --- 5. BOM from real netlist -------------------------------------------
     groups: dict[tuple, list[str]] = {}
@@ -252,41 +257,55 @@ def main() -> int:
         w.writeheader()
         w.writerows(rows)
 
-    # --- 6. cross-check against BOM v1.2 ------------------------------------
-    bom12 = []
-    with BOM_V12.open(encoding="utf-8-sig", newline="") as f:
+    # --- 6. cross-check against BOM v1.5 (ECO-006 E6-04) --------------------
+    bom15 = []
+    with BOM_V15.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            r["_des"] = expand_designators(r.get("Designators", ""))
-            bom12.append(r)
-    comp_by_des = {c["DESIGNATOR"]: c for c in comps}
+            r["_des"] = expand_designators(r.get("Designator", r.get("Designators", "")))
+            bom15.append(r)
     cross = []
-    tally = {"exact_lcsc": 0, "exact_mpn": 0, "substitute": 0, "not_in_bom": 0}
+    tally = {"exact_lcsc": 0, "placeholder_lcsc": 0, "exact_mpn": 0, "substitute": 0, "not_in_bom": 0}
+    lcsc_mismatch = []
     for c in sorted(comps, key=lambda x: x["DESIGNATOR"]):
         des = c["DESIGNATOR"]
-        hit = next((b for b in bom12 if des in b["_des"]), None)
+        hit = next((b for b in bom15 if des in b["_des"]), None)
         ours_id = (c.get("Supplier Part") or "").strip()
         ours_mpn = (c.get("Manufacturer Part") or "").strip().upper()
-        spec = ((hit or {}).get("LCSC_Ref") or "").strip()
+        row_lcsc = ((hit or {}).get("LCSC") or "").strip()
+        row_mpn = ((hit or {}).get("MPN") or "").strip()
         if hit is None:
             status = "not_in_bom"
-        elif ours_id and re.search(rf"\b{re.escape(ours_id)}\b", spec):
-            status = "exact_lcsc"
-        else:
-            p = ((hit or {}).get("Part_or_Spec") or "").upper()
-            base = re.split(r"[-_ (]", ours_mpn)[0] if ours_mpn else ""
-            if base and len(base) >= 3 and base in p and "按型号检索" not in spec and "已有" not in spec:
-                status = "exact_mpn"
+            lcsc_mismatch.append({"designator": des, "ours": ours_id, "bom15": row_lcsc, "reason": "not_in_bom"})
+        elif row_lcsc == ours_id:
+            if re.match(r"^C\d+$", row_lcsc):
+                status = "exact_lcsc"
             else:
-                status = "substitute"
+                status = "placeholder_lcsc"  # 自绕（外购磁材）等非 LCSC 占位
+        elif ours_mpn and (ours_mpn == row_mpn.upper() or ours_mpn.split("（")[0] == row_mpn.upper().split("（")[0]):
+            status = "exact_mpn"
+            lcsc_mismatch.append({"designator": des, "ours": ours_id, "bom15": row_lcsc})
+        else:
+            status = "substitute"
+            lcsc_mismatch.append({"designator": des, "ours": ours_id, "bom15": row_lcsc})
         tally[status] += 1
         cross.append({"Designator": des, "OurPart": c.get("PARTTYPE", ""), "OurValue": c.get("Value", ""),
                       "OurLCSC": ours_id, "OurMPN": c.get("Manufacturer Part", ""), "OurFootprint": c.get("FOOTPRINT", ""),
-                      "BOM12_Function": (hit or {}).get("Function", ""), "BOM12_PartOrSpec": (hit or {}).get("Part_or_Spec", ""),
-                      "BOM12_LCSC": (hit or {}).get("LCSC_Ref", ""), "Status": status})
+                      "BOM15_Value": (hit or {}).get("Value_or_Spec", ""), "BOM15_MPN": row_mpn,
+                      "BOM15_LCSC": row_lcsc, "BOM15_Footprint": (hit or {}).get("Footprint", ""), "Status": status})
     with (OUT_DIR / "bom_crosscheck.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cross[0].keys()))
         w.writeheader()
         w.writerows(cross)
+
+    # --- 7. legacy / C99 check on BOM_main_power ----------------------------
+    legacy_c99 = []
+    for r in rows:
+        line = " | ".join(str(v) for v in r.values())
+        if re.search(r"C99\d{4,}", line) or "MF-R110" in line or "C2992607" in line:
+            legacy_c99.append(r["Designators"])
+    netlist_c99 = sorted({m for m in re.findall(r"C99\d{4,}", text)})
+    # remove anything that is only in the LCSC_MAP? netlist itself must not contain C99 system ids
+    lcsc_sync = gen.get("lcsc_sync") or {}
 
     problems = []
     if key_fail:
@@ -297,6 +316,18 @@ def main() -> int:
         problems.append(f"component count {len(comps)} != generated {gen.get('partCount')}")
     if drc_out["errors"]:
         problems.append(f"DRC errors: {drc_out['errors']}")
+    if svg_errors:
+        problems.append(f"SVG errors: {svg_errors}")
+    if lcsc_mismatch:
+        problems.append(f"BOM v1.5 LCSC mismatches: {len(lcsc_mismatch)}")
+    if legacy_c99:
+        problems.append(f"legacy/C99 rows in BOM_main_power: {legacy_c99}")
+    if netlist_c99:
+        problems.append(f"C99 ids in netlist: {netlist_c99}")
+    if not lcsc_sync:
+        problems.append("gen_report.lcsc_sync missing")
+    elif lcsc_sync.get("diff"):
+        problems.append(f"lcsc_sync diff: {lcsc_sync.get('diff')}")
 
     result = {
         "source": "hardware/eda/main_power/Netlist_main_power.net",
@@ -314,6 +345,14 @@ def main() -> int:
                 "byRule": drc_out["byRule"]},
         "bom_rows": len(rows),
         "bom_crosscheck": tally,
+        "bom15_lcsc_match": len(comps) - len(lcsc_mismatch),
+        "bom15_lcsc_mismatch": lcsc_mismatch,
+        "legacy_c99_hits": legacy_c99,
+        "lcsc_sync": {"source": lcsc_sync.get("source"), "map_version": lcsc_sync.get("map_version"),
+                      "total": lcsc_sync.get("total"), "matched": lcsc_sync.get("matched"),
+                      "replaced_from_lib": lcsc_sync.get("replaced_from_lib"),
+                      "placeholder_count": len(lcsc_sync.get("placeholder") or []),
+                      "placeholder": lcsc_sync.get("placeholder") or [], "diff": lcsc_sync.get("diff") or []},
         "svgs": svgs,
         "nets": {k: sorted(v) for k, v in sorted(nets.items())},
         "problems": problems,

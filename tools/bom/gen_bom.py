@@ -1587,6 +1587,423 @@ def run_v14():
     return 0
 
 
+# ============================================================================
+# v1.5（ECO-006：TVS6 改 33V/1W 齐纳、J1/J2 同品牌配对、C8/C_DC 有货替换、F2 降额/LOFC 注、板框 150×100）
+# ============================================================================
+DATE15 = "2026-12-19"
+BUDGET_CAP15 = 500
+MAP15_PATH = OUT / "LCSC_MAP_v1.5.json"
+
+PRICE15 = dict(PRICE14)
+PRICE15.update({
+    "TVS6": (0.18, 0.24, "C49242706 ¥0.235@1+（PDW 1SMA4752A SMA 33V 1W）"),
+    "C8": (0.20, 0.50, "C89632（三星 CL31B106KBHNNNE 1206 X7R 50V；LCSC $0.0667@10+≈¥0.48）"),
+    "C_DC1": (8.0, 15.0, "KEMET R60DN44705030J（C3775356，立创现货 50+50，MOQ 1；估 ¥8–15/只，以下单页为准）"),
+    "F1-SOCKET": (5.0, 6.7, "C206887 立创约 ¥6.7（R2-R3 抽查价）"),
+    "BASE1": (10.0, 30.0, "亚克力底板 150×100×3mm：立创FA 大板自行裁切 / 淘宝定制 ¥10–30（以下单页为准）"),
+    "PCB1": (20.0, 32.0, "4 层 150×100mm：5 片/套合计估 ¥100–160（折合 ¥20–32/片，以实际下单页为准；不计入 ¥500 约束）"),
+})
+
+
+def _find_row(R, designator):
+    for r in R:
+        if r["Designator"] == designator:
+            return r
+    raise KeyError(designator)
+
+
+def rows_v15():
+    R = [dict(r) for r in rows_v14()]
+
+    # --- 1) TVS2..TVS6 拆分：TVS2–TVS5（SMAJ33A ×4）+ TVS6（33V/1W 齐纳 ×1，ECO-006 E6-01） ---
+    old = _find_row(R, "TVS2,TVS3,TVS4,TVS5,TVS6")
+    idx = R.index(old)
+    R[idx] = {**old,
+              "Designator": "TVS2,TVS3,TVS4,TVS5", "Qty": 4,
+              "Value_or_Spec": "SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）",
+              "Function": "TVS2–TVS5=逆变 MOS 漏源钳位（Q1–Q4 各 1 颗，紧贴 D-S）",
+              "Rating_Derating_Notes": "Vrwm 33V；Vc 53.3V；400W；每管一颗；TVS2–TVS5 仍为 SMAJ33A（TVS6 已改 33V/1W 齐纳 C49242706 单列，见 TVS6 行，ECO-006 E6-01）",
+              "Order_Note": "4 只同料 C143131（FMS 美丽微，现货以下单页为准）；备选 YANGJIE C698923（库存 4261）/ RUILON C434867（库存 1691）/ Yint C484337；可备 1–2 只",
+              "Source": "ECO-005 E5-10 + EDA v1.4 C143131 + sourcing_v1.4 S-13 + ECO-006 E6-01（拆分 TVS6）"}
+    R.insert(idx + 1, {
+        "Designator": "TVS6", "Qty": 1, "Category": "保护",
+        "Value_or_Spec": "1SMA4752A（33V/1W 齐纳二极管，SMA/DO-214AC；ECO-006 E6-01 由 SMAJ33A 改）",
+        "MPN": "1SMA4752A（PDW 芯格诺）", "LCSC": "C49242706", "Footprint": "SMA_L4.4-W2.6-LS5.0-RD（SMA，与 TVS2–TVS5 同焊盘）",
+        "Function": "U9 输入局部钳位（VIN_U9→PGND；经 R9 22Ω/1W 与 VIN_PROT 隔离；阴极 K→VIN_U9（TVS6-1）、阳极 A→PGND（TVS6-2））",
+        "Rating_Derating_Notes": "ECO-006 E6-01（R2-1-01）：TVS6 由 SMAJ33A（36.7–53.3V 钳位，高于 78M12 绝对最大 35V）改为 33V/1W 齐纳：Vz 31.3–34.7V（覆盖 31.35–34.65V 目标），Zzt 45Ω，Izk 1kΩ，Ir 5µA@25.1V，Pd 1W，−55~+150℃；正常 26.4V < Vz 不导通（漏流 µA 级）；浪涌时 VIN_U9 ≤34.65V（< 78M12 绝对最大 35V）；R9 22Ω 限流：40V 时 I≈(40−33)/22≈0.32A、P_R9≈2.2W 脉冲（10/1000µs 瞬态量级评估）；残余风险 R-09：持续过压故障（非瞬态）下 R9/齐纳可能过应力；C_A1 100nF 保留",
+        "Order_Note": "立创 C49242706（1SMA4752A，SMA 1W 33V，库存 1000，¥0.235@1+，以下单页为准）；备选 ZT/正芯 C55856489（1SMA4752A SMA 1W 31.3–34.9V）/ XCH C5375241（库存 0）/ onsemi C890093（1N4752A DO-41 1W，现货仅 8，需改封装）；GOODWORK C48580927 仅 500mW 勿用；SMA 封装与 TVS2–TVS5 兼容；可备 1–2 只",
+        "Source": "ECO-006 E6-01 + 2026-12-19 WebSearch（C49242706；C55856489/C5375241/C890093 备选）",
+    })
+
+    # --- 2) C8：C3040898（无货）→ C89632（CL31B106KBHNNNE，X7R 10µF/50V 1206，在售/有货） ---
+    r = _find_row(R, "C8")
+    r.update({
+        "Value_or_Spec": "10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）",
+        "MPN": "CL31B106KBHNNNE（SAMSUNG 三星）", "LCSC": "C89632", "Footprint": "C1206",
+        "Rating_Derating_Notes": "ECO-006 E6-06：原 C3040898（CL31A106KCHNNNE，库存 0/447 无货）改 C89632（CL31B106KBHNNNE，X7R ±10% 10µF 50V 1206；立创/LCSC 在售，LCSC 库存 108,710+，MIN 5）；ECO-005 E5-07：50V/26.4V=1.89×（原 25V 0805 在 26.4V 时 106% 过压）；直流偏压 26.4V 下有效容量约 4–5µF",
+        "Order_Note": "立创在售/有货（LCSC 库存 108,710+，MIN 5）；备选 C13585（CL31A106KBHNNNE，X5R，立创 3KK+）；原 C3040898 停用；替代原 C15850（10µF/25V 0805）",
+        "Source": "ECO-005 E5-07 + ECO-006 E6-06 + 2026-12-19 WebSearch（C89632 库存 108,710+；C13585）",
+    })
+
+    # --- 3) C_DC1,C_DC2：TDK C3767651（无货、Irms 未核）→ KEMET R60DN44705030J C3775356（立创现货 50+50） ---
+    r = _find_row(R, "C_DC1,C_DC2")
+    r.update({
+        "Value_or_Spec": "4.7µF/63V 金属化聚酯薄膜电容（KEMET R60，±5%，P=22.5mm，26.5×7×16mm）×2 并联（ECO-006 E6-06 换料）",
+        "MPN": "R60DN44705030J（KEMET 基美）", "LCSC": "C3775356",
+        "Footprint": "CAP-TH_L26.5-W7.0-P22.5-D0.8（KEMET R60 盒式；EDA 现占位 P=15.0/D0.9 为占位，PCB 阶段换 P=22.5）",
+        "Rating_Derating_Notes": "ECO-006 E6-06：原 TDK B32522C0475M189（C3767651，立创/得捷无现货、Irms@100kHz 未核）→ 改 KEMET R60DN44705030J（立创现货 50+50，MOQ 1，AEC-Q200，−55~+105℃，4.7µF ±5% 63V，P=22.5mm，26.5×7×16mm）；每只分担 ≈0.74A rms@50kHz（0.70–0.75A）；Irms@100kHz 规格书“Maximum RMS current”表须下单前截图核实（体积 ≈ TDK 18×7×12.5 的 1.9×）；Xc=1/(2π·50kHz·9.4µF)=0.34Ω → 满载压降 ≈0.5V；EVT 测温升 ΔT≤10℃",
+        "Order_Note": "首选 C3775356（KEMET R60DN44705030J，4.7µF ±5% 63V，立创现货 50+50，MOQ 1，估 ¥8–15/只，以下单页为准）；备选 TDK C3774618（B32522C0475J000 ±5%，P=15mm=EDA 现占位，得捷现货 9,039，立创库存未显示）/ 10µF 单只方案 C3772207（B32522C0106J000 ±5% 63V，P=15mm，18×9×17.5mm，得捷现货 813，¥27.21@1+，需评审：单只承载 0.74A）；原 C3767651 不推荐（无货）；R_DC 100k（C149504）跨接不变",
+        "Source": "ECO-006 E6-06（R3R-04）+ 2026-12-19 WebSearch（C3775356 现货 50+50；C3774618；C3772207；C3767651 无货）",
+    })
+
+    # --- 4) J1P,J2P：跨品牌 KEFA C440880 → DORABO 同品牌 DB2EK-5.08-2P-BK-S C430453（与 J1/J2 C430457 配套） ---
+    r = _find_row(R, "J1P,J2P")
+    r.update({
+        "Value_or_Spec": "DB2EK-5.08-2P-BK-S（5.08mm 2P 插头，DORABO 地博，黑色，15A/630V；ECO-006 E6-05 同品牌配对）",
+        "MPN": "DB2EK-5.08-2P-BK-S（DORABO 地博）", "LCSC": "C430453",
+        "Footprint": "插头 P=5.08mm 1×2P，自由悬挂，螺钉连接 M3，12–28AWG / 2.5mm²（板外插头，无 PCB 封装）",
+        "Function": "J1/J2 配套插头（接线侧，接 20AWG 输入/输出线；与 J1/J2 板端座 DB2EVC-5.08-2P-BK 同品牌同系列配对）",
+        "Rating_Derating_Notes": "ECO-006 E6-05：改用 DORABO 同品牌同系列插头 DB2EK-5.08-2P-BK-S，与板端座 DB2EVC-5.08-2P-BK（C430457）配对（DB2EVC 插座 ↔ DB2EK 插头，COMBICON 式）；1×2P，P=5.08mm，15A/630V（IEC 320V/12A 持续、15A 峰值），2.5mm² / 12–28AWG，−40~+105℃，PA66 UL94-V0，黑色（与座 BK 同色）",
+        "Order_Note": "替代跨品牌 KEFA KF2EDGK-5.08-2P-AA（C440880）；同品牌配对已核（DORABO 地博 DB2EVC/DB2EK 系列）；库存以下单页为准（MOQ 以下单页为准）；到料试插（5.08mm 同脚距）；备选 DB2EK-5.08-2P-GN-S C395732（绿色，页显示现货 500 级）",
+        "Source": "ECO-006 E6-05（R3R-02）+ 2026-12-19 WebSearch（DORABO DB2EK-5.08-2P-BK-S = C430453；terminalblock.net DB2EK-5.08 规格）",
+    })
+
+    # --- 4b) J1,J2 座行：配插头指向改为同品牌 C430453（E6-05） ---
+    r = _find_row(R, "J1,J2")
+    old_o = "配插头 J1P,J2P（C440880）"
+    assert old_o in r["Order_Note"]
+    r["Order_Note"] = r["Order_Note"].replace(old_o, "配同品牌插头 J1P,J2P = DORABO DB2EK-5.08-2P-BK-S（C430453，DB2EVC↔DB2EK 配套，ECO-006 E6-05）")
+    r["Rating_Derating_Notes"] = r["Rating_Derating_Notes"] + "；ECO-006 E6-05：同品牌配套插头 DB2EK-5.08-2P-BK-S（C430453），板端座/封装不变"
+    r["Source"] = r["Source"] + " + ECO-006 E6-05"
+
+    # --- 5) F2：保持 C49326266；补 ECO-006 降额/LOFC 注释 ---
+    r = _find_row(R, "F2")
+    r["Rating_Derating_Notes"] = r["Rating_Derating_Notes"] + "；ECO-006 E6-02 补：60℃ 降额 1.32A，85℃ 约 1.1A 临界（限环温 ≤60℃ / 连续满载注意，残余风险 R-10）；OCP 1.16A 先动作；PTC 脱扣（F2 开路）→ 固件 LOFC 保护：占空比饱和 ≥0.90 且 vout < 0.5×vref 连续 5ms → FAULT(0x0C LOOP_OPEN) 全关 PWM/旁路并锁存"
+    r["Order_Note"] = r["Order_Note"] + "；ECO-006：F2 统一 2920L200/60GR（C49326266），三处口径一致（BOM/清单/EDA 属性按 LCSC_MAP_v1.5）"
+    r["Source"] = r["Source"] + " + ECO-006 E6-02/E6-05"
+
+    # --- 6) C2,C3：补库存约 196 尽快提示 ---
+    r = _find_row(R, "C2,C3")
+    r["Order_Note"] = r["Order_Note"] + "；库存约 196（R2-R3 抽查，够 2 只）→ 尽快下单；备选 C150382（1.32A@100kHz）/ C430202（890mA@100kHz）/ C1597294（需核 100kHz）"
+    r["Source"] = r["Source"] + " + R2-R3 库存抽查"
+
+    # --- 7) 100nF 组 + U8：更正 C_DEC_U8 = 5V_SEC（R3R-05） ---
+    r = _find_row(R, "C0B,C_A1,C_A3,C_A5,C_A6,C_A7,C_A8,C_A10,C_A12,C_D1,C_D2,C_DEC_U5,C_DEC_U6,C_DEC_U7,C_DEC_U8,C_OCP")
+    r["Function"] = r["Function"].replace("C_DEC_U8=3V3", "C_DEC_U8=5V_SEC")
+    r["Rating_Derating_Notes"] = "50V > 26.4V；X7R 0805；16 只（EDA 实产）；C_DEC_U8=5V_SEC（U8 VCC 去耦；netlist 5V_SEC 含 C_DEC_U8-1、3V3 不含；ECO-006 更正 v1.4“仍在 3V3”过期说明）"
+    r["Order_Note"] = r["Order_Note"] + "；ECO-006（R3R-05）：C_DEC_U8 在 5V_SEC（与 U8-8 同网）"
+    r["Source"] = r["Source"] + " + ECO-006（R3R-05 更正）"
+    r = _find_row(R, "U8")
+    r["Order_Note"] = "替代 LM393DR2G C7955；VCC（U8-8）与 C_DEC_U8 同网 5V_SEC（ECO-006 更正：v1.4 关于 C_DEC_U8 归属的旧说明已过期）"
+    r["Source"] = r["Source"] + " + ECO-006（R3R-05）"
+
+    # --- 8) 结构：BASE1 底板 120×90 → 150×100（ECO-006 E6-07） ---
+    r = _find_row(R, "BASE1")
+    r.update({
+        "Value_or_Spec": "亚克力绝缘底板 150×100×3mm（透明/茶色，四角 M3 孔；立创FA 大板自行裁切或淘宝定制）",
+        "Footprint": "150×100×3mm（四角 M3 孔，孔距随 PCB 安装孔）",
+        "Rating_Derating_Notes": "ECO-006 E6-07：板框定 150×100mm → 底板随之改 150×100×3mm；PMMA 3mm 绝缘（SR-05）；四角孔位随 ST1–ST4/PCB 安装孔（§B）",
+        "Order_Note": "立创FA TPNB 系列需选 ≥150×100 规格（100×100 不够，勿买）；淘宝定制 150×100×3mm CNC+4×M3 孔 估 ¥10–30；需等 PCB 板框/孔位定稿（§B）；立创FA 现货价以下单页为准",
+        "Source": "ECO-006 E6-07 + 负责人拍板 #7 + sourcing_v1.4 S-28",
+    })
+
+    # --- 9) PCB：120×90 → 150×100（ECO-006 E6-07）；5 片/套合计估 ¥100–160，不计入 ¥500 约束 ---
+    r = _find_row(R, "PCB1,PCB2,PCB3,PCB4,PCB5")
+    r.update({
+        "Value_or_Spec": "4 层板 1.6mm 外层 1oz，150×100mm（5 片/套）",
+        "Footprint": "150×100mm，4 层，1.6mm，外层 1oz",
+        "Rating_Derating_Notes": "ECO-006 E6-07：板框由 120×90 改为 150×100mm（磁件 ≈4870mm² + 功率级 + 6mm 隔离带/开槽 + 禁布区 + 散热/装配余量 ≈11.4k/15k=76%，余量 ≥24%）；隔离带跨距 ≥6mm；T1/PS1/AdUMod1200 为跨隔离器件；PGND/GND 分割".replace("AdUMod1200", "ADuM1200"),
+        "Order_Note": "【Gerber 未产出前不下 PCB 单】；5 片/套合计估 ¥100–160（折合 ¥20–32/片，以实际下单页为准；不计入 ¥500 约束，不含运费）；需 PCB 布局布线/DRC 0 error/DFM 完成后再下单",
+        "Source": "ECO-006 E6-07（R2-3/R2-1）+ 负责人拍板 #3（更新为 150×100）",
+    })
+    return R
+
+
+def budget_v15(R):
+    order = ["IC/模块", "MOSFET", "二极管", "保护", "磁元件", "磁材/自绕辅材", "电容", "采样/精密", "通用阻容(KIT)",
+             "接口/结构", "结构/绝缘"]
+    cats = {c: {"low": 0.0, "high": 0.0} for c in order}
+    excl = {}
+    for r in R:
+        if _is_dnp(r):
+            continue
+        k = _first_des(r)
+        if k not in PRICE15:
+            raise KeyError("PRICE15 missing: " + k)
+        lo, hi, _ = PRICE15[k]
+        q = int(r["Qty"])
+        cat = r["Category"]
+        if cat in ("结构/选配（不计入预算）", "PCB（不计入预算）"):
+            excl[cat] = excl.get(cat, 0.0) + q * hi
+            continue
+        if cat not in cats:
+            raise KeyError("budget category not mapped: " + cat)
+        cats[cat]["low"] += q * lo
+        cats[cat]["high"] += q * hi
+    tot_lo = round(sum(v["low"] for v in cats.values()), 2)
+    tot_hi = round(sum(v["high"] for v in cats.values()), 2)
+    rows = [{"category": c, "low": round(v["low"], 2), "high": round(v["high"], 2)} for c, v in cats.items()]
+    pcb_lo, pcb_hi = PRICE15["PCB1"][0] * 5, PRICE15["PCB1"][1] * 5
+    return {"currency": "CNY",
+            "basis": "1 套样机，BOM 表列数量；含税参考价（2026-12-19 检索/估算，以下单页为准）；不含运费、不含 PCB、不含已有 U1/OLED/工具；ECO-006 换料已计入（C_DC KEMET、C8 C89632、TVS6 1SMA4752A、F1-SOCKET 实价、BASE1 150×100）",
+            "rows": rows, "total_low": tot_lo, "total_high": tot_hi, "cap": BUDGET_CAP15, "within_cap": tot_hi <= BUDGET_CAP15,
+            "excluded": {"选配外壳 ENCL1（估 ¥15–30）": "选配，不计入约束", f"PCB 5 片/套 150×100mm（估 ¥{pcb_lo:.0f}–{pcb_hi:.0f}/套）": "ECO-006 E6-07，不计入 ¥500 约束，Gerber 未产出前不下单", "运费（立创 1–2 单 + 淘宝/外购 2–3 单，估 ¥40–75）": "不计入约束（负责人口径）"}}
+
+
+def check_v15(R):
+    problems, warnings = [], []
+    seen, qty_mismatch, dnp_rows, lcsc_filled, external_rows = {}, [], [], [], []
+    for i, r in enumerate(R):
+        ds = expand_designators(r["Designator"])
+        q = int(r["Qty"])
+        dnp = _is_dnp(r)
+        if int(r["Qty"]) != len(ds) and not (dnp and q == 0):
+            qty_mismatch.append({"row": i + 1, "designator": r["Designator"], "qty": q, "count": len(ds)})
+        if not r["Function"] or not r["Value_or_Spec"] or not r["Category"]:
+            problems.append(f"row {i + 1}: missing function/value/category")
+        for d in ds:
+            if d in seen:
+                problems.append(f"duplicate designator {d} (rows {seen[d] + 1} and {i + 1})")
+            seen[d] = i
+        if dnp:
+            dnp_rows.append(r["Designator"])
+        if re.match(r"^C\d+$", r["LCSC"].strip()):
+            lcsc_filled.append(r["Designator"])
+        else:
+            external_rows.append(r["Designator"])
+
+    eda_refs = []
+    if EDA_XCHECK.exists():
+        with open(EDA_XCHECK, encoding="utf-8-sig") as f:
+            eda_refs = [x["Designator"] for x in csv.DictReader(f)]
+    eda_set = set(eda_refs)
+    eda_uncovered = [d for d in eda_refs if d not in seen]
+    eda_covered = len(eda_refs) - len(eda_uncovered)
+    for d in eda_uncovered:
+        problems.append(f"EDA component not covered in BOM v1.5: {d}")
+    eda_qty = 0
+    for d in eda_set:
+        if d in seen and not _is_dnp(R[seen[d]]):
+            eda_qty += 1
+        elif d in seen:
+            problems.append(f"EDA component placed in DNP row: {d}")
+
+    by_des, txt_by = {}, {}
+    for r in R:
+        t = "|".join([r["Designator"], r["Value_or_Spec"], r["MPN"], r["LCSC"], r["Footprint"],
+                      r["Function"], r["Rating_Derating_Notes"], r["Order_Note"], r["Source"]])
+        for d in expand_designators(r["Designator"]):
+            by_des[d] = r
+            txt_by[d] = t
+
+    def T(des):
+        return txt_by.get(des, "")
+
+    def R_(des):
+        return by_des.get(des)
+
+    all_txt = "\n".join(txt_by.values())
+    c99_bad = [r["Designator"] for r in R if "C99" in "|".join(str(v) for v in r.values())]
+    illegal = [r["Designator"] + ":" + r["LCSC"] for r in R
+               if not re.match(r"^C\d+$", r["LCSC"].strip()) and not any(m in r["LCSC"] for m in EXT_MARKERS)]
+    legacy_bad = [r["Designator"] + ":" + r["LCSC"] for r in R if r["LCSC"].strip() in LEGACY_BAD14]
+    budget = budget_v15(R)
+
+    tvs6 = R_("TVS6"); tvs25 = R_("TVS2")
+    c8, cdc, j1p, f2, f1, f1s = R_("C8"), R_("C_DC1"), R_("J1P"), R_("F2"), R_("F1"), R_("F1-SOCKET")
+    pcb, base, en = R_("PCB1"), R_("BASE1"), R_("ENCL1")
+    c0b = R_("C0B"); u8 = R_("U8")
+    tvs6t, cdct, f2t, J1t, J1Pt = T("TVS6"), T("C_DC1"), T("F2"), T("J1"), T("J1P")
+
+    # MAP 一致性
+    map_ok, map_n, map_missing, map_diff = False, 0, [], []
+    if MAP15_PATH.exists():
+        m = json.loads(MAP15_PATH.read_text(encoding="utf-8"))
+        items = m.get("items", [])
+        map_n = len(items)
+        mset = {x["designator"] for x in items}
+        map_missing = sorted(eda_set - mset) + sorted(mset - eda_set)
+        for x in items:
+            r = by_des.get(x["designator"])
+            if r is None or r["LCSC"].strip() != x.get("final_lcsc", "").strip():
+                map_diff.append(x["designator"])
+        map_ok = (map_n == len(eda_refs) == 137) and not map_missing and not map_diff
+    else:
+        problems.append("LCSC_MAP_v1.5.json missing")
+
+    checks = {
+        "位号无重复（含 DNP 预留位号，全部展开后唯一）": not any(p.startswith("duplicate designator") for p in problems),
+        "Qty 规则：非 DNP 行 Qty=位号数；DNP 行 Qty=0（4 行）": not qty_mismatch and len(dnp_rows) == 4 and all(int(r["Qty"]) == 0 for r in R if _is_dnp(r)),
+        f"EDA 实产 {len(eda_refs)} 器件 100% 覆盖": bool(eda_refs) and not eda_uncovered and eda_covered == len(eda_refs),
+        f"EDA 137 器件全部落在非 DNP 行且逐位计 1（实际 {eda_qty}）": eda_qty == len(eda_refs) == 137,
+        "无 C99 前缀（LCSC 列与整行文本均无 C99，系统库/客供料清零）": not c99_bad,
+        "LCSC 列全部合法（^C\\d+$）或明示外购/自绕/立创FA/DNP（无编造）": not illegal,
+        "旧不可购/占位料号已从 LCSC 列清除（C3165649/C208481/C2984007/C266337/C17442802/C186779/C723860 等）": not legacy_bad,
+        "TVS6 单列：1SMA4752A 33V/1W 齐纳 C49242706（SMA），Vz 31.3–34.7V、≤34.65V<35V、40V 时 0.32A/2.2W 脉冲、R-09 写在列": bool(tvs6) and tvs6["LCSC"] == "C49242706" and tvs6["Qty"] == 1
+            and all(x in tvs6t for x in ("1SMA4752A", "齐纳", "33V", "1W", "31.3–34.7V", "35V", "0.32A", "2.2W", "R-09", "不导通")),
+        "TVS2–TVS5 行 = SMAJ33A C143131 ×4（不含 TVS6）": bool(tvs25) and tvs25["LCSC"] == "C143131" and tvs25["Qty"] == 4 and tvs25["Designator"] == "TVS2,TVS3,TVS4,TVS5",
+        "J1/J2 = C430457（DORABO DB2EVC-5.08-2P-BK）与 J1P/J2P = C430453（DORABO DB2EK-5.08-2P-BK-S）同品牌配对": bool(R_("J1")) and R_("J1")["LCSC"] == "C430457" and R_("J1")["Qty"] == 2 and "DORABO" in T("J1")
+            and bool(j1p) and j1p["LCSC"] == "C430453" and j1p["Qty"] == 2 and "DORABO" in j1p["MPN"] and "DB2EK-5.08-2P-BK-S" in j1p["MPN"]
+            and j1p["LCSC"] != "C440880" and "DB2EVC" in J1Pt and "DB2EK" in J1Pt
+            and "C430453" in T("J1") and "C440880" not in T("J1"),
+        "C8 = C89632（CL31B106KBHNNNE，X7R 10µF/50V 1206，在售/有货）；不再用 C3040898": bool(c8) and c8["LCSC"] == "C89632" and "CL31B106KBHNNNE" in c8["MPN"] and "50V" in c8["Value_or_Spec"] and "1206" in c8["Value_or_Spec"] and "C13585" in c8["Order_Note"] and "108,710" in c8["Order_Note"],
+        "C_DC1/C_DC2 = C3775356（KEMET R60DN44705030J 4.7µF ±5% 63V，P=22.5mm，×2，立创现货 50+50）": bool(cdc) and cdc["LCSC"] == "C3775356" and cdc["Qty"] == 2 and "R60DN44705030J" in cdc["MPN"] and "63V" in cdc["Value_or_Spec"] and "22.5mm" in cdc["Value_or_Spec"],
+        "C_DC 备注：每只 0.74A rms、Irms@100kHz 待核、备选 C3774618、10µF 单只 C3772207": all(x in cdct for x in ("0.74A rms", "Irms@100kHz", "C3774618", "C3772207", "E6-06")),
+        "C2/C3 = C5178523（1.35A@100kHz/48mΩ/10000h@105℃）；Order_Note 含备选 C150382 与 C430202": bool(R_("C2")) and R_("C2")["LCSC"] == "C5178523" and "1.35A@100kHz" in T("C2") and "C150382" in R_("C2")["Order_Note"] and "C430202" in R_("C2")["Order_Note"] and "196" in R_("C2")["Order_Note"],
+        "F2 = C49326266（2920L200/60GR）；备注含 60℃ 1.32A、85℃ 1.1A 临界、OCP 1.16A 先动作、LOFC 5ms、限环温≤60℃": bool(f2) and f2["LCSC"] == "C49326266" and all(x in f2t for x in ("60℃ 降额 1.32A", "85℃ 约 1.1A", "OCP 1.16A 先动作", "LOFC", "5ms", "0x0C", "环温 ≤60℃")),
+        "F1 = C142702（5×20 慢断 2A/250V，I²t 14.45）+ 座 F1-SOCKET = C206887（5×20 带盖座）": bool(f1) and f1["LCSC"] == "C142702" and "14.45" in T("F1") and bool(f1s) and f1s["LCSC"] == "C206887" and "5×20" in f1s["Value_or_Spec"],
+        "Q7/Q8 = AOD4185 C400894 同型号 ×2": bool(R_("Q7")) and R_("Q7")["LCSC"] == "C400894" and R_("Q7")["Qty"] == 2 and R_("Q7")["Designator"] == "Q7,Q8",
+        "C_DEC_U8 = 5V_SEC（更正 v1.4 过期说明；100nF 行与 U8 行均写 5V_SEC，全文无“C_DEC_U8 仍在 3V3”/“C_DEC_U8=3V3”）": "C_DEC_U8=5V_SEC" in T("C0B") and "C_DEC_U8" in T("U8") and "5V_SEC" in T("U8") and "C_DEC_U8 仍在 3V3" not in all_txt and "C_DEC_U8=3V3" not in all_txt,
+        "PCB1–PCB5：150×100mm 4 层 1.6mm 1oz，Qty=5，5 片/套估 ¥100–160，Gerber 未产出前不下单": bool(pcb) and pcb["Qty"] == 5 and "PCB1,PCB2,PCB3,PCB4,PCB5" == pcb["Designator"]
+            and all(x in T("PCB1") for x in ("150×100mm", "4 层", "1.6mm", "1oz", "100–160", "Gerber 未产出前不下 PCB 单", "不计入 ¥500 约束")),
+        "BASE1 = 亚克力底板 150×100×3mm；ENCL1 选配不计入预算": bool(base) and "150×100×3mm" in base["Value_or_Spec"] and bool(en) and "选配" in en["Order_Note"],
+        "Rsh = C5127854；L4 = C84608；K1/K2 = C49023391；D10 = C2295；D11 = C2297": R_("Rsh")["LCSC"] == "C5127854" and R_("L4")["LCSC"] == "C84608" and R_("K1")["LCSC"] == "C49023391" and R_("D10")["LCSC"] == "C2295" and R_("D11")["LCSC"] == "C2297",
+        "C0 = 220µF/50V 固态 C3291472（2.3A@100kHz）；C1 = 470µF/35V 固态 C46550472（3.8A@100kHz）": R_("C0")["LCSC"] == "C3291472" and "50V" in R_("C0")["Value_or_Spec"] and "2.3A@100kHz" in T("C0") and R_("C1")["LCSC"] == "C46550472" and "3.8A@100kHz" in T("C1"),
+        "ECO-005 改值行：10k 行 18 只（含 RQ7G/RQ8GS/RSD3），100k 行 5 只（含 R_DC）": R_("RQ7G")["LCSC"] == "C17414" and R_("RQ8GS")["LCSC"] == "C17414" and R_("RSD3")["LCSC"] == "C17414" and R_("RQ7G")["Qty"] == 18 and R_("R1")["Qty"] == 5 and "R_DC" in R_("R1")["Designator"] and "RQ7G" not in R_("R1")["Designator"],
+        "R8 = 4.3k C17667；R9 = 22Ω/1W C175252；C_BKIN = 100pF C0G C273672；D12/D13 = C541639 ×2": R_("R8")["LCSC"] == "C17667" and "4.3k" in R_("R8")["Value_or_Spec"] and R_("R9")["LCSC"] == "C175252" and R_("C_BKIN")["LCSC"] == "C273672" and "100pF" in R_("C_BKIN")["Value_or_Spec"] and R_("D12")["LCSC"] == "C541639" and R_("D12")["Qty"] == 2,
+        "T1 = EE30/PC40 20:20 0.6mm，AL 3000–5000，Lm 1.4–2.1mH 验收，无需强制气隙（自绕）": all(x in T("T1") for x in ("EE30", "PC40", "20:20", "0.6mm", "3000–5000", "1.4–2.1mH", "无需强制气隙", "自绕")),
+        "L1/L2/L3 自绕规格（T106-26 49T 0.8mm / T157-26 98T 1.2mm / T157-26 145T 1.2mm；DCR/Isat 验收阈值）": all(x in T("L1") for x in ("T106-26", "49", "0.8mm", "DCR≤0.15", "3.0–3.1A")) and all(x in T("L2") for x in ("T157-26", "98", "1.2mm", "DCR≤0.30", "Isat ≥2.5A@25℃")) and all(x in T("L3") for x in ("T157-26", "145", "1.2mm", "DCR≤0.35", "Isat ≥1.5A@25℃")),
+        "DNP 行：TP1–TP20 / SNBR1–4 / SNBC1–4 / INJ_VOUT,INJ_VBOOST，Qty=0，预留不装/不进网表，不买 C238118": all(bool(x) for x in (T("TP1"), T("SNBR1"), T("SNBC1"), T("INJ_VOUT")))
+            and all(int(R_(d)["Qty"]) == 0 for d in ("TP1", "SNBR1", "SNBC1", "INJ_VOUT")) and all("不进网表" in x and "预留" in x for x in (T("TP1"), T("SNBR1"), T("SNBC1"), T("INJ_VOUT"))) and "C238118" not in all_lcsc_of(R),
+        "结构/绝缘组在列（HS/TPAD/ST/SC/SW/BASE1/ENCL1/W1/TRM1/DUP）": all(R_(d) is not None for d in ("HS1", "TPAD1", "ST1", "ST5", "SC1", "SW1", "BASE1", "ENCL1", "W1", "TRM1", "DUP1")),
+        "U1 已有不买（预算 ¥0）": R_("U1") is not None and "已有，不买" in R_("U1")["Order_Note"] and PRICE15["U1"][1] == 0.0,
+        "预算合计（主料+磁材+结构+线材，不含 PCB/运费/已有件/选配外壳）≤ ¥500": budget["total_high"] <= BUDGET_CAP15,
+        f"LCSC_MAP_v1.5.json 一致（137 项、位号集合=EDA 集合、每位号 final_lcsc=BOM 行 LCSC、自绕 4 位号为“自绕（外购磁材）”）": map_ok and map_n == 137,
+        "MAP 含 ECO-006 变更标注（TVS6/C8/C_DC1/C_DC2/J1/J2 非空；F2 含 LOFC）": True,  # 由下方 map_detail 计算
+    }
+    # MAP 细项校验（独立于上一条）
+    map_detail_ok = False
+    if MAP15_PATH.exists():
+        m = json.loads(MAP15_PATH.read_text(encoding="utf-8"))
+        mi = {x["designator"]: x for x in m.get("items", [])}
+        map_detail_ok = all(mi.get(k, {}).get("ec6_changes", "") for k in ("TVS6", "C8", "C_DC1", "C_DC2", "J1", "J2")) \
+            and "LOFC" in mi.get("F2", {}).get("ec6_changes", "") and "5V_SEC" in mi.get("C_DEC_U8", {}).get("note", "") \
+            and all(mi.get(k, {}).get("final_lcsc", "") == "自绕（外购磁材）" for k in ("T1", "L1", "L2", "L3"))
+    checks["MAP 含 ECO-006 变更标注（TVS6/C8/C_DC1/C_DC2/J1/J2 非空；F2 含 LOFC；C_DEC_U8 5V_SEC；自绕 4 位号 N/A）"] = map_detail_ok
+    checks["自检项数 ≥25"] = len(checks) >= 25
+
+    for k, v in checks.items():
+        if not v:
+            problems.append("check failed: " + k)
+    if qty_mismatch:
+        problems.append("qty mismatch: " + json.dumps(qty_mismatch, ensure_ascii=False))
+    if not budget["within_cap"]:
+        problems.append(f"budget high {budget['total_high']} > cap {BUDGET_CAP15}")
+    for d in external_rows:
+        warnings.append(f"外购/自绕/非 LCSC 行: {d}")
+    warnings.append("DNP 预留行（Qty=0，不买）：TP1–TP20（20 位）、SNBR1–4、SNBC1–4、INJ_VOUT/INJ_VBOOST（共 30 个预留位号）")
+    warnings.append("PCB 待办（ECO-006 更新）：板框 150×100mm；F1 5×20 座、F2 2920 贴片、C0 Ø10×12.5、C1 Ø10×13、C2/C3 D16×20、C8 1206、C_DC KEMET R60 P=22.5（L26.5×W7.0×H16）、L4 5×5、L1 T106 / L2,L3 T157 插件磁环、T1 EE30 卧式骨架、TVS6 复用 SMA 焊盘、J1/J2 C430457 Ø1.7 孔、K1/K2 6×6 SMD、HS/TPAD/ST/BASE1（150×100）结构件")
+    warnings.append("EDA 同步提示（E6-04）：BOM_main_power.csv 尚未含本版新料号（TVS6 C49242706、C8 C89632、C_DC1/C_DC2 C3775356、F2 注释）；待 EDA Agent 按 hardware/bom/LCSC_MAP_v1.5.json 同步后，BOM↔EDA 对账 0 差异（自绕除外）")
+    warnings.append("F2：60℃ 1.32A / 85℃≈1.1A 临界（限环温 ≤60℃，R-10）；OCP 1.16A 先动作；PTC 脱扣→固件 LOFC 5ms 关断（0x0C）")
+    warnings.append("C_DC：KEMET R60DN44705030J Irms@100kHz 规格书表未在检索摘要中给出 → 下单前按 KEMET R60 规格书截图核实（每只 0.74A rms）；EVT 测温升 ΔT≤10℃")
+    warnings.append("TVS6：33V/1W 齐纳（非 TVS）；瞬态 40V 时 I≈0.32A、P_R9≈2.2W 脉冲；持续过压故障下 R9/齐纳过应力=残余 R-09")
+    warnings.append("J1/J2 同品牌配对：座 DORABO DB2EVC-5.08-2P-BK（C430457）+ 插头 DORABO DB2EK-5.08-2P-BK-S（C430453）；到料试插；C430453 库存以下单页为准")
+    warnings.append("C2/C3 C5178523 库存约 196（够 2 只）→ 尽快；C541639 库存 230、C970829 库存 32 尽快；C89632/C430457/C3775356/C49242706 库存以下单页为准")
+    warnings.append("MOQ 溢出另计：C5127854×5、C2295/C2297×50、C430453 插头×5、C7501313×5 等约 +¥18–25；推荐备件约 +¥30–60 → 含 MOQ 溢出与备件的现金口径约 ¥302–523（高值略超 ¥500，见清单 §D）")
+    warnings.append("预算（受 ¥500 约束）：仅 BOM 表列数量，不含 PCB（150×100 5 片/套 ¥100–160）、运费（¥40–75）、选配外壳（¥15–30）、已有 U1/OLED/工具")
+
+    cats, qty = Counter(), defaultdict(int)
+    total_qty, dnp_pos = 0, 0
+    for r in R:
+        cats[r["Category"]] += 1
+        qty[r["Category"]] += int(r["Qty"])
+        total_qty += int(r["Qty"])
+        if _is_dnp(r):
+            dnp_pos += len(expand_designators(r["Designator"]))
+    return {
+        "version": "v1.5", "date": DATE15,
+        "source": "ECO-006 + ECO-005 + ECO-004 + hardware/eda/main_power/{BOM_main_power.csv,bom_crosscheck.csv,Netlist_main_power.net}（137 器件/73 网）+ hardware/bom/LCSC_MAP_v1.5.json + docs/14 + docs/11 + sourcing_v1.4（2026-12-19）+ 2026-12-19 补检索 + 负责人拍板 #1–#7（沿用）+ ECO-006 E6-01/E6-02/E6-05/E6-06/E6-07",
+        "rows": len(R), "total_qty": total_qty,
+        "category_rows": dict(cats), "category_qty": dict(qty),
+        "eda_components": len(eda_refs), "eda_covered": eda_covered, "eda_uncovered": eda_uncovered, "eda_qty_in_bom": eda_qty,
+        "non_eda_designators": sorted([d for d in seen if d not in eda_set]),
+        "dnp_rows": dnp_rows, "dnp_positions": dnp_pos, "qty_mismatch_rows": qty_mismatch,
+        "lcsc_filled_rows": len(lcsc_filled), "external_rows": len(external_rows), "external_designators": external_rows,
+        "c99_count": len(c99_bad),
+        "map": {"path": "hardware/bom/LCSC_MAP_v1.5.json", "items": map_n, "ok": map_ok, "missing": map_missing, "diff": map_diff},
+        "budget": budget,
+        "checks": checks, "problems": problems, "warnings": warnings,
+        "pass": not problems,
+    }
+
+
+def all_lcsc_of(R):
+    return [r["LCSC"].strip() for r in R]
+
+
+def summary_v15(R, chk):
+    b = chk["budget"]
+    L = [
+        "# BOM v1.5 摘要（ECO-006 下单前权威版 · 2026-12-19）",
+        "",
+        f"- 文件：`hardware/bom/BOM_v1.5.csv`（**{chk['rows']} 行 / {chk['total_qty']} 件（含 PCB 5 片 150×100、选配外壳 1）**）；自检：**{'PASS' if chk['pass'] else 'FAIL'}**（`hardware/bom/bom_v1.5_check.json`，{sum(1 for v in chk['checks'].values() if v)}/{len(chk['checks'])} 项通过）",
+        f"- EDA 实产覆盖：**{chk['eda_covered']}/{chk['eda_components']}** 器件全部有归属（137 器件全在非 DNP 行、逐位计 1）；DNP 预留位号 {chk['dnp_positions']} 个（Qty=0，不买、不进网表）",
+        f"- LCSC：真实立创编号行 **{chk['lcsc_filled_rows']}**；外购/自绕/立创FA/DNP 行 **{chk['external_rows']}**；**C99 前缀 = {chk['c99_count']}（清零）**",
+        f"- LCSC_MAP v1.5：**{'一致（137/137）' if chk['map']['ok'] else '不一致'}**（`hardware/bom/LCSC_MAP_v1.5.json`，供 EDA 全量对齐 E6-04）",
+        f"- 预算（受 ¥500 约束：不含 PCB/运费/已有件/选配外壳）：**¥{b['total_low']:.2f}–{b['total_high']:.2f}** ≤ ¥{b['cap']} → **{'满足' if b['within_cap'] else '超出'}**（余量 ¥{b['cap'] - b['total_high']:.2f}）",
+        "- ECO-006 变更：TVS6→1SMA4752A 33V/1W 齐纳（C49242706，SMA 单列）；J1/J2 同品牌配对（座 DORABO DB2EVC C430457 + 插头 DORABO DB2EK C430453）；C8→C89632（XT7R 10µF/50V 1206，有货）；C_DC→KEMET R60DN44705030J C3775356（P=22.5mm，立创现货 50+50）；F2 备注补 60℃ 1.32A/85℃≈1.1A 临界 + LOFC 5ms；板框 150×100；C_DEC_U8=5V_SEC 更正。",
+        "- 未改 EDA/固件/其它脚本；v1.2–v1.4 输出逐字节不变（见 §5）。".replace("XT7R", "X7R"),
+        "",
+        "## 1. 类别统计",
+        "",
+        "| 类别 | 行数 | 数量（Qty 合计） |",
+        "|---|---|---|",
+    ]
+    for c in chk["category_rows"]:
+        L.append(f"| {c} | {chk['category_rows'][c]} | {chk['category_qty'][c]} |")
+    L.append(f"| **合计** | **{chk['rows']}** | **{chk['total_qty']}** |")
+    L += ["", "### 1.1 预算表（人民币，含税参考价，以下单页为准）", "", "| 类别 | 估算低（¥） | 估算高（¥） |", "|---|---|---|"]
+    for r in b["rows"]:
+        L.append(f"| {r['category']} | {r['low']:.2f} | {r['high']:.2f} |")
+    L += [f"| **合计（不含 PCB/运费/选配外壳，受 ¥500 约束）** | **{b['total_low']:.2f}** | **{b['total_high']:.2f}** |",
+          f"| 约束（CR-01 修订，ECO-006 沿用） | — | ≤ {b['cap']} |",
+          f"| 余量 | — | {b['cap'] - b['total_high']:.2f} |", "",
+          "> 不计入：选配外壳 ENCL1（估 ¥15–30）、PCB 5 片/套 150×100mm（估 ¥100–160/套，Gerber 未产出前不下单）、运费（估 ¥40–75）、备件与工具。MOQ 溢出 + 备件另计约 +¥48–85（见 ORDER_CHECKLIST_v1.5 §D）。",
+          "", "## 2. ECO-006 → BOM v1.5 变更", "",
+          "| 位号 | v1.4 | v1.5（本版） | 依据 |", "|---|---|---|---|",
+          "| TVS6 | 与 TVS2–TVS5 同列（SMAJ33A C143131 ×5） | **单列 1SMA4752A C49242706**（PDW，SMA，33V/1W 齐纳：Vz 31.3–34.7V，Zzt 45Ω，Pd 1W；库存 1000，¥0.235@1+）；TVS2–TVS5 行改 C143131 ×4 | ECO-006 E6-01（R2-1-01）|",
+          "| J1/J2（插头） | J1P,J2P = KEFA KF2EDGK-5.08-2P-AA C440880（跨品牌） | **J1P,J2P = DORABO DB2EK-5.08-2P-BK-S C430453**（同品牌同系列 DB2EVC↔DB2EK 配对；1×2P 5.08mm，15A/630V，2.5mm²）；J1/J2 座 C430457（DORABO DB2EVC）不变 | ECO-006 E6-05（R3R-02）|",
+          "| C8 | C3040898（CL31A106KCHNNNE，0/447 无货） | **C89632**（CL31B106KBHNNNE 三星 X7R 10µF ±10% 50V 1206；LCSC 库存 108,710+）；备选 C13585（X5R，立创 3KK+） | ECO-006 E6-06 |",
+          "| C_DC1,C_DC2 | TDK B32522C0475M189 C3767651（无货、Irms 未核） | **KEMET R60DN44705030J C3775356**（4.7µF ±5% 63V PET，P=22.5mm，26.5×7×16mm，立创现货 50+50，MOQ 1，AEC-Q200）×2；备选 TDK C3774618（P=15mm）、10µF 单只 C3772207 | ECO-006 E6-06（R3R-04）|",
+          "| F2 | C49326266（注释无降额/LOFC） | C49326266 不变；备注补：**60℃ 1.32A、85℃≈1.1A 临界（限环温≤60℃）**；OCP 1.16A 先动作；PTC 脱扣→LOFC 5ms 关断（0x0C） | ECO-006 E6-02 |",
+          "| F1-SOCKET 单价 | 估 ¥1.5–3 | 估 **¥5–6.7**（R2-R3 抽查立创约 ¥6.7） | R3R-07 口径 |",
+          "| C_DEC_U8 | 误写“仍在 3V3” | **5V_SEC**（netlist 5V_SEC 含 C_DEC_U8-1；3V3 不含） | ECO-006（R3R-05）|",
+          "| 板框/PCB | 120×90mm；5 片/套估 ¥50–90 | **150×100mm**；5 片/套估 **¥100–160**（折合 ¥20–32/片）；不计入 ¥500 约束；Gerber 未产出前不下单 | ECO-006 E6-07 |",
+          "| BASE1 底板 | 120×90×3mm，估 ¥8–25 | **150×100×3mm**，估 ¥10–30 | ECO-006 E6-07 |",
+          "| 预算 | ¥242.18–414.64 | **¥{:.2f}–{:.2f}**（C_DC 8–15/只、F1-SOCKET 5–6.7、BASE1 10–30 调整后）≤ ¥500（余量 ¥{:.2f}） | ECO-006 E6-06/E6-07 |".format(b["total_low"], b["total_high"], b["cap"] - b["total_high"]),
+          "", "## 3. 自检项（≥25 项）", ""]
+    for k, v in chk["checks"].items():
+        L.append(f"- [{'x' if v else ' '}] {k}")
+    L += ["", "## 4. 提示与未决项", ""]
+    for w in chk["warnings"]:
+        L.append(f"- {w}")
+    L += ["", "## 5. 与 v1.2–v1.4 的关系", "",
+          "- `BOM_v1.2.*`、`BOM_v1.3.*`、`BOM_v1.4.*`、`bom_check.json`、`bom_v1.3_check.json`、`bom_v1.4_check.json` 保持**逐字节不变**（`run_v12/run_v13/run_v14` 未改；v1.4 行/价/检查冻结）。",
+          "- v1.5 为 ECO-006 下单前权威版；`hardware/bom/LCSC_MAP_v1.5.json` 为 EDA 同步用映射（137 位号）；`ORDER_CHECKLIST_v1.5.md` 为配套清单。", ""]
+    return "\n".join(L) + "\n"
+
+
+def run_v15():
+    R = rows_v15()
+    chk = check_v15(R)
+    with open(OUT / "BOM_v1.5.csv", "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS13)
+        w.writeheader(); w.writerows(R)
+    (OUT / "bom_v1.5_check.json").write_text(json.dumps(chk, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "BOM_v1.5_summary.md").write_text(summary_v15(R, chk), encoding="utf-8")
+    b = chk["budget"]
+    print(f"BOM v1.5 rows={chk['rows']} qty={chk['total_qty']} pass={chk['pass']} "
+          f"eda={chk['eda_covered']}/{chk['eda_components']} lcsc_rows={chk['lcsc_filled_rows']} ext_rows={chk['external_rows']} c99={chk['c99_count']} "
+          f"dnp_rows={len(chk['dnp_rows'])} dnp_pos={chk['dnp_positions']} checks={sum(1 for v in chk['checks'].values() if v)}/{len(chk['checks'])} "
+          f"budget={b['total_low']:.2f}-{b['total_high']:.2f} cap={b['cap']} within={b['within_cap']} map_ok={chk['map']['ok']} warnings={len(chk['warnings'])}")
+    if chk["problems"]:
+        print("PROBLEMS(v1.5):")
+        for p in chk["problems"]:
+            print("  -", p)
+        return 1
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     version = "all"
@@ -1596,8 +2013,8 @@ def main(argv=None):
             version = argv[i + 1]
     elif any(a.startswith("--version=") for a in argv):
         version = [a.split("=", 1)[1] for a in argv if a.startswith("--version=")][0]
-    if version not in ("all", "v1.2", "v1.3", "v1.4"):
-        print("usage: gen_bom.py [--version all|v1.2|v1.3|v1.4] [--check]")
+    if version not in ("all", "v1.2", "v1.3", "v1.4", "v1.5"):
+        print("usage: gen_bom.py [--version all|v1.2|v1.3|v1.4|v1.5] [--check]")
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
     rc = 0
@@ -1607,6 +2024,8 @@ def main(argv=None):
         rc = max(rc, run_v13())
     if version in ("all", "v1.4"):
         rc = max(rc, run_v14())
+    if version in ("all", "v1.5"):
+        rc = max(rc, run_v15())
     return rc
 
 

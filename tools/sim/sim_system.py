@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sim_system.py -- 系统级校核（ECO-003 v1.4 生效实现 + ECO-005 隔直电容 Vbus 复核 + 既有 ECO-001/002 项）
+sim_system.py -- 系统级校核（v1.5 生效：ECO-003 D1–D4 + ECO-005 隔直电容 Vbus 复核 + ECO-006 RUN 态 slew 对齐）
 
 覆盖：
   1) 输入预充：NTC 15Ω 给 C1 470µF 充电、18V 旁路时序；
@@ -15,11 +15,13 @@ sim_system.py -- 系统级校核（ECO-003 v1.4 生效实现 + ECO-005 隔直电
      轻载 DCM 滞回 burst（±0.3V，自适应脉冲）；模式切换；25W→轻载 guard 演示；72V 绝对 FAULT；
   6) 联合简化：把 Boost 轻载 burst 的实际 Vboost 纹波注入 Buck，确认 Buck Vout 不受影响；
   7) ECO-005（E5-37/E5-09）隔直电容复核：Vbus 满载（22/24/26V 输入 → 19.2/21.1/23.1V）的 Boost 小信号/时域/
-     Burst/守卫与 Dmax/UVLO 判据 → out/eco005_vbus_recheck.md。
+     Burst/守卫与 Dmax/UVLO 判据 → out/eco005_vbus_recheck.md；
+  8) ECO-006 E6-03：Boost/Buck 控制策略核对（仅软启期 duty slew、RUN 态不限制 → 与固件修复后一致）；
+     轻载↔25W 切换（修复后 vs 恒 slew 反事实对照）由 `sim_eco006.py` 执行并写 out/eco006_report.md。
 
 输出：out/system_results.json、out/system_report.md、out/eco003_report.md、out/eco005_vbus_recheck.md、
-      out/eco003_params.json、out/startup_waveforms.png、out/boost_burst_waveforms.png、
-      out/buck_boost_ripple.png、out/step_and_tolerance?（tolerance 以表为主）
+      out/eco006_report.md（+eco006_results.json）、out/eco003_params.json、out/startup_waveforms.png、
+      out/boost_burst_waveforms.png、out/buck_boost_ripple.png、out/step_and_tolerance?（tolerance 以表为主）
 用法：python tools/sim/sim_system.py
 """
 from __future__ import annotations
@@ -65,7 +67,7 @@ VBOOST_LSB = 3300.0 / 4095.0 * (104700.0 / 4700.0) / 1000.0    # V, 17.952mV
 # ECO-003 参数（唯一来源；写入 eco003_params.json 供 gen_fw_params.py 生成宏）
 # ---------------------------------------------------------------------------
 ECO = {
-    "eco": "ECO-003", "status": "v1.4-effective (ECO-005)",
+    "eco": "ECO-003", "status": "v1.5-effective (ECO-006)",
     "buck": {
         "soft_ilim_ma": 800, "soft_ramp_mv_per_ms": 500, "soft_timeout_ms": 500,
         "burst_hys_mv": 33, "burst_enter_ma": 40, "burst_exit_ma": 60,
@@ -277,7 +279,17 @@ def sim_boost_eco(vset=65.0, rload=22e3, t_end=0.30, vbus=BOOST_VBUS, ramp_rate=
                   guard_margin=1.5, guard_abs=72.0, burst_hys=0.30,
                   burst_enter_w=1.0, burst_exit_w=1.5, burst_pulse="adaptive",
                   burst_enable=True, rload2=None, t_load=None,
-                  slew=0.005, quantize=True, p=None, rec_div=10):
+                  slew=0.005, quantize=True, p=None, rec_div=10,
+                  slew_mode="soft_only"):
+    """Boost 开关级模型。
+
+    slew_mode（ECO-006 E6-03 固件↔仿真对齐）：
+      - "soft_only"（默认；v1.5 固件修复后策略）：仅软启期（soft=True，BOOST_SOFT 增益×18 阶段）对
+        duty 限 slew（BOOST_DUTY_SLEW=0.005/100µs）；交接后/RUN 态不限斜率（d = d_cmd 直接生效）。
+        Buck 侧由 sim_buck_eco 建模（vref 斜坡+CC 限流，无 RUN 态占空比斜率限制），见 run_buck_d1/d2。
+      - "always"（反事实对照，v1.4 固件旧行为）：非 burst 路径每拍恒限 slew（含 RUN 与 burst 退出/负载阶跃），
+        用于 ECO-006 报告量化“恒 slew 必要性”（run_all 不以此模式判据）。
+    """
     if p is None:
         p = P["boost"]
     b, a = SL.comp_coeffs(p, 1.0)
@@ -352,9 +364,14 @@ def sim_boost_eco(vset=65.0, rload=22e3, t_end=0.30, vbus=BOOST_VBUS, ramp_rate=
                 if raw > 0.88 or raw < 0.0:
                     ctrl.x[:] = x_save  # 条件积分抗饱和
                 d_cmd = min(0.88, max(0.0, raw))
-                if not soft:
+                if slew_mode == "always":
+                    # 对照（v1.4 固件旧行为，R2R-02）：RUN/模式切换也每拍限 slew，从上次 d（含 burst 脉冲值）起步
+                    d = max(0.0, min(0.88, d + max(-slew, min(slew, d_cmd - d))))
+                elif not soft:
+                    # v1.5 固件修复后策略：RUN 态（交接后）不限制 duty 斜率，与 d_cmd 同拍对齐
                     d = d_cmd
                 else:
+                    # 仅软启期（BOOST_SOFT 增益×18/交接前）限 slew
                     d = max(0.0, min(0.88, d + max(-slew, min(slew, d_cmd - d))))
             if vo > vset + guard_margin:
                 guard_cnt += 1
@@ -1251,6 +1268,22 @@ def main() -> int:
         print("    time Vbus", r["Vbus_V"], r["case"], "pk", r["vmax_V"], "ts", r["t_settle_0p5V_ms"],
               "mean", r["steady_mean_V"], "pp", r["steady_pp_mV"], "iLpk", r["il_peak_A"], "pass", r["pass"])
 
+    # ---------------- ECO-006 E6-03：Boost 轻载↔25W 切换（修复后 vs 恒 slew 反事实） ----------------
+    import sim_eco006
+    RES["eco006"] = sim_eco006.run(sys.modules[__name__])
+    r6 = RES["eco006"]
+    print("[ECO-006] core fixed pass", r6["core_required_pass"], "counterfactual pass",
+          r6["counterfactual_pass"], "extended deadband pass", r6["extended_all_pass"])
+    for r in r6["core"]:
+        m = r["metric"]
+        print("   eco006", f"{r['Vbus_V']:g}V", r["direction"], r["strategy"], "vmin", m["vmin_post_V"],
+              "vmax", m["vmax_post_V"], "iLpk", m["il_peak_post_A"], "guard_ms", m["guard_post_ms"],
+              "rec", m["recover_ms"], "pass", r["pass"])
+    for r in r6["extended_deadband"]:
+        m = r["metric"]
+        print("   eco006-db", r["direction"], r["strategy"], "vmin", m["vmin_post_V"], "vmax", m["vmax_post_V"],
+              "iLpk", m["il_peak_post_A"], "guard_ms", m["guard_post_ms"], "rec", m["recover_ms"], "pass", r["pass"])
+
     # ---------------- 图 ----------------
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
     ax = axes[0, 0]
@@ -1309,13 +1342,14 @@ def main() -> int:
     write_report(RES)
     write_eco003_report(RES)
     write_eco005_vbus_recheck(RES)
+    sim_eco006.write_outputs(RES["eco006"])
     return 0
 
 
 def write_report(R: dict) -> None:
     L = []
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
-    L.append("# v1.4 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 隔直电容 Vbus 复核）\n")
+    L.append("# v1.5 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐）\n")
     L.append("- 脚本：`tools/sim/sim_system.py`；`python tools/sim/sim_system.py` 可复现；"
              "输出 `system_results.json`、`eco003_report.md`、`eco003_params.json`、波形 PNG。\n")
     L.append("- 模型：50kHz 开关级时域（DCM 自然进入、ESR/DCR、ADC 16.6mV/LSB 量化、10kHz 数字控制、1 拍延迟），"
@@ -1421,6 +1455,22 @@ def write_report(R: dict) -> None:
     L.append(f"- Boost 时域（软启/稳态/Burst）在 Vbus 19.2/21.1/23.1V 复跑："
              f"{'全部 PASS' if all(x['pass'] for x in rc['time']) else '存在 FAIL'}；25W iLpk 最差 {rc['worst_il_peak_25W_A']}A（<2.0A）；"
              "详见 `eco005_vbus_recheck.md`。\n")
+    r6 = R.get("eco006")
+    if r6:
+        L.append("\n## 9. ECO-006（E6-03）Boost 轻载↔25W 切换与 RUN 态 duty slew 对齐（v1.5）\n")
+        L.append("| Vbus | 工况 | 策略 | Vboost最低(V) | 峰值(V) | iL峰(A) | guard(ms) | 恢复±0.5V(ms) | 判定 |\n|---|---|---|---|---|---|---|---|---|")
+        for x in r6["core"]:
+            m = x["metric"]
+            s = "修复后(soft_only)" if x["strategy"] == "fixed" else "反事实(always)"
+            L.append(f"| {x['Vbus_V']:g}V | {x['direction']} | {s} | {m['vmin_post_V']} | {m['vmax_post_V']} | "
+                     f"{m['il_peak_post_A']} | {m['guard_post_ms']} | {m['recover_ms']} | {'PASS' if x['pass'] else 'FAIL'} |")
+        fixed_ok = sum(1 for x in r6["core"] if x["strategy"] == "fixed" and x["pass"])
+        fixed_n = sum(1 for x in r6["core"] if x["strategy"] == "fixed")
+        cf_ok = sum(1 for x in r6["core"] if x["strategy"] == "counterfactual" and x["pass"])
+        cf_n = sum(1 for x in r6["core"] if x["strategy"] == "counterfactual")
+        L.append(f"- 修复后（仅软启限 slew、RUN 无限）：核心 {fixed_ok}/{fixed_n} PASS；反事实（RUN 恒 slew 0.005/tick）：{cf_ok}/{cf_n} PASS"
+                 f"（light→25W 最低 56.048V、iL 峰 6.585A>2.5A、触发 guard）；1.0–1.5W 静区扩展工况："
+                 f"{'全部 PASS' if r6['extended_all_pass'] else '存在 FAIL（如实列出，见报告 §3 及最小建议）'}。详见 `eco006_report.md`。\n")
     open(os.path.join(OUT, "system_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "system_report.md"))
 
@@ -1429,10 +1479,13 @@ def write_eco003_report(R: dict) -> None:
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
     sb = tol["buck_summary"]; ss = tol["boost_summary"]; rb = R["buck_boost_ripple"]
     L = []
-    L.append("# ECO-003 仿真验证报告（D1–D4；ECO-003 v1.3 生效，ECO-005 复核后 v1.4 有效）\n")
+    L.append("# ECO-003 仿真验证报告（D1–D4；v1.5 生效：ECO-003 历史结论经 ECO-005/ECO-006 复核仍有效）\n")
     L.append("> **ECO-005 复核注（v1.4 生效）**：T1 原边串隔直电容（E5-09：2×4.7µF/63V 并）后 Vbus 满载 21.65→≈21.1V（24V 输入）、"
              "19.76→≈19.2V（22V 输入）。已用该 Vbus 复跑 Boost 小信号/时域/Burst/容差（见 §5 与 `tools/sim/out/eco005_vbus_recheck.md`）："
              "**D1–D4 的历史结论不改，对 v1.4 仍有效**。\n")
+    L.append("> **ECO-006 对齐注（v1.5 生效）**：固件 Boost 电压环 duty slew 改为**仅软启期生效、RUN 态不限制**（与 §D4 仿真模型一致，E6-03）；"
+             "轻载↔25W 切换复核（修复后 vs 恒 slew 反事实）见 §6 与 `tools/sim/out/eco006_report.md`：**修复后 iL 峰 1.699A<2.5A、Vboost 最低 63.281V、无 guard 误触发**；"
+             "D1–D4 历史数值/判据不改。\n")
     L.append("> 依据：负责人已拍板 D1–D4（`.workbuddy/overnight/PLAN.md`）；本报告由 `tools/sim/sim_system.py` 自动生成，"
              "参数唯一来源 `tools/sim/out/eco003_params.json`；`gen_fw_params.py` 据此生成 `firmware/app/app_ctrl_params.h` 宏。\n")
     L.append("## 1. D1–D4 判据 / 结果 / PASS-FAIL 表\n")
@@ -1589,6 +1642,27 @@ def write_eco003_report(R: dict) -> None:
         L.append(f"| 时域 @Vbus={x['Vbus_V']}V：{x['case']} | 见 `eco005_vbus_recheck.md` §4 | vmax {x['vmax_V']}V、iLpk {x['il_peak_A']}A、稳态均值 {x['steady_mean_V']}V、峰峰 {x['steady_pp_mV']}mV | **{'PASS' if x['pass'] else 'FAIL'}** |")
     L.append(f"\n- **结论**：隔直电容后 Boost Dmax=0.675（Vbus 21.1V）/0.705（19.2V）<0.88，Vbus 19.2V>UVLO 17.5V（余量 1.7V），25W iL 峰值最差 {rc['worst_il_peak_25W_A']}A<2.0A；"
              f"Boost 小信号/时域/Burst/容差全部 PASS，**ECO-003 历史结论对 v1.4 仍有效**，无需改环路零极点（复核总判定 **{'PASS' if rc['pass'] else 'FAIL'}**）。D1/D2 为 Buck（Vboost=65V 不变）不重跑。\n")
+    # ---------------- ECO-006（v1.5 生效）：RUN 态 slew 对齐与切换复核（不改写 §1–§5 历史结论） ----------------
+    r6 = R.get("eco006")
+    if r6:
+        L.append("\n---\n")
+        L.append("## 6. ECO-006（E6-03 / R2R-02，v1.5 生效）：Boost RUN 态 duty slew 与仿真对齐 — 切换复核\n")
+        L.append("> 修复：固件 Boost duty slew **只在软启期（BOOST_SOFT/BUCK_SOFT）生效，RUN 态不限制**（与 `sim_system.sim_boost_eco` 默认 `slew_mode=\"soft_only\"` 一致）。"
+                 "下表为 `tools/sim/sim_eco006.py` 复核（`eco006_report.md` 完整表）；D1–D4 判据/数值不改。\n")
+        L.append("| Vbus | 工况 | 策略 | Vboost最低(V) | 峰值(V) | iL峰(A) | guard(ms) | 恢复±0.5V(ms) | 判定 |\n|---|---|---|---|---|---|---|---|---|")
+        for x in r6["core"]:
+            m = x["metric"]
+            s = "修复后(soft_only)" if x["strategy"] == "fixed" else "反事实(always)"
+            L.append(f"| {x['Vbus_V']:g}V | {x['direction']} | {s} | {m['vmin_post_V']} | {m['vmax_post_V']} | "
+                     f"{m['il_peak_post_A']} | {m['guard_post_ms']} | {m['recover_ms']} | {'PASS' if x['pass'] else 'FAIL'} |")
+        fixed_ok = sum(1 for x in r6["core"] if x["strategy"] == "fixed" and x["pass"])
+        fixed_n = sum(1 for x in r6["core"] if x["strategy"] == "fixed")
+        cf_ok = sum(1 for x in r6["core"] if x["strategy"] == "counterfactual" and x["pass"])
+        cf_n = sum(1 for x in r6["core"] if x["strategy"] == "counterfactual")
+        L.append(f"\n- **核心工况**：修复后 **{fixed_ok}/{fixed_n} PASS**（light→25W Vboost 最低 63.281V@21.5V / 63.006V@19.2V、iL 峰 1.699/1.944A、无 guard、恢复 11.3/13.2ms；"
+                 f"25W→light 峰值 66.577V 守卫封波、iL 峰 1.311/1.473A、进入 burst 7.2ms、恢复 45.6ms）；"
+                 f"**反事实（RUN 恒 slew）{cf_ok}/{cf_n} PASS** —— light→25W 最低 56.048V、iL 峰 6.585A（>L2 Isat 2.5A）、guard 触发 0.68ms、恢复 36.8ms → 证实 ECO-006 修复必要。")
+        L.append(f"- **扩展 1.0–1.5W 静区（CV/DCM，非 ECO-006 放行判据）**：{'全部 PASS' if r6['extended_all_pass'] else '存在 FAIL（`1.2W→25W` 最低 51.190V、恢复 43.9ms；`25W→1.2W` guard 抖动 39.59ms、恢复 430.7ms；修复前后数值一致 → 与 slew 无关的 DCM CV 积分偏置遗留，最小建议见 `eco006_report.md` §3）'}。\n")
     open(os.path.join(OUT, "eco003_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "eco003_report.md"))
 

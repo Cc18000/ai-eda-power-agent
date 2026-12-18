@@ -1,15 +1,15 @@
-# 固件工程（v1.4：ECO-005 固件修复 + 测试对齐）
+# 固件工程（v1.5：ECO-006 LOFC 保护 + slew 对齐仿真）
 
-> 基线：v1.3 + ECO-004 + **ECO-005（v1.4 生效）**；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`docs/ECO/ECO-005.md`。
-> 本文件按 v1.4 现状重写（旧版中 ±40 mV / 40–80 mA / K×16 / 0.3 A / 1 V/ms / 4.7 k 等口径均已作废）。
+> 基线：v1.3 + ECO-004 + ECO-005（v1.4）+ **ECO-006（v1.5 生效）**；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`docs/ECO/ECO-005.md`、`docs/ECO/ECO-006.md`。
+> 本文件按 v1.5 现状维护（旧版中 ±40 mV / 40–80 mA / K×16 / 0.3 A / 1 V/ms / 4.7 k / 恒开 Boost slew 等口径均已作废）。
 
 ## 1. 当前状态（如实）
 
 - **主机测试（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 警告 0 失败）**
   - `tools/test/test_ps_ctrl_core.c`：**25 checks**（Biquad Q31 vs 双精度、功率包络、增益调度、保护掩码）。
-  - `tools/test/test_app_logic.c`：**208 checks**（状态机/软启/保护/CC/D1–D4；含 E5-28/29/30/31 新断言）。
+  - `tools/test/test_app_logic.c`：**255 checks**（状态机/软启/保护/CC/D1–D4/E5-28..31 + ECO-006 E6-02 LOFC/E6-03 slew 新断言）。
   - `tools/test/test_bsp_logic.c`：**88 checks**（`app_cmd.c` 串口命令执行 ≥30 例、`bsp_uart_parse` 33 例边界/非法值、`app_control_set_*` 步进校验、`bsp_adc` 换算/新分压 K、ADC-DMA 链接主机桩验证、PB13 故障输入与异步故障请求）。
-  - 合计 **321 checks**（25+208+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
+  - 合计 **368 checks**（25+255+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
 - **语法检查**：`bash tools/test/syntax_check.sh` 通过（`tools/test/hal_stub/stm32f1xx_hal.h` 为**非真实 HAL 桩**，仅语法/类型检查，不等价于 ARM/STM32CubeF1 编译与上板验证）。
 - **未在 ARM 工具链下编译**：本机无 `arm-none-eabi-gcc`、Keil 缺 license，且仓库无 STM32CubeF1 HAL 包/CMSIS/启动文件/链接脚本；因此 `bsp/*.c`、`app_control.c`、`main.c` 的“可编译运行”仍须在真实 HAL 下复核（见 §7/§8）。
 - **全量回归**：`bash tools/test/run_all.sh` → `RESULT: ALL_PASS`（含计算/规则/Skill/BOM/固件/语法检查/仿真；脚本相对仓库根定位，`AI_EDA_PY`/`AI_EDA_GCC` 可覆盖路径）。
@@ -24,7 +24,7 @@ firmware/
 │   └── ps_ctrl_core.h/.c     Type III Q31 biquad、功率包络、增益调度、逐样本保护判据（HAL 无关）
 ├── app/
 │   ├── app_ctrl_params.h     自动生成（tools/sim/gen_fw_params.py，勿手改；由 ECO-003 D1–D4 参数生成）
-│   ├── app_logic.h/.c        纯 C 状态机/软启/保护计数/D1–D4 运行策略 + E5-28/29/30/31 修复（HAL 无关，主机可测）
+│   ├── app_logic.h/.c        纯 C 状态机/软启/保护计数/D1–D4 运行策略 + E5-28..31 + E6-02 LOFC/E6-03 slew（HAL 无关，主机可测）
 │   ├── app_control.h/.c      app_logic 与 BSP 回调绑定；10kHz tick 入口；设定/请求 API（步进校验、故障请求码）
 │   └── app_cmd.h/.c          串口命令执行（GET/STAT/SET/OUT/RESET/SAVE/CSV/RATE/HELP）+ CSV 遥测节拍
 └── bsp/
@@ -39,7 +39,7 @@ tools/test/
 ├── hal_stub/stm32f1xx_hal.h  最小 HAL 桩头文件（非真实 HAL）
 ├── hal_stub/hal_stub.c       主机链接用桩实现（寄存器后备 + 调用跟踪，非真实 HAL）
 ├── test_ps_ctrl_core.c       25 checks
-├── test_app_logic.c          208 checks
+├── test_app_logic.c          255 checks
 └── test_bsp_logic.c          88 checks
 ```
 
@@ -74,12 +74,13 @@ bash tools/test/syntax_check.sh
 > `test_bsp_logic.c` 链接 `tools/test/hal_stub/hal_stub.c`（**非真实 HAL**）：只提供寄存器后备与调用跟踪，
 > 不能替代真实 STM32CubeF1 HAL 编译与上板验证；`syntax_check.sh` 只用桩头文件做 `-fsyntax-only`。
 
-## 4. 策略/宏口径（v1.4）
+## 4. 策略/宏口径（v1.5）
 
 宏由 `tools/sim/gen_fw_params.py` 生成到 `app_ctrl_params.h`（**禁止手改**），`app_logic.h` 仅提供 `#ifndef` 回落默认值：
 
 | 项 | 值/行为 | 来源 |
 | --- | --- | --- |
+| **slew 策略（E6-03）** | **Boost**：仅 `BOOST_SOFT` 交接前软启期（`soft_gain=1`）按 `BOOST_DUTY_SLEW_Q16=328`（0.005/100 µs）限斜率；交接后 / `BUCK_SOFT` / `RUN` 直接跟随目标（与 `sim_system.py` `if not soft: d=d_cmd` 一致）。**Buck**：仅 `BUCK_SOFT` 按 `BUCK_DUTY_SLEW_Q16=1311`（0.02/100 µs）限斜率；`RUN` 直接跟随目标（含 CV/CC；burst 路径直接输出 dp）。 | E6-03 / R2R-02 |
 | Buck 轻载 burst 电流/滞回 | `i_load_est`（Iout 采样 EMA，τ=5 ms）<40 mA 进入、>60 mA 退出；±33 mV 封/恢复；进入先暂停（与 sim `burst_on=False` 一致） | ECO-003 D1 / E5-29 |
 | Buck burst 自适应脉冲 | `i_tgt=max(2·i_load_est, 5 mA)`；`dp=min(dff, sqrt(i_tgt/kc))`，`kc=(Vboost−Vref)·Vboost·TSW/(2L·Vref)`（L=2.2 mH、TSW=20 µs → 220 Ω 系数；整数 sqrt 用逐位 `isqrt_u64`，无浮点） | E5-29（与 `sim_system.py` 同公式） |
 | Boost 软启增益 | `K_eff = ps_boost_k_q16(Vbus, 65000)×18`（参考**冻结 65 V**）；交接后 `k_eff=ps_boost_k_q16(Vbus, max(Vbref,30 V))` | E5-28 / R2-04 |
@@ -89,7 +90,8 @@ bash tools/test/syntax_check.sh
 | Buck 软启 | 0.5 V/ms，限流 `min(Iset, 0.8 A, 25 W/Vref, BUCK_SOFT_ILIM_MA=800 mA)`，超时 500 ms | ECO-003 D2 |
 | Boost 软启斜坡/超时 | 0.4 V/ms，超时 400 ms；BUCK_SOFT abs(Vout−Vset)≤0.15 V 稳定 20 ms，超时 500 ms | ECO-003 D2/D4 |
 | 预充/旁路 | Vbus 18–25.5 V 稳定 20 ms → BYPASS；PB14=1 后 20 ms 复核；超时 300 ms | ECO-001 E11 |
-| 保护 | Vout OVP 2 次（相对阈值走 τ≈3.2 s 衰减包络 + 绝对 58 V）；Vboost OVP 3 次（基准 `max(Vbref,Vbset)` + τ≈3.2 s 包络 + 绝对 72 V）；Vbus UVLO/OVP 10 次；软件 OCP >1.25 A 持续 5 ms；BKIN 立即锁存 | ECO-001/003 + E5-31 |
+| 保护 | Vout OVP 2 次（相对阈值走 τ≈3.2 s 衰减包络 + 绝对 58 V）；Vboost OVP 3 次（基准 `max(Vbref,Vbset)` + τ≈3.2 s 包络 + 绝对 72 V）；Vbus UVLO/OVP 10 次；软件 OCP >1.25 A 持续 5 ms；**LOFC（E6-02）**；BKIN 立即锁存 | ECO-001/003/006 + E5-31 |
+| **LOFC（E6-02）** | `BUCK_SOFT`（且 `Vref≥90%×Vset`）与 `RUN` 中：Buck 占空比命令 ≥0.90（`APP_LOOP_OPEN_DUTY_Q16=58982`）**或处于轻载 burst**，且 `Vout < 0.5×Vref`，连续 50 tick（5 ms）→ `FAULT(0x0C LOOP_OPEN)`；条件解除即清零；`BUCK_SOFT` 优先于 500 ms `BUCK_FAIL`。12 V/1 A 冷启卡在 ≈9.58 V（>6 V）不误触发（走 500 ms `BUCK_FAIL`）；正常软启/RUN 加载/下调设定/CC 限流不误触发。 | E6-02 / R2-1-02 |
 | 设定 API 步进 | `set_vset`：0.1 V（100 mV 整数倍，500..55000）；`set_iset`：10 mA（50..1000）；`set_vbset`：0.5 V（500 mV 整数倍，30000..65000）；联锁 Vboost≥Vout+3 V | E5-32 / R2-15 |
 | 外部故障请求 | `app_control_fault()` 只写 `volatile req_fault_code`，下一 10 kHz tick 在 ISR 内调用 `app_logic_fault()`；`bsp_gpio_fault_in()`（PB13 低有效）OR 进 `bkin_flag` | E5-32 / R2-15 |
 | ADC 换算 | Vout K=1088368、Iout K=21125、Vbus K=580942、**Vboost K=1281020（R3=100 k/R8=4.3 k 1%，比 24.2558，满量程 80.04 V；72 V→2.968 V）** | E5-34 / R1-16 |
@@ -99,6 +101,27 @@ bash tools/test/syntax_check.sh
 - `app_logic.c` `i_load_est` 用固件可测的 `Iout` 采样做 τ=5 ms EMA（sim 的 `i_est−C·(vc−vo_f)/τ` 是其对负载电流的估计；固件有 INA240 直测 Iout，故等价为对实测 Iout 做同 τ 滤波）。
 - Boost `p_inst` 的 Buck 效率按 ≈1 近似（不含 Buck 损耗与 Vout 10 k 预负载约 0.02 W）；与 sim `vo²/rtot` 的差异列为 EVT 复核项。
 - RUN 中下调 VBset（如 65→60 V）且轻载时：Vboost 只能经 R4 22 k×230 µF（τ≈5 s）物理泄放，不跟随 0.1 V/ms 斜坡；守卫按 `max(Vbref,Vbset)` 封波使 Vboost 缓慢下降，Vboost OVP 相对阈值用 τ=3.2 s 衰减包络避免误锁存（绝对 72 V 仍 300 µs）；期望行为为**状态保持 RUN、无 OVP 误报**，守卫约 0.3 s 后解除（测试 `test_downward_vbset_physical_bleed`）。界面短时 Vboost>设定属正常物理现象。
+- **E6-03 说明**：R2 复审量化“Boost 恒 slew”在轻载→25 W 会导致 Vboost 最低 56.05 V、iL 峰 6.59 A（>L2 Isat 2.5 A）；固件改为仅在软启期 slew、RUN 直接跟随（sim 已在 RUN 直接跟随），从而与 sim 的 D4 模式切换结论（25 W iLpk 1.61 A、Vboost 最低 63.28 V 量级）同构；EVT 仍须录 0→25 W 阶跃的 Vboost/iL。
+
+### 4.1 故障码表（`app_fault_t` / `app_logic_fault_str()` / OLED 行）
+
+| 码 | 枚举 | 字符串（≤21 字符行） | 触发条件 / 恢复 |
+| --- | --- | --- | --- |
+| 0x00 | `APP_FLT_NONE` | `NONE` | 无故障 |
+| 0x01 | `APP_FLT_HW_OCP` | `HW_OCP` | TIM1 BKIN 硬件过流（PB12/PB13 LM393，低有效），立即锁存 |
+| 0x02 | `APP_FLT_VOUT_OVP` | `VOUT_OVP` | Vout > min(env+2 V, 58 V) 连续 2 次（200 µs）；env 为 τ≈3.2 s 衰减包络 |
+| 0x03 | `APP_FLT_VBOOST_OVP` | `VBOOST_OVP` | Vboost > min(max(Vbref,Vbset)+3 V, 72 V) 连续 3 次（300 µs） |
+| 0x04 | `APP_FLT_VBUS_UVLO` | `VBUS_UVLO` | Vbus < 17.5 V 连续 10 次（1 ms） |
+| 0x05 | `APP_FLT_VBUS_OVP` | `VBUS_OVP` | Vbus > 27.5 V 连续 10 次（1 ms） |
+| 0x06 | `APP_FLT_BOOT_INV_FAIL` | `INV_FAIL` | 预充 Vbus 稳定超时 300 ms 或 BYPASS 20 ms 复核失败 |
+| 0x07 | `APP_FLT_BOOST_FAIL` | `BST_FAIL` | BOOST_SOFT 超时 400 ms |
+| 0x08 | `APP_FLT_BUCK_FAIL` | `BUCK_FAIL` | BUCK_SOFT 超时 500 ms |
+| 0x09/0x0A | — | — | 保留未用 |
+| 0x0B | `APP_FLT_OCP_SW_ABN` | `OCP_SW` | Iout > 1.25 A 连续 50 次（5 ms，硬件 OCP 未触发属异常） |
+| **0x0C** | **`APP_FLT_LOOP_OPEN`** | **`LOOP_OPEN`** | **E6-02 LOFC**：BUCK_SOFT（Vref≥90%×Vset）或 RUN 中占空比饱和（≥0.90）或 burst 激活，且 Vout<0.5×Vref 连续 50 次（5 ms）；全关 Buck/Boost/逆变/PB14/MOE 并锁存 |
+
+- 所有 FAULT 均锁存并立即全关（Buck→Boost→逆变→PB14→MOE→运行灯，`on_fault` 一次）；仅 `RESET` 且 Vbus<3 V、Vout<0.2 V 时回 INIT 重走全流程。
+- OLED 故障行为 `"FAULT %02X %s"`（如 `"FAULT 0C LOOP_OPEN"` 18 字符 ≤21）；串口 `STAT` 的 `FAULT=%u` 输出故障码数值（12=0x0C）。
 
 ## 5. 关键实现位置
 
@@ -107,8 +130,10 @@ bash tools/test/syntax_check.sh
 | 状态机/tick | `firmware/app/app_logic.c` `app_logic_step()` | 10 tick=1 ms；INIT/INV_START/BYPASS/BOOST_SOFT/BUCK_SOFT/RUN/STANDBY/FAULT |
 | 故障锁存/关断 | `app_logic.c` `enter_fault()` | 清控制器 → 回调 Buck→Boost→逆变→PB14→MOE→灯 → `on_fault` |
 | 保护计数 | `app_logic.c` `protect_check()` | Vout 2 / Vboost 3 / Vbus 10 / 软件 OCP 50 tick；Vout/Vboost 衰减包络（τ≈3.2 s） |
-| Buck 控制 | `app_logic.c` `buck_control()` / `buck_burst_dp_q16()` | Type III+前馈+CC PI+抗饱和；E5-29 自适应 burst（`i_load_est` EMA） |
-| Boost 控制 | `app_logic.c` `boost_control()` / `boost_burst_dp_q16()` | 冻结 65 V×18 软启；`max(Vbref,Vbset)` 守卫/burst；`p_est` EMA+自适应脉冲 |
+| **LOFC（E6-02）** | `app_logic.c` `loop_open_cond()`；`BUCK_SOFT`/`RUN` 分支调用 | 占空比≥0.90（`APP_LOOP_OPEN_DUTY_Q16=58982`）或 burst，且 `Vout<0.5×Vref` 连续 50 tick → `FAULT(0x0C)`；`BUCK_SOFT` 需 `Vref≥90%×Vset`；`enter_state`/条件解除清零 `cnt_loop_open` |
+| **slew（E6-03）** | `app_logic.c` `buck_control()` / `boost_control()` | Boost 仅 `soft_gain=1`（BOOST_SOFT 交接前）用 `slew_u32(...,BOOST_DUTY_SLEW_Q16)`；Buck 仅 `allow_burst=0`（BUCK_SOFT）用 `BUCK_DUTY_SLEW_Q16`；RUN 直接 `duty=target` |
+| Buck 控制 | `app_logic.c` `buck_control()` / `buck_burst_dp_q16()` | Type III+前馈+CC PI+抗饱和；E5-29 自适应 burst（`i_load_est` EMA）；BUCK_SOFT slew、RUN 直通 |
+| Boost 控制 | `app_logic.c` `boost_control()` / `boost_burst_dp_q16()` | 冻结 65 V×18 软启；`max(Vbref,Vbset)` 守卫/burst；`p_est` EMA+自适应脉冲；仅软启期 slew，RUN 直通（E6-03） |
 | 自适应整数 sqrt | `app_logic.c` `isqrt_u64()` | 逐位算法，无浮点/无除法 |
 | 回调注入 | `app_logic.h` `app_logic_hal_t`、`app_control.c` `s_app_hal` | 仅输出变化时写硬件；故障时立即全关 |
 | 10 kHz 入口 | `app_control.c` `app_control_tick_10k()` | ADC 5 组平均→换算→BKIN/PB13/请求→故障码→`app_logic_step`→镜像 ctx |
@@ -135,10 +160,11 @@ PB0/PB1 = 按键（上拉，低=按下）。
 
 ## 7. ISR 时间预算风险与优化方案（E5-36 / R2-10，本 ECO 不改结构）
 
-- **风险**：10 kHz ISR（`app_control_tick_10k` → `app_logic_step`）每 tick 约 5–6 次 64 位软件除法
-  （`ps_ilimit_ma`、`ps_buck_k_q16`、`ps_boost_k_q16` 3 次、前馈 2 次；Boost burst 新公式用移位与 `isqrt_u64` 避免除法；
+- **风险**：10 kHz ISR（`app_control_tick_10k` → `app_logic_step`）每 tick 约 6–8 次 64 位软件除法
+  （`ps_ilimit_ma`、`ps_buck_k_q16`、`ps_boost_k_q16` 3 次、前馈 2 次、`loop_open_cond` 无除法（仅乘加比较）；
+  Boost/Buck burst 用移位与 `isqrt_u64` 避免除法；`app_control_tick_10k` 等辅助路径另计；
   Cortex-M3 无硬件除法，libgcc `__aeabi_uldivmod` 约 200–500 周期/次），加两路 Q31 biquad（各 7 次 64 位乘加）
-  与逻辑，估算 **25–55 µs**，可能超过 **≤35 µs（72 MHz 下 2520 周期）**目标；未经 ARM 实测。
+  与逻辑，估算 **25–55 µs**，可能超过 **≤35 µs（72 MHz 下 2520 周期）**目标；未经 ARM 实测。生成头中未引用的宏（32 个，LUT 优化备用）为信息性保留。
 - **EVT 必测**：进入/退出 `app_control_tick_10k` 处 GPIO 置高/低，示波器测脉宽；同时核对 `state_ms`
   与 `HAL_GetTick()` 无丢 tick。若 >35 µs，按以下顺序优化（不需改控制策略）：
   1. 增益调度 `ps_buck_k_q16`/`ps_boost_k_q16` 改为 32 位定点（Q16 乘法 + 常数倒数或分段查表），
@@ -185,6 +211,8 @@ PB0/PB1 = 按键（上拉，低=按下）。
 - [ ] D1/D4：Buck burst 纹波（目标 ≤100 mVpp）、Boost 软启峰值（≤Vset+1.5 V）与轻载 DCM burst（p_est、±300 mV）
 - [ ] D2：12 V/1.0 A 冷启动受限（软启 0.8 A 停在 ≈9.6 V，ECO-005 R-03 维持：先空载/轻载启动再接满载）；
       55 V/0.45 A 满载启动验证
+- [ ] LOFC（E6-02）：12 V/1 A、55 V/0.45 A 稳态后断开 F2/反馈模拟（或拉低 VOUT 采样）→ 5 ms 内 `FAULT 0C`、PB14=0；空载 burst 同样触发；12 V/1 A 冷启卡 9.58 V 走 `BUCK_FAIL` 不误报
+- [ ] slew（E6-03）：录 RUN 轻载→6.5 W/25 W 阶跃 Vboost 谷值与 iL 峰（目标与 sim 一致：25 W iLpk<2.5 A、无 guard/OVP 误越），确认 BOOST_SOFT 软启斜率仍受 0.005/tick 限制
 - [ ] CC 环路增益/无扰切换、Vout/Vboost OVP 包络时间常数（≈0.2–0.3 s，绝对 58 V/72 V 仍 300 µs）、Vbus 保护 1 ms 实测
 - [ ] 下调 VBset 65→60 V 轻载波形：Vboost 物理泄放（τ≈5 s）、守卫/ burst `max(vbref,vbset)`、无 OVP 误报
 - [ ] ISR 时间预算：GPIO 翻转测 `app_control_tick_10k` 脉宽 ≤35 µs（否则按 §7 优化）
@@ -205,3 +233,5 @@ PB0/PB1 = 按键（上拉，低=按下）。
 10. **OLED 现状**：固定 4 行文本（V/I、SET、VB/状态/CV-CC、FAULT/ILIM/VB），无次页/`P=` 显示（R2-16 说明项，由文档同步）。
 11. **设定步进**：`app_control_set_vset/iset/vbset` 均校验步进与范围/联锁；串口解析拒绝超精度/非法值；内部调用同样受校验。
 12. **工频/引脚**：PB13 故障输入已接入 tick（OR 进 bkin_flag）；LM393 与 BKIN 同网，任一拉低即锁存 HW_OCP。
+13. **LOFC（E6-02）判定口径**：`loop_open_cond()` = (`duty≥0.90` 或 `buck_burst` 激活) 且 `Vout<0.5×Vref`；`BUCK_SOFT` 另要求 `Vref≥90%×Vset`（软启后段），RUN 用斜坡后的 `Vref`（下调设定时 Vout 跟随，不满足 `Vout<0.5×Vref`）。连续 50 tick（5 ms）→ `FAULT 0x0C`，条件解除清零。burst 模式无 Type III 饱和占空比，故将 burst 激活等同饱和条件（空载 F2 开路时 Vout=0 仍可 5 ms 保护）；不影响正常轻载（Vout≈Vref）。
+14. **slew 策略（E6-03）**：仅软启期限斜率（Boost：BOOST_SOFT 交接前 0.005/100 µs；Buck：BUCK_SOFT 0.02/100 µs）；RUN 态 Boost/Buck 占空比按 tick 直接跟随目标。与 `sim_system.py` 的 `if not soft: d=d_cmd` 对齐；EVT 需验证 RUN 负载阶跃 iL 峰值 < L2 Isat 2.5 A。

@@ -30,4 +30,4 @@ CLI="D:/tool/soft/lceda/lceda-pro/lceda-pro.exe"
 ## 目录
 
 - `case1_555/`：555 呼吸灯生成/导出/校验脚本（产物在 `hardware/eda/case1_555/`）
-- 后续：`main_power/` — 主电源模块化原理图生成器（待 ECO-003 批准后开工）
+- `main_power/`：主电源模块化原理图生成/导出/校验脚本（**已交付 v1.5**：4 页 / 137 器件 / 73 网 / 356 连接，`verify_main.py` 63/63，DRC 0 error/5 warn，`BOM_main_power.csv` ↔ BOM v1.5 LCSC 137/137；含 `sync_lcsc_from_map.py`、`diff_netlist_versions.py`、`extract_svgs.py`；说明见 `tools/eda/main_power/README.md` 与 `hardware/eda/main_power/README.md`）

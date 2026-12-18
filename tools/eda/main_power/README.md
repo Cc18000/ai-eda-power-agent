@@ -1,4 +1,4 @@
-# tools/eda/main_power — 主电源原理图生成/导出/校验脚本（嘉立创 EDA CLI，v1.4 / ECO-005）
+# tools/eda/main_power — 主电源原理图生成/导出/校验脚本（嘉立创 EDA CLI，v1.5 / ECO-006）
 
 配套产物见 `hardware/eda/main_power/`。全部通过**真实** JLCEDA Pro 4.1.128 CLI（`$CLI`，本机示例 `D:/tool/soft/lceda/lceda-pro/lceda-pro.exe`，`HALF_OFFLINE`）执行，无模拟/无手改工程文件。
 
@@ -7,50 +7,54 @@
 | 文件 | 作用 | 输出 |
 | --- | --- | --- |
 | `create_project.js` | 在客户端工作区用 `dmt_Project.createProject(..., 'eprj3')` 建工程 `MainPower_24V_Isolated`（落在客户端工作区的 `projects/MainPower_24V_Isolated/`） | stdout JSON（工程 uuid） |
-| `gen_main_power.js` | **主生成器**（ECO-005/v1.4）：清空旧原理图 → 建 `Schematic_main_power` + 4 页并改名 → 用 `lib_Device.getByLcscIds` 解析 **137** 个器件 → **两阶段**：① `sch_SourcePrimitiveComponent.add` 按名义栅格 `x=100+140c, y=100+100r` 放置 → `sch_SourcePin.getGeometry` 取引脚几何，按引脚 10 单位余数用 `sch_SourcePrimitiveComponent.update` 对器件做 0/5 单位平移（136 件对齐；Q9 混合余数记入 `grid.partialParts`）→ ② 按**引脚名**映射网络（`NETS` 表，含 ECO-005 新网络 `VOUT_PRE/T1_P/VIN_U9`、新器件 `D13/R9/TVS6/C_DC1/C_DC2/R_DC`）→ 每连接脚 20 单位引出线 `sch_SourcePrimitiveWire.add` + `sch_SourcePrimitiveAttribute.addNetLabel` → 同页端点不同网碰撞自检 → `waitForPersistReady`/`waitForAllDocsConsistent` | `gen_report.json`（放置清单含 `x/y/nominalX/nominalY`、每脚 `pin:name=net`、NC 脚 29、碰撞 0、`grid` 对齐摘要、告警 0） |
-| `export_main_power.js` | 导出：`sch_ManufactureData.getNetlistFile(...,'Protel2')`、`getSvgFile`（多页返回 zip 包）、`sch_Drc.check(false,false,true)`、尝试 `getBomFile`（记录真实报错） | `export_report.json`；文件直写 `hardware/eda/main_power/`（Netlist / SVG zip） |
-| `verify_main.py` | 解析真实网表 → ① **61** 个手写关键网精确比对（含 `VOUT_PRE/VOUT_F/VOUT/T1_P/SW_A/VIN_U9/SD_BUCK/Q8_G/RECT_P` 等）；② 与 `gen_report.json` 意图全量 73 网 diff；③ 器件 137/引脚 356 统计；④ 解包 SVG；⑤ 由网表生成 `BOM_main_power.csv`；⑥ 对照 `hardware/bom/BOM_v1.2.csv`（历史基线）生成 `bom_crosscheck.csv`；⑦ 摘要 DRC | `hardware/eda/main_power/{verify_main.json,BOM_main_power.csv,bom_crosscheck.csv,drc_summary.json,Schematic_main_power_*.svg}` |
-| `compare_netlists.py` | 语义对比两份 Protel2 网表：器件集合/逐器件属性、网络集合/逐网引脚集合、行级差异；`--json` 输出报告 | stdout JSON（历史基线结果在 `logs/netlist_compare.json`） |
-| `reopen_check.js` | 在**新 session** 打开仓库内 `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`（先等待项目 ready），回读页名/开页/DRC（含 `byRule`）/网表统计 | `reopen_report.json` |
-| `probe/` | 库/API 探测脚本（保留作证据）：既有 `probe_lib*.js`、`probe_search*.js`、`probe_place.js`、`probe_geom.js/.json`、`probe_xpage.js`、`rename_probe.js`；ECO-005 新增 `probe_eco005.js` + `probe_eco005.json`（新料号/候选检索：SMBJ28A、4.7µF/63V 薄膜、100pF C0G、10µF/50V 1206、4.3k 1%、22Ω 1W 2512、BZT52C12 等） | — |
+| `gen_main_power.js` | **主生成器**（ECO-006/v1.5）：清空旧原理图 → 建 `Schematic_main_power` + 4 页并改名 → 用 `lib_Device.getByLcscIds` 解析 **137** 个器件（`PARTS` 内嵌 `hardware/bom/LCSC_MAP_v1.5.json` 的 `lcsc/mpn/v`；`id` 为实际解析的系统库件，MAP LCSC 取不到时 `ph` 注明占位）→ 两阶段：① 名义栅格 `x=100+140c, y=100+100r` 放置 + `sch_SourcePin.getGeometry` 取引脚后 0–9 单位对齐（136 件对齐，13 件平移，Q9 混合余数记入 `grid.partialParts`）→ ② 按引脚名/号映射 `NETS` → 20 单位引出线 + 网络标签 → 端点碰撞自检 → 持久化/一致性等待 | `gen_report.json`（137 件、每脚 `pin:name=net`、NC 29、碰撞 0、`lcsc_sync`、`grid`、告警 0） |
+| `sync_lcsc_from_map.py` | **E6-04 对账脚本**：读取 MAP v1.5 + `gen_report.json` + `Netlist_main_power.net`/`BOM_main_power.csv`/`BOM_v1.5.csv`，逐位号核对 LCSC/MPN/Value（TVS6 允许 Value 文本覆盖 `1SMA4752A 33V/1W zener`），并检查无 `C99xxxx` 残留；可复跑 | `hardware/eda/main_power/lcsc_sync_report.json`；非 0 退出表示有差异 |
+| `export_main_power.js` | 导出：`sch_ManufactureData.getNetlistFile(...,'Protel2')`、`getSvgFile`（多页返回 zip 包，暂存 `tools/eda/main_power/logs/svg_bundle_tmp.zip`，不落仓库交付目录）、`sch_Drc.check(false,false,true)`、尝试 `getBomFile`（记录真实报错） | `export_report.json`；`hardware/eda/main_power/Netlist_main_power.net` |
+| `extract_svgs.py` | **E6-08**：把临时 zip 中 4 页 SVG 解为独立 `hardware/eda/main_power/Schematic_main_power_<页>.svg` 并删除临时 zip（及任何遗留 `Schematic_main_power_svg.zip`） | 4 个独立 SVG |
+| `verify_main.py` | 解析真实网表：① **63** 个手写关键网精确比对；② 生成器意图全量 73 网 diff；③ 137 器件/356 脚统计；④ **读 4 个独立 SVG 文件**（不依赖 zip）检查存在/非空/`<svg`；⑤ 由网表生成 `BOM_main_power.csv`；⑥ 对照 **BOM_v1.5.csv** 生成 `bom_crosscheck.csv`（LCSC 137/137 一致 + 占位白名单）；⑦ 检查 BOM/网表无 `C99` 旧料；⑧ 读取 `gen_report.lcsc_sync`；⑨ 摘要 DRC | `hardware/eda/main_power/{verify_main.json,BOM_main_power.csv,bom_crosscheck.csv,drc_summary.json}` |
+| `diff_netlist_versions.py` | 对比基线 `00f5992`（v1.4）与当前网表：raw 引脚号 diff + 按引脚名（C/K 归一）语义 diff；输出语义等价证明 | `hardware/eda/main_power/netlist_diff_v14_v15.json` |
+| `compare_netlists.py` | 通用两份 Protel2 网表语义对比（器件/属性/网络/引脚集合） | stdout JSON |
+| `reopen_check.js` | 在**新 session** 打开仓库内 `.eprj3`（先等 ready），回读页名/开页/DRC/网表统计 | `reopen_report.json` |
 
 ## 复现步骤（相对仓库根 `<repo>`，`$CLI` 指向 lceda-pro）
 
 ```bash
 CLI="${CLI:-D:/tool/soft/lceda/lceda-pro/lceda-pro.exe}"   # 本机示例，可按环境覆盖
-# 0) 在任一已打开会话中建工程（输出工程 uuid；工程落在客户端工作区 projects/MainPower_24V_Isolated）
+# 0) 在任一已打开会话中建工程（工程落在客户端工作区 projects/MainPower_24V_Isolated）
 "$CLI" invoke --session <anySid> --code-file tools/eda/main_power/create_project.js --timeout 60000
 # 1) 打开工作区工程（记下返回的 sessionId）
 "$CLI" open --path "<workspace>/projects/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3" --headless true
 # 2) 生成（清空旧图 → 4 页 → 137 器件 → 356 导线 + 356 标签）
 "$CLI" invoke --session <sid> --code-file tools/eda/main_power/gen_main_power.js --timeout 420000 > tools/eda/main_power/gen_report.json
-# 3) 导出 Protel2 网表 / SVG(zip) / DRC
+# 3) 导出 Netlist / DRC / SVG 临时包
 "$CLI" invoke --session <sid> --code-file tools/eda/main_power/export_main_power.js --timeout 180000 > tools/eda/main_power/export_report.json
-# 4) 同步工程进仓库（覆盖已有目录内容，避免嵌套；先关闭仓库副本上的旧 session）
+# 4) 解出 4 个独立 SVG 并删除临时 zip（交付目录不留 zip）
+python tools/eda/main_power/extract_svgs.py
+# 5) 同步工程进仓库（覆盖已有目录内容；先关闭仓库副本上的旧 session）
 rm -rf hardware/eda/main_power/MainPower_24V_Isolated && cp -r "<workspace>/projects/MainPower_24V_Isolated" hardware/eda/main_power/MainPower_24V_Isolated
-# 5) 校验（pass:true, 61/61 关键网, intent diff 0, DRC 0 error/4 warn）
+# 6) 校验（pass:true, 63/63 关键网, DRC 0 error/5 warn, BOM v1.5 LCSC 137/137）
 python tools/eda/main_power/verify_main.py
-# 6) 新 session 打开仓库内工程回读（可选）
+python tools/eda/main_power/sync_lcsc_from_map.py
+python tools/eda/main_power/diff_netlist_versions.py 00f5992
+# 7) 新 session 打开仓库内工程回读（可选）
 "$CLI" open --path "hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3" --headless true
 "$CLI" invoke --session <sid2> --code-file tools/eda/main_power/reopen_check.js --timeout 90000 > tools/eda/main_power/reopen_report.json
 ```
 
 ## 生成器数据说明（`gen_main_power.js`）
 
-- **坐标系（v2 栅格对齐，ECO-005 保持）**：每页 A4（1655×1170）；名义坐标 `x=100+140*col`、`y=100+100*row`（col 0–10，row 0–10，均为 10 单位整数倍）。放置后按实测引脚余数做 0/5 单位 `update` 平移：**136 件完全对齐，10 件平移 5 单位，Q9 记录在 `grid.partialParts`（`1:G` 余数 5）**；ECO-005 新增件坐标：`C_DC1(0,1)`/`C_DC2(1,1)`/`R_DC(2,1)` 在 P1、`D13(10,0)` 在 P2、`R9(1,2)`/`TVS6(2,2)` 在 P3，均无图元碰撞（`collisions: 0`）。
-- **DRC 实测**：**0 error / 4 warn**（`drc_summary.json`）：`ATTRMATCHCODE` 3 组（30+30+29=89 个系统库器件 Value/目录属性差异，不影响网表）、`CHECKFLOATPIN` 1 组 29 脚（`gen_report.json` `ncPins`：T1-2/5、U5/U6/U7/U8 未用脚、U1 未用 IO 16 脚、**J3-1/J3-2 有意 NC**），无 `NETOBJECTONGRID`、无 `SHOWDANDLING`。**无单脚网**（`verify_main.json` 校验 `nets_total=73` 且无 1 脚网络）。
-- **网络映射**：`NETS[位号]` 以**引脚名**（大写、去尾部 `#`）为键，回退到引脚号（如 2 脚阻容用 `1/2`）。`gen_report.json` 的 `parts[].pins` 保存每个引脚解析出的 `pinNumber:pinName=net`，是 `verify_main.py` 全量比对的"生成意图"来源；`verify_main.py` 的 `KEY_NETS` 是独立手写的 **61 网**精确期望（按 ECO-005 修订）。
-- **ECO-005 续修（C_DEC_U8）**：`C_DEC_U8` 已随 `U8-8(VCC)=5V_SEC` 改接 `5V_SEC↔GND`（`C_DEC_U8-1=5V_SEC, 2=GND`），`3V3` 现 12 脚、`5V_SEC` 现 10 脚；`RP1-1` 仍 3V3、`U8-6(2IN−)=GND`、`R_OCP-1=3V3`、`C_A5` 仍 `3V3↔GND` 已核对。仍 137 器件 / 73 网 / 356 脚，DRC 0 error / 4 warn。
-- **ECO-005 关键映射注意**：TVS1 由 `C266337 SMBJ30A` 换为 `C356769 SMBJ28A`，新库符号 `1=A(阳极)/2=K(阴极)`，故 `TVS1: {1:PGND, 2:VIN_F}`（与旧符号“1/2 无引脚名”的编号方向不同，已按新符号实际引脚名核对）；TVS6 用 `C143131 SMAJ33A`（`1=K→VIN_U9, 2=A→PGND`）；D13 用 `C541639 BZT52C12`（`C→RECT_P, A→Q8_G`）。
-- **修改设计**：改 `PARTS`（位号/LCSC/值/页/行列）与 `NETS` 后重跑步骤 2–5 即可；脚本先删除工程内所有旧原理图再新建，幂等。
-- **未连接引脚**（NC）不画线、不贴标签，由 DRC `CHECKFLOATPIN` 提示，清单见 `gen_report.json` 的 `ncPins`（**29 个**：原 27 个 + `J3.1/J3.2`）。
+- **PARTS 字段**：`d` 位号、`id` 客户端系统库解析用 LCSC（真实符号来源）、`lcsc` MAP/BOM v1.5 供应商 LCSC（仅当与 `id` 不同时写出）、`old` 上一版 LCSC（用于统计 `replaced_from_lib`）、`v` Value（MAP value；TVS6 用指定文本）、`mpn` MAP MPN、`ph` 占位原因（占位/自绕）、`p/c/r` 页/列/行。导出属性固定为 `Value`、`Manufacturer Part=mpn`、`Supplier Part=lcsc||id`、`LCSC=lcsc||id`。
+- **lcsc_sync（gen_report.json）**：`{source:'hardware/bom/LCSC_MAP_v1.5.json', map_version:'v1.5', total:137, matched:112, replaced_from_lib:15, placeholder:[{des,reason,lib_lcsc,map_lcsc}×10], diff:[]}`。`matched` = 112 位未换料的同 MAP LCSC；`replaced_from_lib` = 15 位换到 MAP 系统库件（C0,C1,C8,D10,D11,F2,J1,J2,K1,K2,L4,Q7,Q8,Rsh,TVS1）；`placeholder` = 10 位（详见 hardware README §3）。
+- **TVS6（E6-01）**：MAP LCSC `C49242706` 不在客户端系统库；采用系统库同型号 `1SMA4752A`（`C48580927`，SMA，`1=K/2=A`）符号占位，属性 `Supplier Part/LCSC=C49242706`、`Manufacturer Part=1SMA4752A（PDW 芯格诺）`、`Value=1SMA4752A 33V/1W zener`；网络 `TVS6-1[K]=VIN_U9`、`TVS6-2[A]=PGND`（阴极/阳极方向正确）。
+- **TVS1 / D10 / D11 引脚号变化**：`TVS1` 换 C178227（`1=C/K→VIN_F, 2=A→PGND`）；`D10/D11` 换 KT-0805R/G（`1=A→LEDxx_A, 2=K→GND`）。电气方向不变，仅库符号引脚号与 v1.4 相反；`diff_netlist_versions.py` 语义 diff = 0。
+- **网格/DRC**：136 件完全对齐、13 件平移、Q9 记入 `grid.partialParts`；`collisions=0`。DRC **0 error / 5 warn**：`ATTRMATCHCODE` 4 组（30+30+30+7=97 件，Value/属性按 MAP 对齐后与库目录标签差异）、`CHECKFLOATPIN` 1 组 29 脚（J3-1/2 + T1-2/5 + 未用 IC/IO 脚），无 `NETOBJECTONGRID`、无 `SHOWDANDLING`。无单脚网。
+- **未连接引脚**（NC）不画线不贴标签，清单见 `gen_report.json` `ncPins`（29）。
 
 ## 实测 API 要点（v4.1.128）
 
-- `lib_Device.getByLcscIds(id)` 返回 `{libraryUuid, name, uuid, footprintName, otherProperty, ...}`；`sch_SourcePrimitiveComponent.add` 的 `libraryUuid/name` 直接取这两个字段（`name` 为器件名如 `IR2104STRPBF`、`0805W8F1003T5E`、`LCKFB-DKX-STM32F103C8T6`）。全部 **137** 器件（含 `C99000xxxxx` 系统库件及新增 `C356769/C3767651/C3040898/C273672/C17667/C175252`）均可命中。
-- `lib_Device.search(kw, undefined, undefined, undefined, n, 1)` 模糊检索可用；`batchSearchDevices` 在本版抛 `unexpected batch-search response shape: "result.lists" is not an array`，故未使用。
-- `sch_SourcePin.getGeometry` 返回项含 `pinNumber`（如 IR2110 `10=HIN`、`11=SD`、`5=VS`、`7=HO`）、`pinName`（如 TVS/D 的 `A/K/C`）与 `side`；**同一型号不同 LCSC 符号的引脚编号/极性可能不同，新增器件必须用 `gen_report.json` 的 `pin:name` 回读确认**。
-- **多页**：`dmt_Schematic.createSchematicPage(schUuid)` 增页；`modifySchematicPageName(pageUuid, name)` 改名立即生效；**同名网络标签跨页互连成立**（Protel2 网表已验证）。`getSvgFile(name)` 对多页原理图返回一个 zip（`application/zip`，内含 `SCH_<sch>_<n>-<page>_<date>.svg`），需解包。
-- `modifySchematicName` 需先 `openDocument` 某图页并 `waitForDocumentReady`，改名后等待约 1.5 s 再 `getAllSchematicsInfo` 回读，否则仍读到旧名（生成器已按此处理并回读校验）。
-- `sch_ManufactureData.getNetlistFile(name,'Protel2')`、`sys_FileSystem.saveFileToFileSystem(absPath, file)` 正常；`sch_Drc.check(false,false,true)` 返回数组（`type: 'error'|'warn'`, `rule`, `primitives`）；`getBomFile` 在 headless 下抛 `TypeError: Cannot read properties of undefined (reading 'uuid')`（与案例 1 相同），BOM 由真实网表解析得到。
-- 客户端工作区工程 `.eprj3` 为"文件夹工程"，CLI `open --path <...>.eprj3` 直接打开；复制到仓库后仍可用新 session 打开（见 `reopen_report.json`：137 器件/73 网/DRC 4 warn）。
+- `lib_Device.getByLcscIds(id)` 返回 `{libraryUuid, name, uuid, footprintName, otherProperty, ...}`；`sch_SourcePrimitiveComponent.add` 的 `libraryUuid/name` 取解析结果。MAP v1.5 的 54 个唯一真实 LCSC 中 50 个可命中，4 个取不到：`C142702`(F1)、`C3775356`(C_DC×2)、`C49242706`(TVS6)、`C5178523`(C2/C3)。
+- `lib_Device.search(kw, ...)` 可用；`batchSearchDevices` 在 v4.1.128 抛 shape 错误未用。
+- `sch_SourcePin.getGeometry` 返回 `pinNumber/pinName/side/x/y`；**不同 LCSC 符号引脚编号/极性可能不同**，换料后必须回读 `gen_report.json` 的 `pin:name` 并按脚名核对方向。
+- 多页：`dmt_Schematic.createSchematicPage` 增页，同名网络标签跨页互连；`getSvgFile(name)` 返回 zip（`SCH_<sch>_<n>-<page>_<date>.svg`）→ `extract_svgs.py` 解为 4 个独立 SVG。**`verify_main.py` 只读这 4 个独立 SVG，不再依赖 zip；交付目录不保存 zip。**
+- `getNetlistFile(name,'Protel2')`/`saveFileToFileSystem` 正常；`sch_Drc.check(false,false,true)` 返回数组；`getBomFile` 在 headless 仍抛 `TypeError: Cannot read properties of undefined (reading 'uuid')`，BOM 由真实网表解析生成。
+- 仓库内 `.eprj3` 复制后可用新 session `open --path` 打开回读（见 `reopen_report.json`）。

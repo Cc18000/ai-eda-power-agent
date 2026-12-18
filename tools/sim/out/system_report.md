@@ -1,4 +1,4 @@
-# v1.4 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 隔直电容 Vbus 复核）
+# v1.5 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐）
 
 - 脚本：`tools/sim/sim_system.py`；`python tools/sim/sim_system.py` 可复现；输出 `system_results.json`、`eco003_report.md`、`eco003_params.json`、波形 PNG。
 
@@ -94,4 +94,19 @@
 | 26 | 23.548 | 0.423 | 23.125 | 23.1 | 0.6446 | 5.6 | PASS |
 - Boost 容差（D3，4 个 Vbus（19.76/21.5/21.1/19.2V）× 48 工况）：Vbus 19.76V 48/48（PMmin 42.0°、GMmin 10.72dB、fc 107.8–459.6Hz）；Vbus 21.5V 48/48（PMmin 42.6°、GMmin 9.61dB、fc 119.0–519.5Hz）；Vbus 21.1V 48/48（PMmin 42.5°、GMmin 9.86dB、fc 116.4–505.4Hz）；Vbus 19.2V 48/48（PMmin 41.9°、GMmin 11.08dB、fc 104.1–441.2Hz）。
 - Boost 时域（软启/稳态/Burst）在 Vbus 19.2/21.1/23.1V 复跑：全部 PASS；25W iLpk 最差 1.87A（<2.0A）；详见 `eco005_vbus_recheck.md`。
+
+
+## 9. ECO-006（E6-03）Boost 轻载↔25W 切换与 RUN 态 duty slew 对齐（v1.5）
+
+| Vbus | 工况 | 策略 | Vboost最低(V) | 峰值(V) | iL峰(A) | guard(ms) | 恢复±0.5V(ms) | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| 21.5V | light->25W | 修复后(soft_only) | 63.281 | 65.092 | 1.699 | 0.0 | 11.3 | PASS |
+| 21.5V | light->25W | 反事实(always) | 56.048 | 66.902 | 6.585 | 0.68 | 36.8 | FAIL |
+| 21.5V | 25W->light | 修复后(soft_only) | 64.706 | 66.577 | 1.311 | 4.14 | 45.6 | PASS |
+| 21.5V | 25W->light | 反事实(always) | 64.705 | 66.577 | 1.311 | 4.4 | 45.6 | PASS |
+| 19.2V | light->25W | 修复后(soft_only) | 63.006 | 65.11 | 1.944 | 0.0 | 13.2 | PASS |
+| 19.2V | light->25W | 反事实(always) | 55.943 | 66.875 | 6.911 | 0.42 | 37.0 | FAIL |
+| 19.2V | 25W->light | 修复后(soft_only) | 64.706 | 66.58 | 1.473 | 4.45 | 45.6 | PASS |
+| 19.2V | 25W->light | 反事实(always) | 64.705 | 66.58 | 1.473 | 4.34 | 45.5 | PASS |
+- 修复后（仅软启限 slew、RUN 无限）：核心 4/4 PASS；反事实（RUN 恒 slew 0.005/tick）：2/4 PASS（light→25W 最低 56.048V、iL 峰 6.585A>2.5A、触发 guard）；1.0–1.5W 静区扩展工况：存在 FAIL（如实列出，见报告 §3 及最小建议）。详见 `eco006_report.md`。
 

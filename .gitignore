@@ -29,3 +29,6 @@ build/
 
 # test temp outputs (skill unit tests)
 tools/skill/power-design-skill/cases/ut_*/
+
+# regression evidence log (tracked despite *.log)
+!tools/test/last_run.log

@@ -5,9 +5,9 @@ J1
 FOOTPRINT
 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
 PARTTYPE
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 DESCRIPTION
-
+连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;
 Component Kind
 Standard
 Add into BOM
@@ -15,37 +15,69 @@ yes
 Convert to PCB
 yes
 Device
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 PCB Layer
 Default
 Symbol
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 Designator
 J1
 Unique ID
 gge1
 LCSC Part Name
-KF2EDGK-5.08-2P
+无固定装置 1x2P 5.08mm 排数:1 每排P数:2
 Supplier Part
-C9900089420
+C430457
 Manufacturer
-
+DORABO(地博电气)
 Manufacturer Part
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK（DORABO 地博）
 Supplier Footprint
-CONN-TH_2P-P5.08_DB2EVC-5.08-2P
+插件,P=5.08mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/DB2EVC-5.08-2P-BK/426102.html
 Supplier
 LCSC
 3D Model Title
 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
+Connector Type
+板端/插座-闭口
+Termination Style
+无固定装置
+Number of Positions or Pins
+1x2P
+Pitch
+5.08mm
+Color
+黑色
+Mounting Type
+直插
+Number of Pins
+2P
+Number of Rows
+1
+Number of PINs Per Row
+2
+Current Rating
+15A
+Voltage Rating (Max)
+630V
+Wire Gauge - AWG
+-
+Wire Gauge - mm2
+-
+Operating Temperature
+-40℃~+105℃
+Connection Type
+-
+Outlet Direction (Vertical Basis)
+-
 Name
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK（DORABO 地博）
 Description
-
+连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;
 Reuse Block
 
 Group ID
@@ -53,7 +85,9 @@ Group ID
 Channel ID
 
 Value
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
+LCSC
+C430457
 
 *
 ]
@@ -85,11 +119,11 @@ gge2
 LCSC Part Name
 125V
 Supplier Part
-C3165649
+C142702
 Manufacturer
 Littelfuse(美国力特)
 Manufacturer Part
-0251002.MXL
+0218002.MXP（Littelfuse）
 Supplier Footprint
 插件,D2.8xL7.1mm
 JLCPCB Part Class
@@ -119,7 +153,7 @@ Diameter (φD)
 Length
 7.1mm
 Name
-0251002.MXL
+0218002.MXP（Littelfuse）
 Description
 类型:-;额定电流:2A;额定电压 (AC):125V;额定电压:125V;分断能力:50A;
 Reuse Block
@@ -129,7 +163,9 @@ Group ID
 Channel ID
 
 Value
-2A/250V slow
+2A/250V slow（5×20 慢断）
+LCSC
+C142702
 
 *
 ]
@@ -137,11 +173,11 @@ Value
 DESIGNATOR
 TVS1
 FOOTPRINT
-SMB_L4.6-W3.6-LS5.3-L-FD
+SMB_L4.6-W3.6-LS5.3-RD
 PARTTYPE
-SMBJ28A
+SMBJ28A_C178227
 DESCRIPTION
-极性:单向;反向工作电压(Vrwm):28V;钳位电压:45.4V;峰值脉冲电流(Ipp):13.2A;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):31.1V;
+极性:单向;反向截止电压(Vrwm):28V;钳位电压:45.4V;峰值脉冲电流(Ipp):13.3A@10/1000us;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):34.4V;
 Component Kind
 Standard
 Add into BOM
@@ -149,33 +185,33 @@ yes
 Convert to PCB
 yes
 Device
-SMBJ28A
+SMBJ28A_C178227
 PCB Layer
 Default
 Symbol
-SMBJ28A_C356769
+SMBJ28A-C178227
 Designator
 TVS1
 Unique ID
 gge3
 LCSC Part Name
-SMBJ28A
+单向TVS 28V截止 峰值浪涌电流：13.3A@10/1000us
 Supplier Part
-C356769
+C178227
 Manufacturer
-JJW(捷捷微)
+Littelfuse(美国力特)
 Manufacturer Part
-SMBJ28A
+SMBJ28A（Littelfuse）
 Supplier Footprint
-SMB(DO-214AA)
+DO-214AA
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/SMBJ28A/331864.html
+https://item.szlcsc.com/datasheet/SMBJ28A/189619.html
 Supplier
 LCSC
 3D Model Title
-SMB_L4.6-W3.6-LS5.3-L-FD
+SMB_L4.6-W3.6-LS5.3-RD
 Polarity
 单向
 Reverse Stand-Off Voltage (Vrwm)
@@ -183,27 +219,27 @@ Reverse Stand-Off Voltage (Vrwm)
 Clamping Voltage
 45.4V
 Peak Pulse Current (Ipp)
-13.2A
+13.3A@10/1000us
 Peak Pulse Power Dissipation (Ppp)
 600W@10/1000us
 Voltage - Breakdown
-31.1V
+34.4V
 Reverse Leakage Current (Ir)
 1uA
 Number of Channels
 单路
 Operating Temperature
--55℃~+150℃
+-65℃~+150℃
 level of protection
--
+IEC 61000-4-4；IEC 61000-4-2
 Type
 TVS
 Junction Capacitance
 -
 Name
-SMBJ28A
+SMBJ28A（Littelfuse）
 Description
-极性:单向;反向工作电压(Vrwm):28V;钳位电压:45.4V;峰值脉冲电流(Ipp):13.2A;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):31.1V;
+极性:单向;反向截止电压(Vrwm):28V;钳位电压:45.4V;峰值脉冲电流(Ipp):13.3A@10/1000us;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):34.4V;
 Reuse Block
 
 Group ID
@@ -211,7 +247,9 @@ Group ID
 Channel ID
 
 Value
-SMBJ28A
+SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）
+LCSC
+C178227
 
 *
 ]
@@ -219,11 +257,11 @@ SMBJ28A
 DESIGNATOR
 Q7
 FOOTPRINT
-TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW
+TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW
 PARTTYPE
-AOD4185_C2984007
+AOD4185_C400894
 DESCRIPTION
-
+数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Component Kind
 Standard
 Add into BOM
@@ -231,37 +269,65 @@ yes
 Convert to PCB
 yes
 Device
-AOD4185_C2984007
+AOD4185_C400894
 PCB Layer
 Default
 Symbol
-AOD4185_C2984007
+AOD4185_C400894
 Designator
 Q7
 Unique ID
 gge4
 LCSC Part Name
-AOD4185
+1个P沟道 耐压:40V 电流:40A
 Supplier Part
-C2984007
+C400894
 Manufacturer
-ISC(无锡固电)
+AOS
 Manufacturer Part
-AOD4185
+AOD4185（AOS 原厂）
 Supplier Footprint
-TO-252
+TO-252(DPAK)
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/AOD4185/385415.html
 Supplier
 LCSC
 3D Model Title
-TO-252-2L-3P_L6.6-W6.1-H2.3-LS10.1-P4.6
+TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW
+Number
+1个P沟道
+Drain to Source Voltage
+40V
+Current - Continuous Drain(Id)
+40A
+RDS(on)
+15mΩ@10V
+Pd - Power Dissipation
+62.5W
+Gate Threshold Voltage (Vgs(th))
+3V
+Gate Charge(Qg)
+55nC@10V
+Input Capacitance(Ciss)
+2.55nF
+Reverse Transfer Capacitance (Crss@Vds)
+190pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+P沟道
+Output Capacitance(Coss)
+280pF
+Vgs
+±20V
 Name
-AOD4185
+AOD4185（AOS 原厂）
 Description
-
+数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Reuse Block
 
 Group ID
@@ -270,6 +336,8 @@ Channel ID
 
 Value
 AOD4185
+LCSC
+C400894
 
 *
 ]
@@ -305,7 +373,7 @@ C541639
 Manufacturer
 AnBon(安邦)
 Manufacturer Part
-BZT52C12
+BZT52C12（AnBon 安邦）
 Supplier Footprint
 SOD-123
 JLCPCB Part Class
@@ -335,7 +403,7 @@ Operating Junction Temperature Range
 Tolerance
 -
 Name
-BZT52C12
+BZT52C12（AnBon 安邦）
 Description
 二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):350mW;
 Reuse Block
@@ -346,6 +414,8 @@ Channel ID
 
 Value
 BZT52C12
+LCSC
+C541639
 
 *
 ]
@@ -395,7 +465,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -407,7 +477,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -416,6 +486,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -423,11 +495,11 @@ Channel ID
 DESIGNATOR
 C0
 FOOTPRINT
-CAP-SMD_BD8.0-L8.3-W8.3-LS9.3-FD-2
+CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD
 PARTTYPE
-XT220UF35V90RV0076
+SVZ1HM221GCRE00RAXXX
 DESCRIPTION
-容值:220uF;精度:±20%;额定电压:35V;纹波电流:220mA@120Hz;等效串联电阻(ESR):-;
+容值:220uF;精度:±20%;额定电压:50V;纹波电流:2.3A@100kHz;等效串联电阻(ESR):30mΩ@100kHz;类型:聚合物;
 Component Kind
 Standard
 Add into BOM
@@ -435,63 +507,71 @@ yes
 Convert to PCB
 yes
 Device
-XT220UF35V90RV0076
+SVZ1HM221GCRE00RAXXX
 PCB Layer
 Default
 Symbol
-XT220UF35V90RV0076
+SVZ1HM221GCRE00RAXXX
 Designator
 C0
 Unique ID
 gge7
 LCSC Part Name
-220uF ±20% 35V
+220uF ±20% 50V
 Supplier Part
-C2992607
+C3291472
 Manufacturer
-KNSCHA(科尼盛)
+AISHI(艾华集团)
 Manufacturer Part
-XT220UF35V90RV0076
+SVZ1HM221GCRE00RAXXX（AISHI 艾华，固态）
 Supplier Footprint
-SMD,D8xL10.5mm
+SMD,D10xL12.5mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/XT220UF35V90RV0076/3457667.html
+https://item.szlcsc.com/datasheet/SVZ1HM221GCRE00RAXXX/3854392.html
 Supplier
 LCSC
 3D Model Title
-CAP-SMD_BD8.0-L8.3-W8.3-LS9.3-FD-2
+CAP-SMD_BD10.0-L10.3-W10.3-H10.2
 Value
-220uF/50V
+220µF/50V 固态聚合物
 Tolerance
 ±20%
 Voltage Rating
-35V
+50V
 Ripple Current
-220mA@120Hz
+2.3A@100kHz
 Equivalent Series Resistance(ESR)
--
+30mΩ@100kHz
+Type
+聚合物
+Pin Spacing
+4.5mm
 Diameter
-8mm
+10mm
 Height - Seated (Max)
-10.5mm
+12.5mm
 Lifetime
 2000hrs@105℃
 Operating Temperature
 -55℃~+105℃
+Mounting Type
+SMD
 Polarity type
 有极性
 Name
-220uF/50V
+220µF/50V 固态聚合物
 Description
-容值:220uF;精度:±20%;额定电压:35V;纹波电流:220mA@120Hz;等效串联电阻(ESR):-;
+容值:220uF;精度:±20%;额定电压:50V;纹波电流:2.3A@100kHz;等效串联电阻(ESR):30mΩ@100kHz;类型:聚合物;
 Reuse Block
 
 Group ID
 
 Channel ID
 
+LCSC
+C3291472
 
 *
 ]
@@ -539,7 +619,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -547,7 +627,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -556,6 +636,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -641,7 +723,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）
+LCSC
+C2566
 
 *
 ]
@@ -727,7 +811,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）
+LCSC
+C2566
 
 *
 ]
@@ -813,7 +899,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）
+LCSC
+C2566
 
 *
 ]
@@ -899,7 +987,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）
+LCSC
+C2566
 
 *
 ]
@@ -949,7 +1039,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -961,7 +1051,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -970,6 +1060,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -1019,7 +1111,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -1031,7 +1123,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -1040,6 +1132,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -1089,7 +1183,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -1101,7 +1195,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -1110,6 +1204,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -1159,7 +1255,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -1171,7 +1267,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -1180,6 +1276,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -1229,7 +1327,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -1241,7 +1339,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -1250,6 +1348,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -1299,7 +1399,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -1311,7 +1411,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -1320,6 +1420,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -1369,7 +1471,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -1381,7 +1483,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -1390,6 +1492,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -1439,7 +1543,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -1451,7 +1555,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -1460,6 +1564,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -1535,7 +1641,9 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A
+SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+LCSC
+C143131
 
 *
 ]
@@ -1611,7 +1719,9 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A
+SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+LCSC
+C143131
 
 *
 ]
@@ -1687,7 +1797,9 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A
+SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+LCSC
+C143131
 
 *
 ]
@@ -1763,7 +1875,9 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A
+SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+LCSC
+C143131
 
 *
 ]
@@ -1851,7 +1965,9 @@ Group ID
 Channel ID
 
 Value
-IR2104STRPBF
+IR2104STRPBF（半桥驱动，600V 浮动）
+LCSC
+C2960
 
 *
 ]
@@ -1939,7 +2055,9 @@ Group ID
 Channel ID
 
 Value
-IR2104STRPBF
+IR2104STRPBF（半桥驱动，600V 浮动）
+LCSC
+C2960
 
 *
 ]
@@ -2015,7 +2133,9 @@ Group ID
 Channel ID
 
 Value
-1N4148
+1N4148（快恢复开关二极管，DO-35）
+LCSC
+C7437620
 
 *
 ]
@@ -2063,7 +2183,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Tolerance
 ±10%
 Voltage Rating
@@ -2071,7 +2191,7 @@ Voltage Rating
 Temperature Coefficient
 -
 Name
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Description
 容值:1uF;精度:±10%;额定电压:50V;温度系数:-;
 Reuse Block
@@ -2080,6 +2200,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C141772
 
 *
 ]
@@ -2129,7 +2251,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -2141,7 +2263,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -2150,6 +2272,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -2199,7 +2323,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -2211,7 +2335,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -2220,6 +2344,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -2295,7 +2421,9 @@ Group ID
 Channel ID
 
 Value
-1N4148
+1N4148（快恢复开关二极管，DO-35）
+LCSC
+C7437620
 
 *
 ]
@@ -2343,7 +2471,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Tolerance
 ±10%
 Voltage Rating
@@ -2351,7 +2479,7 @@ Voltage Rating
 Temperature Coefficient
 -
 Name
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Description
 容值:1uF;精度:±10%;额定电压:50V;温度系数:-;
 Reuse Block
@@ -2360,6 +2488,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C141772
 
 *
 ]
@@ -2409,7 +2539,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -2421,7 +2551,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -2430,6 +2560,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -2479,7 +2611,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -2491,7 +2623,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -2500,6 +2632,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -2531,11 +2665,11 @@ gge35
 LCSC Part Name
 4.7uF ±20% 63V
 Supplier Part
-C3767651
+C3775356
 Manufacturer
 TDK
 Manufacturer Part
-B32522C0475M189
+R60DN44705030J（KEMET 基美）
 Supplier Footprint
 -
 JLCPCB Part Class
@@ -2547,7 +2681,7 @@ LCSC
 3D Model Title
 CAP-TH_L18.0-W7.0-H12.5-P15.0
 Value
-4.7uF/63V film
+4.7µF/63V film（±5%，P=22.5mm）
 Tolerance
 ±20%
 Voltage Rated
@@ -2557,7 +2691,7 @@ Dielectric Material
 Operating Temperature
 -55℃~+125℃
 Name
-4.7uF/63V film
+4.7µF/63V film（±5%，P=22.5mm）
 Description
 容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
 Reuse Block
@@ -2566,6 +2700,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C3775356
 
 *
 ]
@@ -2597,11 +2733,11 @@ gge36
 LCSC Part Name
 4.7uF ±20% 63V
 Supplier Part
-C3767651
+C3775356
 Manufacturer
 TDK
 Manufacturer Part
-B32522C0475M189
+R60DN44705030J（KEMET 基美）
 Supplier Footprint
 -
 JLCPCB Part Class
@@ -2613,7 +2749,7 @@ LCSC
 3D Model Title
 CAP-TH_L18.0-W7.0-H12.5-P15.0
 Value
-4.7uF/63V film
+4.7µF/63V film（±5%，P=22.5mm）
 Tolerance
 ±20%
 Voltage Rated
@@ -2623,7 +2759,7 @@ Dielectric Material
 Operating Temperature
 -55℃~+125℃
 Name
-4.7uF/63V film
+4.7µF/63V film（±5%，P=22.5mm）
 Description
 容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
 Reuse Block
@@ -2632,6 +2768,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C3775356
 
 *
 ]
@@ -2681,7 +2819,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Tolerance
 ±1%
 Power(Watts)
@@ -2693,7 +2831,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Description
 电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -2702,6 +2840,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C149504
 
 *
 ]
@@ -2735,11 +2875,11 @@ gge38
 LCSC Part Name
 EE19-600:600-3+3
 Supplier Part
-C9900292356
+自绕（外购磁材）
 Manufacturer
 
 Manufacturer Part
-EE19-600:600-3+3
+占位（自绕：EE30/15/7 PC40 + 卧式骨架 5+5/6+6，20:20 0.6mm）
 Supplier Footprint
 Through hole
 JLCPCB Part Class
@@ -2759,7 +2899,9 @@ Group ID
 Channel ID
 
 Value
-EE30/PC40 20:20 0.6mm
+EE30/PC40 20:20 0.6mm（自绕）
+LCSC
+自绕（外购磁材）
 
 *
 ]
@@ -2831,7 +2973,9 @@ Group ID
 Channel ID
 
 Value
-SS36
+SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）
+LCSC
+C52191496
 
 *
 ]
@@ -2903,7 +3047,9 @@ Group ID
 Channel ID
 
 Value
-SS36
+SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）
+LCSC
+C52191496
 
 *
 ]
@@ -2975,7 +3121,9 @@ Group ID
 Channel ID
 
 Value
-SS36
+SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）
+LCSC
+C52191496
 
 *
 ]
@@ -3047,7 +3195,9 @@ Group ID
 Channel ID
 
 Value
-SS36
+SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）
+LCSC
+C52191496
 
 *
 ]
@@ -3139,7 +3289,9 @@ Group ID
 Channel ID
 
 Value
-MF72 15D-15 (15R)
+MF72 15D-15（15Ω 功率型 NTC，径向）
+LCSC
+C54560843
 
 *
 ]
@@ -3147,11 +3299,11 @@ MF72 15D-15 (15R)
 DESIGNATOR
 Q8
 FOOTPRINT
-TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW
+TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW
 PARTTYPE
-AOD4185_C2984007
+AOD4185_C400894
 DESCRIPTION
-
+数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Component Kind
 Standard
 Add into BOM
@@ -3159,37 +3311,65 @@ yes
 Convert to PCB
 yes
 Device
-AOD4185_C2984007
+AOD4185_C400894
 PCB Layer
 Default
 Symbol
-AOD4185_C2984007
+AOD4185_C400894
 Designator
 Q8
 Unique ID
 gge44
 LCSC Part Name
-AOD4185
+1个P沟道 耐压:40V 电流:40A
 Supplier Part
-C2984007
+C400894
 Manufacturer
-ISC(无锡固电)
+AOS
 Manufacturer Part
-AOD4185
+AOD4185（AOS 原厂）
 Supplier Footprint
-TO-252
+TO-252(DPAK)
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/AOD4185/385415.html
 Supplier
 LCSC
 3D Model Title
-TO-252-2L-3P_L6.6-W6.1-H2.3-LS10.1-P4.6
+TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW
+Number
+1个P沟道
+Drain to Source Voltage
+40V
+Current - Continuous Drain(Id)
+40A
+RDS(on)
+15mΩ@10V
+Pd - Power Dissipation
+62.5W
+Gate Threshold Voltage (Vgs(th))
+3V
+Gate Charge(Qg)
+55nC@10V
+Input Capacitance(Ciss)
+2.55nF
+Reverse Transfer Capacitance (Crss@Vds)
+190pF
+Operating Temperature
+-55℃~+175℃
+Configuration
+-
+Type
+P沟道
+Output Capacitance(Coss)
+280pF
+Vgs
+±20V
 Name
-AOD4185
+AOD4185（AOS 原厂）
 Description
-
+数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Reuse Block
 
 Group ID
@@ -3198,6 +3378,8 @@ Channel ID
 
 Value
 AOD4185
+LCSC
+C400894
 
 *
 ]
@@ -3247,7 +3429,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -3259,7 +3441,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -3268,6 +3450,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -3353,7 +3537,9 @@ Group ID
 Channel ID
 
 Value
-2N7002
+2N7002（NMOS 60V/300mA，SOT-23，Q8 栅极电平转换）
+LCSC
+C727149
 
 *
 ]
@@ -3403,7 +3589,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -3415,7 +3601,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -3424,6 +3610,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -3473,7 +3661,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Tolerance
 ±1%
 Power(Watts)
@@ -3485,7 +3673,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Description
 电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -3494,6 +3682,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C149504
 
 *
 ]
@@ -3529,7 +3719,7 @@ C541639
 Manufacturer
 AnBon(安邦)
 Manufacturer Part
-BZT52C12
+BZT52C12（AnBon 安邦）
 Supplier Footprint
 SOD-123
 JLCPCB Part Class
@@ -3559,7 +3749,7 @@ Operating Junction Temperature Range
 Tolerance
 -
 Name
-BZT52C12
+BZT52C12（AnBon 安邦）
 Description
 二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):350mW;
 Reuse Block
@@ -3570,6 +3760,8 @@ Channel ID
 
 Value
 BZT52C12
+LCSC
+C541639
 
 *
 ]
@@ -3601,11 +3793,11 @@ gge50
 LCSC Part Name
 220uH ±20% 1.3A
 Supplier Part
-C17442802
+自绕（外购磁材）
 Manufacturer
 Sumida(胜美达)
 Manufacturer Part
-CDRR157NP-221MC
+占位（自绕：T106-26 49T/0.8mm）
 Supplier Footprint
 SMD,18.5x15mm
 JLCPCB Part Class
@@ -3617,7 +3809,7 @@ LCSC
 3D Model Title
 IND-SMD_L18.5-W15.2-H7.1
 Value
-220uH/Isat>=2A/DCR<=0.15R
+220µH/Isat≥2A/DCR≤0.15Ω（自绕 T106-26 49T 0.8mm）
 Tolerance
 ±20%
 Current Rating
@@ -3627,7 +3819,7 @@ Current - Saturation(Isat)
 DC Resistance(DCR)
 485mΩ
 Name
-220uH/Isat>=2A/DCR<=0.15R
+220µH/Isat≥2A/DCR≤0.15Ω（自绕 T106-26 49T 0.8mm）
 Description
 电感值:220uH;精度:±20%;额定电流:900mA;饱和电流(Isat):1.3A;
 Reuse Block
@@ -3636,6 +3828,8 @@ Group ID
 
 Channel ID
 
+LCSC
+自绕（外购磁材）
 
 *
 ]
@@ -3643,11 +3837,11 @@ Channel ID
 DESIGNATOR
 C1
 FOOTPRINT
-CAP-SMD_BD10.0-L10.3-W10.3-LS11.2-FD_2
+CAP-SMD_BD10.0-L10.3-W10.3-FD-LS11.0
 PARTTYPE
-RYRVT35V470UF10*10
+MA35V470M10X13
 DESCRIPTION
-容值:470uF;精度:±20%;额定电压:35V;纹波电流:286mA@120Hz;
+容值:470uF;精度:±20%;额定电压:35V;纹波电流:3.8A@100kHz;等效串联电阻(ESR):16mΩ@100kHz;类型:聚合物;
 Component Kind
 Standard
 Add into BOM
@@ -3655,11 +3849,11 @@ yes
 Convert to PCB
 yes
 Device
-RYRVT35V470UF10*10
+MA35V470M10X13
 PCB Layer
 Default
 Symbol
-RYRVT35V470UF10*10
+MA35V470M10X13
 Designator
 C1
 Unique ID
@@ -3667,47 +3861,57 @@ gge51
 LCSC Part Name
 470uF ±20% 35V
 Supplier Part
-C48970703
+C46550472
 Manufacturer
-HONOR(荣誉)
+JIERR(捷而瑞)
 Manufacturer Part
-RYRVT35V470UF10*10
+MA35V470M10X13（JIERR 捷而瑞，固态）
 Supplier Footprint
-SMD,D10xL10.2mm
+SMD,D10xL13mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/RYRVT35V470UF10*10/51295647.html
+https://item.szlcsc.com/datasheet/MA35V470M10X13/48680166.html
 Supplier
 LCSC
+3D Model Title
+CAP-SMD_BD10.0-L10.3-W10.3-FD-LS11.0
 Value
-470uF/35V
+470µF/35V 固态聚合物
 Tolerance
 ±20%
 Voltage Rating
 35V
 Ripple Current
-286mA@120Hz
+3.8A@100kHz
+Equivalent Series Resistance(ESR)
+16mΩ@100kHz
+Type
+聚合物
 Diameter
 10mm
 Height - Seated (Max)
-10.2mm
+12.5mm
 Lifetime
 2000hrs@105℃
 Operating Temperature
 -55℃~+105℃
+Mounting Type
+SMD
 Polarity type
 有极性
 Name
-470uF/35V
+470µF/35V 固态聚合物
 Description
-容值:470uF;精度:±20%;额定电压:35V;纹波电流:286mA@120Hz;
+容值:470uF;精度:±20%;额定电压:35V;纹波电流:3.8A@100kHz;等效串联电阻(ESR):16mΩ@100kHz;类型:聚合物;
 Reuse Block
 
 Group ID
 
 Channel ID
 
+LCSC
+C46550472
 
 *
 ]
@@ -3739,11 +3943,11 @@ gge52
 LCSC Part Name
 1mH ±10%
 Supplier Part
-C186779
+自绕（外购磁材）
 Manufacturer
 ABRACON
 Manufacturer Part
-AIAP-03-102K
+占位（自绕：T157-26 98T/1.2mm）
 Supplier Footprint
 插件,D11.4xL22.9mm
 JLCPCB Part Class
@@ -3755,7 +3959,7 @@ LCSC
 3D Model Title
 IND-TH_D11.4-L22.9-P26.9
 Value
-1mH/Isat>=2.5A/DCR<=0.30R
+1mH/Isat≥2.5A/DCR≤0.30Ω（自绕 T157-26 98T 1.2mm）
 Tolerance
 ±10%
 Current Rating
@@ -3763,7 +3967,7 @@ Current Rating
 DC Resistance(DCR)
 844mΩ
 Name
-1mH/Isat>=2.5A/DCR<=0.30R
+1mH/Isat≥2.5A/DCR≤0.30Ω（自绕 T157-26 98T 1.2mm）
 Description
 电感值:1mH;精度:±10%;额定电流:870mA;
 Reuse Block
@@ -3772,6 +3976,8 @@ Group ID
 
 Channel ID
 
+LCSC
+自绕（外购磁材）
 
 *
 ]
@@ -3857,7 +4063,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS）
+LCSC
+C2566
 
 *
 ]
@@ -3907,7 +4115,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -3919,7 +4127,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -3928,6 +4136,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -3977,7 +4187,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -3989,7 +4199,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -3998,6 +4208,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -4061,7 +4273,9 @@ Group ID
 Channel ID
 
 Value
-SS310
+SS310（100V/3A 肖特基，SMA）
+LCSC
+C142454
 
 *
 ]
@@ -4069,11 +4283,11 @@ SS310
 DESIGNATOR
 C2
 FOOTPRINT
-CAP-TH_BD16.0-L29.2-P7.50_220UF-100V
+CAP-TH_BD16.0-P7.50-D1.2-FD
 PARTTYPE
-220uF/100V_C9900190518
+PXB100V220UF16*25
 DESCRIPTION
-
+容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;
 Component Kind
 Standard
 Add into BOM
@@ -4081,45 +4295,67 @@ yes
 Convert to PCB
 yes
 Device
-220uF/100V_C9900190518
+PXB100V220UF16*25
 PCB Layer
 Default
 Symbol
-220UF/100V_C9900190518
+PXB100V220UF16*25
 Designator
 C2
 Unique ID
 gge57
 LCSC Part Name
-220uF/100V
+220uF ±20% 100V
 Supplier Part
-C9900190518
+C5178523
 Manufacturer
-
+SAMYOUNG(韩国三莹)
 Manufacturer Part
-220uF/100V
+NXA100V220M16*20 LO（SAMYOUNG 三莹）
 Supplier Footprint
-Through hole
+插件,D16xL25mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/PXB100V220UF16*25/161720.html
 Supplier
 LCSC
 3D Model Title
-CAP-TH_BD16.0-L29.2-P7.50_220UF-100V
+CAP-TH_D16.0-H25.0-P7.50
+Value
+220µF/100V 105℃ 高频低阻电解
+Tolerance
+±20%
+Voltage Rating
+100V
+Ripple Current
+1.32A@100kHz
+Equivalent Series Resistance(ESR)
+140mΩ@100kHz
+Pin Spacing
+7.5mm
+Diameter
+16mm
+Height - Seated (Max)
+25mm
+Lifetime
+5000hrs@125℃
+Operating Temperature
+-40℃~+125℃
+Polarity type
+有极性
 Name
-220uF/100V
+220µF/100V 105℃ 高频低阻电解
 Description
-
+容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;
 Reuse Block
 
 Group ID
 
 Channel ID
 
-Value
-220uF/100V
+LCSC
+C5178523
 
 *
 ]
@@ -4169,7 +4405,7 @@ LCSC
 3D Model Title
 CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0
 Value
-10uF/100V
+10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）
 Tolerance
 ±20%
 Voltage Rating
@@ -4194,6 +4430,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C55565695
 
 *
 ]
@@ -4243,7 +4481,7 @@ R2512_L6.3-W3.2-H0.6
 Type
 厚膜电阻
 Value
-22k/1W
+22kΩ/1W（2512 贴片，Vboost 泄放/预负载，ECO-001 E5）
 Tolerance
 ±1%
 Power(Watts)
@@ -4255,7 +4493,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-22k/1W
+22kΩ/1W（2512 贴片，Vboost 泄放/预负载，ECO-001 E5）
 Description
 电阻类型:厚膜电阻;阻值:22kΩ;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;
 Reuse Block
@@ -4264,6 +4502,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C175352
 
 *
 ]
@@ -4351,7 +4591,9 @@ Group ID
 Channel ID
 
 Value
-TC4427AEOA
+TC4427AEOA713-JSM（双路低边驱动）
+LCSC
+C5804606
 
 *
 ]
@@ -4359,11 +4601,11 @@ TC4427AEOA
 DESIGNATOR
 C3
 FOOTPRINT
-CAP-TH_BD16.0-L29.2-P7.50_220UF-100V
+CAP-TH_BD16.0-P7.50-D1.2-FD
 PARTTYPE
-220uF/100V_C9900190518
+PXB100V220UF16*25
 DESCRIPTION
-
+容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;
 Component Kind
 Standard
 Add into BOM
@@ -4371,45 +4613,67 @@ yes
 Convert to PCB
 yes
 Device
-220uF/100V_C9900190518
+PXB100V220UF16*25
 PCB Layer
 Default
 Symbol
-220UF/100V_C9900190518
+PXB100V220UF16*25
 Designator
 C3
 Unique ID
 gge61
 LCSC Part Name
-220uF/100V
+220uF ±20% 100V
 Supplier Part
-C9900190518
+C5178523
 Manufacturer
-
+SAMYOUNG(韩国三莹)
 Manufacturer Part
-220uF/100V
+NXA100V220M16*20 LO（SAMYOUNG 三莹）
 Supplier Footprint
-Through hole
+插件,D16xL25mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/PXB100V220UF16*25/161720.html
 Supplier
 LCSC
 3D Model Title
-CAP-TH_BD16.0-L29.2-P7.50_220UF-100V
+CAP-TH_D16.0-H25.0-P7.50
+Value
+220µF/100V 105℃ 高频低阻电解
+Tolerance
+±20%
+Voltage Rating
+100V
+Ripple Current
+1.32A@100kHz
+Equivalent Series Resistance(ESR)
+140mΩ@100kHz
+Pin Spacing
+7.5mm
+Diameter
+16mm
+Height - Seated (Max)
+25mm
+Lifetime
+5000hrs@125℃
+Operating Temperature
+-40℃~+125℃
+Polarity type
+有极性
 Name
-220uF/100V
+220µF/100V 105℃ 高频低阻电解
 Description
-
+容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;
 Reuse Block
 
 Group ID
 
 Channel ID
 
-Value
-220uF/100V
+LCSC
+C5178523
 
 *
 ]
@@ -4459,7 +4723,7 @@ LCSC
 3D Model Title
 CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0
 Value
-10uF/100V
+10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）
 Tolerance
 ±20%
 Voltage Rating
@@ -4484,6 +4748,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C55565695
 
 *
 ]
@@ -4493,9 +4759,9 @@ Rsh
 FOOTPRINT
 R2512
 PARTTYPE
-0.05R
+HoRR2512-1W-50mR-1%
 DESCRIPTION
-
+电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
 Component Kind
 Standard
 Add into BOM
@@ -4503,45 +4769,59 @@ yes
 Convert to PCB
 yes
 Device
-0.05R
+HoRR2512-1W-50mR-1%
 PCB Layer
 Default
-Name
-0.05R
+Symbol
+HORR2512-1W-50MR-1%
 Designator
 Rsh
-Symbol
-0.05R
 Unique ID
 gge63
 LCSC Part Name
-0.05R
+合金电阻 50mΩ ±1% 1W
 Supplier Part
-C9900015239
+C5127854
 Manufacturer
-
+Milliohm(毫欧)
 Manufacturer Part
-0.05R
+HoRR2512-1W-50mR-1%（Milliohm 毫欧）
 Supplier Footprint
-SMD2512R
+2512
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/HoRR2512-1W-50mR-1%2525/5730004.html
 Supplier
 LCSC
 3D Model Title
 R2512_L6.3-W3.2-H0.6
+Type
+-
+Value
+0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
+Tolerance
+±1%
+Power(Watts)
+1W
+Voltage-Supply(Max)
+-
+Temperature Coefficient
+±15ppm/℃
+Operating Temperature
+-55℃~+170℃
+Name
+0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
 Description
-
+电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
 Reuse Block
 
 Group ID
 
 Channel ID
 
-Value
-0.05R/1W 2512
+LCSC
+C5127854
 
 *
 ]
@@ -4591,7 +4871,7 @@ LCSC
 3D Model Title
 CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0
 Value
-10uF/100V
+10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）
 Tolerance
 ±20%
 Voltage Rating
@@ -4616,6 +4896,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C55565695
 
 *
 ]
@@ -4623,11 +4905,11 @@ Channel ID
 DESIGNATOR
 F2
 FOOTPRINT
-FUSE-TH_L9.5-W3.5-P5.08-D0.8-S1.2
+F2920
 PARTTYPE
-MF-R110
+2920L200/60GR
 DESCRIPTION
-耐压(Vmax):30V;最大电流(Imax):40A;保持电流(Ihold):1.1A;跳闸电流(Itrip):2.2A;
+耐压(Vmax):60V;最大电流(Imax):40A;保持电流(Ihold):2A;跳闸电流(Itrip):4A;
 Component Kind
 Standard
 Add into BOM
@@ -4635,63 +4917,63 @@ yes
 Convert to PCB
 yes
 Device
-MF-R110
+2920L200/60GR
 PCB Layer
 Default
 Symbol
-MF-R110
+2920L200/60GR
 Designator
 F2
 Unique ID
 gge65
 LCSC Part Name
-30V 40A 跳闸电流2.2A
+60V 2.00A 2920 自恢复
 Supplier Part
-C208481
+C49326266
 Manufacturer
-BOURNS
+LUTE(陆特)
 Manufacturer Part
-MF-R110
+2920L200/60GR（LUTE 陆特）
 Supplier Footprint
-插件,P=5.08mm
+2920
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/MF-R110/209502.html
+https://item.szlcsc.com/datasheet/2920L200%252F60GR/51801889.html
 Supplier
 LCSC
 3D Model Title
-FUSE-TH_L9.5-W3.5-H16.0-P5.1-D0.8-S1.2
+F2920-1
 Voltage - Max
-30V
+60V
 Current - Max
 40A
 Hold Current
-1.1A
+2A
 Trip Current
-2.2A
+4A
 Power Dissipation
-700mW
+2W
 Resistance - Initial (Ri) (Min)
-100mΩ
+20mΩ
 Resistance - Post Trip (R1) (Max)
-270mΩ
+120mΩ
 Time to Trip(Max)
-6.6s
+4.5s
 Operating Temperature
 -40℃~+85℃
 Length
-8.9mm
+7.98mm
 Width
--
+5.44mm
 Height
--
+1.4mm
 Pitch
 -
 Name
-MF-R110
+2920L200/60GR（LUTE 陆特）
 Description
-耐压(Vmax):30V;最大电流(Imax):40A;保持电流(Ihold):1.1A;跳闸电流(Itrip):2.2A;
+耐压(Vmax):60V;最大电流(Imax):40A;保持电流(Ihold):2A;跳闸电流(Itrip):4A;
 Reuse Block
 
 Group ID
@@ -4699,7 +4981,9 @@ Group ID
 Channel ID
 
 Value
-60R150
+2920L200/60GR（60V/2.0A/4A trip，2920）
+LCSC
+C49326266
 
 *
 ]
@@ -4747,7 +5031,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/100V
+100nF/100V X7R 0805（输出高频去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -4755,7 +5039,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/100V
+100nF/100V X7R 0805（输出高频去耦）
 Description
 容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;
 Reuse Block
@@ -4764,6 +5048,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C28233
 
 *
 ]
@@ -4773,9 +5059,9 @@ J2
 FOOTPRINT
 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
 PARTTYPE
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 DESCRIPTION
-
+连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;
 Component Kind
 Standard
 Add into BOM
@@ -4783,37 +5069,69 @@ yes
 Convert to PCB
 yes
 Device
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 PCB Layer
 Default
 Symbol
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
 Designator
 J2
 Unique ID
 gge67
 LCSC Part Name
-KF2EDGK-5.08-2P
+无固定装置 1x2P 5.08mm 排数:1 每排P数:2
 Supplier Part
-C9900089420
+C430457
 Manufacturer
-
+DORABO(地博电气)
 Manufacturer Part
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK（DORABO 地博）
 Supplier Footprint
-CONN-TH_2P-P5.08_DB2EVC-5.08-2P
+插件,P=5.08mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/DB2EVC-5.08-2P-BK/426102.html
 Supplier
 LCSC
 3D Model Title
 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK
+Connector Type
+板端/插座-闭口
+Termination Style
+无固定装置
+Number of Positions or Pins
+1x2P
+Pitch
+5.08mm
+Color
+黑色
+Mounting Type
+直插
+Number of Pins
+2P
+Number of Rows
+1
+Number of PINs Per Row
+2
+Current Rating
+15A
+Voltage Rating (Max)
+630V
+Wire Gauge - AWG
+-
+Wire Gauge - mm2
+-
+Operating Temperature
+-40℃~+105℃
+Connection Type
+-
+Outlet Direction (Vertical Basis)
+-
 Name
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK（DORABO 地博）
 Description
-
+连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;
 Reuse Block
 
 Group ID
@@ -4821,7 +5139,9 @@ Group ID
 Channel ID
 
 Value
-KF2EDGK-5.08-2P
+DB2EVC-5.08-2P-BK
+LCSC
+C430457
 
 *
 ]
@@ -4871,7 +5191,7 @@ R2512_L6.3-W3.2-H0.6
 Type
 厚膜电阻
 Value
-10k/1W
+10kΩ/1W（2512 贴片，输出泄放/预负载）
 Tolerance
 ±1%
 Power(Watts)
@@ -4883,7 +5203,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k/1W
+10kΩ/1W（2512 贴片，输出泄放/预负载）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;
 Reuse Block
@@ -4892,6 +5212,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C175347
 
 *
 ]
@@ -4955,7 +5277,9 @@ Group ID
 Channel ID
 
 Value
-SS310
+SS310（100V/3A 肖特基，SMA）
+LCSC
+C142454
 
 *
 ]
@@ -4987,11 +5311,11 @@ gge70
 LCSC Part Name
 LGA0410-222KP52E
 Supplier Part
-C723860
+自绕（外购磁材）
 Manufacturer
 FH(风华)
 Manufacturer Part
-LGA0410-222KP52E
+占位（自绕：T157-26 145T/1.2mm）
 Supplier Footprint
 插件,D4xL10.5mm
 JLCPCB Part Class
@@ -5003,7 +5327,7 @@ LCSC
 3D Model Title
 IND-TH_BD4.0-L10.5-P14.50-D0.6
 Value
-2.2mH/Isat>=1.5A/DCR<=0.35R
+2.2mH/Isat≥1.5A/DCR≤0.35Ω（自绕 T157-26 145T 1.2mm）
 Tolerance
 ±10%
 Current Rating
@@ -5021,7 +5345,7 @@ Frequency - Self Resonant
 Ratings
 -
 Name
-2.2mH/Isat>=1.5A/DCR<=0.35R
+2.2mH/Isat≥1.5A/DCR≤0.35Ω（自绕 T157-26 145T 1.2mm）
 Description
 电感值:2.2mH;精度:±10%;额定电流:-;饱和电流(Isat):-;类型:色环电感;品质因数:-;
 Reuse Block
@@ -5030,6 +5354,8 @@ Group ID
 
 Channel ID
 
+LCSC
+自绕（外购磁材）
 
 *
 ]
@@ -5079,7 +5405,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Tolerance
 ±1%
 Power(Watts)
@@ -5091,7 +5417,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10R
+10Ω ±1% 0805（栅极串联电阻 ×6）
 Description
 电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
 Reuse Block
@@ -5100,6 +5426,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C96347
 
 *
 ]
@@ -5185,7 +5513,9 @@ Group ID
 Channel ID
 
 Value
-IRF540N
+IRF540NPBF（100V/33A N-MOS）
+LCSC
+C2566
 
 *
 ]
@@ -5261,7 +5591,9 @@ Group ID
 Channel ID
 
 Value
-1N4148
+1N4148（快恢复开关二极管，DO-35）
+LCSC
+C7437620
 
 *
 ]
@@ -5311,7 +5643,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -5323,7 +5655,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -5332,6 +5664,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -5381,7 +5715,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -5393,7 +5727,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -5402,6 +5736,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -5451,7 +5787,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -5463,7 +5799,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -5472,6 +5808,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -5519,7 +5857,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -5527,7 +5865,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -5536,6 +5874,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -5585,7 +5925,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -5597,7 +5937,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -5606,6 +5946,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -5653,7 +5995,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Tolerance
 ±10%
 Voltage Rating
@@ -5661,7 +6003,7 @@ Voltage Rating
 Temperature Coefficient
 -
 Name
-1uF/50V
+1µF/50V X7R 0805（自举电容）
 Description
 容值:1uF;精度:±10%;额定电压:50V;温度系数:-;
 Reuse Block
@@ -5670,6 +6012,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C141772
 
 *
 ]
@@ -5757,7 +6101,9 @@ Group ID
 Channel ID
 
 Value
-IR2110PBF
+IR2110PBF（Buck 高边驱动，ECO-001 E1）
+LCSC
+C2967
 
 *
 ]
@@ -5805,7 +6151,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -5813,7 +6159,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -5822,6 +6168,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -5869,7 +6217,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -5877,7 +6225,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -5886,6 +6234,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -5935,7 +6285,7 @@ R2512_L6.3-W3.2-H0.6
 Type
 厚膜电阻
 Value
-22R/1W
+22Ω ±1% 1W 2512（U9 输入串联电阻，ECO-005 E5-10 新增）
 Tolerance
 ±1%
 Power(Watts)
@@ -5947,7 +6297,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-22R/1W
+22Ω ±1% 1W 2512（U9 输入串联电阻，ECO-005 E5-10 新增）
 Description
 电阻类型:厚膜电阻;阻值:22Ω;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;
 Reuse Block
@@ -5956,6 +6306,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C175252
 
 *
 ]
@@ -5963,11 +6315,11 @@ Channel ID
 DESIGNATOR
 TVS6
 FOOTPRINT
-SMA_L4.4-W2.6-LS5.0-RD
+SMA_L4.3-W2.6-LS5.0-RD
 PARTTYPE
-SMAJ33A
+1SMA4752A_C48580927
 DESCRIPTION
-极性:单向;反向截止电压(Vrwm):33V;钳位电压:53.3V;峰值脉冲电流(Ipp):7.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压:40.6V;
+二极管配置:1个独立式;稳压值(标称值):33V;稳压值(范围值):31.3V~34.9V;耗散功率(Pd):500mW;
 Component Kind
 Standard
 Add into BOM
@@ -5975,55 +6327,55 @@ yes
 Convert to PCB
 yes
 Device
-SMAJ33A
+1SMA4752A_C48580927
 PCB Layer
 Default
 Symbol
-SMAJ33A_C143131
+1SMA4752A_C48580927
 Designator
 TVS6
 Unique ID
 gge84
 LCSC Part Name
-单向TVS
+稳压二极管 1W 独立式 耐压:33V 电流:5uA@25V
 Supplier Part
-C143131
+C49242706
 Manufacturer
-FMS(美丽微)
+GOODWORK(固得沃克)
 Manufacturer Part
-SMAJ33A
+1SMA4752A（PDW 芯格诺）
 Supplier Footprint
-SMA(DO-214AC)
+SMA
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/SMAJ33A/154462.html
+https://item.szlcsc.com/datasheet/1SMA4752A/50847872.html
 Supplier
 LCSC
 3D Model Title
-SMA_L4.4-W2.6-LS5.0-RD
-Polarity
-单向
-Reverse Stand-Off Voltage (Vrwm)
+SMA_L4.3-W2.6-LS5.0-RD
+Diode Configuration
+1个独立式
+Zener Voltage(Nom)
 33V
-Clamping Voltage
-53.3V
-Peak Pulse Current (Ipp)
-7.5A@10/1000us
-Peak Pulse Power Dissipation (Ppp)
-400W@10/1000us
-Voltage - Breakdown
-40.6V
 Reverse Leakage Current (Ir)
-5uA
-Operating Temperature
--55℃~+150℃
-Type
-TVS
+5uA@25V
+Zener Voltage(Range)
+31.3V~34.9V
+Pd - Power Dissipation
+500mW
+Impedance(Zzt)
+45Ω
+Impedance(Zzk)
+-
+Operating Junction Temperature Range
+-65℃~+150℃
+Tolerance
+-
 Name
-SMAJ33A
+1SMA4752A（PDW 芯格诺）
 Description
-极性:单向;反向截止电压(Vrwm):33V;钳位电压:53.3V;峰值脉冲电流(Ipp):7.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压:40.6V;
+二极管配置:1个独立式;稳压值(标称值):33V;稳压值(范围值):31.3V~34.9V;耗散功率(Pd):500mW;
 Reuse Block
 
 Group ID
@@ -6031,7 +6383,9 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A
+1SMA4752A 33V/1W zener
+LCSC
+C49242706
 
 *
 ]
@@ -6113,7 +6467,9 @@ Group ID
 Channel ID
 
 Value
-78M12
+78M12（TO-252，初级 12V 稳压）
+LCSC
+C347282
 
 *
 ]
@@ -6161,7 +6517,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -6169,7 +6525,7 @@ Voltage Rating
 Temperature Coefficient
 X5R
 Name
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Description
 容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;
 Reuse Block
@@ -6178,6 +6534,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C15850
 
 *
 ]
@@ -6225,7 +6583,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -6233,7 +6591,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -6242,6 +6600,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -6323,7 +6683,9 @@ Group ID
 Channel ID
 
 Value
-78M05
+78M05（TO-252，5V 稳压 ×2）
+LCSC
+C2992579
 
 *
 ]
@@ -6371,7 +6733,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -6379,7 +6741,7 @@ Voltage Rating
 Temperature Coefficient
 X5R
 Name
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Description
 容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;
 Reuse Block
@@ -6388,6 +6750,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C15850
 
 *
 ]
@@ -6397,9 +6761,9 @@ C8
 FOOTPRINT
 C1206
 PARTTYPE
-CL31A106KCHNNNE
+CL31B106KBHNNNE
 DESCRIPTION
-
+容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
 Component Kind
 Standard
 Add into BOM
@@ -6407,45 +6771,53 @@ yes
 Convert to PCB
 yes
 Device
-CL31A106KCHNNNE
+CL31B106KBHNNNE
 PCB Layer
 Default
 Symbol
-CL31A106KCHNNNE
+CL31B106KBHNNNE
 Designator
 C8
 Unique ID
 gge90
 LCSC Part Name
-CL31A106KCHNNNE
+10uF ±10% 50V
 Supplier Part
-C3040898
+C89632
 Manufacturer
-
+SAMSUNG(三星)
 Manufacturer Part
-CL31A106KCHNNNE
+CL31B106KBHNNNE（SAMSUNG 三星）
 Supplier Footprint
 1206
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html
 Supplier
 LCSC
 3D Model Title
 C1206_L3.2-W1.6-H1.3
+Value
+10µF/50V X7R 1206
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
 Name
-CL31A106KCHNNNE
+10µF/50V X7R 1206
 Description
-
+容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
 
 Group ID
 
 Channel ID
 
-Value
-10uF/50V
+LCSC
+C89632
 
 *
 ]
@@ -6515,7 +6887,7 @@ Features
 Operating Temperature
 -40℃~+105℃
 Value
-B2412S-2WR3
+B2412S-2WR3（金升阳 24V→12V 隔离辅助电源，2W）
 Quiescent Supply Current
 8mA
 Ripple Noise
@@ -6529,7 +6901,7 @@ Height
 Voltage Regulation
 非稳压型
 Name
-B2412S-2WR3
+B2412S-2WR3（金升阳 24V→12V 隔离辅助电源，2W）
 Description
 2W隔离式DC-DC转换器，固定输入电压，非稳压双路/单路输出。适用于分布式电源系统中需要隔离电压的应用场景，输入电源电压相对稳定，变化在±10% Vin以内，需要高达1500VDC的输入到输出隔离电压，且对输出稳压要求不太严格。
 Reuse Block
@@ -6538,6 +6910,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C970829
 
 *
 ]
@@ -6585,7 +6959,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -6593,7 +6967,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -6602,6 +6976,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -6609,11 +6985,11 @@ Channel ID
 DESIGNATOR
 L4
 FOOTPRINT
-IND-SMD_L5.7-W5.1
+IND-SMD_L5.0-W5.0
 PARTTYPE
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+SWPA5040S100MT
 DESCRIPTION
-
+电感值:10uH;精度:±20%;额定电流:2.1A;饱和电流(Isat):2.9A;类型:-;
 Component Kind
 Standard
 Add into BOM
@@ -6621,45 +6997,59 @@ yes
 Convert to PCB
 yes
 Device
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+SWPA5040S100MT
 PCB Layer
 Default
 Symbol
-功率电感(贴片),CKST0502-10UH/M,10UH,±20%,3A,封装5.7MM*5.1MM*2.0MM,岑科,ROHS
+SWPA5040S100MT
 Designator
 L4
 Unique ID
 gge93
 LCSC Part Name
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+10uH ±20% 2.9A
 Supplier Part
-C9900015114
+C84608
 Manufacturer
-
+Sunlord(顺络)
 Manufacturer Part
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+SWPA5040S100MT（Sunlord 顺络）
 Supplier Footprint
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+SMD,5x5mm
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://atta.szlcsc.com/upload/public/pdf/source/20231024/317626D2AA2F8AB4113C1875E432E6E1.pdf
 Supplier
 LCSC
 3D Model Title
-IND-SMD_L5.7-W5.1
+IND-SMD_L5.0-W5.0-H2.1
+Value
+10µH ±20% 屏蔽功率电感（5×5×4mm）
+Tolerance
+±20%
+Current Rating
+2.1A
+Current - Saturation(Isat)
+2.9A
+DC Resistance(DCR)
+83mΩ
+Type
+-
+Ratings
+-
 Name
-功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS
+10µH ±20% 屏蔽功率电感（5×5×4mm）
 Description
-
+电感值:10uH;精度:±20%;额定电流:2.1A;饱和电流(Isat):2.9A;类型:-;
 Reuse Block
 
 Group ID
 
 Channel ID
 
-Value
-10uH
+LCSC
+C84608
 
 *
 ]
@@ -6707,7 +7097,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -6715,7 +7105,7 @@ Voltage Rating
 Temperature Coefficient
 X5R
 Name
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Description
 容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;
 Reuse Block
@@ -6724,6 +7114,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C15850
 
 *
 ]
@@ -6771,7 +7163,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -6779,7 +7171,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -6788,6 +7180,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -6835,7 +7229,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -6843,7 +7237,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -6852,6 +7246,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -6933,7 +7329,9 @@ Group ID
 Channel ID
 
 Value
-78M05
+78M05（TO-252，5V 稳压 ×2）
+LCSC
+C2992579
 
 *
 ]
@@ -6981,7 +7379,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -6989,7 +7387,7 @@ Voltage Rating
 Temperature Coefficient
 X5R
 Name
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Description
 容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;
 Reuse Block
@@ -6998,6 +7396,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C15850
 
 *
 ]
@@ -7045,7 +7445,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -7053,7 +7453,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7062,6 +7462,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -7109,7 +7511,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -7117,7 +7519,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7126,6 +7528,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -7205,7 +7609,9 @@ Group ID
 Channel ID
 
 Value
-ADUM1200ARZ
+ADUM1200ARZ-RL7（双通道数字隔离器）
+LCSC
+C15219
 
 *
 ]
@@ -7253,7 +7659,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -7261,7 +7667,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7270,6 +7676,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -7319,7 +7727,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Tolerance
 ±1%
 Power(Watts)
@@ -7331,7 +7739,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Description
 电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7340,6 +7748,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C149504
 
 *
 ]
@@ -7389,7 +7799,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-5.1k
+5.1kΩ ±1% 0805（Vout 分压下臂）
 Tolerance
 ±1%
 Power(Watts)
@@ -7401,7 +7811,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-5.1k
+5.1kΩ ±1% 0805（Vout 分压下臂）
 Description
 电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7410,6 +7820,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C27834
 
 *
 ]
@@ -7459,7 +7871,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Tolerance
 ±1%
 Power(Watts)
@@ -7471,7 +7883,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Description
 电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7480,6 +7892,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17408
 
 *
 ]
@@ -7527,7 +7941,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Tolerance
 ±10%
 Voltage Rating
@@ -7535,7 +7949,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Description
 容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7544,6 +7958,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C83170
 
 *
 ]
@@ -7593,7 +8009,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Tolerance
 ±1%
 Power(Watts)
@@ -7605,7 +8021,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Description
 电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7614,6 +8030,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C149504
 
 *
 ]
@@ -7663,7 +8081,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -7675,7 +8093,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7684,6 +8102,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -7733,7 +8153,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Tolerance
 ±1%
 Power(Watts)
@@ -7745,7 +8165,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Description
 电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7754,6 +8174,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17408
 
 *
 ]
@@ -7801,7 +8223,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Tolerance
 ±10%
 Voltage Rating
@@ -7809,7 +8231,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Description
 容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7818,6 +8240,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C83170
 
 *
 ]
@@ -7867,7 +8291,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Tolerance
 ±1%
 Power(Watts)
@@ -7879,7 +8303,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-100k
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
 Description
 电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7888,6 +8312,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C149504
 
 *
 ]
@@ -7937,7 +8363,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-4.3k
+4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
 Tolerance
 ±1%
 Power(Watts)
@@ -7949,7 +8375,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-4.3k
+4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
 Description
 电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -7958,6 +8384,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17667
 
 *
 ]
@@ -8007,7 +8435,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Tolerance
 ±1%
 Power(Watts)
@@ -8019,7 +8447,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Description
 电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -8028,6 +8456,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17408
 
 *
 ]
@@ -8075,7 +8505,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Tolerance
 ±10%
 Voltage Rating
@@ -8083,7 +8513,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-10nF/50V
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
 Description
 容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -8092,6 +8522,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C83170
 
 *
 ]
@@ -8183,7 +8615,9 @@ Group ID
 Channel ID
 
 Value
-INA240A2DR
+INA240A2DR（电流检测放大器，增益 50）
+LCSC
+C2060768
 
 *
 ]
@@ -8233,7 +8667,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Tolerance
 ±1%
 Power(Watts)
@@ -8245,7 +8679,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-100R
+100Ω ±1% 0805（采样滤波电阻 ×4）
 Description
 电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -8254,6 +8688,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17408
 
 *
 ]
@@ -8301,7 +8737,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-1nF/50V
+1nF/50V X7R 0805（Iout 采样滤波）
 Tolerance
 ±10%
 Voltage Rating
@@ -8309,7 +8745,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-1nF/50V
+1nF/50V X7R 0805（Iout 采样滤波）
 Description
 容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -8318,6 +8754,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C94121
 
 *
 ]
@@ -8413,7 +8851,9 @@ Group ID
 Channel ID
 
 Value
-LM393DR
+LM393DR（双路开漏比较器）
+LCSC
+C67470
 
 *
 ]
@@ -8461,7 +8901,7 @@ LCSC
 3D Model Title
 RES-ADJ-TH_3296W
 Value
-3296W-103 10k
+3296W-103（10kΩ 多圈可调电阻，直插）
 Tolerance
 ±10%
 Power(Watts)
@@ -8471,7 +8911,7 @@ Temperature Coefficient
 Number of Turns
 28
 Name
-3296W-103 10k
+3296W-103（10kΩ 多圈可调电阻，直插）
 Description
 阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;
 Reuse Block
@@ -8480,6 +8920,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C48641779
 
 *
 ]
@@ -8527,7 +8969,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -8535,7 +8977,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -8544,6 +8986,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -8593,7 +9037,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Tolerance
 ±1%
 Power(Watts)
@@ -8605,7 +9049,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Name
-10k
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
 Description
 电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -8614,6 +9058,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17414
 
 *
 ]
@@ -8649,7 +9095,7 @@ C273672
 Manufacturer
 Kyocera AVX
 Manufacturer Part
-08055A101J4T2A
+08055A101J4T2A（Kyocera AVX）
 Supplier Footprint
 0805
 JLCPCB Part Class
@@ -8661,7 +9107,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100pF/50V C0G
+100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
 Tolerance
 ±5%
 Voltage Rated
@@ -8669,7 +9115,7 @@ Voltage Rated
 Temperature Coefficient
 NP0
 Name
-100pF/50V C0G
+100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
 Description
 容值:100pF;精度:±5%;额定电压:50V;材质(温度系数):NP0;
 Reuse Block
@@ -8678,6 +9124,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C273672
 
 *
 ]
@@ -8727,7 +9175,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-1k
+1kΩ ±1% 0805（LED 限流 ×2）
 Tolerance
 ±1%
 Power(Watts)
@@ -8739,7 +9187,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-1k
+1kΩ ±1% 0805（LED 限流 ×2）
 Description
 电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -8748,6 +9196,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17513
 
 *
 ]
@@ -8755,11 +9205,11 @@ Channel ID
 DESIGNATOR
 D10
 FOOTPRINT
-LED0805-RD
+LED0805-R-RD
 PARTTYPE
-KO-0805
+KT-0805R
 DESCRIPTION
-
+亮度值 Iv=90~100mcd @IF=20mA
 Component Kind
 Standard
 Add into BOM
@@ -8767,25 +9217,25 @@ yes
 Convert to PCB
 yes
 Device
-KO-0805
+KT-0805R
 PCB Layer
 Default
 Symbol
-KO-0805_C9900066565
+E6C0805UR
 Designator
 D10
 Unique ID
 gge124
 LCSC Part Name
-KO-0805
+0805 红灯 高亮
 Supplier Part
-C9900066565
+C2295
 Manufacturer
-
+KENTO
 Manufacturer Part
-KO-0805
+KT-0805R（KENTO）
 Supplier Footprint
-LED0805-光敏接收管
+0805
 JLCPCB Part Class
 Extended Part
 Datasheet
@@ -8795,9 +9245,9 @@ LCSC
 3D Model Title
 LED0805-RD
 Name
-KO-0805
+KT-0805R（KENTO）
 Description
-
+亮度值 Iv=90~100mcd @IF=20mA
 Reuse Block
 
 Group ID
@@ -8805,7 +9255,9 @@ Group ID
 Channel ID
 
 Value
-LED red 0805
+LED 红色 0805（电源指示灯）
+LCSC
+C2295
 
 *
 ]
@@ -8855,7 +9307,7 @@ R0805_L2.0-W1.3-H0.6
 Type
 厚膜电阻
 Value
-1k
+1kΩ ±1% 0805（LED 限流 ×2）
 Tolerance
 ±1%
 Power(Watts)
@@ -8867,7 +9319,7 @@ Temperature Coefficient
 Operating Temperature Range
 -55℃~+155℃
 Name
-1k
+1kΩ ±1% 0805（LED 限流 ×2）
 Description
 电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
 Reuse Block
@@ -8876,6 +9328,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C17513
 
 *
 ]
@@ -8883,11 +9337,11 @@ Channel ID
 DESIGNATOR
 D11
 FOOTPRINT
-LED0805-RD_GREEN
+LED0805-R-RD
 PARTTYPE
-绿色0805封装贴片LED灯
+KT-0805G
 DESCRIPTION
-
+灯头类型:2mmx1.25mm方形灯头;发光颜色:翠绿色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:513nm~528nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:430mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;
 Component Kind
 Standard
 Add into BOM
@@ -8895,37 +9349,65 @@ yes
 Convert to PCB
 yes
 Device
-绿色0805封装贴片LED灯
+KT-0805G
 PCB Layer
 Default
 Symbol
-绿色0805封装贴片LED灯
+0805G (Green)
 Designator
 D11
 Unique ID
 gge126
 LCSC Part Name
-绿色0805封装贴片LED灯
+0805 翠绿 高亮
 Supplier Part
-C9900017027
+C2297
 Manufacturer
-
+KENTO
 Manufacturer Part
-绿色0805封装贴片LED灯
+KT-0805G（KENTO）
 Supplier Footprint
-0805_D
+0805
 JLCPCB Part Class
-Extended Part
+Basic Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/KT-0805G/2670.html
 Supplier
 LCSC
 3D Model Title
-LED0805-RD_GREEN
+LED0805-RD
+Lamp Holder Type
+2mmx1.25mm方形灯头
+Illumination Color
+翠绿色
+Voltage - Forward(Vf)
+2.6V~3.1V
+Power(Watts)
+100mW
+Forward Current
+5mA
+Wavelength - Dominant
+513nm~528nm
+Peak Wavelength
+525nm
+Diode Configuration
+独立二极管
+Lens Color
+无色透明透镜
+Color Temperature
+-
+Luminous Intensity
+430mcd
+Viewing Angle
+120°
+Mounting Style
+-
+Operating Temperature
+-40℃~+85℃
 Name
-绿色0805封装贴片LED灯
+KT-0805G（KENTO）
 Description
-
+灯头类型:2mmx1.25mm方形灯头;发光颜色:翠绿色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:513nm~528nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:430mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;
 Reuse Block
 
 Group ID
@@ -8933,7 +9415,9 @@ Group ID
 Channel ID
 
 Value
-LED green 0805
+LED 绿色 0805（运行指示灯）
+LCSC
+C2297
 
 *
 ]
@@ -8981,7 +9465,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -8989,7 +9473,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -8998,6 +9482,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -9045,7 +9531,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -9053,7 +9539,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -9062,6 +9548,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -9109,7 +9597,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -9117,7 +9605,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -9126,6 +9614,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -9173,7 +9663,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Tolerance
 ±10%
 Voltage Rating
@@ -9181,7 +9671,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-100nF/50V
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
 Description
 容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -9190,6 +9680,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C49678
 
 *
 ]
@@ -9237,7 +9729,7 @@ LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Tolerance
 ±10%
 Voltage Rating
@@ -9245,7 +9737,7 @@ Voltage Rating
 Temperature Coefficient
 X5R
 Name
-10uF/25V
+10µF/25V X7R 0805（局部储能/去耦）
 Description
 容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;
 Reuse Block
@@ -9254,6 +9746,8 @@ Group ID
 
 Channel ID
 
+LCSC
+C15850
 
 *
 ]
@@ -9343,7 +9837,9 @@ Group ID
 Channel ID
 
 Value
-SWD 1x4P
+PZ254V-11-04P（1×4P 2.54mm 直插排针）
+LCSC
+C2691448
 
 *
 ]
@@ -9433,7 +9929,9 @@ Group ID
 Channel ID
 
 Value
-UART 1x4P
+PZ254V-11-04P（1×4P 2.54mm 直插排针）
+LCSC
+C2691448
 
 *
 ]
@@ -9523,7 +10021,9 @@ Group ID
 Channel ID
 
 Value
-OLED I2C 1x4P
+PZ254V-11-04P（1×4P 2.54mm 直插排针）
+LCSC
+C2691448
 
 *
 ]
@@ -9531,11 +10031,11 @@ OLED I2C 1x4P
 DESIGNATOR
 K1
 FOOTPRINT
-SW-SMD_L6.0-W5.9-LS6.6
+SW-SMD_L6.0-W6.0-P6.00-LS6.6
 PARTTYPE
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6x6x5-160
 DESCRIPTION
-
+高寿命6*6*5无声海绵开关，160G
 Component Kind
 Standard
 Add into BOM
@@ -9543,37 +10043,37 @@ yes
 Convert to PCB
 yes
 Device
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6x6x5-160
 PCB Layer
 Default
 Symbol
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6X6X5-160
 Designator
 K1
 Unique ID
 gge135
 LCSC Part Name
-轻触开关/软触开关(无声)/贴片6*6*5
+轻触开关
 Supplier Part
-C9900014294
+C49023391
 Manufacturer
-
+CAX(创都)
 Manufacturer Part
-轻触开关/软触开关(无声)/贴片6*6*5
+TS-1187UWS-6x6x5-160
 Supplier Footprint
-轻触开关/软触开关(无声)/贴片6*6*5
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/TS-1187UWS-6x6x5-160/51382956.html
 Supplier
 LCSC
 3D Model Title
-SW-SMD_L6.0-W5.9-LS6.6
+SW-SMD_L6.0-W6.0-H5.0-P6.00-LS6.6
 Name
-轻触开关/软触开关(无声)/贴片6*6*5
+TS-1187UWS-6x6x5-160
 Description
-
+高寿命6*6*5无声海绵开关，160G
 Reuse Block
 
 Group ID
@@ -9581,7 +10081,9 @@ Group ID
 Channel ID
 
 Value
-KEY_SET 6x6
+TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）
+LCSC
+C49023391
 
 *
 ]
@@ -9589,11 +10091,11 @@ KEY_SET 6x6
 DESIGNATOR
 K2
 FOOTPRINT
-SW-SMD_L6.0-W5.9-LS6.6
+SW-SMD_L6.0-W6.0-P6.00-LS6.6
 PARTTYPE
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6x6x5-160
 DESCRIPTION
-
+高寿命6*6*5无声海绵开关，160G
 Component Kind
 Standard
 Add into BOM
@@ -9601,37 +10103,37 @@ yes
 Convert to PCB
 yes
 Device
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6x6x5-160
 PCB Layer
 Default
 Symbol
-轻触开关/软触开关(无声)/贴片6*6*5_C9900014294
+TS-1187UWS-6X6X5-160
 Designator
 K2
 Unique ID
 gge136
 LCSC Part Name
-轻触开关/软触开关(无声)/贴片6*6*5
+轻触开关
 Supplier Part
-C9900014294
+C49023391
 Manufacturer
-
+CAX(创都)
 Manufacturer Part
-轻触开关/软触开关(无声)/贴片6*6*5
+TS-1187UWS-6x6x5-160
 Supplier Footprint
-轻触开关/软触开关(无声)/贴片6*6*5
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/TS-1187UWS-6x6x5-160/51382956.html
 Supplier
 LCSC
 3D Model Title
-SW-SMD_L6.0-W5.9-LS6.6
+SW-SMD_L6.0-W6.0-H5.0-P6.00-LS6.6
 Name
-轻触开关/软触开关(无声)/贴片6*6*5
+TS-1187UWS-6x6x5-160
 Description
-
+高寿命6*6*5无声海绵开关，160G
 Reuse Block
 
 Group ID
@@ -9639,7 +10141,9 @@ Group ID
 Channel ID
 
 Value
-KEY_RESET 6x6
+TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）
+LCSC
+C49023391
 
 *
 ]
@@ -9697,21 +10201,23 @@ Group ID
 Channel ID
 
 Value
-STM32F103C8T6 core
+STM32F103C8T6 最小系统板（Blue Pill，已有；EDA 按立创·地阔星 C22396880 40P 符号）
+LCSC
+C22396880
 
 *
 ]
 (
 VIN 
-J1-1 KF2EDGK-5.08-2P-1 Passive 
+J1-1 DB2EVC-5.08-2P-BK-1 Passive 
 F1-1 0251002.MXL-1 Passive 
 )
 (
 PGND 
-J1-2 KF2EDGK-5.08-2P-2 Passive 
-TVS1-1 SMBJ28A-A Passive 
+J1-2 DB2EVC-5.08-2P-BK-2 Passive 
+TVS1-2 SMBJ28A_C178227-A Passive 
 RQ7G-2 0805W8F1002T5E_C17414-2 Input   
-C0-2 XT220UF35V90RV0076-2 Input   
+C0-2 SVZ1HM221GCRE00RAXXX-2 Passive 
 C0B-2 CC0805KRX7R9BB104-2 Passive 
 Q2-3 IRF540NPBF-S Passive 
 Q4-3 IRF540NPBF-S Passive 
@@ -9724,13 +10230,13 @@ U3-4 IR2104STRPBF-COM Passive
 RIN1-2 0805W8F1002T5E_C17414-2 Input   
 RIN2-2 0805W8F1002T5E_C17414-2 Input   
 C_A1-2 CC0805KRX7R9BB104-2 Passive 
-TVS6-2 SMAJ33A-A Passive 
+TVS6-2 1SMA4752A_C48580927-A Passive 
 U9-2 78M12-GND Passive 
 C_A2-2 CL21A106KAYNNNE_C15850-2 Passive 
 C_A3-2 CC0805KRX7R9BB104-2 Passive 
 U10-2 78M05-GND Passive 
 C_A4-2 CL21A106KAYNNNE_C15850-2 Passive 
-C8-2 CL31A106KCHNNNE-2 Passive 
+C8-2 CL31B106KBHNNNE-2 Passive 
 PS1-2 B2412S-2WR3-GND Passive 
 C_A7-2 CC0805KRX7R9BB104-2 Passive 
 U4-5 ADUM1200ARZ-RL7-GND2 Passive 
@@ -9739,27 +10245,27 @@ C_A6-2 CC0805KRX7R9BB104-2 Passive
 (
 VIN_F 
 F1-2 0251002.MXL-2 Passive 
-TVS1-2 SMBJ28A-K Passive 
-Q7-2 AOD4185_C2984007-D Passive 
+TVS1-1 SMBJ28A_C178227-C Passive 
+Q7-2 AOD4185_C400894-D Passive 
 )
 (
 VIN_PROT 
-Q7-3 AOD4185_C2984007-S Passive 
+Q7-3 AOD4185_C400894-S Passive 
 D12-1 BZT52C12_C541639-C Passive 
-C0-1 XT220UF35V90RV0076-1 Input   
+C0-1 SVZ1HM221GCRE00RAXXX-1 Passive 
 C0B-1 CC0805KRX7R9BB104-1 Passive 
 Q1-2 IRF540NPBF-D Passive 
 Q3-2 IRF540NPBF-D Passive 
 TVS2-1 SMAJ33A-K Passive 
 TVS4-1 SMAJ33A-K Passive 
 R9-1 CRH2512F22R0E04Z-1 Passive 
-C8-1 CL31A106KCHNNNE-1 Passive 
+C8-1 CL31B106KBHNNNE-1 Passive 
 PS1-1 B2412S-2WR3-Vin Passive 
 C_A7-1 CC0805KRX7R9BB104-1 Passive 
 )
 (
 Q7_G 
-Q7-1 AOD4185_C2984007-G Passive 
+Q7-1 AOD4185_C400894-G Passive 
 D12-2 BZT52C12_C541639-A Passive 
 RQ7G-1 0805W8F1002T5E_C17414-1 Input   
 )
@@ -9902,7 +10408,7 @@ RECT_P
 D1-1 SS36_C52191496-K Passive 
 D2-1 SS36_C52191496-K Passive 
 NTC1-1 MF72 15D-15-1 Passive 
-Q8-3 AOD4185_C2984007-S Passive 
+Q8-3 AOD4185_C400894-S Passive 
 RQ8GS-2 0805W8F1002T5E_C17414-2 Input   
 D13-1 BZT52C12_C541639-C Passive 
 )
@@ -9912,19 +10418,19 @@ D3-2 SS36_C52191496-A Passive
 D4-2 SS36_C52191496-A Passive 
 Q9-2 2N7002-S Passive 
 RQ9PD-2 0805W8F1003T5E-2 Passive 
-C1-2 RYRVT35V470UF10*10-2 Input   
+C1-2 MA35V470M10X13-2 Input   
 Q5-3 IRF540NPBF-S Passive 
 RGS5-2 0805W8F1002T5E_C17414-2 Input   
-C2-2 220uF/100V_C9900190518-2 Passive 
+C2-2 PXB100V220UF16*25-2 Input   
 C2B-2 10uF100V5x11KM-2 Input   
 R4-2 CRH2512F22K0E04Z-2 Passive 
 U6-3 TC4427AEOA713-JSM-GND Passive 
 U6-4 TC4427AEOA713-JSM-INB Passive 
-C3-2 220uF/100V_C9900190518-2 Passive 
+C3-2 PXB100V220UF16*25-2 Input   
 C3B-2 10uF100V5x11KM-2 Input   
 C3C-2 10uF100V5x11KM-2 Input   
 C3D-2 CL21B104KCFNNNE-2 Input   
-J2-2 KF2EDGK-5.08-2P-2 Passive 
+J2-2 DB2EVC-5.08-2P-BK-2 Passive 
 R5-2 CRH2512F10K0E04Z-2 Passive 
 D6-2 SS310_C142454-A Passive 
 RSD3-1 0805W8F1002T5E_C17414-1 Input   
@@ -9960,8 +10466,8 @@ U8-6 LM393DR-2IN- Passive
 RP1-3 3296W-103-3 Passive 
 C_OCP-2 CC0805KRX7R9BB104-2 Passive 
 C_BKIN-2 08055A101J4T2A-2 Passive 
-D10-1 KO-0805-K Passive 
-D11-1 绿色0805封装贴片LED灯-K Passive 
+D10-2 KT-0805R-K Passive 
+D11-2 KT-0805G-K Passive 
 C_DEC_U7-2 CC0805KRX7R9BB104-2 Passive 
 C_DEC_U8-2 CC0805KRX7R9BB104-2 Passive 
 C_D1-2 CC0805KRX7R9BB104-2 Passive 
@@ -9970,8 +10476,8 @@ C_D3-2 CL21A106KAYNNNE_C15850-2 Passive
 J3-3 PZ254V-11-04P-3 Passive 
 J4-3 PZ254V-11-04P-3 Passive 
 J5-2 PZ254V-11-04P-2 Passive 
-K1-2 轻触开关/软触开关(无声)/贴片6*6*5_C9900014294-2 Passive 
-K2-2 轻触开关/软触开关(无声)/贴片6*6*5_C9900014294-2 Passive 
+K1-2 TS-1187UWS-6x6x5-160-2 Passive 
+K2-2 TS-1187UWS-6x6x5-160-2 Passive 
 U1-19 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-39 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-40 LCKFB-DKX-STM32F103C8T6-GND Passive 
@@ -9979,12 +10485,12 @@ U1-40 LCKFB-DKX-STM32F103C8T6-GND Passive
 (
 V_NTC 
 NTC1-2 MF72 15D-15-2 Passive 
-Q8-2 AOD4185_C2984007-D Passive 
+Q8-2 AOD4185_C400894-D Passive 
 L1-1 CDRR157NP-221MC-1 Passive 
 )
 (
 Q8_G 
-Q8-1 AOD4185_C2984007-G Passive 
+Q8-1 AOD4185_C400894-G Passive 
 RQ8GS-1 0805W8F1002T5E_C17414-1 Input   
 Q9-3 2N7002-D Passive 
 D13-2 BZT52C12_C541639-A Passive 
@@ -10003,7 +10509,7 @@ U1-3 LCKFB-DKX-STM32F103C8T6-PB14 Passive
 (
 VBUS 
 L1-2 CDRR157NP-221MC-2 Passive 
-C1-1 RYRVT35V470UF10*10-1 Input   
+C1-1 MA35V470M10X13-1 Input   
 L2-1 AIAP-03-102K-1 Passive 
 R2-1 0805W8F1003T5E-1 Passive 
 )
@@ -10027,7 +10533,7 @@ U6-7 TC4427AEOA713-JSM-OUTA# Passive
 (
 VBOOST 
 D5-1 SS310_C142454-K Passive 
-C2-1 220uF/100V_C9900190518-1 Passive 
+C2-1 PXB100V220UF16*25-1 Input   
 C2B-1 10uF100V5x11KM-1 Input   
 R4-1 CRH2512F22K0E04Z-1 Passive 
 Q6-2 IRF540NPBF-D Passive 
@@ -10046,7 +10552,7 @@ D9-1 1N4148_C7437620-A Passive
 C_DEC_U6-1 CC0805KRX7R9BB104-1 Passive 
 U5-3 IR2110PBF-VCC Passive 
 C_DEC_U5-1 CC0805KRX7R9BB104-1 Passive 
-L4-2 功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS-2 Passive 
+L4-2 SWPA5040S100MT-2 Passive 
 C7-1 CL21A106KAYNNNE_C15850-1 Passive 
 C_A8-1 CC0805KRX7R9BB104-1 Passive 
 C_A10-1 CC0805KRX7R9BB104-1 Passive 
@@ -10054,25 +10560,25 @@ U11-1 78M05-IN Passive
 )
 (
 VOUT_PRE 
-C3-1 220uF/100V_C9900190518-1 Passive 
+C3-1 PXB100V220UF16*25-1 Input   
 C3B-1 10uF100V5x11KM-1 Input   
 C3C-1 10uF100V5x11KM-1 Input   
-F2-1 MF-R110-1 Passive 
+F2-1 2920L200/60GR-1 Passive 
 C3D-1 CL21B104KCFNNNE-1 Input   
 L3-2 LGA0410-222KP52E-2 Passive 
 )
 (
 VOUT 
-Rsh-2 0.05R-2 Input   
-J2-1 KF2EDGK-5.08-2P-1 Passive 
+Rsh-2 HoRR2512-1W-50mR-1%-2 Passive 
+J2-1 DB2EVC-5.08-2P-BK-1 Passive 
 R5-1 CRH2512F10K0E04Z-1 Passive 
 R1-1 0805W8F1003T5E-1 Passive 
 U7-1 INA240A2DR-IN- Passive 
 )
 (
 VOUT_F 
-Rsh-1 0.05R-1 Input   
-F2-2 MF-R110-2 Passive 
+Rsh-1 HoRR2512-1W-50mR-1%-1 Passive 
+F2-2 2920L200/60GR-2 Passive 
 U7-8 INA240A2DR-IN+ Passive 
 )
 (
@@ -10131,7 +10637,7 @@ U1-38 LCKFB-DKX-STM32F103C8T6-+3.3V Passive
 VIN_U9 
 C_A1-1 CC0805KRX7R9BB104-1 Passive 
 R9-2 CRH2512F22R0E04Z-2 Passive 
-TVS6-1 SMAJ33A-K Passive 
+TVS6-1 1SMA4752A_C48580927-K Passive 
 U9-1 78M12-IN Passive 
 )
 (
@@ -10144,7 +10650,7 @@ C_A6-1 CC0805KRX7R9BB104-1 Passive
 (
 12V_RAW 
 PS1-6 B2412S-2WR3-+VO Passive 
-L4-1 功率电感(贴片),CKST0502-10uH/M,10uH,±20%,3A,封装5.7mm*5.1mm*2.0mm,岑科,RoHS-1 Passive 
+L4-1 SWPA5040S100MT-1 Passive 
 )
 (
 5V_SEC 
@@ -10234,12 +10740,12 @@ C_OCP-1 CC0805KRX7R9BB104-1 Passive
 (
 LED10_A 
 RL10-2 0805W8F1001T5E-2 Input   
-D10-2 KO-0805-A Passive 
+D10-1 KT-0805R-A Passive 
 )
 (
 LED11_A 
 RL11-2 0805W8F1001T5E-2 Input   
-D11-2 绿色0805封装贴片LED灯-A Passive 
+D11-1 KT-0805G-A Passive 
 )
 (
 PC13 
@@ -10268,11 +10774,11 @@ U1-15 LCKFB-DKX-STM32F103C8T6-PB7 Passive
 )
 (
 KEY_SET 
-K1-1 轻触开关/软触开关(无声)/贴片6*6*5_C9900014294-1 Passive 
+K1-1 TS-1187UWS-6x6x5-160-1 Passive 
 U1-33 LCKFB-DKX-STM32F103C8T6-PB0 Passive 
 )
 (
 NRST 
-K2-1 轻触开关/软触开关(无声)/贴片6*6*5_C9900014294-1 Passive 
+K2-1 TS-1187UWS-6x6x5-160-1 Passive 
 U1-37 LCKFB-DKX-STM32F103C8T6-RESET Passive 
 )

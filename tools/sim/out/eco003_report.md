@@ -1,6 +1,8 @@
-# ECO-003 仿真验证报告（D1–D4；ECO-003 v1.3 生效，ECO-005 复核后 v1.4 有效）
+# ECO-003 仿真验证报告（D1–D4；v1.5 生效：ECO-003 历史结论经 ECO-005/ECO-006 复核仍有效）
 
 > **ECO-005 复核注（v1.4 生效）**：T1 原边串隔直电容（E5-09：2×4.7µF/63V 并）后 Vbus 满载 21.65→≈21.1V（24V 输入）、19.76→≈19.2V（22V 输入）。已用该 Vbus 复跑 Boost 小信号/时域/Burst/容差（见 §5 与 `tools/sim/out/eco005_vbus_recheck.md`）：**D1–D4 的历史结论不改，对 v1.4 仍有效**。
+
+> **ECO-006 对齐注（v1.5 生效）**：固件 Boost 电压环 duty slew 改为**仅软启期生效、RUN 态不限制**（与 §D4 仿真模型一致，E6-03）；轻载↔25W 切换复核（修复后 vs 恒 slew 反事实）见 §6 与 `tools/sim/out/eco006_report.md`：**修复后 iL 峰 1.699A<2.5A、Vboost 最低 63.281V、无 guard 误触发**；D1–D4 历史数值/判据不改。
 
 > 依据：负责人已拍板 D1–D4（`.workbuddy/overnight/PLAN.md`）；本报告由 `tools/sim/sim_system.py` 自动生成，参数唯一来源 `tools/sim/out/eco003_params.json`；`gen_fw_params.py` 据此生成 `firmware/app/app_ctrl_params.h` 宏。
 
@@ -153,4 +155,25 @@
 | 时域 @Vbus=23.1V：Boost 30V light (22k) | 见 `eco005_vbus_recheck.md` §4 | vmax 30.688V、iLpk 0.2A、稳态均值 30.023V、峰峰 609.5mV | **PASS** |
 
 - **结论**：隔直电容后 Boost Dmax=0.675（Vbus 21.1V）/0.705（19.2V）<0.88，Vbus 19.2V>UVLO 17.5V（余量 1.7V），25W iL 峰值最差 1.87A<2.0A；Boost 小信号/时域/Burst/容差全部 PASS，**ECO-003 历史结论对 v1.4 仍有效**，无需改环路零极点（复核总判定 **PASS**）。D1/D2 为 Buck（Vboost=65V 不变）不重跑。
+
+
+---
+
+## 6. ECO-006（E6-03 / R2R-02，v1.5 生效）：Boost RUN 态 duty slew 与仿真对齐 — 切换复核
+
+> 修复：固件 Boost duty slew **只在软启期（BOOST_SOFT/BUCK_SOFT）生效，RUN 态不限制**（与 `sim_system.sim_boost_eco` 默认 `slew_mode="soft_only"` 一致）。下表为 `tools/sim/sim_eco006.py` 复核（`eco006_report.md` 完整表）；D1–D4 判据/数值不改。
+
+| Vbus | 工况 | 策略 | Vboost最低(V) | 峰值(V) | iL峰(A) | guard(ms) | 恢复±0.5V(ms) | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| 21.5V | light->25W | 修复后(soft_only) | 63.281 | 65.092 | 1.699 | 0.0 | 11.3 | PASS |
+| 21.5V | light->25W | 反事实(always) | 56.048 | 66.902 | 6.585 | 0.68 | 36.8 | FAIL |
+| 21.5V | 25W->light | 修复后(soft_only) | 64.706 | 66.577 | 1.311 | 4.14 | 45.6 | PASS |
+| 21.5V | 25W->light | 反事实(always) | 64.705 | 66.577 | 1.311 | 4.4 | 45.6 | PASS |
+| 19.2V | light->25W | 修复后(soft_only) | 63.006 | 65.11 | 1.944 | 0.0 | 13.2 | PASS |
+| 19.2V | light->25W | 反事实(always) | 55.943 | 66.875 | 6.911 | 0.42 | 37.0 | FAIL |
+| 19.2V | 25W->light | 修复后(soft_only) | 64.706 | 66.58 | 1.473 | 4.45 | 45.6 | PASS |
+| 19.2V | 25W->light | 反事实(always) | 64.705 | 66.58 | 1.473 | 4.34 | 45.5 | PASS |
+
+- **核心工况**：修复后 **4/4 PASS**（light→25W Vboost 最低 63.281V@21.5V / 63.006V@19.2V、iL 峰 1.699/1.944A、无 guard、恢复 11.3/13.2ms；25W→light 峰值 66.577V 守卫封波、iL 峰 1.311/1.473A、进入 burst 7.2ms、恢复 45.6ms）；**反事实（RUN 恒 slew）2/4 PASS** —— light→25W 最低 56.048V、iL 峰 6.585A（>L2 Isat 2.5A）、guard 触发 0.68ms、恢复 36.8ms → 证实 ECO-006 修复必要。
+- **扩展 1.0–1.5W 静区（CV/DCM，非 ECO-006 放行判据）**：存在 FAIL（`1.2W→25W` 最低 51.190V、恢复 43.9ms；`25W→1.2W` guard 抖动 39.59ms、恢复 430.7ms；修复前后数值一致 → 与 slew 无关的 DCM CV 积分偏置遗留，最小建议见 `eco006_report.md` §3）。
 

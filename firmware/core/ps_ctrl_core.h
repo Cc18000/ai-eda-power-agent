@@ -75,6 +75,8 @@ uint32_t ps_boost_k_q16(uint32_t vbus_meas_mv, uint32_t vboost_ref_mv);
 #define PS_FLT_VBUS_UVLO   (1u << 2)  /**< Vbus < 17.5V */
 #define PS_FLT_VBUS_OVP    (1u << 3)  /**< Vbus > 27.5V */
 #define PS_FLT_OCP_SW      (1u << 4)  /**< Iout > 1.25A（硬件 OCP 未触发属异常） */
+/* 注：ECO-006 LOFC（FAULT 0x0C LOOP_OPEN）依赖 Buck 占空比与 Vref，不在本逐样本掩码内，
+ *     由 app_logic.c 状态机（BUCK_SOFT/RUN）判定。 */
 
 /**
  * @brief 逐样本故障判据（不含连续计数滤波；连续 N 次判定由 app_protect 完成）
