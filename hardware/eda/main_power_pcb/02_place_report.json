@@ -1,0 +1,40 @@
+{
+ "step": "place",
+ "pcbReady": true,
+ "activated": true,
+ "board": {
+  "w_mm": 180,
+  "h_mm": 120,
+  "w_mil": 7086.614173228347,
+  "h_mil": 4724.4094488188975
+ },
+ "setCopperLayersOk": true,
+ "copperLayerNames": [
+  "1:Top Layer",
+  "2:Bottom Layer",
+  "15:Inner1",
+  "16:Inner2"
+ ],
+ "outline": {
+  "primitiveId": "91bffe7dff84ac16",
+  "layer": 11,
+  "lineWidth": 10,
+  "points": [
+   0,
+   0,
+   "L",
+   7086.614173228347,
+   0,
+   7086.614173228347,
+   4724.4094488188975,
+   0,
+   4724.4094488188975,
+   0,
+   0
+  ]
+ },
+ "placed": 139,
+ "missing": [],
+ "extraInPcb": [],
+ "saved": true
+}

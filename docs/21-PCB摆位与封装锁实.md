@@ -294,7 +294,7 @@ docs/19 §2.1 的强规则：初/次级铜-铜 ≥ **6.0 mm**（全层，含焊�
 | 3 | L1/L2/L3 绕制后成品外径实测 → 回填 env（现 30/46.5/49） | 绕制后 | 待实测 |
 | 4 | F1 座（C206887）实测高度（现估 22.0）、J1/J2 高（估 13.0） | 到料后 | 待实测 |
 | 5 | `docs/19` §12 勾选与偏差记录（D-01/D-02/H-01） | PCB 复评 | 待复评 |
-| 6 | EDA PCB：`tools/eda/main_power/pcb_*.js`（建板框/封装/网表导入/布局） | ECO-008 生效后 | 未开始（下一阶段） |
+| 6 | EDA PCB：`tools/eda/main_power/pcb_*.js`（建板框/封装/网表导入/布局） | ECO-008 生效后 | **探针已跑通（§11：副本 139 件/74 网/4 层/180×120 板框/粗摆）**；正式布局/布线/铺铜/Gerber 仍待 ECO-008 签核 |
 | 7 | 打样/焊接/EVT（含 Rsh 四线、隔离耐压） | 甲方下单后 | 阻塞（R-07） |
 
 ---
@@ -310,3 +310,28 @@ bash tools/test/run_all.sh                   # 全量回归（含 test_pcb_place
 ```
 
 > 本文只读引用 `hardware/pcb/*`、`hardware/bom/BOM_v1.6.csv`、`docs/19`；不修改 v1.6 网表/BOM/参数。板框/结构件变更见 `docs/ECO/ECO-008-草案.md`（草案，未生效）。
+
+---
+
+## 11. EDA 建板探针（2026-12-19 05:50 实测跑通；仅可行性，不产 Gerber）
+
+> 产物：`hardware/eda/main_power_pcb/`（`MainPower_PCB_probe/` 工程副本 + 3 份 step report + `probe_summary.json` + README）；脚本：`tools/eda/main_power/pcb_probe.py` + `pcb_10_link_import.js` / `pcb_20_place.tmpl.js` / `pcb_30_check.js`；测试：`tools/test/test_pcb_probe.py` **14 项**（入 `run_all.sh`）。**只动副本，已签核 `hardware/eda/main_power/MainPower_24V_Isolated/` 未改（其 `pcb/PCB1.epcb2` 仍为 312 B 空占位）。**
+
+| 项 | 实测结果 |
+| --- | --- |
+| 链接 + 网表导入 | `dmt_Board.createBoard(schUuid, pcbUuid)` → 板 `Board_main_power`；`pcb_Document.importChanges(schUuid, true)` → **`importOk:true`，0 → 139 器件 / 74 网**（与 `verify_main.json` 一致），焊盘合计 389（含 28 NC 脚） |
+| 叠层 | `pcb_Layer.setTheNumberOfCopperLayers(4)` → `1:Top Layer / 2:Bottom Layer / 15:Inner1 / 16:Inner2`；`getStackup()` 总厚 62.99 mil = **1.60 mm** |
+| 板框 | `BOARD_OUTLINE=11` 用 `pcb_PrimitivePolyline.create(poly, width=10 mil)` → 1 条闭合折线，包围盒 **7086.61×4724.41 mil = 180.00×120.00 mm**（对齐 ECO-008 草案 A2） |
+| 粗摆 | 139/139 件按 `placement_v16.json` 占位框中心落位：`X=cx·K, Y=(H−cy)·K`（K=39.37007874 mil/mm，y 翻转）；实测最大误差 **5.0e-5 mil**，旋转 56 件非 0 全一致，全在板框内（x 4.35–174.03 mm，y 1.76–117.80 mm）；`missing=[]`、`extra=[]` |
+| PCB 级 DRC | `pcb_Drc.check(true,false,false)` → `false`（预期：未布线/未铺铜；2 组违规：板框–焊盘间距 + 连接错误）；耗时 ≈0.7 s |
+| 未做 | 安装孔/禁布区/隔离带 keepout/开槽、精布局（原点偏移/Kelvin/热回路）、过孔/走线/铺铜、DRC 清零、DFM、Gerber —— 严格等 ECO-008 签核 + Round 5 之后 |
+
+**CLI 4.1.128 PCB API 踩坑（可复用的关键结论）**
+1. **`importChanges(force=true)` 前必须让原理图与 PCB 同属一个 Board**：模板自带游离 `Board1/PCB1`、`createSchematic()` 建的原理图不在 Board 下 → 不建 Board 时 `importChanges` 恒 `false`；`createBoard(schUuid, pcbUuid)` 后一次成功（**不需要**手工 `pcb_PrimitiveComponent.create`）。
+2. `pcb_Net.setNetlist('Protel2'/'JLCEDA', …)` 无头下返回 `true` 但**不落地**（器件/网络不变），不可用作同步；`sch_Netlist.getNetlist('JLCEDA')` 需先激活原理图页（413 KB / 139 件）。
+3. 板框层 11 **只能** `pcb_PrimitivePolyline.create`（`pcb_PrimitiveLine.create` 不支持板框层）；路径用 `pcb_MathPolygon.createPolygon([x0,y0,'L',…])`。
+4. `getAllLayers().filter(type==='SIGNAL')` 会列全部 34 个候选铜层，生效层数看 `getStackup()` / 前 4 个（1/2/15/16）。
+5. 器件摆放 `pcb_PrimitiveComponent.modify(primitiveId, {x,y,rotation,layer})`（mil）；EDA 坐标 `Y=(H−cy)*K` 换算见 `pcb_20_place.tmpl.js`。
+6. 环境：无头会话 close 后 lceda-pro 进程仍持副本句柄 → 重跑前 `lceda-pro stop` 再清目录；刚 `open`（冷启动）时 `getAllSchematicsInfo/getAllPcbsInfo` 需轮询 ~10 s。
+
+**口径提醒**：探针的 180×120 板框 == **ECO-008 草案**方案 A2，**签核前不代表 v1.6 已生效数值**；粗摆 = 纯几何（封装原点=占位框中心），不是最终电气布局；不产 Gerber、不打板。

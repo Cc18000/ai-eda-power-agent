@@ -74,6 +74,11 @@ if [ -f tools/test/test_pcb_place.py ]; then
   run "$PY" -m unittest discover -s tools/test -p "test_pcb_place.py"
 fi
 
+if [ -f tools/test/test_pcb_probe.py ]; then
+  echo "=== pcb 探针（EDA CLI 建板副本产物校验：链接导入/4层/板框/粗摆/网表） ==="
+  run "$PY" -m unittest discover -s tools/test -p "test_pcb_probe.py"
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

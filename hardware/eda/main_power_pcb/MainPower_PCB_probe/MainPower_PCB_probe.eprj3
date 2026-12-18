@@ -1,0 +1,123 @@
+{
+  "name": "MainPower_PCB_probe",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 23:43:18",
+  "updated_at": "2026-12-18 23:43:18",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI_EDA main power schematic: 24V isolated wide-output CNC power supply (BOM v1.2)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "3e15553a9d7f7359",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "d4d11fcf78d5dfc3": {
+        "uuid": "d4d11fcf78d5dfc3",
+        "title": "Board_main_power",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "bf6cddf3b9405f73": {
+        "uuid": "bf6cddf3b9405f73",
+        "name": "Schematic_main_power",
+        "board": "d4d11fcf78d5dfc3",
+        "source": "",
+        "version": "1797630616716",
+        "updateTime": 1797630616716
+      }
+    },
+    "sheets": {
+      "7c600a6bce8ea181": {
+        "uuid": "7c600a6bce8ea181",
+        "title": "01_Input_Inv_T1",
+        "schematic_uuid": "bf6cddf3b9405f73",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797622922114",
+        "updateTime": 1797622922114
+      },
+      "06efafcd7710b3aa": {
+        "uuid": "06efafcd7710b3aa",
+        "title": "02_Rect_Boost_Buck_Out",
+        "schematic_uuid": "bf6cddf3b9405f73",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797622923651",
+        "updateTime": 1797622923651
+      },
+      "2d276ec2a5b8e7e9": {
+        "uuid": "2d276ec2a5b8e7e9",
+        "title": "03_Aux_Isolated_Power",
+        "schematic_uuid": "bf6cddf3b9405f73",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797622924062",
+        "updateTime": 1797622924062
+      },
+      "1bd55e454abd5f6a": {
+        "uuid": "1bd55e454abd5f6a",
+        "title": "04_Sense_Protect_MCU",
+        "schematic_uuid": "bf6cddf3b9405f73",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797622925205",
+        "updateTime": 1797622925205
+      }
+    },
+    "pcbs": {
+      "5f9fa05ba7301231": {
+        "uuid": "5f9fa05ba7301231",
+        "title": "PCB1",
+        "board": "d4d11fcf78d5dfc3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797630635173",
+        "updateTime": 1797630635173
+      }
+    },
+    "panels": {
+      "e260aacc7f7c2874": {
+        "uuid": "e260aacc7f7c2874",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "3e15553a9d7f7359",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "ai_eda.pcb_probe_summary.v1",
+ "version": "v1.6",
+ "scenario": "pcb_probe_180x120",
+ "status": "PASS",
+ "problems": [],
+ "board": {
+  "w_mm": 180.0,
+  "h_mm": 120.0,
+  "copper_layers": 4,
+  "outline_layer": 11,
+  "outline_width_mil": 10
+ },
+ "project_dir": "hardware/eda/main_power_pcb/MainPower_PCB_probe",
+ "source_placement": "hardware/pcb/placement_v16.json",
+ "counts": {
+  "placement_items": 139,
+  "pcb_components_before": 0,
+  "pcb_components_after_import": 139,
+  "nets_after_import": 74,
+  "placed": 139,
+  "missing": [],
+  "check_components": 139,
+  "check_nets": 74,
+  "pcb_netlist_components": 139,
+  "pcb_netlist_nets": 74,
+  "outline_polylines_layer11": 1
+ },
+ "drc": {
+  "pcb_drc_pass": false,
+  "violation_groups": 2,
+  "note": "PCB 未布线/未铺铜，PCB 级 DRC 不通过属预期；本探针不产出 Gerber/不打板"
+ },
+ "gerber_generated": false,
+ "notes": [
+  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心），非最终电气布局",
+  "板框 180x120 为 docs/ECO/ECO-008-草案.md 推荐方案，签核前不代表 v1.6 已生效数值",
+  "未做：隔离带 keepout/开槽、过孔/走线/铺铜、PCB DRC 清零、DFM、Gerber"
+ ],
+ "executed_at": "2026-12-19 05:50:39"
+}
