@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"project":"Case1_555_Breathing_LED","active":true,"schName":"555_Breathing_LED","drcSummary":[{"type":"warn","title":"","msg":""}],"netlistLen":10217,"netErr":null,"netlistHead":"PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nU1\r\nFOOTPRINT\r\nSOP-8_L5.0-W4.0-P1.27-LS6.0-BL\r\nPARTTYPE\r\nNE555\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nNE555\r\nPCB L"},"logs":[],"durationMs":180}

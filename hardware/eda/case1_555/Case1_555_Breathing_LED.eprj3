@@ -1,0 +1,96 @@
+{
+  "name": "Case1_555_Breathing_LED",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 23:02:14",
+  "updated_at": "2026-12-18 23:02:14",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Case 1: 555 breathing LED (EDA CLI baseline)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "f255816c468d5385",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "5b1d255a0750f575": {
+        "uuid": "5b1d255a0750f575",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "404b5ca1ef9d1849": {
+        "uuid": "404b5ca1ef9d1849",
+        "name": "555_Breathing_LED",
+        "board": "",
+        "source": "",
+        "version": "1797606376083",
+        "updateTime": 1797606376083
+      }
+    },
+    "sheets": {
+      "ccc84dc1f1675ae0": {
+        "uuid": "ccc84dc1f1675ae0",
+        "title": "P1",
+        "schematic_uuid": "404b5ca1ef9d1849",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797606376083",
+        "updateTime": 1797606376083
+      }
+    },
+    "pcbs": {
+      "c0166054e44d0122": {
+        "uuid": "c0166054e44d0122",
+        "title": "PCB1",
+        "board": "5b1d255a0750f575",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797606170542",
+        "updateTime": 1797606170542
+      }
+    },
+    "panels": {
+      "eeff7c3e9ad34908": {
+        "uuid": "eeff7c3e9ad34908",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "f255816c468d5385",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
