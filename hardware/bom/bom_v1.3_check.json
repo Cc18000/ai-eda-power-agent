@@ -1,0 +1,120 @@
+{
+  "version": "v1.3",
+  "date": "2026-12-19",
+  "source": "BOM v1.2 + hardware/eda/main_power/{BOM_main_power.csv,bom_crosscheck.csv,Netlist_main_power.net} + docs/14 + docs/11 + ECO-001..004",
+  "rows": 63,
+  "total_qty": 155,
+  "category_rows": {
+    "IC/模块": 10,
+    "MOSFET": 5,
+    "二极管": 6,
+    "保护": 5,
+    "磁元件": 5,
+    "电容": 10,
+    "通用阻容(KIT)": 6,
+    "采样/精密": 9,
+    "接口/结构": 5,
+    "结构": 1,
+    "PCB": 1
+  },
+  "category_qty": {
+    "IC/模块": 12,
+    "MOSFET": 9,
+    "二极管": 12,
+    "保护": 8,
+    "磁元件": 5,
+    "电容": 18,
+    "通用阻容(KIT)": 46,
+    "采样/精密": 14,
+    "接口/结构": 29,
+    "结构": 1,
+    "PCB": 1
+  },
+  "eda_components": 131,
+  "eda_covered": 131,
+  "eda_uncovered": [],
+  "non_eda_designators": [
+    "H1",
+    "H2",
+    "MECH1",
+    "PCB1",
+    "TP1",
+    "TP10",
+    "TP11",
+    "TP12",
+    "TP13",
+    "TP14",
+    "TP15",
+    "TP16",
+    "TP17",
+    "TP18",
+    "TP19",
+    "TP2",
+    "TP20",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP6",
+    "TP7",
+    "TP8",
+    "TP9"
+  ],
+  "duplicate_designators": [],
+  "qty_mismatch_rows": [],
+  "lcsc_filled_rows": 59,
+  "lcsc_missing_rows": 4,
+  "lcsc_missing_detail": [
+    {
+      "designator": "T1",
+      "lcsc": "按型号检索（下单前复核）",
+      "order_note": "不买成品、不按 EDA 占位 C9900292356 下单；自备 EE30 PC40 磁芯×2 套 + EE30 卧式骨架 + 0.6mm 漆包线（≥10m），见 ORDER_CHECKLIST §4 与 BOM_v1.3_summary 自绕单列"
+    },
+    {
+      "designator": "L2",
+      "lcsc": "按型号检索（下单前复核）",
+      "order_note": "EDA 占位 C186779 的 Isat/DCR 不满足要求，严禁按占位料下单；自绕 T130-26（或成品满足 1mH/Isat≥2.5A/DCR≤0.30Ω）；详见 ORDER_CHECKLIST §4"
+    },
+    {
+      "designator": "L3",
+      "lcsc": "按型号检索（下单前复核）",
+      "order_note": "EDA 占位 C723860 不满足 Isat/DCR，严禁按占位料下单；自绕/成品按 2.2mH/Isat≥1.5A/DCR≤0.35Ω；详见 ORDER_CHECKLIST §4"
+    },
+    {
+      "designator": "PCB1",
+      "lcsc": "嘉立创 PCB 下单（非 LCSC 料号）",
+      "order_note": "本行仅作打样预算/下单提示；需 PCB 布局/Gerber 完成后下单；5 片约 ¥30–60"
+    }
+  ],
+  "checks": {
+    "位号无重复（全部行展开后唯一）": true,
+    "数量=行位号数量（每行 Qty == 位号个数）": true,
+    "EDA 实产 131 器件 100% 覆盖有归属": true,
+    "Q9 备注已改（栅-源 100k 接 RECT_P，非上拉到 12V）": true,
+    "Q9 源极为次级 GND（按 EDA 网表，与初级 PGND 分开）": true,
+    "D12 在列（BZT52C12 / C541639 / SOD-123）": true,
+    "D10/D11 拆分为两行且 LCSC 为 EDA 实产": true,
+    "T1 实料说明在列（EE30/PC40 20:20 自绕，占位不可采购）": true,
+    "L2 实料说明在列（1mH/Isat≥2.5A/DCR≤0.30Ω，T130-26，占位不可采购）": true,
+    "L3 实料说明在列（2.2mH/Isat≥1.5A/DCR≤0.35Ω，T130-26，占位不可采购）": true,
+    "U1 核心板母座 H1,H2 已补（C2977589）": true,
+    "ECO-001 E1: U5=IR2110": true,
+    "ECO-001 E1: U2/U3=IR2104 ×2": true,
+    "ECO-001 E4: SMAJ33A ×4": true,
+    "ECO-001 E5: R4=22k/1W": true,
+    "ECO-001: C2/C3=100V 禁 63V": true,
+    "ECO-001 E7: C31–C33=10nF": true,
+    "ECO-001 E6: L1 DCR≤0.15 / L2 ≤0.30 / L3 ≤0.35": true,
+    "ECO-001 E11: Q8 + NTC1 预充旁路在列": true,
+    "Q8 栅-源上拉 RQ8GS 标注 RECT_P/非 12V（KIT-G3）": true
+  },
+  "problems": [],
+  "warnings": [
+    "非 LCSC 料号行: T1 -> 按型号检索（下单前复核）",
+    "非 LCSC 料号行: L2 -> 按型号检索（下单前复核）",
+    "非 LCSC 料号行: L3 -> 按型号检索（下单前复核）",
+    "非 LCSC 料号行: PCB1 -> 嘉立创 PCB 下单（非 LCSC 料号）",
+    "BOM v1.2 未在 EDA 落位项（不下单/预留）：KIT-G4 4、KIT-G5 4、KIT-G6 4、KIT-G7 2、KIT-C3 2、TP1–TP20（见 ORDER_CHECKLIST 明确不买/选配）",
+    "EDA 占位料号 C9900292356(T1)/C186779(L2)/C723860(L3) 未作为采购料号；L1 C17442802 与 Rsh C9900015239 规格须下单前核规格书"
+  ],
+  "pass": true
+}
