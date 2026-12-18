@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sim_system.py -- 系统级校核（v1.5 生效：ECO-003 D1–D4 + ECO-005 隔直电容 Vbus 复核 + ECO-006 RUN 态 slew 对齐）
+sim_system.py -- 系统级校核（v1.6 生效：ECO-003 D1–D4 + ECO-005 Vbus 复核 + ECO-006 RUN 态 slew 对齐 + ECO-007 F2/TVS6/PTC/LOFC/E7-10 过冲封波复算）
 
 覆盖：
   1) 输入预充：NTC 15Ω 给 C1 470µF 充电、18V 旁路时序；
@@ -17,10 +17,14 @@ sim_system.py -- 系统级校核（v1.5 生效：ECO-003 D1–D4 + ECO-005 隔�
   7) ECO-005（E5-37/E5-09）隔直电容复核：Vbus 满载（22/24/26V 输入 → 19.2/21.1/23.1V）的 Boost 小信号/时域/
      Burst/守卫与 Dmax/UVLO 判据 → out/eco005_vbus_recheck.md；
   8) ECO-006 E6-03：Boost/Buck 控制策略核对（仅软启期 duty slew、RUN 态不限制 → 与固件修复后一致）；
-     轻载↔25W 切换（修复后 vs 恒 slew 反事实对照）由 `sim_eco006.py` 执行并写 out/eco006_report.md。
+     轻载↔25W 切换（修复后 vs 恒 slew 反事实对照）由 `sim_eco006.py` 执行并写 out/eco006_report.md；
+  9) ECO-007（v1.6）：E7-01 TVS6 钳位复算、E7-02 F2 开路=负载断开（新拓扑 vs 旧拓扑反事实）、
+     E7-03 PTC 压降补偿、E7-04 LOFC 0.2ms 峰流、E7-10 Buck CV 过冲封波（300/100mV，sim_buck_eco 默认启用）
+     → `sim_eco007.py` 执行并写 out/eco007_report.md。
 
 输出：out/system_results.json、out/system_report.md、out/eco003_report.md、out/eco005_vbus_recheck.md、
-      out/eco006_report.md（+eco006_results.json）、out/eco003_params.json、out/startup_waveforms.png、
+      out/eco006_report.md（+eco006_results.json）、out/eco007_report.md（+eco007_results.json）、
+      out/eco003_params.json、out/startup_waveforms.png、
       out/boost_burst_waveforms.png、out/buck_boost_ripple.png、out/step_and_tolerance?（tolerance 以表为主）
 用法：python tools/sim/sim_system.py
 """
@@ -67,7 +71,7 @@ VBOOST_LSB = 3300.0 / 4095.0 * (104700.0 / 4700.0) / 1000.0    # V, 17.952mV
 # ECO-003 参数（唯一来源；写入 eco003_params.json 供 gen_fw_params.py 生成宏）
 # ---------------------------------------------------------------------------
 ECO = {
-    "eco": "ECO-003", "status": "v1.5-effective (ECO-006)",
+    "eco": "ECO-003", "status": "v1.6-effective (ECO-007)",
     "buck": {
         "soft_ilim_ma": 800, "soft_ramp_mv_per_ms": 500, "soft_timeout_ms": 500,
         "burst_hys_mv": 33, "burst_enter_ma": 40, "burst_exit_ma": 60,
@@ -128,16 +132,22 @@ def sim_buck_eco(vset, rload=None, t_end=0.08, iset=1.0, vboost=65.0,
                  burst_enter=0.040, burst_exit=0.060, burst_hys=0.033,
                  burst_imin=0.005, burst_itgt_mult=2.0, tau_i=0.005,
                  pulse_mode="adaptive", quantize=True, p=None,
-                 rload2=None, t_load=None, vboost_fn=None, rec_div=10):
-    """rload=None 表示仅 10k 输出泄放(rpre=10k)；rload 为外部负载电阻。
-    rload2/t_load：负载阶跃。vboost_fn(t)：Vboost 时变（联合纹波测试）。
+                 rload2=None, t_load=None, vboost_fn=None, rec_div=10,
+                 rpre=10e3, rload3=None, t_load2=None,
+                 ov_guard=True, ov_guard_mv=300.0, ov_release_mv=100.0):
+    """rload=None 表示仅输出泄放电阻 rpre（默认 10k=R5）；rload 为外部负载电阻。
+    rload2/t_load：负载阶跃；rload3/t_load2：第二段负载（如 F2 开路→复位，ECO-007 E7-02；
+    此时 rpre 可传 R5∥(R1+R6)=9.13k 以精确表示 F2 断开后的残留预负载）。vboost_fn(t)：Vboost 时变（联合纹波测试）。
+    ov_guard/ov_guard_mv/ov_release_mv（ECO-007 E7-10）：CV 输出过冲封波（RUN/BUCK_SOFT CV 路径）——
+    `vout > vref_comp+300mV → duty=0`、`vout < vref_comp+100mV → 释放`（回差 200mV，ADC 量化后比较）；
+    sim 未建模 F2 压降，vref_comp 以 vref 近似（PTC 补偿为环外 DC 偏置，相对阈值等价）；burst 路径不适用（自身滞回）。
+    rec 列：t, vo, il, d, vref, cv_flag, cc_flag, i_load_est, ov_guard_flag（第 9 列）。
     """
     if p is None:
         p = P["buck"]
     b, a = SL.comp_coeffs(p, 1.0)
     ctrl = DigitalComp(b, a)
     L, C, Rc, RL = BUCK_L, BUCK_C, BUCK_RC, BUCK_RL
-    rpre = 10e3
     rcur = math.inf if rload is None else rload
     def rtot_of(rc):
         return 1.0 / (1.0 / rc + 1.0 / rpre) if rc != math.inf else rpre
@@ -150,16 +160,20 @@ def sim_buck_eco(vset, rload=None, t_end=0.08, iset=1.0, vboost=65.0,
     cc_active = False; e_i_prev = 0.0
     il_acc = 0.0; i_est = 0.0; vo_f = 0.0
     burst_d = 0.0; burst_on = False
+    ov_on = False
     mode = "burst"
     kp_i, ki_i = 0.15, 300.0
     t_next_ctrl = 0.0; t_next_pwm = 0.0; pwm_d = 0.0
     n = int(t_end / DT) + 1
     rec = []
     sw = False
+    sw2 = False
     for i in range(n):
         t = i * DT
         if t_load is not None and rload2 is not None and not sw and t >= t_load:
             sw = True; rcur = rload2; rtot = rtot_of(rcur)
+        if t_load2 is not None and rload3 is not None and not sw2 and t >= t_load2:
+            sw2 = True; rcur = rload3; rtot = rtot_of(rcur)
         if t >= t_next_ctrl - 1e-12:
             if vboost_fn is not None:
                 vb_cur = vboost_fn(t)
@@ -175,6 +189,12 @@ def sim_buck_eco(vset, rload=None, t_end=0.08, iset=1.0, vboost=65.0,
             keff = SL.k_buck(p, vb_meas)
             dff = min(0.95, max(0.0, vref / max(vb_cur, 1.0)))
             ilim = min(iset, ilim_max, 25.0 / max(vref, 0.5))
+            # ---- ECO-007 E7-10：CV 输出过冲封波状态（vout>vref_comp+300mV 封波；<vref_comp+100mV 释放）----
+            if ov_guard:
+                if (not ov_on) and qvo > vref + ov_guard_mv * 1e-3:
+                    ov_on = True
+                elif ov_on and qvo < vref + ov_release_mv * 1e-3:
+                    ov_on = False
             # ---- 模式滞回：轻载 Iout_est < 40mA 进 burst；>60mA 回 Type III ----
             if mode == "burst":
                 if i_load_est > burst_exit:
@@ -202,35 +222,40 @@ def sim_buck_eco(vset, rload=None, t_end=0.08, iset=1.0, vboost=65.0,
                 burst_d = dp if burst_on else 0.0
                 d = burst_d
             else:
-                # Type III + CC：CC 期间冻结电压环；退出时以 u_off 实现无扰
-                il_q = round(il_avg / IOUT_LSB) * IOUT_LSB if quantize else il_avg
-                if not cc_active:
-                    u = ctrl.step(keff * (vref - qvo))
-                    d_v = min(0.95, max(0.0, dff + u + u_off))
-                    if il_q > ilim:
-                        cc_active = True
-                        d_i = d_v
-                        e_i_prev = ilim - il_q
-                        d = d_i
-                    else:
-                        d = d_v; d_i = d_v
-                if cc_active:
-                    e_i = ilim - il_q
-                    d_i = d_i + kp_i * (e_i - e_i_prev) + ki_i * TCTRL * e_i
-                    d_i = min(0.95, max(0.0, d_i))
-                    e_i_prev = e_i
-                    ev = vref - qvo
-                    # CC 只在输出低于设定时保持；输出达到/超过设定即交还 CV（无扰复位+偏移）。
-                    # 过载时 vo 低于 vref、ev 为正，持续 CC 限流（如 55V/0.45A+泄放略超 25W 包络）。
-                    if ev <= 1e-9:
-                        cc_active = False
-                        ctrl.reset()
-                        u_off = d_i - dff
-                        d_v = d_i; d = d_i
-                    else:
-                        d = d_i
-                if d < 0.002:
-                    d = 0.0
+                if ov_on:
+                    # E7-10 过冲封波：CV 路径立即 duty=0；冻结电压/电流补偿器（不积分/不进 CC）
+                    d = 0.0; d_v = 0.0; d_i = 0.0
+                    cc_active = False; e_i_prev = 0.0
+                else:
+                    # Type III + CC：CC 期间冻结电压环；退出时以 u_off 实现无扰
+                    il_q = round(il_avg / IOUT_LSB) * IOUT_LSB if quantize else il_avg
+                    if not cc_active:
+                        u = ctrl.step(keff * (vref - qvo))
+                        d_v = min(0.95, max(0.0, dff + u + u_off))
+                        if il_q > ilim:
+                            cc_active = True
+                            d_i = d_v
+                            e_i_prev = ilim - il_q
+                            d = d_i
+                        else:
+                            d = d_v; d_i = d_v
+                    if cc_active:
+                        e_i = ilim - il_q
+                        d_i = d_i + kp_i * (e_i - e_i_prev) + ki_i * TCTRL * e_i
+                        d_i = min(0.95, max(0.0, d_i))
+                        e_i_prev = e_i
+                        ev = vref - qvo
+                        # CC 只在输出低于设定时保持；输出达到/超过设定即交还 CV（无扰复位+偏移）。
+                        # 过载时 vo 低于 vref、ev 为正，持续 CC 限流（如 55V/0.45A+泄放略超 25W 包络）。
+                        if ev <= 1e-9:
+                            cc_active = False
+                            ctrl.reset()
+                            u_off = d_i - dff
+                            d_v = d_i; d = d_i
+                        else:
+                            d = d_i
+                    if d < 0.002:
+                        d = 0.0
             t_next_ctrl += TCTRL
         if t >= t_next_pwm - 1e-12:
             pwm_d = d
@@ -267,7 +292,7 @@ def sim_buck_eco(vset, rload=None, t_end=0.08, iset=1.0, vboost=65.0,
         if i % rec_div == 0:
             vo2 = (vc + Rc * il) / (1.0 + Rc / rtot)
             rec.append((t, vo2, il, d, vref, 1.0 if mode == "cv" else 0.0,
-                        1.0 if cc_active else 0.0, i_load_est))
+                        1.0 if cc_active else 0.0, i_load_est, 1.0 if ov_on else 0.0))
     return np.array(rec)
 
 
@@ -1284,6 +1309,24 @@ def main() -> int:
         print("   eco006-db", r["direction"], r["strategy"], "vmin", m["vmin_post_V"], "vmax", m["vmax_post_V"],
               "iLpk", m["il_peak_post_A"], "guard_ms", m["guard_post_ms"], "rec", m["recover_ms"], "pass", r["pass"])
 
+    # ---------------- ECO-007（v1.6）：TVS6 / F2 开路 / PTC 补偿 / LOFC ----------------
+    import sim_eco007
+    RES["eco007"] = sim_eco007.run(sys.modules[__name__])
+    r7 = RES["eco007"]
+    print("[ECO-007] tvs6 pass", r7["tvs6"]["pass"], "VIN_U9_max", r7["tvs6"]["new_VIN_U9_max_all_V"],
+          "margin", r7["tvs6"]["new_margin_to_35V"],
+          "| F2 safety", r7["f2_open"]["judge"]["safety_pass"],
+          "strict_hold", r7["f2_open"]["judge"]["strict_hold_pass"], "all", r7["f2_open"]["judge"]["pass"])
+    for k in ("12V/1A", "55V/0.45A"):
+        a = r7["f2_open"]["standard"][k]
+        print("   eco007 F2-open", k, "vmax", a["open_vmax_V"], "os", a["open_overshoot_V"],
+              "duty_max", a["open_duty_max"], "ilpk", a["open_il_peak_A"], "ovp_pred", a["ovp_predicted"],
+              "lofc", a["lofc_predicted"], "restore_dip", a["restore_dip_V"],
+              "rec0.2", a["restore_rec_0p2V_ms"])
+    for o in r7["f2_open"]["old_topo_counterfactual"]:
+        print("   eco007 old-topo", o["case"], "5ms", o["win_5ms"]["peak_V"], "V/", o["win_5ms"]["peak_iL_A"],
+              "A; 0.2ms", o["win_0p2ms"]["peak_V"], "V/", o["win_0p2ms"]["peak_iL_A"], "A")
+
     # ---------------- 图 ----------------
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
     ax = axes[0, 0]
@@ -1343,13 +1386,14 @@ def main() -> int:
     write_eco003_report(RES)
     write_eco005_vbus_recheck(RES)
     sim_eco006.write_outputs(RES["eco006"])
+    sim_eco007.write_outputs(RES["eco007"])
     return 0
 
 
 def write_report(R: dict) -> None:
     L = []
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
-    L.append("# v1.5 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐）\n")
+    L.append("# v1.6 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐 / ECO-007 F2·TVS6·PTC·LOFC）\n")
     L.append("- 脚本：`tools/sim/sim_system.py`；`python tools/sim/sim_system.py` 可复现；"
              "输出 `system_results.json`、`eco003_report.md`、`eco003_params.json`、波形 PNG。\n")
     L.append("- 模型：50kHz 开关级时域（DCM 自然进入、ESR/DCR、ADC 16.6mV/LSB 量化、10kHz 数字控制、1 拍延迟），"
@@ -1471,6 +1515,22 @@ def write_report(R: dict) -> None:
         L.append(f"- 修复后（仅软启限 slew、RUN 无限）：核心 {fixed_ok}/{fixed_n} PASS；反事实（RUN 恒 slew 0.005/tick）：{cf_ok}/{cf_n} PASS"
                  f"（light→25W 最低 56.048V、iL 峰 6.585A>2.5A、触发 guard）；1.0–1.5W 静区扩展工况："
                  f"{'全部 PASS' if r6['extended_all_pass'] else '存在 FAIL（如实列出，见报告 §3 及最小建议）'}。详见 `eco006_report.md`。\n")
+    r7 = R.get("eco007")
+    if r7:
+        tv = r7["tvs6"]; f2 = r7["f2_open"]; jd = f2["judge"]
+        A = f2["standard"]["12V/1A"]; B = f2["standard"]["55V/0.45A"]
+        L.append("\n## 10. ECO-007（v1.6）TVS6 / F2 开路（E7-10 过冲封波）/ PTC 补偿 / LOFC 复算\n")
+        L.append(f"- **E7-01 TVS6=SMAJ26A**：{'PASS' if tv['pass'] else 'FAIL'} —— 正常 26V 不导通（{tv['normal_VIN_U9_min_max'][0]:.2f}–{tv['normal_VIN_U9_min_max'][1]:.2f}V）；"
+                 f"45.4V 浪涌 VIN_U9 ≤ {tv['new_VIN_U9_max_all_V']}V（<35V，余量 {tv['new_margin_to_35V']}V；旧 1SMA4752A 40.4–41.5V FAIL）。")
+        L.append(f"- **E7-02/E7-10 F2 开路=负载断开（F2 回退反馈点之后 + CV 过冲封波 300/100mV）**：安全目标 **{'PASS' if jd['safety_pass'] else 'FAIL'}**"
+                 f"（反馈闭环、duty {A['open_duty_max']}/{B['open_duty_max']} 不饱和、LOFC 不触发、**无 OVP/FAULT**、C3 {A['open_vmax_V']}/{B['open_vmax_V']}V≪100V、iL {A['open_il_peak_A']}/{B['open_il_peak_A']}A、"
+                 f"无 94–102V/15A；旧拓扑 5ms 反事实 101.8V/15.1A）；"
+                 f"**峰：12V +{A['open_overshoot_V']}V（峰 {A['open_vmax_V']}V，相位 +{jd['phase_sweep_overshoot_range_V'][0]}…+{jd['phase_sweep_overshoot_range_V'][1]}V）> +0.6V 目标 FAIL / 55V +{B['open_overshoot_V']}V PASS**；"
+                 f"稳态 ±0.5V PASS（回落 {f2['long_open']['12V/1A']['settle_back_band_ms']}/{f2['long_open']['55V/0.45A']['settle_back_band_ms']}ms）；E7-10 目标 **{'PASS' if jd['e710_target_pass'] else 'FAIL'}**；"
+                 f"建议 200mV 阈值（12V 峰 {jd['guard_alt_200mV']['12V/1A']['open_vmax_V']}V）或目标改 ≤0.8V；恢复 PR-07 原口径 FAIL/修订口径 12V 部分 FAIL（见 `eco007_report.md` §2.3/§2.5；封波前 +2.073V→现 +{A['open_overshoot_V']}V，OVP 已消除）。")
+        L.append(f"- **E7-03 PTC 补偿**：宏 100mΩ/150mV；1A 残差 +{r7['ptc_comp']['worst_res_1A_mV'][1]:.0f}…{r7['ptc_comp']['worst_res_1A_mV'][0]:.0f}mV（0.45A +{r7['ptc_comp']['worst_res_0p45A_mV'][1]:.0f}…{r7['ptc_comp']['worst_res_0p45A_mV'][0]:.0f}mV）；已按修订口径 ±(1%+80mV)/±(1%+100mV)；环外 DC 前馈，不影响环路 PM/GM。")
+        L.append("- **E7-04 LOFC 0.2ms**：反馈失效 0.2ms 内 iL 峰 " + "/".join(f"{x['case']} {x['iL_0p2ms_A']}A" for x in f2["lofc_r13"]) + "（R-13 依据）。"
+                 "既有 D1/D2/D4/ECO-005/006 在过冲封波默认开启后数值不变（封波不触发）。详见 `eco007_report.md`。\n")
     open(os.path.join(OUT, "system_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "system_report.md"))
 
@@ -1479,13 +1539,15 @@ def write_eco003_report(R: dict) -> None:
     da = R["buck_d1"]; d2 = R["buck_d2"]; d4 = R["boost_d4"]; tol = R["tolerance"]
     sb = tol["buck_summary"]; ss = tol["boost_summary"]; rb = R["buck_boost_ripple"]
     L = []
-    L.append("# ECO-003 仿真验证报告（D1–D4；v1.5 生效：ECO-003 历史结论经 ECO-005/ECO-006 复核仍有效）\n")
+    L.append("# ECO-003 仿真验证报告（D1–D4；v1.6 生效：ECO-003 历史结论经 ECO-005/006/007 复核仍有效）\n")
     L.append("> **ECO-005 复核注（v1.4 生效）**：T1 原边串隔直电容（E5-09：2×4.7µF/63V 并）后 Vbus 满载 21.65→≈21.1V（24V 输入）、"
              "19.76→≈19.2V（22V 输入）。已用该 Vbus 复跑 Boost 小信号/时域/Burst/容差（见 §5 与 `tools/sim/out/eco005_vbus_recheck.md`）："
              "**D1–D4 的历史结论不改，对 v1.4 仍有效**。\n")
     L.append("> **ECO-006 对齐注（v1.5 生效）**：固件 Boost 电压环 duty slew 改为**仅软启期生效、RUN 态不限制**（与 §D4 仿真模型一致，E6-03）；"
              "轻载↔25W 切换复核（修复后 vs 恒 slew 反事实）见 §6 与 `tools/sim/out/eco006_report.md`：**修复后 iL 峰 1.699A<2.5A、Vboost 最低 63.281V、无 guard 误触发**；"
              "D1–D4 历史数值/判据不改。\n")
+    L.append("> **ECO-007 复算注（v1.6 生效）**：TVS6 改 SMAJ26A、F2 回退到反馈点之后（F2 开路=负载断开）→ E7-01…E7-04 复算见 §7 与 `tools/sim/out/eco007_report.md`；"
+             "**环路零极点/增益调度/D1–D4 判据与数值不改**（Buck `sim_buck_eco` 仅新增可选参数 `rpre/rload3/t_load2`，默认行为不变）；R-12 静区（1.0–1.5W）v1.6 仍为残余（见 §6/`eco006_report.md` §3）。\n")
     L.append("> 依据：负责人已拍板 D1–D4（`.workbuddy/overnight/PLAN.md`）；本报告由 `tools/sim/sim_system.py` 自动生成，"
              "参数唯一来源 `tools/sim/out/eco003_params.json`；`gen_fw_params.py` 据此生成 `firmware/app/app_ctrl_params.h` 宏。\n")
     L.append("## 1. D1–D4 判据 / 结果 / PASS-FAIL 表\n")
@@ -1663,6 +1725,22 @@ def write_eco003_report(R: dict) -> None:
                  f"25W→light 峰值 66.577V 守卫封波、iL 峰 1.311/1.473A、进入 burst 7.2ms、恢复 45.6ms）；"
                  f"**反事实（RUN 恒 slew）{cf_ok}/{cf_n} PASS** —— light→25W 最低 56.048V、iL 峰 6.585A（>L2 Isat 2.5A）、guard 触发 0.68ms、恢复 36.8ms → 证实 ECO-006 修复必要。")
         L.append(f"- **扩展 1.0–1.5W 静区（CV/DCM，非 ECO-006 放行判据）**：{'全部 PASS' if r6['extended_all_pass'] else '存在 FAIL（`1.2W→25W` 最低 51.190V、恢复 43.9ms；`25W→1.2W` guard 抖动 39.59ms、恢复 430.7ms；修复前后数值一致 → 与 slew 无关的 DCM CV 积分偏置遗留，最小建议见 `eco006_report.md` §3）'}。\n")
+    # ---------------- ECO-007（v1.6 生效）：TVS6 / F2 开路 / PTC 补偿 / LOFC（不改写 §1–§6 历史结论） ----------------
+    r7 = R.get("eco007")
+    if r7:
+        tv = r7["tvs6"]; f2 = r7["f2_open"]; jd = f2["judge"]
+        A = f2["standard"]["12V/1A"]; B = f2["standard"]["55V/0.45A"]
+        L.append("\n---\n")
+        L.append("## 7. ECO-007（v1.6 生效）复算：E7-01 TVS6 / E7-02 F2 开路（E7-10 过冲封波）/ E7-03 PTC 补偿 / E7-04 LOFC\n")
+        L.append("> 详见 `tools/sim/out/eco007_report.md`（`sim_eco007.py`）；D1–D4 判据/数值不改（环路零极点/增益调度不变；过冲封波默认启用后 D1/D2/D4/eco006 数值一致）。\n")
+        L.append("| 项 | 关键结果 | 判定 |\n|---|---|---|")
+        L.append(f"| E7-01 TVS6=SMAJ26A | 正常 26V 不导通；45.4V 浪涌 VIN_U9 ≤ **{tv['new_VIN_U9_max_all_V']}V**（余量 {tv['new_margin_to_35V']}V）；旧 1SMA4752A 40.38–41.46V | **{'PASS' if tv['pass'] else 'FAIL'}** |")
+        L.append(f"| E7-02/E7-10 F2 开路=负载断开（安全目标） | 反馈闭环、duty {A['open_duty_max']}/{B['open_duty_max']} 不饱和、LOFC 否、**无 OVP/FAULT**、C3 {A['open_vmax_V']}/{B['open_vmax_V']}V（≪100V）、iL {A['open_il_peak_A']}/{B['open_il_peak_A']}A、无 94–102V/15A（旧拓扑 5ms 反事实 101.8V/15.1A） | **{'PASS' if jd['safety_pass'] else 'FAIL'}** |")
+        L.append(f"| E7-10 目标：峰 ≤Vset+0.6V；稳态 ±0.5V | 12V 峰 **{A['open_vmax_V']}V（+{A['open_overshoot_V']}V，相位 +{jd['phase_sweep_overshoot_range_V'][0]}…+{jd['phase_sweep_overshoot_range_V'][1]}V）**；55V 峰 {B['open_vmax_V']}V（+{B['open_overshoot_V']}V）；回落 {f2['long_open']['12V/1A']['settle_back_band_ms']}/{f2['long_open']['55V/0.45A']['settle_back_band_ms']}ms；建议 200mV 阈值→12V 峰 {jd['guard_alt_200mV']['12V/1A']['open_vmax_V']}V | 12V **FAIL**（>0.6V）/55V PASS；总 **{'PASS' if jd['e710_target_pass'] else 'FAIL'}** |")
+        L.append(f"| E7-02 恢复 F2（PR-07） | 早恢复跌落 {A['restore_dip_V']}/{B['restore_dip_V']}V、±0.2V {A['restore_rec_0p2V_ms']}/{B['restore_rec_0p2V_ms']}ms；原 PR-07 FAIL；ECO-002 修订口径 12V 早恢复 ±0.2V {A['restore_rec_0p2V_ms']}ms✗、55V 早恢复 PASS、0→1A 100% 阶跃 FAIL（既有带宽/C3） | 部分 FAIL（如实列） |")
+        L.append(f"| E7-03 PTC 补偿（100mΩ/150mV） | 1A 残差 +{r7['ptc_comp']['worst_res_1A_mV'][1]:.0f}…{r7['ptc_comp']['worst_res_1A_mV'][0]:.0f}mV；0.45A +{r7['ptc_comp']['worst_res_0p45A_mV'][1]:.0f}…{r7['ptc_comp']['worst_res_0p45A_mV'][0]:.0f}mV；环外 DC 前馈 | 已按修订口径 ±(1%+80mV)/±(1%+100mV) |")
+        L.append("| E7-04 LOFC 0.2ms（R-13） | 反馈失效 0.2ms 内 iL 峰：" + "、".join(f"{x['case']} {x['iL_0p2ms_A']}A" for x in f2["lofc_r13"]) + "；C3 ≤14.5V | 残余 R-13 |")
+        L.append("\n- 注：ECO-006 扩展 1.0–1.5W 静区（R-12）v1.6 仍为残余（未改环路，数值不变，见 §6）。\n")
     open(os.path.join(OUT, "eco003_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "eco003_report.md"))
 

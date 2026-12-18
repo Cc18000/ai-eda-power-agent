@@ -1,7 +1,7 @@
 /**
  * @file app_ctrl_params.h
  * @brief 电源控制参数（由 tools/sim/gen_fw_params.py 自动生成，请勿手改）
- * @details 基线 v1.5：ECO-001 + ECO-002 + ECO-003 + ECO-005 + ECO-006（v1.5 生效；ECO-006 未改环路系数/D1–D4 阈值宏，仅对齐 RUN 态 duty slew 策略）。
+ * @details 基线 v1.6：ECO-001 + ECO-002 + ECO-003 + ECO-005 + ECO-006 + ECO-007（v1.6 生效；ECO-007 未改环路系数/D1–D4 阈值宏，新增 E7-03 F2 PTC 压降补偿 2 宏与 E7-10 Buck 过冲封波 2 宏）。
  *          - 电压环：10kHz 数字 Type III（双线性离散，Ts=100us，含 1 拍延迟整定）。
  *          - 系数 b/a 为单位增益离散系数（Q31）；实际增益 = K_eff × 误差，先乘再入环。
  *          - ECO-003：Buck 轻载 burst/滞回、0.8A/25W 软启限流、Boost 增益×18 软启+OVP 守卫+轻载 burst。
@@ -74,8 +74,8 @@ static const int32_t APP_BOOST_A_Q31[4] = { 2147483647, 374169243, -1836964112, 
 #define BUCK_MIN_PULSE_NS       100u
 
 /* ==========================================================================
- * ECO-003（v1.5 生效沿用；ECO-005/ECO-006 未改参数）策略参数 —— 与 tools/sim/out/eco003_params.json 一致
- * 参数/阈值以 ECO-003 生效文本为准（ECO-005/ECO-006 复核 v1.5 有效）；本块供固件实现与评审使用。
+ * ECO-003（v1.6 生效沿用；ECO-005/ECO-006/ECO-007 未改参数）策略参数 —— 与 tools/sim/out/eco003_params.json 一致
+ * 参数/阈值以 ECO-003 生效文本为准（ECO-005/006/007 复核 v1.6 有效）；本块供固件实现与评审使用。
  * ========================================================================== */
 /* ---- D1 Buck 轻载/空载纯固件 burst ---- */
 #define BUCK_BURST_HYS_MV       33u      /**< ±33mV=2.0LSB → 有效带回恒 5LSB=83.0mV（±40 量化后达 99.6–100.9mV 超限，折中取 33） */
@@ -116,4 +116,13 @@ static const int32_t APP_BOOST_A_Q31[4] = { 2147483647, 374169243, -1836964112, 
 #define APP_BOOST_OVP_GUARD_MV   1500u
 #define APP_BOOST_READY_MARGIN_MV 300u
 
+/* ---------- ECO-007 E7-03：F2 PTC 压降补偿（v1.6：F2 位于电压反馈点之后，压降在环外） ---------- */
+/* 固件 Buck 电压基准：vref_comp = vref + min(Iout×R_PTC_COMP, BUCK_PTC_COMP_MAX_MV)；仅 DC 前馈补偿，不改环路零极点/系数 */
+#define BUCK_PTC_COMP_MOHM      100u     /**< 补偿电阻 100mΩ=0.10Ω（F2 2920L200 实阻 0.02–0.12Ω；实际残差见 tools/sim/out/eco007_report.md §3） */
+#define BUCK_PTC_COMP_MAX_MV    150u     /**< 补偿上限 150mV（1A×0.10Ω=100mV 不触发；仅极端过流时钳位） */
+
+/* ---------- ECO-007 E7-10：Buck 输出过冲封波（v1.6；RUN/BUCK_SOFT 的 CV 路径，burst 不适用） ---------- */
+/* vout > vref_comp+BUCK_OVERSHOOT_GUARD_MV → duty=0（冻结补偿器）；vout < vref_comp+BUCK_OVERSHOOT_RELEASE_MV → 释放 */
+#define BUCK_OVERSHOOT_GUARD_MV    300u     /**< 封波阈值 +300mV（E7-10；vref_comp=vref+min(Iout×0.10Ω,150mV)） */
+#define BUCK_OVERSHOOT_RELEASE_MV  100u     /**< 释放阈值 +100mV（回差 200mV） */
 #endif /* APP_CTRL_PARAMS_H */

@@ -1,4 +1,4 @@
-# v1.5 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐）
+# v1.6 系统级校核报告（预充 / Buck D1-D2 / Boost D4 / 容差 D3；ECO-005 Vbus 复核 / ECO-006 RUN 态 slew 对齐 / ECO-007 F2·TVS6·PTC·LOFC）
 
 - 脚本：`tools/sim/sim_system.py`；`python tools/sim/sim_system.py` 可复现；输出 `system_results.json`、`eco003_report.md`、`eco003_params.json`、波形 PNG。
 
@@ -109,4 +109,12 @@
 | 19.2V | 25W->light | 修复后(soft_only) | 64.706 | 66.58 | 1.473 | 4.45 | 45.6 | PASS |
 | 19.2V | 25W->light | 反事实(always) | 64.705 | 66.58 | 1.473 | 4.34 | 45.5 | PASS |
 - 修复后（仅软启限 slew、RUN 无限）：核心 4/4 PASS；反事实（RUN 恒 slew 0.005/tick）：2/4 PASS（light→25W 最低 56.048V、iL 峰 6.585A>2.5A、触发 guard）；1.0–1.5W 静区扩展工况：存在 FAIL（如实列出，见报告 §3 及最小建议）。详见 `eco006_report.md`。
+
+
+## 10. ECO-007（v1.6）TVS6 / F2 开路（E7-10 过冲封波）/ PTC 补偿 / LOFC 复算
+
+- **E7-01 TVS6=SMAJ26A**：PASS —— 正常 26V 不导通（25.34–26.07V）；45.4V 浪涌 VIN_U9 ≤ 32.679V（<35V，余量 2.32V；旧 1SMA4752A 40.4–41.5V FAIL）。
+- **E7-02/E7-10 F2 开路=负载断开（F2 回退反馈点之后 + CV 过冲封波 300/100mV）**：安全目标 **PASS**（反馈闭环、duty 0.1954/0.8836 不饱和、LOFC 不触发、**无 OVP/FAULT**、C3 12.758/55.426V≪100V、iL 1.045/0.483A、无 94–102V/15A；旧拓扑 5ms 反事实 101.8V/15.1A）；**峰：12V +0.758V（峰 12.758V，相位 +0.4865…+0.7575V）> +0.6V 目标 FAIL / 55V +0.426V PASS**；稳态 ±0.5V PASS（回落 33.7/0.0ms）；E7-10 目标 **FAIL**；建议 200mV 阈值（12V 峰 12.3675V）或目标改 ≤0.8V；恢复 PR-07 原口径 FAIL/修订口径 12V 部分 FAIL（见 `eco007_report.md` §2.3/§2.5；封波前 +2.073V→现 +0.758V，OVP 已消除）。
+- **E7-03 PTC 补偿**：宏 100mΩ/150mV；1A 残差 +80…-20mV（0.45A +36…-9mV）；已按修订口径 ±(1%+80mV)/±(1%+100mV)；环外 DC 前馈，不影响环路 PM/GM。
+- **E7-04 LOFC 0.2ms**：反馈失效 0.2ms 内 iL 峰 12V/1A 5.3A/5V/1A 5.9A/0.5V/1A 6.3A/55V/0.45A 1.0A（R-13 依据）。既有 D1/D2/D4/ECO-005/006 在过冲封波默认开启后数值不变（封波不触发）。详见 `eco007_report.md`。
 

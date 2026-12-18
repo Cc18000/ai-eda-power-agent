@@ -1,13 +1,13 @@
 {
-  "source": "hardware/bom/LCSC_MAP_v1.5.json",
-  "map_version": "v1.5",
-  "map_items": 137,
+  "source": "hardware/bom/LCSC_MAP_v1.6.json",
+  "map_version": "v1.6",
+  "map_items": 139,
   "gen_lcsc_sync": {
-    "source": "hardware/bom/LCSC_MAP_v1.5.json",
-    "total": 137,
-    "matched": 112,
-    "replaced_from_lib": 15,
-    "placeholder_count": 10,
+    "source": "hardware/bom/LCSC_MAP_v1.6.json",
+    "total": 139,
+    "matched": 114,
+    "replaced_from_lib": 16,
+    "placeholder_count": 9,
     "placeholder": [
       {
         "des": "F1",
@@ -29,19 +29,19 @@
       },
       {
         "des": "T1",
-        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.5（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.6（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
         "lib_lcsc": "C9900292356",
         "map_lcsc": "自绕（外购磁材）"
       },
       {
         "des": "L1",
-        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.5（T106-26 49T 0.8mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.6（T106-26 49T 0.8mm）；严禁按占位料号采购",
         "lib_lcsc": "C17442802",
         "map_lcsc": "自绕（外购磁材）"
       },
       {
         "des": "L2",
-        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.5（T157-26 98T 1.2mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.6（T157-26 98T 1.2mm）；严禁按占位料号采购",
         "lib_lcsc": "C186779",
         "map_lcsc": "自绕（外购磁材）"
       },
@@ -59,24 +59,18 @@
       },
       {
         "des": "L3",
-        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.5（T157-26 145T 1.2mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.6（T157-26 145T 1.2mm）；严禁按占位料号采购",
         "lib_lcsc": "C723860",
         "map_lcsc": "自绕（外购磁材）"
-      },
-      {
-        "des": "TVS6",
-        "reason": "MAP C49242706 不在客户端系统库；采用系统库同型号 1SMA4752A（C48580927，SMA，1=K/2=A）符号占位，属性按 MAP；封装 SMA 与 MAP 一致",
-        "lib_lcsc": "C48580927",
-        "map_lcsc": "C49242706"
       }
     ],
     "diff": []
   },
-  "bom15_designators": 137,
+  "bom16_designators": 139,
   "lcsc_mismatch": [],
   "mpn_mismatch": [],
   "value_mismatch": [],
-  "bom15_mismatch": [],
+  "bom16_mismatch": [],
   "c99_hits_in_bom_main": [],
   "pass": true
 }

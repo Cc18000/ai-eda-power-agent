@@ -85,7 +85,7 @@ Group ID
 Channel ID
 
 Value
-DB2EVC-5.08-2P-BK
+DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）
 LCSC
 C430457
 
@@ -123,7 +123,7 @@ C142702
 Manufacturer
 Littelfuse(美国力特)
 Manufacturer Part
-0218002.MXP（Littelfuse）
+0218002.MXP
 Supplier Footprint
 插件,D2.8xL7.1mm
 JLCPCB Part Class
@@ -153,7 +153,7 @@ Diameter (φD)
 Length
 7.1mm
 Name
-0218002.MXP（Littelfuse）
+0218002.MXP
 Description
 类型:-;额定电流:2A;额定电压 (AC):125V;额定电压:125V;分断能力:50A;
 Reuse Block
@@ -163,7 +163,7 @@ Group ID
 Channel ID
 
 Value
-2A/250V slow（5×20 慢断）
+0218002.MXP（2A/250V 慢断/延时型玻璃管保险丝，5×20mm，Littelfuse 218 系列）
 LCSC
 C142702
 
@@ -285,7 +285,7 @@ C400894
 Manufacturer
 AOS
 Manufacturer Part
-AOD4185（AOS 原厂）
+AOD4185
 Supplier Footprint
 TO-252(DPAK)
 JLCPCB Part Class
@@ -325,7 +325,7 @@ Output Capacitance(Coss)
 Vgs
 ±20V
 Name
-AOD4185（AOS 原厂）
+AOD4185
 Description
 数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Reuse Block
@@ -335,7 +335,7 @@ Group ID
 Channel ID
 
 Value
-AOD4185
+AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）
 LCSC
 C400894
 
@@ -373,7 +373,7 @@ C541639
 Manufacturer
 AnBon(安邦)
 Manufacturer Part
-BZT52C12（AnBon 安邦）
+BZT52C12
 Supplier Footprint
 SOD-123
 JLCPCB Part Class
@@ -403,7 +403,7 @@ Operating Junction Temperature Range
 Tolerance
 -
 Name
-BZT52C12（AnBon 安邦）
+BZT52C12
 Description
 二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):350mW;
 Reuse Block
@@ -413,7 +413,7 @@ Group ID
 Channel ID
 
 Value
-BZT52C12
+BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）
 LCSC
 C541639
 
@@ -1641,7 +1641,7 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）
 LCSC
 C143131
 
@@ -1719,7 +1719,7 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）
 LCSC
 C143131
 
@@ -1797,7 +1797,7 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）
 LCSC
 C143131
 
@@ -1875,7 +1875,7 @@ Group ID
 Channel ID
 
 Value
-SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）
+SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）
 LCSC
 C143131
 
@@ -3327,7 +3327,7 @@ C400894
 Manufacturer
 AOS
 Manufacturer Part
-AOD4185（AOS 原厂）
+AOD4185
 Supplier Footprint
 TO-252(DPAK)
 JLCPCB Part Class
@@ -3367,7 +3367,7 @@ Output Capacitance(Coss)
 Vgs
 ±20V
 Name
-AOD4185（AOS 原厂）
+AOD4185
 Description
 数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;
 Reuse Block
@@ -3377,7 +3377,7 @@ Group ID
 Channel ID
 
 Value
-AOD4185
+AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）
 LCSC
 C400894
 
@@ -3719,7 +3719,7 @@ C541639
 Manufacturer
 AnBon(安邦)
 Manufacturer Part
-BZT52C12（AnBon 安邦）
+BZT52C12
 Supplier Footprint
 SOD-123
 JLCPCB Part Class
@@ -3749,7 +3749,7 @@ Operating Junction Temperature Range
 Tolerance
 -
 Name
-BZT52C12（AnBon 安邦）
+BZT52C12
 Description
 二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):350mW;
 Reuse Block
@@ -3759,7 +3759,7 @@ Group ID
 Channel ID
 
 Value
-BZT52C12
+BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）
 LCSC
 C541639
 
@@ -5139,7 +5139,7 @@ Group ID
 Channel ID
 
 Value
-DB2EVC-5.08-2P-BK
+DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）
 LCSC
 C430457
 
@@ -6315,11 +6315,11 @@ C175252
 DESIGNATOR
 TVS6
 FOOTPRINT
-SMA_L4.3-W2.6-LS5.0-RD
+SMA_L4.4-W2.8-LS5.4-RD
 PARTTYPE
-1SMA4752A_C48580927
+SMAJ26A_C283898
 DESCRIPTION
-二极管配置:1个独立式;稳压值(标称值):33V;稳压值(范围值):31.3V~34.9V;耗散功率(Pd):500mW;
+极性:单向;反向工作电压(Vrwm):26V;钳位电压:42.1V;峰值脉冲电流(Ipp):9.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):28.9V;
 Component Kind
 Standard
 Add into BOM
@@ -6327,55 +6327,61 @@ yes
 Convert to PCB
 yes
 Device
-1SMA4752A_C48580927
+SMAJ26A_C283898
 PCB Layer
 Default
 Symbol
-1SMA4752A_C48580927
+SMAJ26A_C283898
 Designator
 TVS6
 Unique ID
 gge84
 LCSC Part Name
-稳压二极管 1W 独立式 耐压:33V 电流:5uA@25V
+单向TVS 26V截止 峰值脉冲电流：9.5A
 Supplier Part
-C49242706
+C283898
 Manufacturer
-GOODWORK(固得沃克)
+DOWO(东沃)
 Manufacturer Part
-1SMA4752A（PDW 芯格诺）
+SMAJ26A（DOWO 东沃）
 Supplier Footprint
-SMA
+SMA(DO-214AC)
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/1SMA4752A/50847872.html
+https://item.szlcsc.com/datasheet/SMAJ26A/269449.html
 Supplier
 LCSC
 3D Model Title
-SMA_L4.3-W2.6-LS5.0-RD
-Diode Configuration
-1个独立式
-Zener Voltage(Nom)
-33V
+SMA_L4.4-W2.8-LS5.4-RD
+Polarity
+单向
+Reverse Stand-Off Voltage (Vrwm)
+26V
+Clamping Voltage
+42.1V
+Peak Pulse Current (Ipp)
+9.5A@10/1000us
+Peak Pulse Power Dissipation (Ppp)
+400W@10/1000us
+Voltage - Breakdown
+28.9V
 Reverse Leakage Current (Ir)
-5uA@25V
-Zener Voltage(Range)
-31.3V~34.9V
-Pd - Power Dissipation
-500mW
-Impedance(Zzt)
-45Ω
-Impedance(Zzk)
+1uA
+Number of Channels
+单路
+Operating Temperature
+-55℃~+150℃
+level of protection
 -
-Operating Junction Temperature Range
--65℃~+150℃
-Tolerance
+Type
+TVS
+Junction Capacitance
 -
 Name
-1SMA4752A（PDW 芯格诺）
+SMAJ26A（DOWO 东沃）
 Description
-二极管配置:1个独立式;稳压值(标称值):33V;稳压值(范围值):31.3V~34.9V;耗散功率(Pd):500mW;
+极性:单向;反向工作电压(Vrwm):26V;钳位电压:42.1V;峰值脉冲电流(Ipp):9.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):28.9V;
 Reuse Block
 
 Group ID
@@ -6383,9 +6389,9 @@ Group ID
 Channel ID
 
 Value
-1SMA4752A 33V/1W zener
+SMAJ26A 26V TVS
 LCSC
-C49242706
+C283898
 
 *
 ]
@@ -6799,7 +6805,7 @@ LCSC
 3D Model Title
 C1206_L3.2-W1.6-H1.3
 Value
-10µF/50V X7R 1206
+10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
 Tolerance
 ±10%
 Voltage Rating
@@ -6807,7 +6813,7 @@ Voltage Rating
 Temperature Coefficient
 X7R
 Name
-10µF/50V X7R 1206
+10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
 Description
 容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
 Reuse Block
@@ -7025,7 +7031,7 @@ LCSC
 3D Model Title
 IND-SMD_L5.0-W5.0-H2.1
 Value
-10µH ±20% 屏蔽功率电感（5×5×4mm）
+10µH ±20% 屏蔽功率电感（SWPA5040S100MT，5×5×4mm 磁胶屏蔽）
 Tolerance
 ±20%
 Current Rating
@@ -7039,7 +7045,7 @@ Type
 Ratings
 -
 Name
-10µH ±20% 屏蔽功率电感（5×5×4mm）
+10µH ±20% 屏蔽功率电感（SWPA5040S100MT，5×5×4mm 磁胶屏蔽）
 Description
 电感值:10uH;精度:±20%;额定电流:2.1A;饱和电流(Isat):2.9A;类型:-;
 Reuse Block
@@ -10207,6 +10213,150 @@ C22396880
 
 *
 ]
+[
+DESIGNATOR
+R10
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1741T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1741T5E
+PCB Layer
+Default
+Symbol
+0805W8F1741T5E
+Designator
+R10
+Unique ID
+gge138
+LCSC Part Name
+厚膜电阻 1.74kΩ ±1%
+Supplier Part
+C17395
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1741T5E（UNI-ROYAL 厚声）
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1741T5E/18083.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+1.74kΩ ±1% 0805（OVP 分压上臂）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+1.74kΩ ±1% 0805（OVP 分压上臂）
+Description
+电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17395
+
+*
+]
+[
+DESIGNATOR
+R11
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1002T5E_C17414
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1002T5E_C17414
+PCB Layer
+Default
+Symbol
+0805W8F1002T5E
+Designator
+R11
+Unique ID
+gge139
+LCSC Part Name
+厚膜电阻 10kΩ ±1%
+Supplier Part
+C17414
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1002T5E（UNI-ROYAL 厚声）
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10kΩ ±1% 0805（OVP 分压下臂）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ ±1% 0805（OVP 分压下臂）
+Description
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17414
+
+*
+]
 (
 VIN 
 J1-1 DB2EVC-5.08-2P-BK-1 Passive 
@@ -10230,7 +10380,7 @@ U3-4 IR2104STRPBF-COM Passive
 RIN1-2 0805W8F1002T5E_C17414-2 Input   
 RIN2-2 0805W8F1002T5E_C17414-2 Input   
 C_A1-2 CC0805KRX7R9BB104-2 Passive 
-TVS6-2 1SMA4752A_C48580927-A Passive 
+TVS6-2 SMAJ26A_C283898-2 Passive 
 U9-2 78M12-GND Passive 
 C_A2-2 CL21A106KAYNNNE_C15850-2 Passive 
 C_A3-2 CC0805KRX7R9BB104-2 Passive 
@@ -10461,8 +10611,6 @@ U7-3 INA240A2DR-REF2 Passive
 U7-7 INA240A2DR-REF1 Passive 
 C34-2 CC0805KRX7R9BB102-2 Passive 
 U8-4 LM393DR-GND Passive 
-U8-5 LM393DR-2IN+ Passive 
-U8-6 LM393DR-2IN- Passive 
 RP1-3 3296W-103-3 Passive 
 C_OCP-2 CC0805KRX7R9BB104-2 Passive 
 C_BKIN-2 08055A101J4T2A-2 Passive 
@@ -10481,6 +10629,7 @@ K2-2 TS-1187UWS-6x6x5-160-2 Passive
 U1-19 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-39 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-40 LCKFB-DKX-STM32F103C8T6-GND Passive 
+R11-2 0805W8F1002T5E_C17414-2 Input   
 )
 (
 V_NTC 
@@ -10559,27 +10708,27 @@ C_A10-1 CC0805KRX7R9BB104-1 Passive
 U11-1 78M05-IN Passive 
 )
 (
-VOUT_PRE 
+VOUT_F 
 C3-1 PXB100V220UF16*25-1 Input   
 C3B-1 10uF100V5x11KM-1 Input   
+Rsh-1 HoRR2512-1W-50mR-1%-1 Passive 
 C3C-1 10uF100V5x11KM-1 Input   
-F2-1 2920L200/60GR-1 Passive 
 C3D-1 CL21B104KCFNNNE-1 Input   
 L3-2 LGA0410-222KP52E-2 Passive 
+U7-8 INA240A2DR-IN+ Passive 
 )
 (
 VOUT 
 Rsh-2 HoRR2512-1W-50mR-1%-2 Passive 
-J2-1 DB2EVC-5.08-2P-BK-1 Passive 
+F2-1 2920L200/60GR-1 Passive 
 R5-1 CRH2512F10K0E04Z-1 Passive 
 R1-1 0805W8F1003T5E-1 Passive 
 U7-1 INA240A2DR-IN- Passive 
 )
 (
-VOUT_F 
-Rsh-1 HoRR2512-1W-50mR-1%-1 Passive 
+VOUT_TERM 
 F2-2 2920L200/60GR-2 Passive 
-U7-8 INA240A2DR-IN+ Passive 
+J2-1 DB2EVC-5.08-2P-BK-1 Passive 
 )
 (
 SW_BUCK 
@@ -10632,12 +10781,13 @@ J3-4 PZ254V-11-04P-4 Passive
 J5-1 PZ254V-11-04P-1 Passive 
 U1-20 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
 U1-38 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
+R10-1 0805W8F1741T5E-1 Input   
 )
 (
 VIN_U9 
 C_A1-1 CC0805KRX7R9BB104-1 Passive 
 R9-2 CRH2512F22R0E04Z-2 Passive 
-TVS6-1 1SMA4752A_C48580927-K Passive 
+TVS6-1 SMAJ26A_C283898-1 Passive 
 U9-1 78M12-IN Passive 
 )
 (
@@ -10685,6 +10835,7 @@ RS1-1 0805W8F1000T5E-1 Input
 VOUT_ADC 
 RS1-2 0805W8F1000T5E-2 Input   
 C31-1 CC0805KRX7R9BB103-1 Passive 
+U8-5 LM393DR-2IN+ Passive 
 U1-25 LCKFB-DKX-STM32F103C8T6-PA0 Passive 
 )
 (
@@ -10726,6 +10877,7 @@ U1-26 LCKFB-DKX-STM32F103C8T6-PA1 Passive
 (
 BKIN 
 U8-1 LM393DR-1OUT Passive 
+U8-7 LM393DR-2OUT Passive 
 R_OCP-2 0805W8F1002T5E_C17414-2 Input   
 C_BKIN-1 08055A101J4T2A-1 Passive 
 U1-1 LCKFB-DKX-STM32F103C8T6-PB12 Passive 
@@ -10736,6 +10888,12 @@ OCP_TH
 U8-2 LM393DR-1IN- Passive 
 RP1-2 3296W-103-2 Passive 
 C_OCP-1 CC0805KRX7R9BB104-1 Passive 
+)
+(
+OVP_REF 
+U8-6 LM393DR-2IN- Passive 
+R10-2 0805W8F1741T5E-2 Input   
+R11-1 0805W8F1002T5E_C17414-1 Input   
 )
 (
 LED10_A 

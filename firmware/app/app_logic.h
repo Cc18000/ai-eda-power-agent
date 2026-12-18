@@ -64,7 +64,8 @@ typedef enum {
     APP_FLT_BOOST_FAIL = 0x07,  /**< Boost 软启超时 400ms */
     APP_FLT_BUCK_FAIL = 0x08,   /**< Buck 软启超时 500ms */
     APP_FLT_OCP_SW_ABN = 0x0B,  /**< Iout>1.25A 持续 5ms（硬件 OCP 未触发，属异常） */
-    APP_FLT_LOOP_OPEN = 0x0C    /**< E6-02 LOFC：Buck 占空比饱和(≥0.90) 且 Vout<0.5×Vref 连续 5ms（F2 开路/失反馈） */
+    APP_FLT_LOOP_OPEN = 0x0C,   /**< E6-02/E7-04 LOFC：Buck 占空比饱和(≥0.90)或 burst 且 Vout<0.25×Vref 连续 2 tick（0.2ms，反馈开路） */
+    APP_FLT_HW_OVP = 0x0D       /**< E7-05 硬件 Vout OVP（U8-7）与 OCP 线与 BKIN；BKIN 时 Vout>56V → HW_OVP，否则 HW_OCP */
 } app_fault_t;
 
 /* ====================================================================== */
@@ -269,15 +270,39 @@ typedef enum {
 #define APP_VBUS_FLT_COUNT      10u          /**< Vbus UVLO/OVP 连续 10 次（1ms） */
 #define APP_OCP_SW_COUNT        50u          /**< 软件 OCP >1.25A 连续 50 次（5ms） */
 
-/* ---- E6-02 LOFC（输出失反馈/保险开路 F2 开路）保护参数 ---- */
+/* ---- E6-02/E7-04 LOFC（反馈开路：Rsh/反馈分压断线）保护参数 ---- */
 #ifndef APP_LOOP_OPEN_DUTY_Q16
 #define APP_LOOP_OPEN_DUTY_Q16  58982u       /**< 占空比饱和阈值 0.90×65536（62259=0.95 上限） */
 #endif
 #ifndef APP_LOOP_OPEN_COUNT
-#define APP_LOOP_OPEN_COUNT     50u          /**< 连续 50 tick（5ms）→ FAULT(0x0C LOOP_OPEN) */
+#define APP_LOOP_OPEN_COUNT     2u           /**< E7-04：连续 2 tick（0.2ms）→ FAULT(0x0C LOOP_OPEN) */
 #endif
 #ifndef APP_LOOP_OPEN_SOFT_VREF_PCT
 #define APP_LOOP_OPEN_SOFT_VREF_PCT 90u      /**< BUCK_SOFT 仅在 Vref≥90%×Vset（软启后段）才判 LOFC */
+#endif
+#ifndef APP_LOOP_OPEN_VOUT_DIV
+#define APP_LOOP_OPEN_VOUT_DIV  4u           /**< E7-04：Vout < 1/4 × Vref（0.25×）才计 LOFC */
+#endif
+
+/* ---- E7-03 Buck PTC（F2 环外）压降补偿 ---- */
+#ifndef BUCK_PTC_COMP_MOHM
+#define BUCK_PTC_COMP_MOHM      100u         /**< 补偿电阻 0.10Ω（100mΩ）：vref_comp = vref + min(Iout×R, 150mV) */
+#endif
+#ifndef BUCK_PTC_COMP_MAX_MV
+#define BUCK_PTC_COMP_MAX_MV    150u         /**< 补偿上限 150mV */
+#endif
+
+/* ---- E7-05 硬件 Vout OVP 识别阈值 ---- */
+#ifndef APP_HW_OVP_VOUT_MV
+#define APP_HW_OVP_VOUT_MV      56000u       /**< BKIN 时 Vout>56V 判 U8-7 硬件 OVP（0x0D），否则 U8-1 OCP（0x01） */
+#endif
+
+/* ---- E7-10 Buck CV 输出过冲封波（RUN/BUCK_SOFT，CV 路径；sim_eco007 F2 开路 14.07V 过冲） ---- */
+#ifndef BUCK_OVERSHOOT_GUARD_MV
+#define BUCK_OVERSHOOT_GUARD_MV   300u       /**< Vout > vref_comp + 300mV → 立即 duty=0（抑制 burst），锁存 ovs_suspend */
+#endif
+#ifndef BUCK_OVERSHOOT_RELEASE_MV
+#define BUCK_OVERSHOOT_RELEASE_MV 100u       /**< Vout < vref_comp + 100mV → 解除 ovs_suspend，恢复 Type III（回差 200mV） */
 #endif
 
 /* CC 电流环 PI（增量式）：d_i += (KP_Q8·Δe + KI_Q8·e)/256，e 单位 mA，d 单位 Q16
@@ -346,6 +371,7 @@ typedef struct {
     uint8_t mode_cv;          /**< 1=CV（电压环），0=CC（电流环接管、电压环冻结） */
     uint8_t buck_burst;       /**< 1=Buck 轻载 burst 模式激活 */
     uint8_t buck_suspend;     /**< 1=burst 内暂停 Buck 脉冲（Vout≥Vref+33mV，duty=0） */
+    uint8_t buck_ovs_suspend; /**< 1=E7-10 输出过冲封波（Vout>Vref_comp+300mV；duty=0，抑制 burst） */
     uint8_t boost_burst;      /**< 1=Boost 轻载 DCM burst 模式激活 */
     uint8_t boost_suspend;    /**< 1=burst 内暂停 Boost 脉冲（Vboost≥max(vbref,vbset)+300mV，duty=0） */
     uint8_t boost_guard;      /**< 1=Boost OVP 守卫生效（Vboost>max(vbref,vbset)+1.5V，封脉冲） */
@@ -395,6 +421,7 @@ typedef struct {
     uint8_t buck_in_cc;            /**< 1=CC 接管中（电压环冻结） */
     uint8_t buck_burst;            /**< 1=轻载 burst 模式 */
     uint8_t buck_suspend;          /**< 1=burst 内暂停脉冲 */
+    uint8_t buck_ovs_suspend;      /**< 1=E7-10 CV 输出过冲封波（RUN/BUCK_SOFT；Vout>vref_comp+300mV） */
     uint32_t buck_duty_prev_q16;   /**< 上一 tick Buck 占空比（BUCK_SOFT 斜率限制用；RUN 直接跟随） */
     int32_t buck_i_load_est_q8;    /**< D1 负载电流估计 EMA（mA×256，τ=5ms，由 iout 采样滤波） */
 
@@ -442,6 +469,14 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
  * @note 非 ISR 安全限制同 step；已被逻辑自身锁存时保持原故障码。
  */
 void app_logic_fault(app_logic_ctx_t *ctx, app_fault_t fault);
+
+/**
+ * @brief E7-03 Buck PTC 压降补偿（mV）：min(iout_ma × BUCK_PTC_COMP_MOHM / 1000, BUCK_PTC_COMP_MAX_MV)
+ * @param iout_ma 实测输出电流（mA，当前采样值）
+ * @return 补偿电压（mV，0..150；整数截断保守）
+ * @note 用于电压环参考 vref_comp = vref + 本值；保护/OVP/CC/状态判据仍用原 vref/vset。
+ */
+uint32_t app_logic_ptc_comp_mv(uint32_t iout_ma);
 
 /**
  * @brief 状态名（完整英文，如 "BOOST_SOFT"）

@@ -1,7 +1,7 @@
 {
   "eco": "ECO-006",
   "issue": "E6-03 / R2R-02",
-  "status": "v1.5-effective (ECO-006)",
+  "status": "v1.6-effective (ECO-007)",
   "params": {
     "Vbus_nominal_V": 21.5,
     "Vbus_worst_V": 19.2,

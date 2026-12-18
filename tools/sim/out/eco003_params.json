@@ -1,6 +1,6 @@
 {
   "eco": "ECO-003",
-  "status": "v1.5-effective (ECO-006)",
+  "status": "v1.6-effective (ECO-007)",
   "buck": {
     "soft_ilim_ma": 800,
     "soft_ramp_mv_per_ms": 500,

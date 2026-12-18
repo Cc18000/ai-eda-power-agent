@@ -208,7 +208,7 @@ def run(ss=None) -> dict:
             db_rows.append(row)
 
     return {
-        "eco": "ECO-006", "issue": "E6-03 / R2R-02", "status": "v1.5-effective (ECO-006)",
+        "eco": "ECO-006", "issue": "E6-03 / R2R-02", "status": "v1.6-effective (ECO-007)",
         "params": cap,
         "core": core_rows,
         "core_required_pass": bool(all(r["pass"] for r in core_fixed)),
@@ -232,7 +232,7 @@ def write_outputs(R: dict) -> None:
     core = R["core"]
     db = R["extended_deadband"]
     L = []
-    L.append("# ECO-006（E6-03 / R2R-02）Boost duty slew 策略复核报告（v1.5 生效）\n")
+    L.append("# ECO-006（E6-03 / R2R-02）Boost duty slew 策略复核报告（v1.6 沿用；ECO-006 生效，R-12 静区仍为残余）\n")
     L.append("- 背景：Round 2 R2R-02 —— v1.4 固件 Boost 电压环 duty slew **恒开**（`BOOST_DUTY_SLEW_Q16=328` → 0.005/100µs，"
              "含 RUN/交接后），而 v1.4 `sim_system.py` 仅软启期限 slew；R2 的恒定 slew 模型给出 light→25W 最低 56.05V、"
              "iL 峰 6.59A（>L2 Isat 2.5A）→ MAJOR。")
@@ -318,7 +318,7 @@ def write_outputs(R: dict) -> None:
              "与修复后固件“仅 BUCK_SOFT 限 slew、RUN 无限”在 RUN 态一致；D1/D2 数值不变。\n")
 
     # ---- §3 扩展死区 ----
-    L.append("## 3. 扩展工况：1.0–1.5W burst 静区（如实列出；非 ECO-006 E6-03 放行判据）\n")
+    L.append("## 3. 扩展工况：1.0–1.5W burst 静区（如实列出；非 ECO-006 E6-03 放行判据；v1.6 仍为残余 R-12，数值不变）\n")
     L.append("> 说明：Boost burst 退出阈值 `P_est>1.5W`、进入阈值 `P_est<1.0W`，1.0–1.5W 为滞回静区（状态取决于历史）。"
              "本组工况评估‘静区 CV/DCM’下的负载阶跃；`slew_mode` 修复前后数值一致（差异 ≤1mV），说明其与 slew 无关，属独立遗留观察项。\n")
     L.append("| 工况 | 策略 | Vboost最低(V) | Vboost最高(V) | iL峰(A) | guard(ms) | FAULT | 恢复±0.5V(ms) | 终值均值/峰峰 | 阶跃前均值/峰峰 | 判定 |")
@@ -357,7 +357,7 @@ def write_outputs(R: dict) -> None:
         L.append("2. 或调整 burst 滞回/静区策略（如把 `burst_exit_w` 降到 1.5W 以下使静区进入 burst，仅当负载 >阈值才回 CV），需 ECO 评审（改变 ECO-003 阈值宏）；"
                  "不建议用硬件假负载规避。")
         L.append("3. 验证：改后重跑 `python tools/sim/sim_eco006.py`（静区两工况应 PASS），并在 EVT 增加“1.2W 稳态→25W / 25W→1.2W”负载阶跃录波（Vboost、iL）。"
-                 "若不在本轮修改，建议将本项登记为 v1.5 残余观察项并在验收表/操作说明限制“1.0–1.5W 长时间稳态后避免直接阶跃到满载”。")
+                 "若不在本轮修改，建议将本项登记为 v1.5 残余观察项（v1.6/ECO-007 未改环路，仍为 R-12 残余，数值不变）并在验收表/操作说明限制“1.0–1.5W 长时间稳态后避免直接阶跃到满载”。")
     else:
         L.append("\n- 静区扩展工况全部 PASS。")
 
@@ -371,7 +371,7 @@ def write_outputs(R: dict) -> None:
     L.append("- 限制：开关级平均化模型（未含 PCB 寄生/磁芯饱和/温度漂移）；EVT 须用电流探头与示波器实测轻载↔25W 阶跃波形复核；"
              "静区 DCM CV 边界（§3）需固件/控制策略决策后关闭。")
     L.append("- 历史关系：本报告不修改 `eco003_report.md` 的 D1–D4 历史数值；ECO-006 未改环路零极点/增益调度/阈值宏，"
-             "`firmware/app/app_ctrl_params.h` 仅注释状态改“v1.5 生效”。\n")
+             "`firmware/app/app_ctrl_params.h` 仅注释状态改“v1.5 生效”（v1.6 起为“v1.6 生效（ECO-007）”，ECO-007 未改本报告任何参数/数值）。\n")
     open(os.path.join(OUT, "eco006_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("report written:", os.path.join(OUT, "eco006_report.md"))
 

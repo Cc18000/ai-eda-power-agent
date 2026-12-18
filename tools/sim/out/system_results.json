@@ -1,7 +1,7 @@
 {
  "eco003_params": {
   "eco": "ECO-003",
-  "status": "v1.5-effective (ECO-006)",
+  "status": "v1.6-effective (ECO-007)",
   "buck": {
    "soft_ilim_ma": 800,
    "soft_ramp_mv_per_ms": 500,
@@ -5592,7 +5592,7 @@
  "eco006": {
   "eco": "ECO-006",
   "issue": "E6-03 / R2R-02",
-  "status": "v1.5-effective (ECO-006)",
+  "status": "v1.6-effective (ECO-007)",
   "params": {
    "Vbus_nominal_V": 21.5,
    "Vbus_worst_V": 19.2,
@@ -6073,5 +6073,838 @@
   ],
   "extended_all_pass": false,
   "pass": true
+ },
+ "eco007": {
+  "eco": "ECO-007",
+  "issue": "E7-01/E7-02/E7-03/E7-04",
+  "status": "v1.6-effective (ECO-007)",
+  "tvs6": {
+   "r9_ohm": 22.0,
+   "u9_abs_max_V": 35.0,
+   "Rd_new_ohm": 1.347,
+   "normal": [
+    {
+     "VIN_PROT_V": 26.0,
+     "I_load_A": 0.015,
+     "VIN_U9_V": 25.67,
+     "P_R9_mW": 4.95,
+     "tvs_conducting": false,
+     "above_Vrwm26": false
+    },
+    {
+     "VIN_PROT_V": 26.0,
+     "I_load_A": 0.02,
+     "VIN_U9_V": 25.56,
+     "P_R9_mW": 8.8,
+     "tvs_conducting": false,
+     "above_Vrwm26": false
+    },
+    {
+     "VIN_PROT_V": 26.0,
+     "I_load_A": 0.03,
+     "VIN_U9_V": 25.34,
+     "P_R9_mW": 19.8,
+     "tvs_conducting": false,
+     "above_Vrwm26": false
+    },
+    {
+     "VIN_PROT_V": 26.4,
+     "I_load_A": 0.015,
+     "VIN_U9_V": 26.07,
+     "P_R9_mW": 4.95,
+     "tvs_conducting": false,
+     "above_Vrwm26": true
+    },
+    {
+     "VIN_PROT_V": 26.4,
+     "I_load_A": 0.02,
+     "VIN_U9_V": 25.96,
+     "P_R9_mW": 8.8,
+     "tvs_conducting": false,
+     "above_Vrwm26": false
+    },
+    {
+     "VIN_PROT_V": 26.4,
+     "I_load_A": 0.03,
+     "VIN_U9_V": 25.74,
+     "P_R9_mW": 19.8,
+     "tvs_conducting": false,
+     "above_Vrwm26": false
+    }
+   ],
+   "surge_new": [
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vbr_min",
+     "Vbr_V": 28.9,
+     "VIN_U9_V": 29.252,
+     "I_A": 0.2613,
+     "P_R9_W": 1.5,
+     "P_TVS6_W": 7.64,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vbr_nom",
+     "Vbr_V": 30.4,
+     "VIN_U9_V": 30.665,
+     "I_A": 0.197,
+     "P_R9_W": 0.85,
+     "P_TVS6_W": 6.04,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vbr_max",
+     "Vbr_V": 31.9,
+     "VIN_U9_V": 32.079,
+     "I_A": 0.1328,
+     "P_R9_W": 0.39,
+     "P_TVS6_W": 4.26,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vbr_min",
+     "Vbr_V": 28.9,
+     "VIN_U9_V": 29.54,
+     "I_A": 0.4754,
+     "P_R9_W": 4.97,
+     "P_TVS6_W": 14.04,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vbr_nom",
+     "Vbr_V": 30.4,
+     "VIN_U9_V": 30.954,
+     "I_A": 0.4112,
+     "P_R9_W": 3.72,
+     "P_TVS6_W": 12.73,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vbr_max",
+     "Vbr_V": 31.9,
+     "VIN_U9_V": 32.367,
+     "I_A": 0.3469,
+     "P_R9_W": 2.65,
+     "P_TVS6_W": 11.23,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vbr_min",
+     "Vbr_V": 28.9,
+     "VIN_U9_V": 29.852,
+     "I_A": 0.7067,
+     "P_R9_W": 10.99,
+     "P_TVS6_W": 21.1,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vbr_nom",
+     "Vbr_V": 30.4,
+     "VIN_U9_V": 31.265,
+     "I_A": 0.6425,
+     "P_R9_W": 9.08,
+     "P_TVS6_W": 20.09,
+     "over_35V": false
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vbr_max",
+     "Vbr_V": 31.9,
+     "VIN_U9_V": 32.679,
+     "I_A": 0.5782,
+     "P_R9_W": 7.36,
+     "P_TVS6_W": 18.9,
+     "over_35V": false
+    }
+   ],
+   "surge_old": [
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vz_min",
+     "Vz_V": 31.35,
+     "VIN_U9_V": 33.395,
+     "I_z_A": 0.0529,
+     "I_total_A": 0.0729,
+     "P_R9_W": 0.12,
+     "P_z_W": 1.77,
+     "over_35V": false,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vz_nom",
+     "Vz_V": 33.0,
+     "VIN_U9_V": 33.937,
+     "I_z_A": 0.0283,
+     "I_total_A": 0.0483,
+     "P_R9_W": 0.05,
+     "P_z_W": 0.96,
+     "over_35V": false,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 35.0,
+     "item": "Vz_max",
+     "Vz_V": 34.65,
+     "VIN_U9_V": 34.56,
+     "I_z_A": 0.0,
+     "I_total_A": 0.02,
+     "P_R9_W": 0.01,
+     "P_z_W": 0.0,
+     "over_35V": false,
+     "Iz_over_Izm": false
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vz_min",
+     "Vz_V": 31.35,
+     "VIN_U9_V": 36.753,
+     "I_z_A": 0.1276,
+     "I_total_A": 0.1476,
+     "P_R9_W": 0.48,
+     "P_z_W": 4.69,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vz_nom",
+     "Vz_V": 33.0,
+     "VIN_U9_V": 37.295,
+     "I_z_A": 0.1029,
+     "I_total_A": 0.1229,
+     "P_R9_W": 0.33,
+     "P_z_W": 3.84,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 40.0,
+     "item": "Vz_max",
+     "Vz_V": 34.65,
+     "VIN_U9_V": 37.837,
+     "I_z_A": 0.0783,
+     "I_total_A": 0.0983,
+     "P_R9_W": 0.21,
+     "P_z_W": 2.96,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vz_min",
+     "Vz_V": 31.35,
+     "VIN_U9_V": 40.38,
+     "I_z_A": 0.2082,
+     "I_total_A": 0.2282,
+     "P_R9_W": 1.15,
+     "P_z_W": 8.41,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vz_nom",
+     "Vz_V": 33.0,
+     "VIN_U9_V": 40.922,
+     "I_z_A": 0.1835,
+     "I_total_A": 0.2035,
+     "P_R9_W": 0.91,
+     "P_z_W": 7.51,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    },
+    {
+     "VIN_PROT_V": 45.4,
+     "item": "Vz_max",
+     "Vz_V": 34.65,
+     "VIN_U9_V": 41.464,
+     "I_z_A": 0.1589,
+     "I_total_A": 0.1789,
+     "P_R9_W": 0.7,
+     "P_z_W": 6.59,
+     "over_35V": true,
+     "Iz_over_Izm": true
+    }
+   ],
+   "normal_VIN_U9_min_max": [
+    25.34,
+    26.07
+   ],
+   "new_VIN_U9_max_all_V": 32.679,
+   "new_margin_to_35V": 2.32,
+   "new_at_45p4_V": [
+    29.852,
+    32.679
+   ],
+   "new_at_45p4_P_R9": [
+    7.36,
+    10.99
+   ],
+   "new_at_45p4_P_TVS": [
+    18.9,
+    21.1
+   ],
+   "old_VIN_U9_max_all_V": 41.464,
+   "old_at_45p4_V": [
+    40.38,
+    41.464
+   ],
+   "old_at_45p4_Pz": [
+    6.59,
+    8.41
+   ],
+   "old_at_45p4_Iz": [
+    0.1589,
+    0.2082
+   ],
+   "old_at_45p4_P_R9": [
+    0.7,
+    1.15
+   ],
+   "pass": true
+  },
+  "f2_open": {
+   "standard": {
+    "12V/1A": {
+     "label": "12V/1A",
+     "vset_V": 12.0,
+     "iload_nom_A": 1.0,
+     "pre_mean_V": 11.985,
+     "pre_pp_mV": 25.8,
+     "open_vmax_V": 12.758,
+     "open_overshoot_V": 0.758,
+     "open_vmin_V": 12.272,
+     "open_duty_max": 0.1954,
+     "open_duty_saturated_ge0p90": false,
+     "open_burst_fraction": 0.728,
+     "open_il_peak_A": 1.045,
+     "guard_triggered": true,
+     "guard_samples": 29950,
+     "guard_ms": 59.9,
+     "guard_trigger_vo_V": 12.676,
+     "guard_last_ms": 60.0,
+     "ovp_threshold_V": 14.0,
+     "time_above_ovp_ms": 0.0,
+     "max_cont_above_ovp_ms": 0.0,
+     "ovp_predicted": false,
+     "lofc_predicted": false,
+     "restore_vmin_V": 10.441,
+     "restore_dip_V": 1.559,
+     "restore_peak_V": 12.049,
+     "restore_rec_0p5V_ms": 1.92,
+     "restore_rec_0p2V_ms": 5.52,
+     "restore_il_peak_A": 1.339,
+     "restore_final_mean_V": 11.985,
+     "restore_final_pp_mV": 25.8,
+     "c3_le_vset_plus2V": true,
+     "c3_le_vset_plus0p6V": false,
+     "c3_le_65V": true,
+     "no_94_102V_no_15A": true
+    },
+    "55V/0.45A": {
+     "label": "55V/0.45A",
+     "vset_V": 55.0,
+     "iload_nom_A": 0.45,
+     "pre_mean_V": 55.007,
+     "pre_pp_mV": 28.4,
+     "open_vmax_V": 55.426,
+     "open_overshoot_V": 0.426,
+     "open_vmin_V": 54.959,
+     "open_duty_max": 0.8836,
+     "open_duty_saturated_ge0p90": false,
+     "open_burst_fraction": 0.785,
+     "open_il_peak_A": 0.483,
+     "guard_triggered": true,
+     "guard_samples": 8650,
+     "guard_ms": 17.3,
+     "guard_trigger_vo_V": 55.406,
+     "guard_last_ms": 18.5,
+     "ovp_threshold_V": 57.0,
+     "time_above_ovp_ms": 0.0,
+     "max_cont_above_ovp_ms": 0.0,
+     "ovp_predicted": false,
+     "lofc_predicted": false,
+     "restore_vmin_V": 53.818,
+     "restore_dip_V": 1.182,
+     "restore_peak_V": 55.024,
+     "restore_rec_0p5V_ms": 1.43,
+     "restore_rec_0p2V_ms": 1.65,
+     "restore_il_peak_A": 0.98,
+     "restore_final_mean_V": 55.006,
+     "restore_final_pp_mV": 28.4,
+     "c3_le_vset_plus2V": true,
+     "c3_le_vset_plus0p6V": true,
+     "c3_le_65V": true,
+     "no_94_102V_no_15A": true
+    }
+   },
+   "long_open": {
+    "12V/1A": {
+     "vset_V": 12.0,
+     "band_V": 0.5,
+     "open_vmax_V": 12.758,
+     "open_overshoot_V": 0.758,
+     "open_vmin_V": 11.965,
+     "time_above_vset_plus_band_ms": 33.6,
+     "settle_back_band_ms": 33.7,
+     "final_mean_V": 12.0,
+     "final_pp_mV": 75.4,
+     "open_duty_max": 0.1954,
+     "open_il_peak_A": 1.045,
+     "open_burst_fraction": 0.975,
+     "guard_triggered": true,
+     "guard_samples": 52600,
+     "guard_ms": 105.2,
+     "guard_trigger_vo_V": 12.676,
+     "guard_last_ms": 105.3,
+     "ovp_threshold_V": 14.0,
+     "time_above_ovp_ms": 0.0,
+     "max_cont_above_ovp_ms": 0.0,
+     "ovp_predicted": false,
+     "lofc_predicted": false
+    },
+    "55V/0.45A": {
+     "vset_V": 55.0,
+     "band_V": 0.5,
+     "open_vmax_V": 55.426,
+     "open_overshoot_V": 0.426,
+     "open_vmin_V": 54.959,
+     "time_above_vset_plus_band_ms": 0.0,
+     "settle_back_band_ms": 0.0,
+     "final_mean_V": 54.997,
+     "final_pp_mV": 82.2,
+     "open_duty_max": 0.8836,
+     "open_il_peak_A": 0.483,
+     "open_burst_fraction": 0.964,
+     "guard_triggered": true,
+     "guard_samples": 8650,
+     "guard_ms": 17.3,
+     "guard_trigger_vo_V": 55.406,
+     "guard_last_ms": 18.5,
+     "ovp_threshold_V": 57.0,
+     "time_above_ovp_ms": 0.0,
+     "max_cont_above_ovp_ms": 0.0,
+     "ovp_predicted": false,
+     "lofc_predicted": false
+    }
+   },
+   "restore_from_settled_burst": {
+    "12V/1A": {
+     "label": "burst(open)→12V/1A",
+     "vset_V": 12.0,
+     "iload_nom_A": 1.0,
+     "pre_mean_V": 11.998,
+     "pre_pp_mV": 75.0,
+     "vmin_V": 10.265,
+     "droop_V": 1.735,
+     "vmax_V": 11.998,
+     "recover_0p5V_ms": 5.86,
+     "recover_0p2V_ms": 9.52,
+     "final_mean_V": 11.985,
+     "il_peak_A": 1.256,
+     "duty_max": 0.4601,
+     "burst_fraction": 0.003,
+     "ov_guard_triggered": false
+    },
+    "55V/0.45A": {
+     "label": "burst(open)→55V/0.45A",
+     "vset_V": 55.0,
+     "iload_nom_A": 0.45,
+     "pre_mean_V": 54.995,
+     "pre_pp_mV": 79.1,
+     "vmin_V": 53.857,
+     "droop_V": 1.143,
+     "vmax_V": 55.026,
+     "recover_0p5V_ms": 1.41,
+     "recover_0p2V_ms": 6.04,
+     "final_mean_V": 55.007,
+     "il_peak_A": 0.988,
+     "duty_max": 0.95,
+     "burst_fraction": 0.005,
+     "ov_guard_triggered": false
+    },
+    "ref_12V_0p2A_1A": {
+     "label": "12V 0.2A→1A（修订 PR-07 对照）",
+     "vset_V": 12.0,
+     "iload_nom_A": 1.0,
+     "pre_mean_V": 12.014,
+     "pre_pp_mV": 35.1,
+     "vmin_V": 10.967,
+     "droop_V": 1.033,
+     "vmax_V": 11.998,
+     "recover_0p5V_ms": 1.58,
+     "recover_0p2V_ms": 5.14,
+     "final_mean_V": 11.985,
+     "il_peak_A": 1.189,
+     "duty_max": 0.2229,
+     "burst_fraction": 0.0,
+     "ov_guard_triggered": false
+    }
+   },
+   "old_topo_counterfactual": [
+    {
+     "case": "12V设定/1A稳态",
+     "vset_V": 12.0,
+     "iload_A": 1.0,
+     "win_5ms": {
+      "peak_V": 101.8,
+      "peak_iL_A": 15.1,
+      "end_V": 101.8,
+      "end_iL_A": 0.0,
+      "energy_J": 1.3
+     },
+     "win_0p2ms": {
+      "peak_V": 14.5,
+      "peak_iL_A": 5.3,
+      "end_V": 14.5,
+      "end_iL_A": 5.3,
+      "energy_J": 0.03
+     },
+     "step_after_ptc_reset_5ms_V": 101.8,
+     "step_after_ptc_reset_0p2ms_V": 14.5
+    },
+    {
+     "case": "55V设定/0.45A稳态",
+     "vset_V": 55.0,
+     "iload_A": 0.45,
+     "win_5ms": {
+      "peak_V": 67.2,
+      "peak_iL_A": 2.1,
+      "end_V": 67.2,
+      "end_iL_A": 0.0,
+      "energy_J": 0.57
+     },
+     "win_0p2ms": {
+      "peak_V": 55.6,
+      "peak_iL_A": 1.0,
+      "end_V": 55.6,
+      "end_iL_A": 1.01,
+      "energy_J": 0.39
+     },
+     "step_after_ptc_reset_5ms_V": 67.2,
+     "step_after_ptc_reset_0p2ms_V": 55.6
+    }
+   ],
+   "old_topo_model_note": "平均开关模型：D=0.95、Vboost=65V、L3=2.208mH、C3=250.1µF、R_total=0.41Ω（DCR 0.35+0.95×44mΩ Rds+ESR≈0.02）、Vf=0.45V，初值=(Vset, Iload)；线性 L 模型复现 R3-1 101.7V/15.1A→本脚本 101.8V/15.1A、55V 67.1V/2.05A→67.2V/2.1A；R3-1 饱和 L 变体（>Isat 后 L 下降）给出 94.3V/27.2A 作为上界参考。",
+   "lofc_r13": [
+    {
+     "case": "12V/1A",
+     "iL_0p2ms_A": 5.3,
+     "Vc_0p2ms_V": 14.5,
+     "iL_0p3ms_A": 7.3,
+     "Vc_0p3ms_V": 17.1
+    },
+    {
+     "case": "5V/1A",
+     "iL_0p2ms_A": 5.9,
+     "Vc_0p2ms_V": 7.8,
+     "iL_0p3ms_A": 8.2,
+     "Vc_0p3ms_V": 10.6
+    },
+    {
+     "case": "0.5V/1A",
+     "iL_0p2ms_A": 6.3,
+     "Vc_0p2ms_V": 3.5,
+     "iL_0p3ms_A": 8.7,
+     "Vc_0p3ms_V": 6.5
+    },
+    {
+     "case": "55V/0.45A",
+     "iL_0p2ms_A": 1.0,
+     "Vc_0p2ms_V": 55.6,
+     "iL_0p3ms_A": 1.3,
+     "Vc_0p3ms_V": 56.0
+    }
+   ],
+   "judge": {
+    "feedback_closed_no_lofc": true,
+    "duty_not_saturated": true,
+    "c3_voltage_safe": true,
+    "no_94_102V_no_15A": true,
+    "no_ovp_12V": true,
+    "no_ovp_55V": true,
+    "peak_le_vset_plus_0p6_12V": false,
+    "peak_le_vset_plus_0p6_55V": true,
+    "steady_12V_pm0p5V": true,
+    "steady_55V_pm0p5V": true,
+    "phase_sweep_overshoot_range_V": [
+     0.4865,
+     0.7575
+    ],
+    "guard_alt_200mV": {
+     "12V/1A": {
+      "guard_mv": 200.0,
+      "open_vmax_V": 12.3675,
+      "open_overshoot_V": 0.3675,
+      "open_duty_max": 0.0,
+      "guard_ms": 37.2,
+      "restore_vmin_V": 10.262,
+      "restore_dip_V": 1.738,
+      "restore_rec_0p2V_ms": 9.42
+     },
+     "55V/0.45A": {
+      "guard_mv": 200.0,
+      "open_vmax_V": 55.2973,
+      "open_overshoot_V": 0.2973,
+      "open_duty_max": 0.8701,
+      "guard_ms": 12.3,
+      "restore_vmin_V": 53.851,
+      "restore_dip_V": 1.149,
+      "restore_rec_0p2V_ms": 1.64
+     }
+    },
+    "lofc_0p2ms_peak_iL_12V1A_A": 5.3,
+    "restore_orig_PR07": false,
+    "restore_revised_PR07_ECO002": {
+     "12V/1A_early": false,
+     "55V/0.45A_early": true,
+     "12V_1A_from_settled_burst": false,
+     "55V_0p45A_from_settled_burst": false,
+     "ref_12V_0p2A_to_1A": false
+    },
+    "physical_min_overshoot_12V_V": 0.36,
+    "physical_min_overshoot_55V_V": 0.016,
+    "safety_pass": true,
+    "e710_target_pass": false,
+    "strict_hold_pass": false,
+    "pass": false
+   },
+   "phase_sweep": [
+    {
+     "t_open_ms": 159.9,
+     "peak_V": 12.7575,
+     "overshoot_V": 0.7575,
+     "guard_first_ms": 0.1
+    },
+    {
+     "t_open_ms": 159.95,
+     "peak_V": 12.5641,
+     "overshoot_V": 0.5641,
+     "guard_first_ms": 0.05
+    },
+    {
+     "t_open_ms": 160.0,
+     "peak_V": 12.7575,
+     "overshoot_V": 0.7575,
+     "guard_first_ms": 0.1
+    },
+    {
+     "t_open_ms": 160.03,
+     "peak_V": 12.6425,
+     "overshoot_V": 0.6425,
+     "guard_first_ms": 0.07
+    },
+    {
+     "t_open_ms": 160.05,
+     "peak_V": 12.5649,
+     "overshoot_V": 0.5649,
+     "guard_first_ms": 0.05
+    },
+    {
+     "t_open_ms": 160.07,
+     "peak_V": 12.4865,
+     "overshoot_V": 0.4865,
+     "guard_first_ms": 0.03
+    }
+   ],
+   "guard_alt_200mV": {
+    "12V/1A": {
+     "guard_mv": 200.0,
+     "open_vmax_V": 12.3675,
+     "open_overshoot_V": 0.3675,
+     "open_duty_max": 0.0,
+     "guard_ms": 37.2,
+     "restore_vmin_V": 10.262,
+     "restore_dip_V": 1.738,
+     "restore_rec_0p2V_ms": 9.42
+    },
+    "55V/0.45A": {
+     "guard_mv": 200.0,
+     "open_vmax_V": 55.2973,
+     "open_overshoot_V": 0.2973,
+     "open_duty_max": 0.8701,
+     "guard_ms": 12.3,
+     "restore_vmin_V": 53.851,
+     "restore_dip_V": 1.149,
+     "restore_rec_0p2V_ms": 1.64
+    }
+   }
+  },
+  "ptc_comp": {
+   "R_comp_ohm": 0.1,
+   "V_comp_max_mV": 150.0,
+   "R_ptc_range_ohm": [
+    0.02,
+    0.12
+   ],
+   "rows": [
+    {
+     "case": "12V/1A",
+     "Vset_V": 12.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.02,
+     "drop_mV": 20.0,
+     "j2_err_uncomp_mV": -20.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 80.0,
+     "j2_err_comp_pct": 0.667,
+     "clamped": false
+    },
+    {
+     "case": "12V/1A",
+     "Vset_V": 12.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.07,
+     "drop_mV": 70.0,
+     "j2_err_uncomp_mV": -70.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 30.0,
+     "j2_err_comp_pct": 0.25,
+     "clamped": false
+    },
+    {
+     "case": "12V/1A",
+     "Vset_V": 12.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.12,
+     "drop_mV": 120.0,
+     "j2_err_uncomp_mV": -120.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": -20.0,
+     "j2_err_comp_pct": -0.167,
+     "clamped": false
+    },
+    {
+     "case": "55V/0.45A",
+     "Vset_V": 55.0,
+     "Iout_A": 0.45,
+     "R_ptc_ohm": 0.02,
+     "drop_mV": 9.0,
+     "j2_err_uncomp_mV": -9.0,
+     "comp_mV": 45.0,
+     "j2_err_comp_mV": 36.0,
+     "j2_err_comp_pct": 0.065,
+     "clamped": false
+    },
+    {
+     "case": "55V/0.45A",
+     "Vset_V": 55.0,
+     "Iout_A": 0.45,
+     "R_ptc_ohm": 0.07,
+     "drop_mV": 31.5,
+     "j2_err_uncomp_mV": -31.5,
+     "comp_mV": 45.0,
+     "j2_err_comp_mV": 13.5,
+     "j2_err_comp_pct": 0.025,
+     "clamped": false
+    },
+    {
+     "case": "55V/0.45A",
+     "Vset_V": 55.0,
+     "Iout_A": 0.45,
+     "R_ptc_ohm": 0.12,
+     "drop_mV": 54.0,
+     "j2_err_uncomp_mV": -54.0,
+     "comp_mV": 45.0,
+     "j2_err_comp_mV": -9.0,
+     "j2_err_comp_pct": -0.016,
+     "clamped": false
+    },
+    {
+     "case": "5V/1A",
+     "Vset_V": 5.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.02,
+     "drop_mV": 20.0,
+     "j2_err_uncomp_mV": -20.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 80.0,
+     "j2_err_comp_pct": 1.6,
+     "clamped": false
+    },
+    {
+     "case": "5V/1A",
+     "Vset_V": 5.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.07,
+     "drop_mV": 70.0,
+     "j2_err_uncomp_mV": -70.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 30.0,
+     "j2_err_comp_pct": 0.6,
+     "clamped": false
+    },
+    {
+     "case": "5V/1A",
+     "Vset_V": 5.0,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.12,
+     "drop_mV": 120.0,
+     "j2_err_uncomp_mV": -120.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": -20.0,
+     "j2_err_comp_pct": -0.4,
+     "clamped": false
+    },
+    {
+     "case": "0.5V/1A",
+     "Vset_V": 0.5,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.02,
+     "drop_mV": 20.0,
+     "j2_err_uncomp_mV": -20.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 80.0,
+     "j2_err_comp_pct": 16.0,
+     "clamped": false
+    },
+    {
+     "case": "0.5V/1A",
+     "Vset_V": 0.5,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.07,
+     "drop_mV": 70.0,
+     "j2_err_uncomp_mV": -70.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": 30.0,
+     "j2_err_comp_pct": 6.0,
+     "clamped": false
+    },
+    {
+     "case": "0.5V/1A",
+     "Vset_V": 0.5,
+     "Iout_A": 1.0,
+     "R_ptc_ohm": 0.12,
+     "drop_mV": 120.0,
+     "j2_err_uncomp_mV": -120.0,
+     "comp_mV": 100.0,
+     "j2_err_comp_mV": -20.0,
+     "j2_err_comp_pct": -4.0,
+     "clamped": false
+    }
+   ],
+   "worst_res_1A_mV": [
+    -20.0,
+    80.0
+   ],
+   "worst_res_0p45A_mV": [
+    -9.0,
+    36.0
+   ],
+   "max_abs_res_1A_mV": 80.0,
+   "eca_claim_pm0p05V_holds_for_R": "0.05–0.15Ω（0.10±0.05）；按 R 0.02–0.12Ω 实际最坏 +80mV@1A（R=0.02）/−20mV（R=0.12）",
+   "optimal_uniform_comp_ohm": 0.07,
+   "loop_note": "vref_comp=vref+min(Iout×0.10Ω,150mV) 为环外 DC 前馈偏置：不进入误差环路增益/零极点；sim_loops 仍 65/65 Bode + 13/13 时域，D3 容差 48/192 不变。"
+  },
+  "pass": true,
+  "strict_all_pass": false
  }
 }

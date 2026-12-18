@@ -6,13 +6,13 @@ Inputs (all produced by the real client, no hand editing):
   hardware/eda/main_power/Schematic_main_power_<page>.svg  4 standalone page SVGs (ECO-006 E6-08: no zip dependency)
   tools/eda/main_power/gen_report.json                  generator report (placed parts + resolved pin->net + lcsc_sync)
   tools/eda/main_power/export_report.json               export/DRC report
-  hardware/bom/BOM_v1.5.csv                             BOM v1.5 authoritative (137 designators)
-  hardware/bom/LCSC_MAP_v1.5.json                       LCSC map v1.5 (source of lcsc_sync)
+  hardware/bom/BOM_v1.6.csv                             BOM v1.6 authoritative (139 designators)
+  hardware/bom/LCSC_MAP_v1.6.json                       LCSC map v1.6 (source of lcsc_sync)
 
 Outputs:
   hardware/eda/main_power/verify_main.json   pass/fail, key-net checks, net diff vs generator intent, stats, BOM v1.5 LCSC checks
   hardware/eda/main_power/BOM_main_power.csv  BOM derived from the exported netlist (client getBomFile fails headless)
-  hardware/eda/main_power/bom_crosscheck.csv  BOM_main_power vs BOM_v1.5
+  hardware/eda/main_power/bom_crosscheck.csv  BOM_main_power vs BOM_v1.6
   hardware/eda/main_power/drc_summary.json    compact DRC summary
 """
 from __future__ import annotations
@@ -27,8 +27,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 OUT_DIR = REPO / "hardware" / "eda" / "main_power"
 NETLIST = OUT_DIR / "Netlist_main_power.net"
-BOM_V15 = REPO / "hardware" / "bom" / "BOM_v1.5.csv"
-LCSC_MAP = REPO / "hardware" / "bom" / "LCSC_MAP_v1.5.json"
+BOM_V16 = REPO / "hardware" / "bom" / "BOM_v1.6.csv"
+LCSC_MAP = REPO / "hardware" / "bom" / "LCSC_MAP_v1.6.json"
 PAGES = ["01_Input_Inv_T1", "02_Rect_Boost_Buck_Out", "03_Aux_Isolated_Power", "04_Sense_Protect_MCU"]
 
 # ---------------------------------------------------------------------------
@@ -69,9 +69,9 @@ KEY_NETS: dict[str, set[str]] = {
                    "C3D-2", "J2-2", "R5-2", "D6-2", "RIN3-2", "U5-2", "U5-12", "U5-13",
                    "C_DEC_U5-2", "C_DEC_U6-2", "U6-3", "U6-4", "PS1-4", "C7-2", "C_A8-2", "C_A10-2", "C_A11-2",
                    "C_A12-2", "C_A5-2", "U4-4", "R6-2", "C31-2", "R7-2", "C32-2", "R8-2", "C33-2", "U7-2", "U7-3",
-                   "U7-7", "C34-2", "C_DEC_U7-2", "U8-4", "U8-5", "C_DEC_U8-2", "C_OCP-2", "C_BKIN-2", "RQ9PD-2", "RP1-3",
+                   "U7-7", "C34-2", "C_DEC_U7-2", "U8-4", "C_DEC_U8-2", "C_OCP-2", "C_BKIN-2", "RQ9PD-2", "RP1-3",
                    "D10-2", "D11-2", "C_D1-2", "C_D2-2", "C_D3-2", "J3-3", "J4-3", "J5-2", "K1-2", "K2-2",
-                   "U1-19", "U1-39", "U1-40", "Q9-2", "U11-2", "RSD3-1", "U8-6"},
+                   "U1-19", "U1-39", "U1-40", "Q9-2", "U11-2", "RSD3-1", "R11-2"},
     # ---- transformer secondary + rectifier + precharge bypass (NTC1 / Q8 / Q9) ----
     "SEC_A":      {"T1-4", "D1-2", "D3-1"},
     "SEC_B":      {"T1-6", "D2-2", "D4-1"},
@@ -95,17 +95,18 @@ KEY_NETS: dict[str, set[str]] = {
     "PWM_BUCK":   {"U1-7", "U5-10", "RIN3-1"},
     "SD_BUCK":    {"RSD3-2", "U5-11"},
     # ---- output + current/voltage sensing ----
-    "VOUT_PRE":   {"L3-2", "C3-1", "C3B-1", "C3C-1", "C3D-1", "F2-1"},
-    "VOUT_F":     {"F2-2", "Rsh-1", "U7-8"},
-    "VOUT":       {"Rsh-2", "U7-1", "R1-1", "R5-1", "J2-1"},
+    "VOUT_F":     {"L3-2", "C3-1", "C3B-1", "C3C-1", "C3D-1", "Rsh-1", "U7-8"},
+    "VOUT":       {"Rsh-2", "U7-1", "R1-1", "R5-1", "F2-1"},
+    "VOUT_TERM":  {"F2-2", "J2-1"},
     "I_SENSE":    {"U7-5", "RS4-1"},
     "IOUT_ADC":   {"RS4-2", "C34-1", "U1-26", "U8-3"},
-    "VOUT_ADC":   {"RS1-2", "C31-1", "U1-25"},
+    "VOUT_ADC":   {"RS1-2", "C31-1", "U1-25", "U8-5"},
     "VBUS_ADC":   {"RS2-2", "C32-1", "U1-29"},
     "VBOOST_ADC": {"RS3-2", "C33-1", "U1-30"},
     # ---- hardware OCP (INA240 -> LM393 -> BKIN) ----
     "OCP_TH":     {"RP1-2", "C_OCP-1", "U8-2"},
-    "BKIN":       {"U8-1", "R_OCP-2", "C_BKIN-1", "U1-1", "U1-2"},
+    "OVP_REF":    {"R10-2", "R11-1", "U8-6"},
+    "BKIN":       {"U8-1", "U8-7", "R_OCP-2", "C_BKIN-1", "U1-1", "U1-2"},
     "LED10_A":    {"RL10-2", "D10-1"},
     "LED11_A":    {"RL11-2", "D11-1"},
     # ---- auxiliary supplies + digital isolation ----
@@ -116,7 +117,7 @@ KEY_NETS: dict[str, set[str]] = {
     "12V_PRI":    {"U9-3", "C_A2-1", "C_A3-1", "U10-1", "U2-1", "U3-1", "D7-1", "D8-1", "RSD1-1", "RSD2-1"},
     "5V_PRI":     {"U10-3", "C_A4-1", "C_A6-1", "U4-8"},
     "3V3":        {"U1-20", "U1-38", "U5-9", "RP1-1", "R_OCP-1", "RL10-1",
-                   "C_D2-1", "C_D3-1", "J3-4", "J5-1", "U4-1", "C_A5-1"},
+                   "C_D2-1", "C_D3-1", "J3-4", "J5-1", "U4-1", "C_A5-1", "R10-1"},
     "PWM_A_MCU":  {"U1-5", "U4-2"},
     "PWM_B_MCU":  {"U1-6", "U4-3"},
 }
@@ -257,18 +258,18 @@ def main() -> int:
         w.writeheader()
         w.writerows(rows)
 
-    # --- 6. cross-check against BOM v1.5 (ECO-006 E6-04) --------------------
-    bom15 = []
-    with BOM_V15.open(encoding="utf-8-sig", newline="") as f:
+    # --- 6. cross-check against BOM v1.6 (ECO-007) --------------------------
+    bom16 = []
+    with BOM_V16.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             r["_des"] = expand_designators(r.get("Designator", r.get("Designators", "")))
-            bom15.append(r)
+            bom16.append(r)
     cross = []
     tally = {"exact_lcsc": 0, "placeholder_lcsc": 0, "exact_mpn": 0, "substitute": 0, "not_in_bom": 0}
     lcsc_mismatch = []
     for c in sorted(comps, key=lambda x: x["DESIGNATOR"]):
         des = c["DESIGNATOR"]
-        hit = next((b for b in bom15 if des in b["_des"]), None)
+        hit = next((b for b in bom16 if des in b["_des"]), None)
         ours_id = (c.get("Supplier Part") or "").strip()
         ours_mpn = (c.get("Manufacturer Part") or "").strip().upper()
         row_lcsc = ((hit or {}).get("LCSC") or "").strip()
@@ -290,8 +291,8 @@ def main() -> int:
         tally[status] += 1
         cross.append({"Designator": des, "OurPart": c.get("PARTTYPE", ""), "OurValue": c.get("Value", ""),
                       "OurLCSC": ours_id, "OurMPN": c.get("Manufacturer Part", ""), "OurFootprint": c.get("FOOTPRINT", ""),
-                      "BOM15_Value": (hit or {}).get("Value_or_Spec", ""), "BOM15_MPN": row_mpn,
-                      "BOM15_LCSC": row_lcsc, "BOM15_Footprint": (hit or {}).get("Footprint", ""), "Status": status})
+                      "BOM16_Value": (hit or {}).get("Value_or_Spec", ""), "BOM16_MPN": row_mpn,
+                      "BOM16_LCSC": row_lcsc, "BOM16_Footprint": (hit or {}).get("Footprint", ""), "Status": status})
     with (OUT_DIR / "bom_crosscheck.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cross[0].keys()))
         w.writeheader()
@@ -319,7 +320,7 @@ def main() -> int:
     if svg_errors:
         problems.append(f"SVG errors: {svg_errors}")
     if lcsc_mismatch:
-        problems.append(f"BOM v1.5 LCSC mismatches: {len(lcsc_mismatch)}")
+        problems.append(f"BOM v1.6 LCSC mismatches: {len(lcsc_mismatch)}")
     if legacy_c99:
         problems.append(f"legacy/C99 rows in BOM_main_power: {legacy_c99}")
     if netlist_c99:
@@ -345,8 +346,8 @@ def main() -> int:
                 "byRule": drc_out["byRule"]},
         "bom_rows": len(rows),
         "bom_crosscheck": tally,
-        "bom15_lcsc_match": len(comps) - len(lcsc_mismatch),
-        "bom15_lcsc_mismatch": lcsc_mismatch,
+        "bom16_lcsc_match": len(comps) - len(lcsc_mismatch),
+        "bom16_lcsc_mismatch": lcsc_mismatch,
         "legacy_c99_hits": legacy_c99,
         "lcsc_sync": {"source": lcsc_sync.get("source"), "map_version": lcsc_sync.get("map_version"),
                       "total": lcsc_sync.get("total"), "matched": lcsc_sync.get("matched"),

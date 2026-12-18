@@ -1,0 +1,279 @@
+{
+  "old_rev": "06e23b8",
+  "new_source": "hardware/eda/main_power/Netlist_main_power.net",
+  "components": {
+    "old": 137,
+    "new": 139,
+    "added": [
+      "R10",
+      "R11"
+    ],
+    "removed": []
+  },
+  "nets": {
+    "old": 73,
+    "new": 74,
+    "removed": [
+      "VOUT_PRE"
+    ],
+    "added": [
+      "OVP_REF",
+      "VOUT_TERM"
+    ]
+  },
+  "pin_connections": {
+    "old": 356,
+    "new": 361
+  },
+  "expected_net_changes": {
+    "VOUT_F": {
+      "removed": [
+        "F2-2"
+      ],
+      "added": [
+        "C3-1",
+        "C3B-1",
+        "C3C-1",
+        "C3D-1",
+        "L3-2"
+      ]
+    },
+    "VOUT": {
+      "removed": [
+        "J2-1"
+      ],
+      "added": [
+        "F2-1"
+      ]
+    },
+    "3V3": {
+      "removed": [],
+      "added": [
+        "R10-1"
+      ]
+    },
+    "GND": {
+      "removed": [
+        "U8-5",
+        "U8-6"
+      ],
+      "added": [
+        "R11-2"
+      ]
+    },
+    "VOUT_ADC": {
+      "removed": [],
+      "added": [
+        "U8-5"
+      ]
+    },
+    "BKIN": {
+      "removed": [],
+      "added": [
+        "U8-7"
+      ]
+    }
+  },
+  "actual_net_changes": {
+    "3V3": {
+      "removed": [],
+      "added": [
+        "R10-1"
+      ]
+    },
+    "BKIN": {
+      "removed": [],
+      "added": [
+        "U8-7"
+      ]
+    },
+    "GND": {
+      "removed": [
+        "U8-5",
+        "U8-6"
+      ],
+      "added": [
+        "R11-2"
+      ]
+    },
+    "VOUT": {
+      "removed": [
+        "J2-1"
+      ],
+      "added": [
+        "F2-1"
+      ]
+    },
+    "VOUT_ADC": {
+      "removed": [],
+      "added": [
+        "U8-5"
+      ]
+    },
+    "VOUT_F": {
+      "removed": [
+        "F2-2"
+      ],
+      "added": [
+        "C3-1",
+        "C3B-1",
+        "C3C-1",
+        "C3D-1",
+        "L3-2"
+      ]
+    }
+  },
+  "net_diff_ok": true,
+  "parts_set_ok": true,
+  "lcsc_changes": {
+    "TVS6": {
+      "old": "C49242706",
+      "new": "C283898"
+    }
+  },
+  "lcsc_change_only_TVS6_ok": true,
+  "parttype_changes": {
+    "TVS6": {
+      "old": "1SMA4752A_C48580927",
+      "new": "SMAJ26A_C283898"
+    }
+  },
+  "parttype_change_only_TVS6_ok": true,
+  "designator_pin_net_changes": {
+    "C3": {
+      "old": {
+        "2": "GND",
+        "1": "VOUT_PRE"
+      },
+      "new": {
+        "2": "GND",
+        "1": "VOUT_F"
+      }
+    },
+    "C3B": {
+      "old": {
+        "2": "GND",
+        "1": "VOUT_PRE"
+      },
+      "new": {
+        "2": "GND",
+        "1": "VOUT_F"
+      }
+    },
+    "C3C": {
+      "old": {
+        "2": "GND",
+        "1": "VOUT_PRE"
+      },
+      "new": {
+        "2": "GND",
+        "1": "VOUT_F"
+      }
+    },
+    "C3D": {
+      "old": {
+        "2": "GND",
+        "1": "VOUT_PRE"
+      },
+      "new": {
+        "2": "GND",
+        "1": "VOUT_F"
+      }
+    },
+    "F2": {
+      "old": {
+        "1": "VOUT_PRE",
+        "2": "VOUT_F"
+      },
+      "new": {
+        "1": "VOUT",
+        "2": "VOUT_TERM"
+      }
+    },
+    "J2": {
+      "old": {
+        "2": "GND",
+        "1": "VOUT"
+      },
+      "new": {
+        "2": "GND",
+        "1": "VOUT_TERM"
+      }
+    },
+    "L3": {
+      "old": {
+        "2": "VOUT_PRE",
+        "1": "SW_BUCK"
+      },
+      "new": {
+        "2": "VOUT_F",
+        "1": "SW_BUCK"
+      }
+    },
+    "R10": {
+      "old": null,
+      "new": {
+        "1": "3V3",
+        "2": "OVP_REF"
+      }
+    },
+    "R11": {
+      "old": null,
+      "new": {
+        "2": "GND",
+        "1": "OVP_REF"
+      }
+    },
+    "U8": {
+      "old": {
+        "6": "GND",
+        "5": "GND",
+        "4": "GND",
+        "8": "5V_SEC",
+        "3": "IOUT_ADC",
+        "1": "BKIN",
+        "2": "OCP_TH"
+      },
+      "new": {
+        "4": "GND",
+        "8": "5V_SEC",
+        "5": "VOUT_ADC",
+        "3": "IOUT_ADC",
+        "1": "BKIN",
+        "7": "BKIN",
+        "2": "OCP_TH",
+        "6": "OVP_REF"
+      }
+    }
+  },
+  "designator_changes_exact_ok": true,
+  "attribute_text_sync": {
+    "value_changes": [
+      "C8",
+      "D12",
+      "D13",
+      "F1",
+      "J1",
+      "J2",
+      "L4",
+      "Q7",
+      "Q8",
+      "TVS2",
+      "TVS3",
+      "TVS4",
+      "TVS5",
+      "TVS6"
+    ],
+    "mpn_changes": [
+      "D12",
+      "D13",
+      "F1",
+      "Q7",
+      "Q8",
+      "TVS6"
+    ],
+    "note": "non-connectivity: MAP v1.6 Value/MPN text sync (incl. TVS6 E7-01, TVS2-5 wording, D12/D13, F1, J1/J2, L4, Q7/Q8, C8)"
+  },
+  "eco007_connectivity_proof": true,
+  "pass": true
+}

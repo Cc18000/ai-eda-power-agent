@@ -1,6 +1,6 @@
 # power-design-skill 案例说明（案例 1 / 2 / 3）
 
-> 对应基线：**v1.5**（ECO-001/002/003/004/005/006 生效；ECO-006 见 `docs/ECO/ECO-006.md`）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比、Round 3 终审）明确标"未做"。  
+> 对应基线：**v1.6**（ECO-001/002/003/004/005/006/007 生效；**ECO-007 见 `docs/ECO/ECO-007.md`（含 §1.1 追加 E7-10 / §1.2 负责人裁定）**）。本文件只列**已存在的脚本、路径与已跑出的结果**；未做的环节（主案例 PCB 布局/打样实测、ARM 编译、多模型对比、**Round 4 终审（待做/进行中）**）明确标"未做"。  
 > 通用前置：仓库根 `<repo>`（本机示例 `D:/work/AI_EDA`）；`python` 为 Python 3.13（calc/skill/bom 脚本纯标准库）；`tools/sim/*` 需 numpy/scipy/matplotlib；EDA 操作需本机 `D:/tool/soft/lceda/lceda-pro/lceda-pro.exe`（本机示例；JLCEDA Pro 4.1.128，`HALF_OFFLINE`）。
 
 ## 总览
@@ -8,7 +8,7 @@
 | 案例 | 类型 | 输入 | 核心输出 | 状态 |
 | --- | --- | --- | --- | --- |
 | 1 · 555 呼吸灯 | EDA CLI 能力基线 | "锂电供电 555 呼吸灯，Type-C 充电" | 可编辑 `.eprj3` + 网表/SVG/BOM/校验 JSON | ✅ 已跑（原理图级；无 PCB/Gerber） |
-| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑→LOFC/slew） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、65+13 环路工况、ECO-003 D1–D4 + ECO-005 Vbus 复核 + **ECO-006 切换复核（`eco006_report.md`）**、4 页原理图 `.eprj3`、BOM v1.5、固件参数头与主机测试 **368 项** | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做 |
+| 2 · 24V 隔离宽输出数控电源 | 主案例（计算→规则→仿真→原理图→固件逻辑→ECO-007 修复） | `case2_power_spec.json` / `tools/calc/power_calc.py` 的 `SPEC`（Vin 22–26V、Vout 0.5–55V、Iout≤1A、Pout≤25W、隔离、OCP/OLED） | 参数/依赖图、23 条规则、65+13 环路工况、ECO-003 D1–D4 + ECO-005 Vbus 复核 + ECO-006 切换复核（`eco006_report.md`）+ **ECO-007 复算（`eco007_report.md`）**、4 页原理图 `.eprj3`、BOM v1.6、固件参数头（77 宏）与主机测试 **431 项** | ✅ 计算/仿真/原理图/固件纯逻辑已跑；⬜ PCB/Gerber、ARM 编译、打样实测未做；⬜ Round 4 终审待做/进行中 |
 | 3 · 改规格增量改版 | 依赖图影响面 + 规则回归 + ECO 草案 | 案例 2 基线上 `Iout_max 1.0→0.5A` 或 `Vout_max 55→36V` | `impact.json` + `impact.md`（受影响节点、规则回归结果、必须改/可选优化/不受影响、包络表、ECO 草案、复验清单） | ✅ 两个变体已跑并入库（vout 规则 23/23；iout 规则 22/23，OCP 失败须修复或 ECO 豁免） |
 
 ---
@@ -62,13 +62,14 @@ python -m unittest discover -s tools/calc -p "test_*.py"          # 7 项
 python tools/skill/power-design-skill/scripts/rule_check.py
 python -m unittest discover -s tools/skill/power-design-skill/tests -p "test_*.py"   # 8 项
 
-# ③ BOM v1.5（v1.2–v1.4 输出逐字节不变）+ 映射/清单
-python tools/bom/gen_bom.py      # BOM v1.5: rows=79 qty=211 pass=True eda=137/137 lcsc_rows=66 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=34/34 budget=257.61-441.23 cap=500 within=True map_ok=True
+# ③ BOM v1.6（v1.2–v1.5 输出逐字节不变）+ 映射/清单
+python tools/bom/gen_bom.py      # BOM v1.6: rows=81 qty=213 pass=True eda=139/139 lcsc_rows=68 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=43/43 budget=259.59-446.35 cap=500 within=True map_ok=True
 
-# ④ 环路/系统/ECO-006 仿真 + 固件参数头生成
+# ④ 环路/系统/ECO-006/ECO-007 仿真 + 固件参数头生成
 python tools/sim/sim_loops.py
 python tools/sim/sim_system.py
 python tools/sim/sim_eco006.py
+python tools/sim/sim_eco007.py
 python tools/sim/gen_fw_params.py
 
 # ⑤ 主电源原理图（真实 lceda-pro CLI，完整参数见 hardware/eda/main_power/README.md §5 与 tools/eda/main_power/README.md）
@@ -80,6 +81,7 @@ CLI="${CLI:-D:/tool/soft/lceda/lceda-pro/lceda-pro.exe}"   # 本机示例
 python tools/eda/main_power/extract_svgs.py
 python tools/eda/main_power/verify_main.py
 python tools/eda/main_power/sync_lcsc_from_map.py
+python tools/eda/main_power/diff_eco007.py 06e23b8
 
 # ⑥ 固件主机测试 / 全量回归
 bash tools/test/run_all.sh
@@ -90,20 +92,21 @@ bash tools/test/run_all.sh
 | 阶段 | 证据文件 | 结果 |
 | --- | --- | --- |
 | 计算 | `tools/calc/out/params.json`、`dependency_graph.json`、`summary.md`；`tools/calc/test_power_calc.py` | 7/7 单测；`--check` 7 项 PASS |
-| 规则 | `tools/skill/power-design-skill/scripts/rule_check.py` 标准输出；`tests/test_skill.py` | 23/23 PASS；单测 8/8（含 18 种违例注入、规则数 23、SKILL 版本断言、两变体规则回归） |
-| 环路仿真 | `tools/sim/out/{sim_report.md,loop_params.json,loop_params_discrete.json,bode_*.png,step_responses.png}` | `sim_loops.py` **65/65 Bode + 13/13 时域**（含 ECO-005 Vbus 21.1/19.2V 新增工况） |
+| 规则 | `tools/skill/power-design-skill/scripts/rule_check.py` 标准输出；`tests/test_skill.py` | 23/23 PASS；单测 8/8（含 18 种违例注入、规则数 23、SKILL 版本断言 `0.5.0`/`Skill（v0.5）`、两变体规则回归） |
+| 环路仿真 | `tools/sim/out/{sim_report.md,loop_params.json,loop_params_discrete.json,bode_*.png,step_responses.png}` | `sim_loops.py` **65/65 Bode + 13/13 时域**（含 ECO-005 Vbus 21.1/19.2V 新增工况）；ECO-007 未改零极点/K/调度，数值不变 |
 | 系统仿真（ECO-003 + ECO-005） | `tools/sim/out/{eco003_report.md,eco005_vbus_recheck.md,eco003_params.json,system_results.json,boost_burst_waveforms.png,startup_waveforms.png,buck_boost_ripple.png}` | D1–D4 全 PASS（含已声明边界/豁免）；Buck 容差 48/48（8 角 `pass_fc460`）、Boost 192/192；ECO-005 隔直电容后 Vbus 19.2/21.1/23.1V 复核 PASS（Dmax 0.705/0.675/0.645<0.88、UVLO 余量 ≥1.7V、25W iLpk 最差 1.87A） |
-| **ECO-006 切换复核** | `tools/sim/out/{eco006_report.md,eco006_results.json}`；`tools/sim/sim_eco006.py` | 修复后（slew 仅软启期、RUN 直通）核心 light↔25W **4/4 PASS**：@21.5V 63.281V/iL 1.699A/恢复 11.3ms（未触守卫）；@19.2V 63.006V/1.944A/13.2ms；25W→轻 iL 1.311/1.473A（守卫封波 4.14/4.45ms）；**反事实（恒 slew）2/4 FAIL**：light→25W 56.048V/6.585A @21.5V、55.943V/6.911A @19.2V；静区观察 R-12：1.2W→25W 51.19V/iL 2.203A/恢复 43.9ms、25W→1.2W 恢复 430.7ms（v1.5 不改） |
-| 固件参数 | `firmware/app/app_ctrl_params.h`（由 `gen_fw_params.py` 生成，勿手改；状态注 v1.5 生效） | Buck fz 100.70/149.95、fp 25000/80000、K 5.2811；Boost 51.73/206.46、7913/22077、K 1.2785；D1–D4 宏（ECO-006 未改 73 条 `#define` 值，仅 3 行注释） |
-| 主电源原理图 | `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`（4 页）、`Netlist_main_power.net`、`Schematic_main_power_*.svg` ×4（独立文件，无 zip）、`BOM_main_power.csv`、`bom_crosscheck.csv`、`drc_summary.json`、`reopen_report.json` | **137 器件 / 73 网 / 356 引脚连接**；DRC **0 error / 5 warn**（ATTRMATCHCODE 4 组 97 件 + CHECKFLOATPIN 1 组 29 脚 NC；NETOBJECTONGRID=0；0 单脚网）；v1.4→v1.5 语义网表 diff 0 |
-| 网表校验 | `hardware/eda/main_power/verify_main.json` | `pass: true`；**63/63** 关键网；generator 意图 73 网 0 差异；`problems=[]`；`bom15_lcsc_match=137`、`bom15_lcsc_mismatch=[]`、`legacy_c99_hits=[]` |
-| EDA↔BOM 对齐 | `hardware/eda/main_power/lcsc_sync_report.json`、`hardware/bom/LCSC_MAP_v1.5.json` | `pass=true`；`lcsc_sync={total:137, matched:112, replaced_from_lib:15, placeholder:10}`；`BOM_main_power.csv` ↔ `BOM_v1.5.csv` LCSC **137/137 一致**（133 exact + 4 自绕“自绕（外购磁材）”；placeholder 10 位：F1、TVS6、C_DC1/2、C2/C3、L1/L2/L3、T1，属性/LCSC 已对齐、封装待 PCB 锁实） |
-| 网表版本 diff | `hardware/eda/main_power/netlist_diff_v14_v15.json` | 137→137、73→73、356→356；raw 引脚号 diff 5 网（TVS1/D10/D11 新库符号脚号相反，C/K 归一类后语义 diff 0） |
-| EDA 脚本与报告 | `tools/eda/main_power/{create_project.js,gen_main_power.js,export_main_power.js,extract_svgs.py,verify_main.py,sync_lcsc_from_map.py,diff_netlist_versions.py,reopen_check.js,gen_report.json,export_report.json,reopen_report.json}` | 复现步骤见 `hardware/eda/main_power/README.md` §5 与 `tools/eda/main_power/README.md` |
-| BOM | `hardware/bom/BOM_v1.5.csv`（**79 行/211 件**；自检 `bom_v1.5_check.json` **34/34 PASS**）、`BOM_v1.5_summary.md`、`LCSC_MAP_v1.5.json`、`ORDER_CHECKLIST_v1.5.md`；`BOM_v1.2/v1.3/v1.4` 保留（逐字节不变） | EDA 137/137 覆盖；LCSC 真实编号 66 行 + 13 行外购/自绕/DNP；C99=0；DNP 4 行/30 位；预算 **¥257.61–441.23** ≤¥500（全口径含 PCB/运费 ¥397.61–676.23）；板框 **150×100mm**；ECO-006 换料：TVS6 1SMA4752A C49242706、C8 C89632、C_DC C3775356、J1/J2 插头 C430453 |
-| 固件主机测试 | `tools/test/test_app_logic.c`、`test_ps_ctrl_core.c`、`test_bsp_logic.c`；日志 `tools/test/last_run.log`（已入库） | core **25** + app_logic **255** + bsp_logic **88** = **368 checks**（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 失败）；`syntax_check.sh`（hal_stub 非真实 HAL）PASS；LOFC 0x0C 31 条断言 + slew 10 条断言 |
+| **ECO-006 切换复核** | `tools/sim/out/{eco006_report.md,eco006_results.json}`；`tools/sim/sim_eco006.py` | 修复后（slew 仅软启期、RUN 直通）核心 light↔25W **4/4 PASS**：@21.5V 63.281V/iL 1.699A/恢复 11.3ms（未触守卫）；@19.2V 63.006V/1.944A/13.2ms；25W→轻 iL 1.311/1.473A（守卫封波 4.14/4.45ms）；**反事实（恒 slew）2/4 FAIL**：light→25W 56.048V/6.585A @21.5V、55.943V/6.911A @19.2V；静区观察 R-12：1.2W→25W 51.19V/iL 2.203A/恢复 43.9ms、25W→1.2W 恢复 430.7ms（v1.6 不改） |
+| **ECO-007 复算** | `tools/sim/out/{eco007_report.md,eco007_results.json}`；`tools/sim/sim_eco007.py` | **TVS6 SMAJ26A PASS**：45.4V 浪涌 VIN_U9=29.852–**32.679V**（≤35V，余量 2.32V；P_R9 7.36–10.99W、P_TVS6 18.9–21.1W 脉冲）；正常 25.34–26.07V 不导通；旧 1SMA4752A 40.38–41.46V/6.6–8.4W FAIL 对照。**F2 开路=负载断开（过冲封波 300/100mV）**：12V/1A 峰 **12.758V（+0.758V）**、55V/0.45A 峰 **55.426V（+0.426V）**，duty max 0.1954/0.8836、iL 峰 1.045/0.483A、不触软 OVP（14V/57V 余量 1.24/1.57V）/FAULT/LOFC、C3 ≤12.76/55.43V；严格 +0.6V 12V FAIL → **§1.2 裁定 ≤Vset+0.8V 且不触 OVP/FAULT**；封波前预测 14.073V→FAULT 0x02；旧拓扑 5ms 反事实 **101.8V/15.1A**；恢复 F2 0→1A 跌落 1.559/1.182V（既有带宽限制，记录不入判据）。**PTC 补偿**：1A 残差 +80/−20mV、0.45A +36/−9mV。**LOFC 0.2ms**：反馈失效 iL 峰 5.3/5.9/6.3/1.0A@0.2ms（0.3ms 7.3A@12V，R-13；C3 ≤14.5V）。D1–D4/ECO-005/ECO-006 数值逐项一致 |
+| 固件参数 | `firmware/app/app_ctrl_params.h`（由 `gen_fw_params.py` 生成，勿手改；状态注 v1.6 基线） | Buck fz 100.70/149.95、fp 25000/80000、K 5.2811；Boost 51.73/206.46、7913/22077、K 1.2785；共 **77 宏**：旧 73 值不变 + `BUCK_PTC_COMP_MOHM=100`/`BUCK_PTC_COMP_MAX_MV=150`/`BUCK_OVERSHOOT_GUARD_MV=300`/`BUCK_OVERSHOOT_RELEASE_MV=100` |
+| 主电源原理图 | `hardware/eda/main_power/MainPower_24V_Isolated/MainPower_24V_Isolated.eprj3`（4 页）、`Netlist_main_power.net`、`Schematic_main_power_*.svg` ×4（独立文件，无 zip）、`BOM_main_power.csv`、`bom_crosscheck.csv`、`drc_summary.json`、`reopen_report.json` | **139 器件 / 74 网 / 361 引脚连接**；DRC **0 error / 5 warn**（ATTRMATCHCODE 4 组 30+30+30+6=**96 件** + CHECKFLOATPIN 1 组 **28 脚** NC：T1-2/5、U5/U6/U7 未用脚 8、U1 未用 IO 16、J3-1/J3-2；NETOBJECTONGRID=0、SHOWDANDLING=0；0 单脚网）；4 页重开一致 |
+| 网表校验 | `hardware/eda/main_power/verify_main.json` | `pass: true`；**64/64** 关键网；generator 意图 **74** 网 0 差异；`problems=[]`；`components=139, nets_total=74, pin_connections=361`；`bom16_lcsc_match=139`、`bom16_lcsc_mismatch=[]`、`legacy_c99_hits=[]` |
+| EDA↔BOM 对齐 | `hardware/eda/main_power/lcsc_sync_report.json`、`hardware/bom/LCSC_MAP_v1.6.json` | `pass=true`；`lcsc_sync={total:139, matched:114, replaced_from_lib:16, placeholder:9}`；`BOM_main_power.csv` ↔ `BOM_v1.6.csv` LCSC **139/139 一致**（135 exact + 4 自绕“自绕（外购磁材）”；placeholder 9 位 = F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3、T1 自绕，属性/LCSC 已对齐、封装待 PCB 锁实；TVS6 已为真实库件 `SMAJ26A_C283898`） |
+| 网表版本 diff | `hardware/eda/main_power/netlist_diff_v15_v16.json`（`diff_eco007.py 06e23b8`） | **pass=true / `eco007_connectivity_proof=true`**：器件 137→139（+R10、+R11）；网络 73→74（−`VOUT_PRE`，+`OVP_REF`、+`VOUT_TERM`）；连接 356→361；变化网络精确为 `VOUT_F`/`VOUT`/`VOUT_TERM`/`OVP_REF`/`VOUT_ADC`/`BKIN`/`3V3`/`GND` 与删除 `VOUT_PRE`，其余 65 网逐脚不变；LCSC/PartType 变化仅 TVS6（`C49242706→C283898`，`1SMA4752A_C48580927→SMAJ26A_C283898`）；（历史）`netlist_diff_v14_v15.json` 保留 |
+| EDA 脚本与报告 | `tools/eda/main_power/{create_project.js,gen_main_power.js,export_main_power.js,extract_svgs.py,verify_main.py,sync_lcsc_from_map.py,diff_eco007.py,diff_netlist_versions.py,reopen_check.js,gen_report.json,export_report.json,reopen_report.json}` | 复现步骤见 `hardware/eda/main_power/README.md` §5 与 `tools/eda/main_power/README.md` |
+| BOM | `hardware/bom/BOM_v1.6.csv`（**81 行/213 件**；自检 `bom_v1.6_check.json` **43/43 PASS**）、`BOM_v1.6_summary.md`、`LCSC_MAP_v1.6.json`（139 位号）、`ORDER_CHECKLIST_v1.6.md`；`BOM_v1.2/v1.3/v1.4/v1.5` 保留（逐字节不变） | EDA 139/139 覆盖；LCSC 真实编号 68 行 + 13 行外购/自绕/DNP；C99=0；DNP 4 行/30 位；预算 **¥259.59–446.35** ≤¥500（余量 ¥53.65；含 MOQ 溢出+备件 ¥307.59–534.35；全口径含 PCB/运费 ¥429.59–721.35）；板框 **160×110mm**（PCB 5 片/套估 ¥130–200 另计）；ECO-007 变更：TVS6 SMAJ26A C283898、R10 1.74k C17395 / R11 10k C17414（硬件 Vout OVP 57.9V）、F2 回退反馈点之后（`VOUT`→F2→`VOUT_TERM`）+ 降额四档 25/60/70/85℃=2.0/1.32/1.16/0.90A、BASE1 160×110×3mm、ENCL1 适配 160×110 |
+| 固件主机测试 | `tools/test/test_app_logic.c`、`test_ps_ctrl_core.c`、`test_bsp_logic.c`；日志 `tools/test/last_run.log`（已入库） | core **25** + app_logic **318** + bsp_logic **88** = **431 checks**（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 失败）；`syntax_check.sh`（hal_stub 非真实 HAL）PASS；ECO-007 新断言：`test_ptc_comp`、LOFC 更新（16+21 条，第 1/2 tick 与 0.25×Vref 边界）、`test_hw_ovp_bkin` 21 条、`test_overshoot_guard` 29 条 |
 
-**未做/边界（不夸大）**：PCB 布局布线/Gerber、打样焊接实测、固件 ARM 工具链编译均未完成；EDA 原理图含 10 位占位符号（F1、TVS6、C_DC1/2、C2/C3、L1/L2/L3、T1；LCSC/属性已按 MAP 对齐，封装待 PCB 锁实）；已知限制/残余风险 R-01…R-12 见 `tools/skill/power-design-skill/SKILL.md` §已知限制 与 `docs/验收表.md` §5。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（v1.5，150×100mm 4 层，尚未布局）。
+**未做/边界（不夸大）**：PCB 布局布线/Gerber、打样焊接实测、固件 ARM 工具链编译均未完成；EDA 原理图含 **9 位占位符号**（F1、C_DC1/2、C2/C3 符号占位 + L1/L2/L3/T1 自绕；LCSC/属性已按 MAP 对齐，封装待 PCB 锁实；TVS6/R10/R11 已为真实库件）；已知限制/残余风险 R-01…R-14 见 `tools/skill/power-design-skill/SKILL.md` §已知限制 与 `docs/验收表.md` §5；**Round 4 终审待做/进行中**。PCB 约束见 `docs/19-PCB布局约束与器件摆放计划.md`（v1.6，160×110mm 4 层，尚未布局）。
 
 ---
 

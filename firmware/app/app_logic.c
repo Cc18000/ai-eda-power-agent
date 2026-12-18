@@ -18,9 +18,11 @@
  *          - Buck 轻载 burst（D1）：i_load_est=EMA(Iout 采样,τ=5ms) <40mA 进入、>60mA 退出；
  *            ±33mV 滞回；脉冲目标 i_tgt=max(2×i_load_est,5mA)、dp=sqrt(i_tgt/kc)
  *            （kc=(Vboost−Vref)Vboost/(2L)·TSW/Vref，E5-29）。
- *          - 保护：ps_protect_mask 连续计数 + 软件 OCP（>1.25A 持续 5ms）+ E6-02 LOFC
- *            （BUCK_SOFT 后段/RUN 占空比≥0.90 且 Vout<0.5×Vref 连续 5ms → 0x0C LOOP_OPEN）
- *            + BKIN 立即锁存。
+ *          - 保护：ps_protect_mask 连续计数 + 软件 OCP（>1.25A 持续 5ms）+ E6-02/E7-04 LOFC
+ *            （BUCK_SOFT 后段/RUN 占空比≥0.90 或 burst 且 Vout<0.25×Vref 连续 2 tick=0.2ms → 0x0C LOOP_OPEN）
+ *            + BKIN 立即锁存（E7-05：BKIN 时 Vout>56V → 0x0D HW_OVP，否则 0x01 HW_OCP）。
+ *          - E7-03：Buck 电压环参考 vref_comp = vref + min(Iout×0.10Ω, 150mV) 补偿环外 F2/PTC 压降；
+ *            仅 CV 电压环（含前馈/误差）使用，保护/OVP/CC/状态判据仍用原 vref/vset。
  *          - E6-03 slew 策略：Boost 仅 BOOST_SOFT 交接前软启期限斜率；Buck 仅 BUCK_SOFT
  *            软启期限斜率；RUN 态 Boost/Buck 占空比按 tick 直接跟随（与 sim_system.py 一致）。
  */
@@ -153,6 +155,7 @@ static void clear_control_state(app_logic_ctx_t *c)
     c->buck_in_cc = 0;
     c->buck_burst = 0;
     c->buck_suspend = 0;
+    c->buck_ovs_suspend = 0;
     c->boost_burst = 0;
     c->boost_suspend = 0;
     c->boost_guard = 0;
@@ -192,6 +195,7 @@ static void enter_state(app_logic_ctx_t *c, app_state_t s)
     c->ramp_acc_v = 0;
     c->ramp_acc_vb = 0;
     c->cnt_loop_open = 0;   /* E6-02：状态切换重新计 LOFC 连续时间 */
+    c->buck_ovs_suspend = 0; /* E7-10：状态切换清除过冲封波 */
     switch (s) {
     case APP_ST_INIT:
         c->fault = APP_FLT_NONE;
@@ -219,6 +223,7 @@ static void enter_state(app_logic_ctx_t *c, app_state_t s)
         c->buck_in_cc = 0;
         c->buck_burst = 0;
         c->buck_suspend = 0;
+        c->buck_ovs_suspend = 0;
         c->buck_duty_prev_q16 = 0;
         break;
     case APP_ST_INV_START:
@@ -392,11 +397,11 @@ static app_fault_t protect_check(app_logic_ctx_t *c, const app_logic_in_t *in,
 /**
  * @brief E6-02 LOFC（输出失反馈 / F2 保险开路）单 tick 条件判定
  * @details 条件：Buck 占空比命令饱和（≥0.90，Q16 58982）或处于轻载 burst（小脉冲模式无
- *          Type III 饱和占空比，F2 开路/失反馈时 Vout 无法建立）且实测 Vout < 0.5×Vref；
+ *          Type III 饱和占空比，反馈开路时 Vout 无法建立）且实测 Vout < 0.25×Vref；
  *          BUCK_SOFT 还要求 Vref ≥ 90%×Vset（软启后段才判，避免 vref 从 0 斜坡误触发）。
- *          RUN 使用斜坡后的 Vref：下调 Vset 时 Vref 下降而 Vout 跟随（Vout < 0.5×Vref 不成立）。
- *          12V/1A 冷启卡死 vout≈9.58V > 0.5×12V=6V → 不误触发（走 500ms BUCK_FAIL）；
- *          F2 开路时 Vout≈0 < 0.5×Vref 且 duty 饱和 → 连续 50 tick（5ms）→ FAULT(0x0C)。
+ *          RUN 使用斜坡后的 Vref：下调 Vset 时 Vref 下降而 Vout 跟随（Vout < 0.25×Vref 不成立）。
+ *          12V/1A 冷启卡死 vout≈9.58V > 0.25×12V=3V → 不误触发（走 500ms BUCK_FAIL）；
+ *          反馈开路（Rsh/分压断线）时 Vout≈0 < 0.25×Vref 且 duty 饱和 → 连续 2 tick（0.2ms）→ FAULT(0x0C)。
  * @param c        逻辑上下文（取 vref_mv）
  * @param in       输入（取 vout_mv）
  * @param vset     限幅后的 Vset（mV，软启后段占比判定）
@@ -411,8 +416,21 @@ static uint8_t loop_open_cond(const app_logic_ctx_t *c, const app_logic_in_t *in
     if (!(duty_q16 >= APP_LOOP_OPEN_DUTY_Q16 || burst != 0u)) return 0u;
     if (soft &&
         (c->vref_mv * 100u < vset * APP_LOOP_OPEN_SOFT_VREF_PCT)) return 0u;
-    if ((in->vout_mv * 2u) >= c->vref_mv) return 0u;
+    if ((in->vout_mv * APP_LOOP_OPEN_VOUT_DIV) >= c->vref_mv) return 0u;
     return 1u;
+}
+
+/**
+ * @brief E7-03 Buck PTC 压降补偿（mV）
+ * @details F2 回退至电压反馈点之后：PTC 压降在反馈环外，VOUT 反馈点需高于 J2 目标
+ *          Iout×R_PTC。缺省 R=0.10Ω（100mΩ）、上限 150mV；iout 用当前实测采样值，
+ *          整数截断（保守）。仅电压环参考使用，保护/OVP/CC/状态仍用原 vref/vset。
+ */
+uint32_t app_logic_ptc_comp_mv(uint32_t iout_ma)
+{
+    uint64_t comp = ((uint64_t)iout_ma * (uint64_t)BUCK_PTC_COMP_MOHM) / 1000u;
+    if (comp > (uint64_t)BUCK_PTC_COMP_MAX_MV) comp = (uint64_t)BUCK_PTC_COMP_MAX_MV;
+    return (uint32_t)comp;
 }
 
 /* ====================================================================== */
@@ -478,6 +496,7 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
                          uint32_t vset, uint32_t ilim_ma, uint8_t allow_burst)
 {
     const uint32_t vref = c->vref_mv;
+    const uint32_t vref_comp = vref + app_logic_ptc_comp_mv(in->iout_ma); /* E7-03 环外 PTC 压降补偿 */
     const int32_t dmax = (int32_t)BUCK_DUTY_MAX_Q16;
     const uint32_t k = ps_buck_k_q16(in->vboost_mv);
     uint32_t d_ff = 0;
@@ -497,10 +516,24 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         c->buck_i_load_est_q8 = ema_q8(c->buck_i_load_est_q8, iout_q8, APP_BUCK_LOAD_EMA_ALPHA_Q16);
     }
 
-    /* ---- 前馈 d_ff = clamp(Vref / Vboost_meas, 0, 0.85)（burst 也使用） ---- */
+    /* ---- 前馈 d_ff = clamp(Vref_comp / Vboost_meas, 0, 0.85)（burst 也使用） ---- */
     if (in->vboost_mv > 0u) {
-        uint64_t ff = (((uint64_t)vref) << 16) / (uint64_t)in->vboost_mv;
+        uint64_t ff = (((uint64_t)vref_comp) << 16) / (uint64_t)in->vboost_mv;
         d_ff = (ff > APP_BUCK_FF_MAX_Q16) ? APP_BUCK_FF_MAX_Q16 : (uint32_t)ff;
+    }
+
+    /* ---- E7-10 输出过冲封波（仅在 CV 路径；RUN 与 BUCK_SOFT 共用 buck_control）----
+     * vout > vref_comp + 300mV → 立即封波 duty=0（抑制 burst 小脉冲）并锁存 ovs_suspend；
+     * vout < vref_comp + 100mV → 解除恢复 Type III（回差 200mV）。CC 模式下不生效。 */
+    if (c->buck_in_cc) {
+        c->buck_ovs_suspend = 0u;
+    } else if ((int32_t)in->vout_mv >
+               (int32_t)vref_comp + (int32_t)BUCK_OVERSHOOT_GUARD_MV) {
+        c->buck_ovs_suspend = 1u;
+    } else if (c->buck_ovs_suspend &&
+               (int32_t)in->vout_mv <
+                   (int32_t)vref_comp + (int32_t)BUCK_OVERSHOOT_RELEASE_MV) {
+        c->buck_ovs_suspend = 0u;
     }
 
     /* ---- 轻载 burst 模式管理（D1，仅 RUN）：i_load_est 40/60mA 滞回 ---- */
@@ -538,22 +571,31 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
 
     if (c->buck_burst) {
         if (!c->buck_suspend &&
-            (int32_t)in->vout_mv >= (int32_t)vref + (int32_t)APP_BUCK_BURST_BAND_MV) {
-            /* Vout ≥ Vref+33mV：暂停 Buck 脉冲 */
+            (int32_t)in->vout_mv >= (int32_t)vref_comp + (int32_t)APP_BUCK_BURST_BAND_MV) {
+            /* Vout ≥ Vref_comp+33mV：暂停 Buck 脉冲 */
             c->buck_suspend = 1;
         } else if (c->buck_suspend &&
-                   (int32_t)in->vout_mv <= (int32_t)vref - (int32_t)APP_BUCK_BURST_BAND_MV) {
-            /* Vout ≤ Vref−33mV：恢复自适应小脉冲（不发完整 Type III） */
+                   (int32_t)in->vout_mv <= (int32_t)vref_comp - (int32_t)APP_BUCK_BURST_BAND_MV) {
+            /* Vout ≤ Vref_comp−33mV：恢复自适应小脉冲（不发完整 Type III） */
             c->buck_suspend = 0;
         }
     }
 
     o->buck_burst = c->buck_burst;
     o->buck_suspend = c->buck_suspend;
+    o->buck_ovs_suspend = c->buck_ovs_suspend;
+
+    if (c->buck_ovs_suspend) {
+        /* E7-10：立即封波（不经 slew，抑制 burst 脉冲）；冻结 biquad，解除后继续 Type III */
+        c->buck_duty_prev_q16 = 0u;
+        o->buck_duty_q16 = 0u;
+        o->mode_cv = 1u;
+        return;
+    }
 
     if (c->buck_burst) {
         /* ---- D1 自适应脉冲：dp=sqrt(i_tgt/kc)，不跑 Type III；封波期 duty=0 ---- */
-        uint32_t dp = buck_burst_dp_q16(vref, vset, in->vboost_mv, d_ff, c->buck_i_load_est_q8);
+        uint32_t dp = buck_burst_dp_q16(vref_comp, vset, in->vboost_mv, d_ff, c->buck_i_load_est_q8);
         uint32_t bduty = (c->buck_suspend != 0u) ? 0u : dp;
         c->buck_duty_prev_q16 = bduty;
         o->buck_duty_q16 = bduty;
@@ -568,7 +610,7 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         return;
     }
 
-    err_mv = (int32_t)vref - (int32_t)in->vout_mv;
+    err_mv = (int32_t)vref_comp - (int32_t)in->vout_mv;   /* E7-03：CV 误差用补偿后参考 */
     e_i = (int32_t)ilim_ma - (int32_t)in->iout_ma;
 
     if (!c->buck_in_cc) {
@@ -929,9 +971,13 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
         ms_tick = 1u;
     }
 
-    /* 3) 硬件 BKIN：任意状态立即锁存 FAULT（硬件已由 BKIN 封波） */
+    /* 3) 硬件 BKIN：任意状态立即锁存 FAULT（硬件已由 BKIN 封波）
+     * E7-05：BKIN 为 U8-1(OCP) / U8-7(OVP) 开漏线与；用最近 Vout 采样区分：
+     *        Vout > 56V → 0x0D HW_OVP（U8-7 2IN+ 接 VOUT_ADC），否则 0x01 HW_OCP。 */
     if (in->bkin_flag && c->state != APP_ST_FAULT) {
-        enter_fault(c, out, APP_FLT_HW_OCP);
+        app_fault_t hw_fault = ((int32_t)in->vout_mv > (int32_t)APP_HW_OVP_VOUT_MV)
+                                   ? APP_FLT_HW_OVP : APP_FLT_HW_OCP;
+        enter_fault(c, out, hw_fault);
         return;
     }
 
@@ -1057,8 +1103,8 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
             if (ilim > BUCK_SOFT_ILIM_MA) ilim = BUCK_SOFT_ILIM_MA;
             buck_control(c, in, o, vset, ilim, 0u);
         }
-        /* E6-02 LOFC：软启后段（Vref≥90%×Vset）占空比饱和且 Vout<0.5×Vref 连续 5ms
-         * → LOOP_OPEN（优先于 500ms BUCK_FAIL；正常软启 Vout 跟随 Vref 不满足） */
+        /* E6-02/E7-04 LOFC：软启后段（Vref≥90%×Vset）占空比饱和且 Vout<0.25×Vref 连续 2 tick
+         * （0.2ms）→ LOOP_OPEN（优先于 500ms BUCK_FAIL；正常软启 Vout 跟随 Vref 不满足） */
         if (loop_open_cond(c, in, vset, o->buck_duty_q16, 0u, 1u)) {
             if (++c->cnt_loop_open >= APP_LOOP_OPEN_COUNT) {
                 enter_fault(c, out, APP_FLT_LOOP_OPEN);
@@ -1105,8 +1151,8 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
         }
         boost_control(c, in, o, vbset, 0u, 1u);
         buck_control(c, in, o, vset, (uint32_t)ps_ilimit_ma(c->vref_mv, (uint16_t)iset), 1u);
-        /* E6-02 LOFC：RUN 中占空比饱和（≥0.90）且 Vout<0.5×Vref 连续 5ms → LOOP_OPEN
-         * （F2 开路/失反馈；适配器 12V/1A 冷启 vout≈9.58V>6V 不误触发） */
+        /* E6-02/E7-04 LOFC：RUN 中占空比饱和（≥0.90）或 burst 且 Vout<0.25×Vref 连续 2 tick
+         * （0.2ms）→ LOOP_OPEN（反馈开路后备；F2 已在反馈环外，脱扣不断环；冷启 9.58V>3V 不误触发） */
         if (loop_open_cond(c, in, vset, o->buck_duty_q16, c->buck_burst, 0u)) {
             if (++c->cnt_loop_open >= APP_LOOP_OPEN_COUNT) {
                 enter_fault(c, out, APP_FLT_LOOP_OPEN);
@@ -1228,6 +1274,7 @@ const char *app_logic_fault_str(app_fault_t f)
     case APP_FLT_BUCK_FAIL: return "BUCK_FAIL";
     case APP_FLT_OCP_SW_ABN: return "OCP_SW";
     case APP_FLT_LOOP_OPEN: return "LOOP_OPEN";
+    case APP_FLT_HW_OVP: return "HW_OVP";
     default: return "UNKNOWN";
     }
 }

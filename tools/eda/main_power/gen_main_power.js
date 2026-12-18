@@ -1,5 +1,5 @@
 // ============================================================================
-// AI_EDA Main Power — 24V isolated wide-output CNC supply (BOM v1.5 / ECO-006; LCSC synced to hardware/bom/LCSC_MAP_v1.5.json)
+// AI_EDA Main Power — 24V isolated wide-output CNC supply (BOM v1.6 / ECO-007; LCSC synced to hardware/bom/LCSC_MAP_v1.6.json)
 // Generates the schematic through the *real* JLCEDA Pro 4.1.128 CLI Source APIs:
 //   - 1 schematic "Schematic_main_power", 4 pages (module split)
 //   - all parts resolved from the client system library via LCSC ids
@@ -65,14 +65,13 @@ report.stages.push({ pages: pageNames });
 // then per-part 0/5-unit nudge so pins land on the 10-unit grid (see Phase 1).
 // ---------------------------------------------------------------------------
 const PARTS = [
-  // ===== PAGE 1: input protection + full bridge inverter + drivers + T1 =====
-  { d:'J1', id:'C430457', lcsc:'C430457', old:'C9900089420', v:'DB2EVC-5.08-2P-BK', mpn:'DB2EVC-5.08-2P-BK（DORABO 地博）', p:0, c:0, r:0 },
-  { d:'F1', id:'C3165649', lcsc:'C142702', v:'2A/250V slow（5×20 慢断）', mpn:'0218002.MXP（Littelfuse）', ph:'MAP C142702 不在客户端系统库；保留原 C3165649（0251002.MXL 轴向）符号占位，属性按 MAP；PCB 阶段换 5×20 玻璃管+座(C206887)', p:0, c:1, r:0 },
-  { d:'TVS1', id:'C178227', lcsc:'C178227', old:'C356769', v:'SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）', mpn:'SMBJ28A（Littelfuse）', p:0, c:2, r:0 },
-  { d:'Q7', id:'C400894', lcsc:'C400894', old:'C2984007', v:'AOD4185', mpn:'AOD4185（AOS 原厂）', p:0, c:4, r:0 },
-  { d:'D12', id:'C541639', v:'BZT52C12', mpn:'BZT52C12（AnBon 安邦）', p:0, c:5, r:0 },
+  { d:'J1', id:'C430457', old:'C9900089420', v:'DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）', mpn:'DB2EVC-5.08-2P-BK（DORABO 地博）', p:0, c:0, r:0 },
+  { d:'F1', id:'C3165649', lcsc:'C142702', v:'0218002.MXP（2A/250V 慢断/延时型玻璃管保险丝，5×20mm，Littelfuse 218 系列）', mpn:'0218002.MXP', ph:'MAP C142702 不在客户端系统库；保留原 C3165649（0251002.MXL 轴向）符号占位，属性按 MAP；PCB 阶段换 5×20 玻璃管+座(C206887)', p:0, c:1, r:0 },
+  { d:'TVS1', id:'C178227', old:'C356769', v:'SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）', mpn:'SMBJ28A（Littelfuse）', p:0, c:2, r:0 },
+  { d:'Q7', id:'C400894', old:'C2984007', v:'AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）', mpn:'AOD4185', p:0, c:4, r:0 },
+  { d:'D12', id:'C541639', v:'BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）', mpn:'BZT52C12', p:0, c:5, r:0 },
   { d:'RQ7G', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:0, c:6, r:0 },
-  { d:'C0', id:'C3291472', lcsc:'C3291472', old:'C2992607', v:'220µF/50V 固态聚合物', mpn:'SVZ1HM221GCRE00RAXXX（AISHI 艾华，固态）', p:0, c:7, r:0 },
+  { d:'C0', id:'C3291472', old:'C2992607', v:'220µF/50V 固态聚合物', mpn:'SVZ1HM221GCRE00RAXXX（AISHI 艾华，固态）', p:0, c:7, r:0 },
   { d:'C0B', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:0, c:8, r:0 },
   { d:'Q1', id:'C2566', v:'IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）', mpn:'IRF540NPBF', p:0, c:1, r:3 },
   { d:'Q2', id:'C2566', v:'IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）', mpn:'IRF540NPBF', p:0, c:3, r:3 },
@@ -86,10 +85,10 @@ const PARTS = [
   { d:'RGS2', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:0, c:3, r:2 },
   { d:'RGS3', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:0, c:5, r:2 },
   { d:'RGS4', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:0, c:7, r:2 },
-  { d:'TVS2', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）', mpn:'SMAJ33A', p:0, c:1, r:4 },
-  { d:'TVS3', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）', mpn:'SMAJ33A', p:0, c:3, r:4 },
-  { d:'TVS4', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）', mpn:'SMAJ33A', p:0, c:5, r:4 },
-  { d:'TVS5', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×5：TVS2–TVS5 逆变钳位 + TVS6 U9 局部钳位）', mpn:'SMAJ33A', p:0, c:7, r:4 },
+  { d:'TVS2', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）', mpn:'SMAJ33A', p:0, c:1, r:4 },
+  { d:'TVS3', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）', mpn:'SMAJ33A', p:0, c:3, r:4 },
+  { d:'TVS4', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）', mpn:'SMAJ33A', p:0, c:5, r:4 },
+  { d:'TVS5', id:'C143131', v:'SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）', mpn:'SMAJ33A', p:0, c:7, r:4 },
   { d:'U2', id:'C2960', v:'IR2104STRPBF（半桥驱动，600V 浮动）', mpn:'IR2104STRPBF', p:0, c:1, r:6 },
   { d:'U3', id:'C2960', v:'IR2104STRPBF（半桥驱动，600V 浮动）', mpn:'IR2104STRPBF', p:0, c:5, r:6 },
   { d:'D7', id:'C7437620', v:'1N4148（快恢复开关二极管，DO-35）', mpn:'1N4148', p:0, c:0, r:5 },
@@ -103,23 +102,21 @@ const PARTS = [
   { d:'C_DC1', id:'C3767651', lcsc:'C3775356', v:'4.7µF/63V film（±5%，P=22.5mm）', mpn:'R60DN44705030J（KEMET 基美）', ph:'MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装', p:0, c:0, r:1 },
   { d:'C_DC2', id:'C3767651', lcsc:'C3775356', v:'4.7µF/63V film（±5%，P=22.5mm）', mpn:'R60DN44705030J（KEMET 基美）', ph:'MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装', p:0, c:1, r:1 },
   { d:'R_DC', id:'C149504', v:'100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）', mpn:'0805W8F1003T5E', p:0, c:2, r:1 },
-  { d:'T1', id:'C9900292356', lcsc:'自绕（外购磁材）', v:'EE30/PC40 20:20 0.6mm（自绕）', mpn:'占位（自绕：EE30/15/7 PC40 + 卧式骨架 5+5/6+6，20:20 0.6mm）', ph:'自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.5（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购', p:0, c:4, r:8 },
-
-  // ===== PAGE 2: rectifier + precharge bypass + Boost + Buck + output =====
+  { d:'T1', id:'C9900292356', lcsc:'自绕（外购磁材）', v:'EE30/PC40 20:20 0.6mm（自绕）', mpn:'占位（自绕：EE30/15/7 PC40 + 卧式骨架 5+5/6+6，20:20 0.6mm）', ph:'自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.6（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购', p:0, c:4, r:8 },
   { d:'D1', id:'C52191496', v:'SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）', mpn:'SS36', p:1, c:0, r:0 },
   { d:'D2', id:'C52191496', v:'SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）', mpn:'SS36', p:1, c:1, r:0 },
   { d:'D3', id:'C52191496', v:'SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）', mpn:'SS36', p:1, c:2, r:0 },
   { d:'D4', id:'C52191496', v:'SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）', mpn:'SS36', p:1, c:3, r:0 },
   { d:'NTC1', id:'C54560843', v:'MF72 15D-15（15Ω 功率型 NTC，径向）', mpn:'MF72 15D-15', p:1, c:4, r:0 },
-  { d:'Q8', id:'C400894', lcsc:'C400894', old:'C2984007', v:'AOD4185', mpn:'AOD4185（AOS 原厂）', p:1, c:5, r:0 },
+  { d:'Q8', id:'C400894', old:'C2984007', v:'AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）', mpn:'AOD4185', p:1, c:5, r:0 },
   { d:'RQ8GS', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:1, c:6, r:0 },
   { d:'Q9', id:'C727149', v:'2N7002（NMOS 60V/300mA，SOT-23，Q8 栅极电平转换）', mpn:'2N7002', p:1, c:7, r:0 },
   { d:'RQ9G', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:1, c:8, r:0 },
   { d:'RQ9PD', id:'C149504', v:'100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）', mpn:'0805W8F1003T5E', p:1, c:9, r:0 },
-  { d:'D13', id:'C541639', v:'BZT52C12', mpn:'BZT52C12（AnBon 安邦）', p:1, c:10, r:0 },
-  { d:'L1', id:'C17442802', lcsc:'自绕（外购磁材）', v:'220µH/Isat≥2A/DCR≤0.15Ω（自绕 T106-26 49T 0.8mm）', mpn:'占位（自绕：T106-26 49T/0.8mm）', ph:'自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.5（T106-26 49T 0.8mm）；严禁按占位料号采购', p:1, c:0, r:1 },
-  { d:'C1', id:'C46550472', lcsc:'C46550472', old:'C48970703', v:'470µF/35V 固态聚合物', mpn:'MA35V470M10X13（JIERR 捷而瑞，固态）', p:1, c:2, r:1 },
-  { d:'L2', id:'C186779', lcsc:'自绕（外购磁材）', v:'1mH/Isat≥2.5A/DCR≤0.30Ω（自绕 T157-26 98T 1.2mm）', mpn:'占位（自绕：T157-26 98T/1.2mm）', ph:'自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.5（T157-26 98T 1.2mm）；严禁按占位料号采购', p:1, c:0, r:2 },
+  { d:'D13', id:'C541639', v:'BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）', mpn:'BZT52C12', p:1, c:10, r:0 },
+  { d:'L1', id:'C17442802', lcsc:'自绕（外购磁材）', v:'220µH/Isat≥2A/DCR≤0.15Ω（自绕 T106-26 49T 0.8mm）', mpn:'占位（自绕：T106-26 49T/0.8mm）', ph:'自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.6（T106-26 49T 0.8mm）；严禁按占位料号采购', p:1, c:0, r:1 },
+  { d:'C1', id:'C46550472', old:'C48970703', v:'470µF/35V 固态聚合物', mpn:'MA35V470M10X13（JIERR 捷而瑞，固态）', p:1, c:2, r:1 },
+  { d:'L2', id:'C186779', lcsc:'自绕（外购磁材）', v:'1mH/Isat≥2.5A/DCR≤0.30Ω（自绕 T157-26 98T 1.2mm）', mpn:'占位（自绕：T157-26 98T/1.2mm）', ph:'自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.6（T157-26 98T 1.2mm）；严禁按占位料号采购', p:1, c:0, r:2 },
   { d:'Q5', id:'C2566', v:'IRF540NPBF（100V/33A N-MOS）', mpn:'IRF540NPBF', p:1, c:1, r:2 },
   { d:'RG5', id:'C96347', v:'10Ω ±1% 0805（栅极串联电阻 ×6）', mpn:'RC0805FR-0710RL', p:1, c:2, r:2 },
   { d:'RGS5', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:1, c:3, r:2 },
@@ -130,14 +127,14 @@ const PARTS = [
   { d:'U6', id:'C5804606', v:'TC4427AEOA713-JSM（双路低边驱动）', mpn:'TC4427AEOA713-JSM', p:1, c:9, r:2 },
   { d:'C3', id:'C150382', lcsc:'C5178523', v:'220µF/100V 105℃ 高频低阻电解', mpn:'NXA100V220M16*20 LO（SAMYOUNG 三莹）', ph:'MAP C5178523 不在客户端系统库；采用系统库同规格 220µF/100V 16×25 P7.5（C150382）符号占位，属性按 MAP；PCB 阶段锁实封装', p:1, c:0, r:3 },
   { d:'C3B', id:'C55565695', v:'10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）', mpn:'10uF100V5x11KM', p:1, c:1, r:3 },
-  { d:'Rsh', id:'C5127854', lcsc:'C5127854', old:'C9900015239', v:'0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）', mpn:'HoRR2512-1W-50mR-1%（Milliohm 毫欧）', p:1, c:2, r:3 },
+  { d:'Rsh', id:'C5127854', old:'C9900015239', v:'0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）', mpn:'HoRR2512-1W-50mR-1%（Milliohm 毫欧）', p:1, c:2, r:3 },
   { d:'C3C', id:'C55565695', v:'10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）', mpn:'10uF100V5x11KM', p:1, c:3, r:3 },
-  { d:'F2', id:'C49326266', lcsc:'C49326266', old:'C208481', v:'2920L200/60GR（60V/2.0A/4A trip，2920）', mpn:'2920L200/60GR（LUTE 陆特）', p:1, c:4, r:3 },
+  { d:'F2', id:'C49326266', old:'C208481', v:'2920L200/60GR（60V/2.0A/4A trip，2920）', mpn:'2920L200/60GR（LUTE 陆特）', p:1, c:4, r:3 },
   { d:'C3D', id:'C28233', v:'100nF/100V X7R 0805（输出高频去耦）', mpn:'CL21B104KCFNNNE', p:1, c:5, r:3 },
-  { d:'J2', id:'C430457', lcsc:'C430457', old:'C9900089420', v:'DB2EVC-5.08-2P-BK', mpn:'DB2EVC-5.08-2P-BK（DORABO 地博）', p:1, c:6, r:3 },
+  { d:'J2', id:'C430457', old:'C9900089420', v:'DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）', mpn:'DB2EVC-5.08-2P-BK（DORABO 地博）', p:1, c:6, r:3 },
   { d:'R5', id:'C175347', v:'10kΩ/1W（2512 贴片，输出泄放/预负载）', mpn:'CRH2512F10K0E04Z', p:1, c:7, r:3 },
   { d:'D6', id:'C142454', v:'SS310（100V/3A 肖特基，SMA）', mpn:'SS310', p:1, c:0, r:4 },
-  { d:'L3', id:'C723860', lcsc:'自绕（外购磁材）', v:'2.2mH/Isat≥1.5A/DCR≤0.35Ω（自绕 T157-26 145T 1.2mm）', mpn:'占位（自绕：T157-26 145T/1.2mm）', ph:'自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.5（T157-26 145T 1.2mm）；严禁按占位料号采购', p:1, c:1, r:4 },
+  { d:'L3', id:'C723860', lcsc:'自绕（外购磁材）', v:'2.2mH/Isat≥1.5A/DCR≤0.35Ω（自绕 T157-26 145T 1.2mm）', mpn:'占位（自绕：T157-26 145T/1.2mm）', ph:'自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.6（T157-26 145T 1.2mm）；严禁按占位料号采购', p:1, c:1, r:4 },
   { d:'RG6', id:'C96347', v:'10Ω ±1% 0805（栅极串联电阻 ×6）', mpn:'RC0805FR-0710RL', p:1, c:2, r:4 },
   { d:'Q6', id:'C2566', v:'IRF540NPBF（100V/33A N-MOS）', mpn:'IRF540NPBF', p:1, c:3, r:4 },
   { d:'D9', id:'C7437620', v:'1N4148（快恢复开关二极管，DO-35）', mpn:'1N4148', p:1, c:5, r:4 },
@@ -149,20 +146,18 @@ const PARTS = [
   { d:'C6', id:'C141772', v:'1µF/50V X7R 0805（自举电容）', mpn:'CT41G-0805-2X1-50V-1uF-K(N)', p:1, c:4, r:5 },
   { d:'U5', id:'C2967', v:'IR2110PBF（Buck 高边驱动，ECO-001 E1）', mpn:'IR2110PBF', p:1, c:5, r:5 },
   { d:'C_DEC_U5', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:1, c:6, r:5 },
-
-  // ===== PAGE 3: auxiliary supplies + digital isolation =====
   { d:'C_A1', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:0, r:0 },
   { d:'R9', id:'C175252', v:'22Ω ±1% 1W 2512（U9 输入串联电阻，ECO-005 E5-10 新增）', mpn:'CRH2512F22R0E04Z', p:2, c:1, r:2 },
-  { d:'TVS6', id:'C48580927', lcsc:'C49242706', v:'1SMA4752A 33V/1W zener', mpn:'1SMA4752A（PDW 芯格诺）', ph:'MAP C49242706 不在客户端系统库；采用系统库同型号 1SMA4752A（C48580927，SMA，1=K/2=A）符号占位，属性按 MAP；封装 SMA 与 MAP 一致', p:2, c:2, r:2 },
+  { d:'TVS6', id:'C283898', old:'C49242706', v:'SMAJ26A 26V TVS', mpn:'SMAJ26A（DOWO 东沃）', p:2, c:2, r:2 },
   { d:'U9', id:'C347282', v:'78M12（TO-252，初级 12V 稳压）', mpn:'78M12', p:2, c:1, r:0 },
   { d:'C_A2', id:'C15850', v:'10µF/25V X7R 0805（局部储能/去耦）', mpn:'CL21A106KAYNNNE', p:2, c:2, r:0 },
   { d:'C_A3', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:3, r:0 },
   { d:'U10', id:'C2992579', v:'78M05（TO-252，5V 稳压 ×2）', mpn:'78M05', p:2, c:4, r:0 },
   { d:'C_A4', id:'C15850', v:'10µF/25V X7R 0805（局部储能/去耦）', mpn:'CL21A106KAYNNNE', p:2, c:5, r:0 },
-  { d:'C8', id:'C89632', lcsc:'C89632', old:'C3040898', v:'10µF/50V X7R 1206', mpn:'CL31B106KBHNNNE（SAMSUNG 三星）', p:2, c:0, r:1 },
+  { d:'C8', id:'C89632', old:'C3040898', v:'10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）', mpn:'CL31B106KBHNNNE（SAMSUNG 三星）', p:2, c:0, r:1 },
   { d:'PS1', id:'C970829', v:'B2412S-2WR3（金升阳 24V→12V 隔离辅助电源，2W）', mpn:'B2412S-2WR3', p:2, c:1, r:1 },
   { d:'C_A7', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:2, r:1 },
-  { d:'L4', id:'C84608', lcsc:'C84608', old:'C9900015114', v:'10µH ±20% 屏蔽功率电感（5×5×4mm）', mpn:'SWPA5040S100MT（Sunlord 顺络）', p:2, c:4, r:1 },
+  { d:'L4', id:'C84608', old:'C9900015114', v:'10µH ±20% 屏蔽功率电感（SWPA5040S100MT，5×5×4mm 磁胶屏蔽）', mpn:'SWPA5040S100MT（Sunlord 顺络）', p:2, c:4, r:1 },
   { d:'C7', id:'C15850', v:'10µF/25V X7R 0805（局部储能/去耦）', mpn:'CL21A106KAYNNNE', p:2, c:5, r:1 },
   { d:'C_A8', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:6, r:1 },
   { d:'C_A10', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:7, r:1 },
@@ -172,8 +167,6 @@ const PARTS = [
   { d:'C_A5', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:0, r:3 },
   { d:'U4', id:'C15219', v:'ADUM1200ARZ-RL7（双通道数字隔离器）', mpn:'ADUM1200ARZ-RL7', p:2, c:2, r:3 },
   { d:'C_A6', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:2, c:4, r:3 },
-
-  // ===== PAGE 4: sensing + HW OCP + LEDs + MCU + connectors =====
   { d:'R1', id:'C149504', v:'100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）', mpn:'0805W8F1003T5E', p:3, c:0, r:0 },
   { d:'R6', id:'C27834', v:'5.1kΩ ±1% 0805（Vout 分压下臂）', mpn:'0805W8F5101T5E', p:3, c:1, r:0 },
   { d:'RS1', id:'C17408', v:'100Ω ±1% 0805（采样滤波电阻 ×4）', mpn:'0805W8F1000T5E', p:3, c:2, r:0 },
@@ -195,9 +188,9 @@ const PARTS = [
   { d:'R_OCP', id:'C17414', v:'10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）', mpn:'0805W8F1002T5E', p:3, c:0, r:2 },
   { d:'C_BKIN', id:'C273672', v:'100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）', mpn:'08055A101J4T2A（Kyocera AVX）', p:3, c:1, r:2 },
   { d:'RL10', id:'C17513', v:'1kΩ ±1% 0805（LED 限流 ×2）', mpn:'0805W8F1001T5E', p:3, c:2, r:2 },
-  { d:'D10', id:'C2295', lcsc:'C2295', old:'C9900066565', v:'LED 红色 0805（电源指示灯）', mpn:'KT-0805R（KENTO）', p:3, c:3, r:2 },
+  { d:'D10', id:'C2295', old:'C9900066565', v:'LED 红色 0805（电源指示灯）', mpn:'KT-0805R（KENTO）', p:3, c:3, r:2 },
   { d:'RL11', id:'C17513', v:'1kΩ ±1% 0805（LED 限流 ×2）', mpn:'0805W8F1001T5E', p:3, c:4, r:2 },
-  { d:'D11', id:'C2297', lcsc:'C2297', old:'C9900017027', v:'LED 绿色 0805（运行指示灯）', mpn:'KT-0805G（KENTO）', p:3, c:5, r:2 },
+  { d:'D11', id:'C2297', old:'C9900017027', v:'LED 绿色 0805（运行指示灯）', mpn:'KT-0805G（KENTO）', p:3, c:5, r:2 },
   { d:'C_DEC_U7', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:3, c:6, r:2 },
   { d:'C_DEC_U8', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:3, c:7, r:2 },
   { d:'C_D1', id:'C49678', v:'100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）', mpn:'CC0805KRX7R9BB104', p:3, c:8, r:2 },
@@ -206,9 +199,11 @@ const PARTS = [
   { d:'J3', id:'C2691448', v:'PZ254V-11-04P（1×4P 2.54mm 直插排针）', mpn:'PZ254V-11-04P', p:3, c:0, r:3 },
   { d:'J4', id:'C2691448', v:'PZ254V-11-04P（1×4P 2.54mm 直插排针）', mpn:'PZ254V-11-04P', p:3, c:1, r:3 },
   { d:'J5', id:'C2691448', v:'PZ254V-11-04P（1×4P 2.54mm 直插排针）', mpn:'PZ254V-11-04P', p:3, c:2, r:3 },
-  { d:'K1', id:'C49023391', lcsc:'C49023391', old:'C9900014294', v:'TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）', mpn:'TS-1187UWS-6x6x5-160', p:3, c:3, r:3 },
-  { d:'K2', id:'C49023391', lcsc:'C49023391', old:'C9900014294', v:'TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）', mpn:'TS-1187UWS-6x6x5-160', p:3, c:4, r:3 },
+  { d:'K1', id:'C49023391', old:'C9900014294', v:'TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）', mpn:'TS-1187UWS-6x6x5-160', p:3, c:3, r:3 },
+  { d:'K2', id:'C49023391', old:'C9900014294', v:'TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）', mpn:'TS-1187UWS-6x6x5-160', p:3, c:4, r:3 },
   { d:'U1', id:'C22396880', v:'STM32F103C8T6 最小系统板（Blue Pill，已有；EDA 按立创·地阔星 C22396880 40P 符号）', mpn:'LCKFB-DKX-STM32F103C8T6', p:3, c:1, r:5 },
+  { d:'R10', id:'C17395', v:'1.74kΩ ±1% 0805（OVP 分压上臂）', mpn:'0805W8F1741T5E（UNI-ROYAL 厚声）', p:3, c:7, r:4 },
+  { d:'R11', id:'C17414', v:'10kΩ ±1% 0805（OVP 分压下臂）', mpn:'0805W8F1002T5E（UNI-ROYAL 厚声）', p:3, c:8, r:4 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -280,16 +275,16 @@ const NETS = {
   R4:  { '1':'VBOOST', '2':'GND' },
   U6:  { VDD:'12V_SEC', GND:'GND', INA:'PWM_BOOST', INB:'GND', OUTA:'DRV_BOOST' },
   RBP1:{ '1':'PWM_BOOST', '2':'GND' },
-  C3:  { '1':'VOUT_PRE', '2':'GND' },
-  C3B: { '1':'VOUT_PRE', '2':'GND' },
+  C3:  { '1':'VOUT_F', '2':'GND' },
+  C3B: { '1':'VOUT_F', '2':'GND' },
   Rsh: { '1':'VOUT_F', '2':'VOUT' },
-  C3C: { '1':'VOUT_PRE', '2':'GND' },
-  F2:  { '1':'VOUT_PRE', '2':'VOUT_F' },
-  C3D: { '1':'VOUT_PRE', '2':'GND' },
-  J2:  { '1':'VOUT', '2':'GND' },
+  C3C: { '1':'VOUT_F', '2':'GND' },
+  F2:  { '1':'VOUT', '2':'VOUT_TERM' },
+  C3D: { '1':'VOUT_F', '2':'GND' },
+  J2:  { '1':'VOUT_TERM', '2':'GND' },
   R5:  { '1':'VOUT', '2':'GND' },
   D6:  { A:'GND', K:'SW_BUCK' },
-  L3:  { '1':'SW_BUCK', '2':'VOUT_PRE' },
+  L3:  { '1':'SW_BUCK', '2':'VOUT_F' },
   RG6: { '1':'DRV_BUCK', '2':'G6' },
   Q6:  { D:'VBOOST', S:'SW_BUCK', G:'G6' },
   D9:  { A:'12V_SEC', C:'BST_BUCK' },
@@ -340,7 +335,9 @@ const NETS = {
   U7:  { 'IN+':'VOUT_F', 'IN-':'VOUT', GND:'GND', VS:'5V_SEC', REF1:'GND', REF2:'GND', OUT:'I_SENSE' },
   RS4: { '1':'I_SENSE', '2':'IOUT_ADC' },
   C34: { '1':'IOUT_ADC', '2':'GND' },
-  U8:  { VCC:'5V_SEC', GND:'GND', '1IN+':'IOUT_ADC', '1IN-':'OCP_TH', '1OUT':'BKIN', '2IN+':'GND', '2IN-':'GND' },
+  U8:  { VCC:'5V_SEC', GND:'GND', '1IN+':'IOUT_ADC', '1IN-':'OCP_TH', '1OUT':'BKIN', '2IN+':'VOUT_ADC', '2IN-':'OVP_REF', '2OUT':'BKIN' },
+  R10: { '1':'3V3', '2':'OVP_REF' },
+  R11: { '1':'OVP_REF', '2':'GND' },
   RP1: { '1':'3V3', '2':'OCP_TH', '3':'GND' },
   C_OCP:{ '1':'OCP_TH', '2':'GND' },
   R_OCP:{ '1':'3V3', '2':'BKIN' },
@@ -487,7 +484,7 @@ for (const st of staged) {
 report.grid = gridReport;
 
 // ECO-006 E6-04: LCSC sync summary (source = hardware/bom/LCSC_MAP_v1.5.json)
-const lcscSync = { source: 'hardware/bom/LCSC_MAP_v1.5.json', map_version: 'v1.5', total: PARTS.length, matched: 0, replaced_from_lib: 0, placeholder: [], diff: [] };
+const lcscSync = { source: 'hardware/bom/LCSC_MAP_v1.6.json', map_version: 'v1.6', total: PARTS.length, matched: 0, replaced_from_lib: 0, placeholder: [], diff: [] };
 for (const p of PARTS) {
   const supplier = p.lcsc || p.id;
   if (p.ph) lcscSync.placeholder.push({ des: p.d, reason: p.ph, lib_lcsc: p.id, map_lcsc: supplier });

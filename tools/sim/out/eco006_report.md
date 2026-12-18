@@ -1,4 +1,4 @@
-# ECO-006（E6-03 / R2R-02）Boost duty slew 策略复核报告（v1.5 生效）
+# ECO-006（E6-03 / R2R-02）Boost duty slew 策略复核报告（v1.6 沿用；ECO-006 生效，R-12 静区仍为残余）
 
 - 背景：Round 2 R2R-02 —— v1.4 固件 Boost 电压环 duty slew **恒开**（`BOOST_DUTY_SLEW_Q16=328` → 0.005/100µs，含 RUN/交接后），而 v1.4 `sim_system.py` 仅软启期限 slew；R2 的恒定 slew 模型给出 light→25W 最低 56.05V、iL 峰 6.59A（>L2 Isat 2.5A）→ MAJOR。
 - ECO-006 E6-03 修复（固件侧由固件 Agent 并行实施）：**slew 只在软启期（BOOST_SOFT/BUCK_SOFT 软启阶段）生效，RUN 态不限制**，与 `sim_system.py` 一致。本报告用同一开关级模型对比“修复后策略”与“恒 slew 反事实（v1.4 旧行为）”。
@@ -55,7 +55,7 @@
   - 与 Round 2 R2R-02 复现值一致（56.048V / 6.585A ≈ 报告 56.05V / 6.59A），证实：**该缺陷根因为 RUN/模式切换期仍限 slew；ECO-006 修复（RUN 无限）是关闭 R2R-02 的必要修复，核心两方向均 PASS**；25W→light 方向修复前后一致（守卫封波主导，非 slew 瓶颈）。
 - 与既有 D1–D4 关系：`sim_boost_eco` 默认 `slew_mode="soft_only"` 与原 sim 语义一致，D1–D4 判据/数值不变；`slew_mode="always"` 仅供本报告反事实，不参与 run_all 判据。Buck 侧 `sim_buck_eco` 无 RUN 斜率限制（软启由 vref 斜坡+CC 限流建模），与修复后固件“仅 BUCK_SOFT 限 slew、RUN 无限”在 RUN 态一致；D1/D2 数值不变。
 
-## 3. 扩展工况：1.0–1.5W burst 静区（如实列出；非 ECO-006 E6-03 放行判据）
+## 3. 扩展工况：1.0–1.5W burst 静区（如实列出；非 ECO-006 E6-03 放行判据；v1.6 仍为残余 R-12，数值不变）
 
 > 说明：Boost burst 退出阈值 `P_est>1.5W`、进入阈值 `P_est<1.0W`，1.0–1.5W 为滞回静区（状态取决于历史）。本组工况评估‘静区 CV/DCM’下的负载阶跃；`slew_mode` 修复前后数值一致（差异 ≤1mV），说明其与 slew 无关，属独立遗留观察项。
 
@@ -82,7 +82,7 @@
 **最小修改建议（供负责人决策；不改环路零极点/系数，未在本 ECO 实施）**：
 1. 轻载 CV→重载突变时复用 burst 退出式无扰复位：检测 `p_est` 跨过 1.5W（或 `p_inst > 4×p_est` 且占空比 < `d_ff`）时复位电压环 biquad 状态并令 u=0（`d = d_ff + u`），使 RUN 首拍即接近 CCM 额定占空比（类似 `app_logic.c` burst 退出 `ps_biquad_reset`）；同时可对 u 负向偏置做下限钳位/抗饱和。预期 `1.2W→25W` 谷值升至 ≈63V（与 light→25W 同量级）、恢复 ≤20ms。
 2. 或调整 burst 滞回/静区策略（如把 `burst_exit_w` 降到 1.5W 以下使静区进入 burst，仅当负载 >阈值才回 CV），需 ECO 评审（改变 ECO-003 阈值宏）；不建议用硬件假负载规避。
-3. 验证：改后重跑 `python tools/sim/sim_eco006.py`（静区两工况应 PASS），并在 EVT 增加“1.2W 稳态→25W / 25W→1.2W”负载阶跃录波（Vboost、iL）。若不在本轮修改，建议将本项登记为 v1.5 残余观察项并在验收表/操作说明限制“1.0–1.5W 长时间稳态后避免直接阶跃到满载”。
+3. 验证：改后重跑 `python tools/sim/sim_eco006.py`（静区两工况应 PASS），并在 EVT 增加“1.2W 稳态→25W / 25W→1.2W”负载阶跃录波（Vboost、iL）。若不在本轮修改，建议将本项登记为 v1.5 残余观察项（v1.6/ECO-007 未改环路，仍为 R-12 残余，数值不变）并在验收表/操作说明限制“1.0–1.5W 长时间稳态后避免直接阶跃到满载”。
 
 ## 4. 复现与文件
 
@@ -91,5 +91,5 @@ python tools/sim/sim_eco006.py        # 生成 out/eco006_report.md + out/eco006
 ```
 - 脚本：`tools/sim/sim_eco006.py`（调用 `tools/sim/sim_system.py` 的 `sim_boost_eco`，`slew_mode` 参数）；复算数据：`tools/sim/out/eco006_results.json`；固件修复对应：`firmware/app/app_logic.c`（slew 仅软启期，FIX-FW 并行实施）与 `test_app_logic.c` 断言。
 - 限制：开关级平均化模型（未含 PCB 寄生/磁芯饱和/温度漂移）；EVT 须用电流探头与示波器实测轻载↔25W 阶跃波形复核；静区 DCM CV 边界（§3）需固件/控制策略决策后关闭。
-- 历史关系：本报告不修改 `eco003_report.md` 的 D1–D4 历史数值；ECO-006 未改环路零极点/增益调度/阈值宏，`firmware/app/app_ctrl_params.h` 仅注释状态改“v1.5 生效”。
+- 历史关系：本报告不修改 `eco003_report.md` 的 D1–D4 历史数值；ECO-006 未改环路零极点/增益调度/阈值宏，`firmware/app/app_ctrl_params.h` 仅注释状态改“v1.5 生效”（v1.6 起为“v1.6 生效（ECO-007）”，ECO-007 未改本报告任何参数/数值）。
 

@@ -1,7 +1,7 @@
 {
   "source": "hardware/eda/main_power/Netlist_main_power.net",
   "schematic": {
-    "uuid": "73dcd14c8a478a8d",
+    "uuid": "bf6cddf3b9405f73",
     "name": "Schematic_main_power",
     "pages": [
       "01_Input_Inv_T1",
@@ -16,12 +16,12 @@
     "03_Aux_Isolated_Power",
     "04_Sense_Protect_MCU"
   ],
-  "components": 137,
-  "nets_total": 73,
-  "pin_connections": 356,
-  "expected_pin_connections": 356,
-  "key_nets_checked": 63,
-  "key_nets_pass": 63,
+  "components": 139,
+  "nets_total": 74,
+  "pin_connections": 361,
+  "expected_pin_connections": 361,
+  "key_nets_checked": 64,
+  "key_nets_pass": 64,
   "key_net_failures": {},
   "intent_net_diff": [],
   "drc": {
@@ -32,24 +32,24 @@
       "CHECKFLOATPIN": 1
     }
   },
-  "bom_rows": 59,
+  "bom_rows": 61,
   "bom_crosscheck": {
-    "exact_lcsc": 133,
+    "exact_lcsc": 135,
     "placeholder_lcsc": 4,
     "exact_mpn": 0,
     "substitute": 0,
     "not_in_bom": 0
   },
-  "bom15_lcsc_match": 137,
-  "bom15_lcsc_mismatch": [],
+  "bom16_lcsc_match": 139,
+  "bom16_lcsc_mismatch": [],
   "legacy_c99_hits": [],
   "lcsc_sync": {
-    "source": "hardware/bom/LCSC_MAP_v1.5.json",
-    "map_version": "v1.5",
-    "total": 137,
-    "matched": 112,
-    "replaced_from_lib": 15,
-    "placeholder_count": 10,
+    "source": "hardware/bom/LCSC_MAP_v1.6.json",
+    "map_version": "v1.6",
+    "total": 139,
+    "matched": 114,
+    "replaced_from_lib": 16,
+    "placeholder_count": 9,
     "placeholder": [
       {
         "des": "F1",
@@ -71,19 +71,19 @@
       },
       {
         "des": "T1",
-        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.5（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.6（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
         "lib_lcsc": "C9900292356",
         "map_lcsc": "自绕（外购磁材）"
       },
       {
         "des": "L1",
-        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.5（T106-26 49T 0.8mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.6（T106-26 49T 0.8mm）；严禁按占位料号采购",
         "lib_lcsc": "C17442802",
         "map_lcsc": "自绕（外购磁材）"
       },
       {
         "des": "L2",
-        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.5（T157-26 98T 1.2mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.6（T157-26 98T 1.2mm）；严禁按占位料号采购",
         "lib_lcsc": "C186779",
         "map_lcsc": "自绕（外购磁材）"
       },
@@ -101,15 +101,9 @@
       },
       {
         "des": "L3",
-        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.5（T157-26 145T 1.2mm）；严禁按占位料号采购",
+        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.6（T157-26 145T 1.2mm）；严禁按占位料号采购",
         "lib_lcsc": "C723860",
         "map_lcsc": "自绕（外购磁材）"
-      },
-      {
-        "des": "TVS6",
-        "reason": "MAP C49242706 不在客户端系统库；采用系统库同型号 1SMA4752A（C48580927，SMA，1=K/2=A）符号占位，属性按 MAP；封装 SMA 与 MAP 一致",
-        "lib_lcsc": "C48580927",
-        "map_lcsc": "C49242706"
       }
     ],
     "diff": []
@@ -117,19 +111,19 @@
   "svgs": [
     {
       "file": "Schematic_main_power_01_Input_Inv_T1.svg",
-      "bytes": 197851
+      "bytes": 197801
     },
     {
       "file": "Schematic_main_power_02_Rect_Boost_Buck_Out.svg",
-      "bytes": 210905
+      "bytes": 210865
     },
     {
       "file": "Schematic_main_power_03_Aux_Isolated_Power.svg",
-      "bytes": 141596
+      "bytes": 141420
     },
     {
       "file": "Schematic_main_power_04_Sense_Protect_MCU.svg",
-      "bytes": 239760
+      "bytes": 245219
     }
   ],
   "nets": {
@@ -167,6 +161,7 @@
       "C_D3-1",
       "J3-4",
       "J5-1",
+      "R10-1",
       "RL10-1",
       "RP1-1",
       "R_OCP-1",
@@ -198,7 +193,8 @@
       "R_OCP-2",
       "U1-1",
       "U1-2",
-      "U8-1"
+      "U8-1",
+      "U8-7"
     ],
     "BST_A": [
       "C4-1",
@@ -294,6 +290,7 @@
       "PS1-4",
       "Q5-3",
       "Q9-2",
+      "R11-2",
       "R4-2",
       "R5-2",
       "R6-2",
@@ -318,9 +315,7 @@
       "U7-2",
       "U7-3",
       "U7-7",
-      "U8-4",
-      "U8-5",
-      "U8-6"
+      "U8-4"
     ],
     "HO_A": [
       "RG1-1",
@@ -376,6 +371,11 @@
     "OLED_SDA": [
       "J5-4",
       "U1-15"
+    ],
+    "OVP_REF": [
+      "R10-2",
+      "R11-1",
+      "U8-6"
     ],
     "PB14": [
       "RQ9G-1",
@@ -601,7 +601,7 @@
       "U9-1"
     ],
     "VOUT": [
-      "J2-1",
+      "F2-1",
       "R1-1",
       "R5-1",
       "Rsh-2",
@@ -610,7 +610,8 @@
     "VOUT_ADC": [
       "C31-1",
       "RS1-2",
-      "U1-25"
+      "U1-25",
+      "U8-5"
     ],
     "VOUT_DIV": [
       "R1-2",
@@ -618,17 +619,17 @@
       "RS1-1"
     ],
     "VOUT_F": [
-      "F2-2",
-      "Rsh-1",
-      "U7-8"
-    ],
-    "VOUT_PRE": [
       "C3-1",
       "C3B-1",
       "C3C-1",
       "C3D-1",
-      "F2-1",
-      "L3-2"
+      "L3-2",
+      "Rsh-1",
+      "U7-8"
+    ],
+    "VOUT_TERM": [
+      "F2-2",
+      "J2-1"
     ],
     "V_NTC": [
       "L1-1",

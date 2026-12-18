@@ -24,8 +24,8 @@ class TestSkillMeta(unittest.TestCase):
         self.assertEqual(res["total"], 23, "rule_check 应为 23 条规则")
         self.assertEqual(res["passed"], 23)
         md = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        self.assertRegex(md, r'(?m)^version:\s*"0\.3\.0"\s*$', "SKILL.md frontmatter 版本应为 0.3.0")
-        self.assertIn("Skill（v0.3）", md)
+        self.assertRegex(md, r'(?m)^version:\s*"0\.5\.0"\s*$', "SKILL.md frontmatter 版本应为 0.5.0")
+        self.assertIn("Skill（v0.5）", md)
         self.assertNotIn("Skill（v0.2）", md)
         self.assertNotIn("规则（18 项）", (SKILL / "scripts/rule_check.py").read_text(encoding="utf-8"))
 

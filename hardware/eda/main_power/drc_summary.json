@@ -15,9 +15,9 @@
       "sample": [
         "J1($1I2)",
         "TVS1($1I4)",
-        "Q7($1I5)",
-        "D12($1I6)",
-        "RQ7G($1I7)"
+        "RQ7G($1I7)",
+        "C0($1I8)",
+        "C0B($1I9)"
       ]
     },
     {
@@ -25,11 +25,11 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 30,
       "sample": [
-        "RQ9G($2I10)",
-        "RQ9PD($2I11)",
-        "D13($2I12)",
-        "C1($2I14)",
-        "RG5($2I17)"
+        "RG5($2I17)",
+        "RGS5($2I18)",
+        "C2B($2I21)",
+        "R4($2I22)",
+        "C3B($2I25)"
       ]
     },
     {
@@ -37,29 +37,29 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 30,
       "sample": [
-        "PS1($3I11)",
-        "C_A7($3I12)",
-        "L4($3I13)",
         "C7($3I14)",
-        "C_A8($3I15)"
+        "C_A8($3I15)",
+        "C_A10($3I16)",
+        "C_A11($3I18)",
+        "C_A12($3I19)"
       ]
     },
     {
       "type": "warn",
       "rule": "ATTRMATCHCODE",
-      "nPrimitives": 7,
+      "nPrimitives": 6,
       "sample": [
-        "RL11($4I24)",
-        "D11($4I25)",
-        "C_DEC_U7($4I26)",
         "C_DEC_U8($4I27)",
-        "C_D1($4I28)"
+        "C_D1($4I28)",
+        "C_D2($4I29)",
+        "C_D3($4I30)",
+        "R10($4I37)"
       ]
     },
     {
       "type": "warn",
       "rule": "CHECKFLOATPIN",
-      "nPrimitives": 29,
+      "nPrimitives": 28,
       "sample": [
         "2",
         "5",

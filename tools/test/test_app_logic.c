@@ -1163,102 +1163,113 @@ static void test_downward_vbset_physical_bleed(void)
           "E5-31: 期望行为：Vboost 已物理泄放到新 VBset 以下（界面短时高于设定/不跟随斜坡）");
 }
 
-/* 18d) E6-02 LOFC（输出失反馈/F2 开路）：占空比饱和≥0.90 且 Vout<0.5×Vref 连续 5ms -> 0x0C */
+/* 18d) E6-02/E7-04 LOFC：占空比饱和≥0.90（或 burst）且 Vout<0.25×Vref 连续 2 tick（0.2ms）-> 0x0C
+ * 语义：Rsh/反馈分压开路（Vout≈0）后备；F2 已回退至电压反馈点之后，脱扣不断反馈环、不触发 LOFC。 */
 static void test_lofc_run_12v_1a(void)
 {
     rig_t r;
     char lines[4][24];
 
     CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 1000u, 1000u),
-          "E6-02 LOFC 12V/1A: 到达 RUN 带载 1A");
+          "E7-04 LOFC 12V/1A: 到达 RUN 带载 1A");
     r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
     rig_steps(&r, 20);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
-          "E6-02: 12V/1A 稳态无 LOFC（Vout=12V ≥0.5×Vref）");
+          "E7-04: 12V/1A 稳态无 LOFC（Vout=12V ≥0.25×Vref）");
 
-    /* 模拟 F2 开路/失反馈：Vout=0、Iout=0；RUN 占空比直接饱和到 0.95 */
+    /* 模拟 Rsh/反馈开路：Vout=0、Iout=0；RUN 占空比直接饱和到 0.95；第 1 tick 仅计数 */
     r.in.vout_mv = 0u; r.in.iout_ma = 0u;
-    rig_steps(&r, 30);
-    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 30 &&
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 1 &&
           r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
-          "E6-02: Vout=0 且 duty 饱和 -> 连续 30 tick 仅计数（未到 5ms）");
+          "E7-04: Vout=0 且 duty 饱和 -> 第 1 tick（0.1ms）仅计数，不触发");
 
     /* 条件解除：计数清零 */
     r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
     rig_step(&r);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
-          "E6-02: 中途条件解除 -> cnt_loop_open 清零");
+          "E7-04: 中途条件解除 -> cnt_loop_open 清零");
 
-    /* 49 tick 不触发，第 50 tick 触发 */
-    r.in.vout_mv = 0u; r.in.iout_ma = 0u;
-    rig_steps(&r, 49);
-    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 49,
-          "E6-02: 连续 49 tick（4.9ms）不触发 LOOP_OPEN");
+    /* 0.25×Vref 边界：vout=3000mV(=0.25×12V) 不触发（严格小于） */
+    r.in.vout_mv = 3000u; r.in.iout_ma = 1000u;
+    rig_steps(&r, 5);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.c.cnt_loop_open == 0 && r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
+          "E7-04 边界: Vout=0.25×Vref(=3000mV) 且 duty 饱和连续 5 tick 不触发 LOFC");
+
+    /* vout=2999mV（<0.25×Vref）：第 1 tick 不触发，第 2 tick 触发 */
+    r.in.vout_mv = 2999u; r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 1,
+          "E7-04: Vout=2999mV(<0.25×Vref) 第 1 tick（0.1ms）仅计数，不触发");
     rig_step(&r);
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
-          r.out.state == APP_ST_FAULT && r.c.cnt_loop_open == 0,
-          "E6-02: 第 50 tick（5ms）-> FAULT(0x0C LOOP_OPEN) 锁存");
+          r.c.cnt_loop_open == 0,
+          "E7-04: 第 2 tick（0.2ms）-> FAULT(0x0C LOOP_OPEN) 锁存");
     CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 &&
           r.out.moe == 0 && r.out.bypass == 0 && r.out.buck_duty_q16 == 0 &&
           r.out.boost_duty_q16 == 0,
-          "E6-02: LOOP_OPEN 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）");
+          "LOOP_OPEN: 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）");
     CHECK(g_m_buck.en == 0 && g_m_buck.duty == 0 && g_m_boost.en == 0 && g_m_boost.duty == 0 &&
           g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0 && g_m_fault_calls == 1 &&
           g_m_fault_code == APP_FLT_LOOP_OPEN,
-          "E6-02: LOOP_OPEN 回调全关（含 PB14=0）且 on_fault 0x0C 一次");
+          "LOOP_OPEN: 回调全关（含 PB14=0）且 on_fault 0x0C 一次");
 
     /* 故障字符串 / OLED 行宽 */
     CHECK(strcmp(app_logic_fault_str(APP_FLT_LOOP_OPEN), "LOOP_OPEN") == 0,
-          "E6-02: 故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN");
+          "故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN");
     app_logic_format_oled(&r.c, &r.in, lines);
     CHECK(strcmp(lines[3], "FAULT 0C LOOP_OPEN") == 0,
-          "E6-02: OLED 故障行 'FAULT 0C LOOP_OPEN'");
+          "OLED 故障行 'FAULT 0C LOOP_OPEN'");
     CHECK(strlen(lines[0]) <= 21 && strlen(lines[1]) <= 21 &&
           strlen(lines[2]) <= 21 && strlen(lines[3]) <= 21,
-          "E6-02: OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）");
+          "OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）");
 
     /* 锁存保持 */
     rig_steps(&r, 200);
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
           g_m_fault_calls == 1,
-          "E6-02: FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）");
+          "FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）");
 
     /* RESET：未放电拒绝；放电后回 INIT */
     r.in.reset_req = 1u; r.in.vbus_mv = 21000u; r.in.vout_mv = 0u;
     rig_step(&r);
     r.in.reset_req = 0u;
     CHECK(r.out.state == APP_ST_FAULT && r.out.reset_blocked == 1,
-          "E6-02: RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）");
+          "RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）");
     r.in.vbus_mv = 1000u; r.in.vout_mv = 100u; r.in.reset_req = 1u;
     rig_step(&r);
     r.in.reset_req = 0u;
     CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE,
-          "E6-02: RESET 且已放电 -> INIT，0x0C 故障清除");
+          "RESET 且已放电 -> INIT，0x0C 故障清除");
     rig_steps(&r, 500);
-    CHECK(r.out.state == APP_ST_INV_START, "E6-02: RESET 后 50ms 自检 -> 重走 INV_START");
+    CHECK(r.out.state == APP_ST_INV_START, "RESET 后 50ms 自检 -> 重走 INV_START");
 }
 
 static void test_lofc_other_cases(void)
 {
     rig_t r;
 
-    /* ② 55V/0.45A 稳态后 F2 开路 -> LOOP_OPEN */
+    /* ② 55V/0.45A 稳态后 Rsh/反馈开路（Vout=0）-> 2 tick LOOP_OPEN */
     CHECK(rig_enter_run_loaded(&r, 55000u, 65000u, 450u, 450u),
-          "E6-02 LOFC 55V/0.45A: 到达 RUN");
+          "E7-04 LOFC 55V/0.45A: 到达 RUN");
     r.in.vout_mv = 55000u; r.in.iout_ma = 450u;
     rig_steps(&r, 10);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
-          "E6-02: 55V/0.45A 稳态正常（无 LOFC/OVP）");
+          "E7-04: 55V/0.45A 稳态正常（无 LOFC/OVP）");
     r.in.vout_mv = 0u; r.in.iout_ma = 0u;
-    rig_steps(&r, 50);
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
+          "E7-04: 55V/0.45A 反馈开路 Vout=0 第 1 tick 不触发");
+    rig_step(&r);
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
           r.out.bypass == 0 && r.out.moe == 0,
-          "E6-02: 55V/0.45A 下 Vout=0 + duty 饱和 5ms -> FAULT(LOOP_OPEN)");
+          "E7-04: 55V/0.45A 反馈开路 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)");
 
     /* ③ BUCK_SOFT 末段 Vout=0 -> LOOP_OPEN（优先于 500ms BUCK_FAIL） */
     {
         uint32_t ticks = 0;
-        CHECK(rig_to_buck_soft(&r), "E6-02 LOFC BUCK_SOFT: 到达 BUCK_SOFT");
+        CHECK(rig_to_buck_soft(&r), "E7-04 LOFC BUCK_SOFT: 到达 BUCK_SOFT");
         r.in.vout_mv = 0u; r.in.iout_ma = 0u;
         while (r.out.state == APP_ST_BUCK_SOFT && ticks < 1000u) {
             rig_step(&r);
@@ -1266,67 +1277,67 @@ static void test_lofc_other_cases(void)
         }
         CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
               ticks < 1000u && ticks > 50u,
-              "E6-02: BUCK_SOFT 末段（Vref≥0.9×Vset）Vout=0 -> LOOP_OPEN，早于 500ms BUCK_FAIL");
+              "E7-04: BUCK_SOFT 末段（Vref≥90%×Vset）Vout=0 -> LOOP_OPEN（0.2ms 确认），早于 500ms BUCK_FAIL");
         CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 &&
               r.out.moe == 0 && r.out.bypass == 0,
-              "E6-02: BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开");
+              "BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开");
     }
 
-    /* ④-a 12V/1A 冷启卡在 9.58V（>0.5×12V=6V）不误触发，走 500ms BUCK_FAIL */
-    CHECK(rig_to_buck_soft(&r), "E6-02 冷启卡死用例: 到达 BUCK_SOFT");
+    /* ④-a 12V/1A 冷启卡在 9.58V（>0.25×12V=3V）不误触发，走 500ms BUCK_FAIL */
+    CHECK(rig_to_buck_soft(&r), "E7-04 冷启卡死用例: 到达 BUCK_SOFT");
     r.in.vout_mv = 9580u; r.in.iout_ma = 800u;   /* 软启限流 0.8A 卡死 ≈9.58V */
     rig_steps(&r, 3000);   /* 300ms */
     CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.fault == APP_FLT_NONE &&
           r.c.cnt_loop_open == 0,
-          "E6-02: 12V/1A 冷启卡死 Vout=9.58V（>6V）300ms 不误触发 LOOP_OPEN");
+          "E7-04: 12V/1A 冷启卡死 Vout=9.58V（>3V）300ms 不误触发 LOOP_OPEN");
     rig_steps(&r, 2100);   /* 累计 510ms */
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_BUCK_FAIL,
-          "E6-02: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN");
+          "E7-04: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN");
 
     /* ④-b 正常 12V 软启不误触发 */
-    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-02 正常软启用例: 到达 RUN");
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-04 正常软启用例: 到达 RUN");
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0,
-          "E6-02: 正常 12V 软启全程不误触发 LOOP_OPEN");
+          "E7-04: 正常 12V 软启全程不误触发 LOOP_OPEN");
 
     /* ④-b2 RUN 加载（轻载 -> 1A 阶跃，Vout 保持 12V）不误触发 */
-    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;   /* i_load_est 从 0 经 EMA 收敛 */
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
     rig_steps(&r, 300);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 0 &&
           r.out.buck_burst == 0,
-          "E6-02: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN");
+          "E7-04: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN");
 
     /* ④-c RUN 下调设定（24V->12V，Vout 缓慢泄放不跟随）不误触发 */
     CHECK(rig_enter_run_loaded(&r, 24000u, 65000u, 500u, 100u),
-          "E6-02 下调设定用例: 24V 到达 RUN");
+          "E7-04 下调设定用例: 24V 到达 RUN");
     r.in.vout_mv = 24000u; r.in.iout_ma = 100u;
     r.in.vset_mv = 12000u;
     rig_steps(&r, 500);    /* 50ms：Vref 0.5V/ms 降到 12V，Vout 仍 24V */
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
           r.out.vref_mv == 12000u && r.c.cnt_loop_open == 0,
-          "E6-02: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN");
+          "E7-04: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN");
 
-    /* ④-d CC 限流不误触发（Vout=9.58V > 0.5×12V；CC 接管 mode_cv=0） */
+    /* ④-d CC 限流不误触发（Vout=9.58V > 0.25×12V=3V；CC 接管 mode_cv=0） */
     CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 300u, 600u),
-          "E6-02 CC 限流用例: 到达 RUN");
+          "E7-04 CC 限流用例: 到达 RUN");
     r.in.vout_mv = 9580u; r.in.iout_ma = 600u;
     r.c.buck_i_load_est_q8 = 600 * 256;
     rig_steps(&r, 200);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
           r.out.mode_cv == 0 && r.c.cnt_loop_open == 0,
-          "E6-02: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN");
+          "E7-04: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN");
 
-    /* ④-e 空载 burst 模式下 F2 开路（Vout=0）：burst 激活视为同条件，5ms 触发 LOOP_OPEN */
-    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E6-02 空载 burst LOFC 用例: 到达 RUN");
+    /* ④-e 空载 burst 模式下反馈开路（Vout=0）：第 1 tick 不触发，第 2 tick 触发 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-04 空载 burst LOFC 用例: 到达 RUN");
     r.in.vout_mv = 12000u; r.in.iout_ma = 0u;
     rig_step(&r);
-    CHECK(r.out.buck_burst == 1, "E6-02: 空载 RUN 进入 Buck burst");
+    CHECK(r.out.buck_burst == 1, "E7-04: 空载 RUN 进入 Buck burst");
     r.in.vout_mv = 0u;
-    rig_steps(&r, 49);
-    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 49,
-          "E6-02: burst 模式 Vout=0 连续 49 tick 不触发");
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.c.cnt_loop_open == 1,
+          "E7-04: burst 模式 Vout=0 第 1 tick 不触发");
     rig_step(&r);
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN,
-          "E6-02: burst 模式 Vout=0 第 50 tick -> FAULT(LOOP_OPEN)（F2 开路轻载场景）");
+          "E7-04: burst 模式 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)（空载反馈开路场景）");
 }
 
 /* 18e) E6-03 slew 仅在软启期生效；RUN 态 Boost/Buck 占空比相邻 tick 直接跟随 */
@@ -1393,6 +1404,284 @@ static void test_slew_soft_only(void)
           "E6-03: BUCK_SOFT 第二拍仍按 BUCK_DUTY_SLEW_Q16 递增");
 }
 
+/* 18f) E7-03 Buck PTC 压降补偿（F2 回退至电压反馈点之后，环外 0.10Ω/150mV 上限） */
+static void test_ptc_comp(void)
+{
+    rig_t r;
+    static const uint32_t iouts[3] = { 0u, 500u, 1000u };
+    static const uint32_t comps[3] = { 0u, 50u, 100u };
+    static const char *msgs[3] = {
+        "E7-03 PTC: 12V/Iout=0mA -> comp=0，CV 占空比按 Vref=12.00V 前馈",
+        "E7-03 PTC: 12V/0.5A -> comp=+50mV，CV 占空比按 Vref=12.05V 前馈",
+        "E7-03 PTC: 12V/1A -> comp=+100mV，CV 占空比按 Vref=12.10V 前馈"
+    };
+    uint32_t k;
+
+    CHECK(app_logic_ptc_comp_mv(0u) == 0u, "E7-03 PTC comp: Iout=0mA -> 0mV");
+    CHECK(app_logic_ptc_comp_mv(500u) == 50u, "E7-03 PTC comp: Iout=0.5A -> +50mV");
+    CHECK(app_logic_ptc_comp_mv(1000u) == 100u, "E7-03 PTC comp: Iout=1A -> +100mV");
+    CHECK(app_logic_ptc_comp_mv(1500u) == 150u, "E7-03 PTC comp: Iout=1.5A -> +150mV");
+    CHECK(app_logic_ptc_comp_mv(2000u) == 150u, "E7-03 PTC comp: Iout=2A -> 钳 150mV");
+    CHECK(app_logic_ptc_comp_mv(5000u) == 150u, "E7-03 PTC comp: Iout=5A -> 钳 150mV");
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-03 PTC 行为用例: 到达 RUN");
+    r.in.vboost_mv = 65000u; r.in.vbus_mv = 21000u;
+    for (k = 0u; k < 3u; k++) {
+        uint32_t comp = app_logic_ptc_comp_mv(iouts[k]);
+        uint32_t exp_dff;
+        r.in.iout_ma = iouts[k];
+        r.in.vout_mv = 12000u + comps[k];       /* 电压环目标 = Vref + comp */
+        r.c.buck_i_load_est_q8 = 200 * 256;     /* >60mA：保持非 burst */
+        r.c.buck_burst = 0; r.c.buck_suspend = 0; r.c.buck_in_cc = 0;
+        ps_biquad_reset(&r.c.buck_v);
+        r.c.buck_bias_q16 = 0; r.c.buck_y_q16 = 0;
+        r.c.cc_duty_q16 = 0; r.c.cc_e_prev_ma = 0;
+        r.c.buck_duty_prev_q16 = 0;
+        rig_step(&r);
+        exp_dff = (uint32_t)((((uint64_t)(12000u + comps[k])) << 16) / 65000u);
+        if (exp_dff > APP_BUCK_FF_MAX_Q16) exp_dff = APP_BUCK_FF_MAX_Q16;
+        CHECK(comp == comps[k] && r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+              r.out.buck_duty_q16 == exp_dff,
+              msgs[k]);
+    }
+
+    /* vout=0（短路/启动）：comp 仍按 iout 计算（1A -> +100mV），duty 饱和，LOFC 仅计第 1 tick */
+    r.in.iout_ma = 1000u;
+    r.in.vout_mv = 0u;
+    r.c.buck_i_load_est_q8 = 1000 * 256;
+    r.c.buck_burst = 0; r.c.buck_suspend = 0; r.c.buck_in_cc = 0;
+    ps_biquad_reset(&r.c.buck_v);
+    r.c.buck_bias_q16 = 0; r.c.buck_y_q16 = 0; r.c.cc_duty_q16 = 0; r.c.cc_e_prev_ma = 0;
+    r.c.buck_duty_prev_q16 = 0;
+    r.c.cnt_loop_open = 0;
+    rig_step(&r);
+    CHECK(app_logic_ptc_comp_mv(r.in.iout_ma) == 100u &&
+          r.out.state == APP_ST_RUN && r.c.cnt_loop_open == 1 &&
+          r.out.buck_duty_q16 == BUCK_DUTY_MAX_Q16,
+          "E7-03: Vout=0（短路/启动）时 comp=min(Iout×0.10Ω,150mV)=100mV 仍按 Iout 计算（duty 饱和，LOFC 第 1 tick 未触发）");
+}
+
+/* 18g) E7-05 硬件 Vout OVP 与 OCP 线与 BKIN 识别 */
+static void test_hw_ovp_bkin(void)
+{
+    rig_t r;
+    char lines[4][24];
+
+    CHECK(APP_FLT_HW_OVP == 0x0D, "E7-05: 故障码 APP_FLT_HW_OVP == 0x0D");
+    CHECK(strcmp(app_logic_fault_str(APP_FLT_HW_OVP), "HW_OVP") == 0,
+          "E7-05: 故障字符串 HW_OVP");
+    CHECK(strcmp(app_logic_fault_str(APP_FLT_HW_OCP), "HW_OCP") == 0,
+          "E7-05: OCP 故障字符串 HW_OCP");
+
+    /* vout=57000mV (>56V) + BKIN -> HW_OVP(0x0D) */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 HW_OVP 用例: 到达 RUN");
+    r.in.vout_mv = 57000u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OVP &&
+          g_m_fault_calls == 1 && g_m_fault_code == APP_FLT_HW_OVP,
+          "E7-05: BKIN + Vout=57V -> FAULT(0x0D HW_OVP) 并锁存/回调");
+    CHECK(r.out.buck_en == 0 && r.out.boost_en == 0 && r.out.inv_en == 0 &&
+          r.out.moe == 0 && r.out.bypass == 0 && r.out.buck_duty_q16 == 0 &&
+          g_m_buck.en == 0 && g_m_boost.en == 0 && g_m_inv == 0 && g_m_bypass == 0 && g_m_moe == 0,
+          "E7-05: HW_OVP 全关 Buck/Boost/逆变/PB14/MOE（含回调）");
+    app_logic_format_oled(&r.c, &r.in, lines);
+    CHECK(strcmp(lines[3], "FAULT 0D HW_OVP") == 0,
+          "E7-05: OLED 故障行 'FAULT 0D HW_OVP'");
+    CHECK(strlen(lines[0]) <= 21 && strlen(lines[1]) <= 21 &&
+          strlen(lines[2]) <= 21 && strlen(lines[3]) <= 21,
+          "E7-05: OLED 4 行均 ≤21 字符（含 HW_OVP 行）");
+    rig_steps(&r, 10);
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OVP && g_m_fault_calls == 1,
+          "E7-05: HW_OVP FAULT 锁存保持");
+    r.in.reset_req = 1u; r.in.vbus_mv = 1000u; r.in.vout_mv = 100u;
+    rig_step(&r); r.in.reset_req = 0u;
+    CHECK(r.out.state == APP_ST_INIT && r.out.fault == APP_FLT_NONE,
+          "E7-05: HW_OVP RESET（已放电）-> INIT 清除");
+
+    /* vout=12000mV + BKIN -> HW_OCP(0x01) */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 HW_OCP 用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OCP &&
+          g_m_fault_code == APP_FLT_HW_OCP,
+          "E7-05: BKIN + Vout=12V -> 仍为 FAULT(0x01 HW_OCP)");
+
+    /* 阈值边界：vout=56000mV 不大于 56V -> HW_OCP */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 阈值边界用例: 到达 RUN");
+    r.in.vout_mv = 56000u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OCP,
+          "E7-05 边界: BKIN + Vout=56000mV（不大于 56V）-> HW_OCP");
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 阈值边界用例2: 到达 RUN");
+    r.in.vout_mv = 56001u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OVP,
+          "E7-05 边界: BKIN + Vout=56001mV（>56V）-> HW_OVP");
+
+    /* 跨 tick：前 1 tick 高 Vout 仅累计 Vout OVP 1 次；BKIN tick 用最新 Vout 分类 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 跨 tick 用例: 到达 RUN");
+    r.in.vout_mv = 57000u; r.in.bkin_flag = 0u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.c.cnt_vout_ovp == 1,
+          "E7-05: 前 1 tick Vout=57V 无 BKIN -> 仅累计软件 Vout OVP 1 次（未锁存）");
+    r.in.vout_mv = 57000u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OVP &&
+          r.c.cnt_vout_ovp == 0,
+          "E7-05: BKIN tick 最近 Vout=57V -> HW_OVP(0x0D)（优先于软件 Vout OVP）");
+
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-05 跨 tick 用例2: 到达 RUN");
+    r.in.vout_mv = 57000u; r.in.bkin_flag = 0u;
+    rig_step(&r);
+    r.in.vout_mv = 12000u; r.in.bkin_flag = 1u;
+    rig_step(&r); r.in.bkin_flag = 0u;
+    CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_HW_OCP,
+          "E7-05: BKIN tick 最新 Vout=12V -> HW_OCP(0x01)（用最近 tick 采样，不复用旧高值）");
+}
+
+/* 18h) E7-10 Buck CV 输出过冲封波：vout>vref_comp+300mV -> duty=0；<+100mV 解除 */
+static void test_overshoot_guard(void)
+{
+    rig_t r;
+    uint32_t k;
+
+    /* 12V/1A 稳态（iout=1000mA → comp=100mV → vref_comp=12100mV）不封波 */
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 1000u, 1000u),
+          "E7-10 过冲封波用例: 12V/1A 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
+    rig_steps(&r, 20);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.buck_ovs_suspend == 0 && r.out.buck_duty_q16 > 0,
+          "E7-10: 12V/1A 稳态不封波（Vout=12.00V ≤ Vref_comp+300mV=12.40V）");
+
+    /* +300mV 边界：Vout=12400 (=12100+300) 不封波；12401 立即封波 */
+    r.in.vout_mv = 12400u; r.in.iout_ma = 1000u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.buck_ovs_suspend == 0,
+          "E7-10 边界: Vout=Vref_comp+300mV(12400) 不封波（严格大于才封）");
+    r.in.vout_mv = 12401u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.buck_ovs_suspend == 1 &&
+          r.c.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0 && g_m_buck.duty == 0,
+          "E7-10: Vout=12401mV(>Vref_comp+300mV) -> 立即封波 duty=0（含回调），锁存 ovs_suspend");
+
+    /* 回差：降到释放阈值之上保持封波 */
+    r.in.vout_mv = 12201u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "E7-10: Vout=12201mV(> +100mV 释放阈值) 回差带内保持封波");
+    /* +100mV 释放边界：12200 (=12100+100) 不满足 <，仍保持 */
+    r.in.vout_mv = 12200u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "E7-10 边界: Vout=Vref_comp+100mV(12200) 不解除（严格小于才解除）");
+    /* 12199 < +100 → 解除并恢复 Type III */
+    r.in.vout_mv = 12199u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 0 && r.out.state == APP_ST_RUN,
+          "E7-10: Vout=12199mV(<Vref_comp+100mV) -> 解除过冲封波");
+    r.in.vout_mv = 12050u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 0 && r.out.buck_duty_q16 > 0 &&
+          r.out.state == APP_ST_RUN,
+          "E7-10: 解除后恢复 Type III 发脉冲（duty>0）");
+
+    /* F2 开路=负载断开（12V 设定，1A→仅 9.1kΩ 分压预负载）：Vout 突升 12.5V → duty=0 且无 OVP FAULT */
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 1000u, 1000u),
+          "E7-10 F2 开路/负载突卸用例: 12V/1A 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 1000u;
+    rig_steps(&r, 10);
+    CHECK(r.out.buck_ovs_suspend == 0, "E7-10: 负载突卸前稳态无封波");
+    r.in.vout_mv = 12500u; r.in.iout_ma = 0u;   /* iout 1A→0：comp 100→0；Vout 过冲 12.5V */
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0 && g_m_buck.duty == 0,
+          "E7-10 F2 开路/负载突卸: Vout 突升 12500mV -> 立即 duty=0 封波（不触发 FAULT）");
+    rig_steps(&r, 60);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "E7-10: 仅 9.1k 预负载过冲 12.5V 保持 6ms 封波，不误触 Vout OVP(14V)/FAULT（过冲限制）");
+    r.in.vout_mv = 12150u;                      /* iout=0：释放阈值 12000+100=12100 */
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "E7-10: Vout=12150mV（>12000+100mV）仍保持封波");
+    r.in.vout_mv = 12099u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 0 && r.out.state == APP_ST_RUN,
+          "E7-10: 过冲泄放到 12099mV（<12000+100mV）-> 解除封波恢复 RUN");
+
+    /* 轻载 burst 模式：过冲封波同样抑制 burst 小脉冲（duty=0） */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-10 burst 过冲用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.buck_burst == 1, "E7-10: 空载 RUN 进入 burst");
+    r.in.vout_mv = 12500u;
+    rig_step(&r);
+    CHECK(r.out.buck_ovs_suspend == 1 && r.out.buck_duty_q16 == 0,
+          "E7-10: burst 模式下 Vout=12500mV 过冲 -> 抑制 burst 脉冲（duty=0）");
+
+    /* BUCK_SOFT 同样生效（Vref 刚起 50mV，Vout=400mV > Vref_comp+300mV） */
+    CHECK(rig_to_buck_soft(&r), "E7-10 BUCK_SOFT 过冲用例: 到达 BUCK_SOFT");
+    r.in.vout_mv = 400u; r.in.iout_ma = 0u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.buck_ovs_suspend == 1 &&
+          r.out.buck_duty_q16 == 0,
+          "E7-10: BUCK_SOFT 中 Vout=400mV > Vref_comp(50mV)+300mV -> 立即封波 duty=0");
+    r.in.vout_mv = 100u;    /* 下一 tick Vref=100mV；100 < 100+100 → 解除 */
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.buck_ovs_suspend == 0,
+          "E7-10: BUCK_SOFT 过冲回落（Vout=100mV < Vref_comp+100mV）-> 解除封波");
+
+    /* 55V/0.45A 稳态不误触发 */
+    CHECK(rig_enter_run_loaded(&r, 55000u, 65000u, 450u, 450u),
+          "E7-10 55V 稳态用例: 到达 RUN");
+    r.in.vout_mv = 55000u; r.in.iout_ma = 450u;
+    rig_steps(&r, 20);
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.buck_ovs_suspend == 0,
+          "E7-10: 55V/0.45A 稳态不误触发过冲封波（Vref_comp=55.045V）");
+
+    /* RUN 加载（0→1A，Vout 保持 12V）不误触发 */
+    CHECK(rig_to_run(&r, 12000u, 65000u, 1000u), "E7-10 加载用例: 到达 RUN");
+    r.in.vout_mv = 12000u;
+    for (k = 0u; k <= 100u; k++) {
+        r.in.iout_ma = k * 10u;
+        rig_step(&r);
+        if (r.out.buck_ovs_suspend) break;
+    }
+    CHECK(k == 101u && r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.buck_ovs_suspend == 0,
+          "E7-10: RUN 加载 0→1A（Vout=12V）全程不误触发过冲封波");
+
+    /* RUN 下调设定（Vout 跟随 Vref_comp）不误触发 */
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 500u, 500u),
+          "E7-10 下调设定用例: 到达 RUN");
+    r.in.vout_mv = 12050u; r.in.iout_ma = 500u;
+    rig_steps(&r, 5);
+    r.in.vset_mv = 11000u;
+    for (k = 0u; k < 200u; k++) {
+        r.in.vout_mv = r.out.vref_mv + app_logic_ptc_comp_mv(500u);
+        rig_step(&r);
+        if (r.out.buck_ovs_suspend) break;
+    }
+    CHECK(k == 200u && r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE &&
+          r.out.vref_mv == 11000u && r.out.buck_ovs_suspend == 0,
+          "E7-10: RUN 下调设定 12V→11V（Vout 跟随 Vref_comp）不误触发过冲封波");
+
+    /* CC 路径不生效：CC 模式下 Vout=12500mV 不置 ovs_suspend */
+    CHECK(rig_enter_run_loaded(&r, 12000u, 65000u, 300u, 600u),
+          "E7-10 CC 路径用例: 到达 RUN");
+    r.in.vout_mv = 12000u; r.in.iout_ma = 600u;
+    r.c.buck_i_load_est_q8 = 600 * 256;
+    rig_step(&r);
+    CHECK(r.out.mode_cv == 0 && r.c.buck_in_cc == 1, "E7-10 CC 路径用例: 进入 CC");
+    r.in.vout_mv = 12500u;
+    rig_step(&r);
+    CHECK(r.out.state == APP_ST_RUN && r.out.mode_cv == 0 &&
+          r.out.buck_ovs_suspend == 0,
+          "E7-10: CC 路径（mode_cv=0）不过冲封波（仅 CV 路径生效）");
+}
+
 /* 19) OLED 文本格式化 */
 static void test_oled_format(void)
 {
@@ -1440,7 +1729,7 @@ static void test_force_fault(void)
 
 int main(void)
 {
-    printf("== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03) ==\n");
+    printf("== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03 + ECO-007 E7-03/04/05/10) ==\n");
     printf("macros: BUCK_SOFT_RAMP=%umV/ms BUCK_SOFT_ILIM=%umA BOOST_SOFT_K_MULT=%u\n",
            (unsigned)BUCK_SOFT_RAMP_MV_PER_MS, (unsigned)BUCK_SOFT_ILIM_MA,
            (unsigned)APP_BOOST_SOFT_K_MULT);
@@ -1470,6 +1759,9 @@ int main(void)
     test_lofc_run_12v_1a();
     test_lofc_other_cases();
     test_slew_soft_only();
+    test_ptc_comp();
+    test_hw_ovp_bkin();
+    test_overshoot_guard();
     test_oled_format();
     test_force_fault();
 

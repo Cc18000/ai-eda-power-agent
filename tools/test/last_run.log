@@ -55,7 +55,7 @@ rule_check: 23/23 PASS
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/skill/power-design-skill/tests -p test_*.py ===
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.013s
+Ran 8 tests in 0.015s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/bom/gen_bom.py ===
@@ -63,6 +63,7 @@ BOM v1.2 rows=76 pass=True locked=65 warnings=3
 BOM v1.3 rows=63 qty=155 pass=True eda=131/131 lcsc_filled=59 lcsc_missing=4 checks=20/20 warnings=6
 BOM v1.4 rows=78 qty=211 pass=True eda=137/137 lcsc_rows=65 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=35/35 budget=242.18-414.64 cap=500 within=True warnings=19
 BOM v1.5 rows=79 qty=211 pass=True eda=137/137 lcsc_rows=66 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=34/34 budget=257.61-441.23 cap=500 within=True map_ok=True warnings=23
+BOM v1.6 rows=81 qty=213 pass=True eda=139/139 lcsc_rows=68 ext_rows=13 c99=0 dnp_rows=4 dnp_pos=30 checks=43/43 budget=259.59-446.35 cap=500 within=True map_ok=True warnings=22
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/gen_fw_params.py ===
 written D:\work\AI_EDA\firmware\app\app_ctrl_params.h
 === compile & run core host test ===
@@ -96,7 +97,7 @@ written D:\work\AI_EDA\firmware\app\app_ctrl_params.h
 [PASS] protect: Iout >1.25A -> OCP_SW
 == 25 checks, 0 failed ==
 === compile & run app logic host test ===
-== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03) ==
+== app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03 + ECO-007 E7-03/04/05/10) ==
 macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 [PASS] INIT: 4ms 时仍在 INIT（自检 50ms 未到）
 [PASS] INIT: 全部输出关闭、PB14=0
@@ -294,41 +295,43 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 [PASS] E5-31: Vboost 物理泄放全程状态保持 RUN、无 VOUT_OVP/VBOOST_OVP（衰减包络）
 [PASS] E5-31: Vboost 泄放到 <Vbset+1.3V 后守卫解除、burst 恢复自适应小脉冲
 [PASS] E5-31: 期望行为：Vboost 已物理泄放到新 VBset 以下（界面短时高于设定/不跟随斜坡）
-[PASS] E6-02 LOFC 12V/1A: 到达 RUN 带载 1A
-[PASS] E6-02: 12V/1A 稳态无 LOFC（Vout=12V ≥0.5×Vref）
-[PASS] E6-02: Vout=0 且 duty 饱和 -> 连续 30 tick 仅计数（未到 5ms）
-[PASS] E6-02: 中途条件解除 -> cnt_loop_open 清零
-[PASS] E6-02: 连续 49 tick（4.9ms）不触发 LOOP_OPEN
-[PASS] E6-02: 第 50 tick（5ms）-> FAULT(0x0C LOOP_OPEN) 锁存
-[PASS] E6-02: LOOP_OPEN 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）
-[PASS] E6-02: LOOP_OPEN 回调全关（含 PB14=0）且 on_fault 0x0C 一次
-[PASS] E6-02: 故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN
-[PASS] E6-02: OLED 故障行 'FAULT 0C LOOP_OPEN'
-[PASS] E6-02: OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）
-[PASS] E6-02: FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）
-[PASS] E6-02: RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）
-[PASS] E6-02: RESET 且已放电 -> INIT，0x0C 故障清除
-[PASS] E6-02: RESET 后 50ms 自检 -> 重走 INV_START
-[PASS] E6-02 LOFC 55V/0.45A: 到达 RUN
-[PASS] E6-02: 55V/0.45A 稳态正常（无 LOFC/OVP）
-[PASS] E6-02: 55V/0.45A 下 Vout=0 + duty 饱和 5ms -> FAULT(LOOP_OPEN)
-[PASS] E6-02 LOFC BUCK_SOFT: 到达 BUCK_SOFT
-[PASS] E6-02: BUCK_SOFT 末段（Vref≥0.9×Vset）Vout=0 -> LOOP_OPEN，早于 500ms BUCK_FAIL
-[PASS] E6-02: BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开
-[PASS] E6-02 冷启卡死用例: 到达 BUCK_SOFT
-[PASS] E6-02: 12V/1A 冷启卡死 Vout=9.58V（>6V）300ms 不误触发 LOOP_OPEN
-[PASS] E6-02: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN
-[PASS] E6-02 正常软启用例: 到达 RUN
-[PASS] E6-02: 正常 12V 软启全程不误触发 LOOP_OPEN
-[PASS] E6-02: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN
-[PASS] E6-02 下调设定用例: 24V 到达 RUN
-[PASS] E6-02: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN
-[PASS] E6-02 CC 限流用例: 到达 RUN
-[PASS] E6-02: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN
-[PASS] E6-02 空载 burst LOFC 用例: 到达 RUN
-[PASS] E6-02: 空载 RUN 进入 Buck burst
-[PASS] E6-02: burst 模式 Vout=0 连续 49 tick 不触发
-[PASS] E6-02: burst 模式 Vout=0 第 50 tick -> FAULT(LOOP_OPEN)（F2 开路轻载场景）
+[PASS] E7-04 LOFC 12V/1A: 到达 RUN 带载 1A
+[PASS] E7-04: 12V/1A 稳态无 LOFC（Vout=12V ≥0.25×Vref）
+[PASS] E7-04: Vout=0 且 duty 饱和 -> 第 1 tick（0.1ms）仅计数，不触发
+[PASS] E7-04: 中途条件解除 -> cnt_loop_open 清零
+[PASS] E7-04 边界: Vout=0.25×Vref(=3000mV) 且 duty 饱和连续 5 tick 不触发 LOFC
+[PASS] E7-04: Vout=2999mV(<0.25×Vref) 第 1 tick（0.1ms）仅计数，不触发
+[PASS] E7-04: 第 2 tick（0.2ms）-> FAULT(0x0C LOOP_OPEN) 锁存
+[PASS] LOOP_OPEN: 全关 Buck/Boost/逆变/PB14/MOE、占空比 0（输出端口）
+[PASS] LOOP_OPEN: 回调全关（含 PB14=0）且 on_fault 0x0C 一次
+[PASS] 故障字符串 APP_FLT_LOOP_OPEN -> LOOP_OPEN
+[PASS] OLED 故障行 'FAULT 0C LOOP_OPEN'
+[PASS] OLED 4 行均 ≤21 字符（含 LOOP_OPEN 故障行）
+[PASS] FAULT(0x0C) 锁存保持（无输入 200 tick 不重复 on_fault）
+[PASS] RESET 但 Vbus=21V 未放电 -> 拒绝（reset_blocked=1）
+[PASS] RESET 且已放电 -> INIT，0x0C 故障清除
+[PASS] RESET 后 50ms 自检 -> 重走 INV_START
+[PASS] E7-04 LOFC 55V/0.45A: 到达 RUN
+[PASS] E7-04: 55V/0.45A 稳态正常（无 LOFC/OVP）
+[PASS] E7-04: 55V/0.45A 反馈开路 Vout=0 第 1 tick 不触发
+[PASS] E7-04: 55V/0.45A 反馈开路 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)
+[PASS] E7-04 LOFC BUCK_SOFT: 到达 BUCK_SOFT
+[PASS] E7-04: BUCK_SOFT 末段（Vref≥90%×Vset）Vout=0 -> LOOP_OPEN（0.2ms 确认），早于 500ms BUCK_FAIL
+[PASS] BUCK_SOFT 触发 LOOP_OPEN 后全关/旁路断开
+[PASS] E7-04 冷启卡死用例: 到达 BUCK_SOFT
+[PASS] E7-04: 12V/1A 冷启卡死 Vout=9.58V（>3V）300ms 不误触发 LOOP_OPEN
+[PASS] E7-04: 冷启卡死最终走 500ms 超时 FAULT(BUCK_FAIL)，非 LOOP_OPEN
+[PASS] E7-04 正常软启用例: 到达 RUN
+[PASS] E7-04: 正常 12V 软启全程不误触发 LOOP_OPEN
+[PASS] E7-04: RUN 轻载->1A 加载阶跃（burst 退出）不误触发 LOOP_OPEN
+[PASS] E7-04 下调设定用例: 24V 到达 RUN
+[PASS] E7-04: RUN 下调设定 24V->12V 不误触发 LOOP_OPEN
+[PASS] E7-04 CC 限流用例: 到达 RUN
+[PASS] E7-04: CC 限流（Ilim=300mA, Iout=600mA）运行 20ms 不误触发 LOOP_OPEN
+[PASS] E7-04 空载 burst LOFC 用例: 到达 RUN
+[PASS] E7-04: 空载 RUN 进入 Buck burst
+[PASS] E7-04: burst 模式 Vout=0 第 1 tick 不触发
+[PASS] E7-04: burst 模式 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)（空载反馈开路场景）
 [PASS] E6-03 slew用例: 到达 RUN
 [PASS] E6-03: 2.4W 负载已退出 Boost burst
 [PASS] E6-03: RUN 态 Boost 占空比相邻 tick 直接跟随到 0.88（不受 slew 限制）
@@ -341,6 +344,67 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 [PASS] E6-03 BUCK_SOFT slew用例: 到达 BUCK_SOFT
 [PASS] E6-03: BUCK_SOFT 软启期占空比受 slew 限为 0.02（1311 Q16）
 [PASS] E6-03: BUCK_SOFT 第二拍仍按 BUCK_DUTY_SLEW_Q16 递增
+[PASS] E7-03 PTC comp: Iout=0mA -> 0mV
+[PASS] E7-03 PTC comp: Iout=0.5A -> +50mV
+[PASS] E7-03 PTC comp: Iout=1A -> +100mV
+[PASS] E7-03 PTC comp: Iout=1.5A -> +150mV
+[PASS] E7-03 PTC comp: Iout=2A -> 钳 150mV
+[PASS] E7-03 PTC comp: Iout=5A -> 钳 150mV
+[PASS] E7-03 PTC 行为用例: 到达 RUN
+[PASS] E7-03 PTC: 12V/Iout=0mA -> comp=0，CV 占空比按 Vref=12.00V 前馈
+[PASS] E7-03 PTC: 12V/0.5A -> comp=+50mV，CV 占空比按 Vref=12.05V 前馈
+[PASS] E7-03 PTC: 12V/1A -> comp=+100mV，CV 占空比按 Vref=12.10V 前馈
+[PASS] E7-03: Vout=0（短路/启动）时 comp=min(Iout×0.10Ω,150mV)=100mV 仍按 Iout 计算（duty 饱和，LOFC 第 1 tick 未触发）
+[PASS] E7-05: 故障码 APP_FLT_HW_OVP == 0x0D
+[PASS] E7-05: 故障字符串 HW_OVP
+[PASS] E7-05: OCP 故障字符串 HW_OCP
+[PASS] E7-05 HW_OVP 用例: 到达 RUN
+[PASS] E7-05: BKIN + Vout=57V -> FAULT(0x0D HW_OVP) 并锁存/回调
+[PASS] E7-05: HW_OVP 全关 Buck/Boost/逆变/PB14/MOE（含回调）
+[PASS] E7-05: OLED 故障行 'FAULT 0D HW_OVP'
+[PASS] E7-05: OLED 4 行均 ≤21 字符（含 HW_OVP 行）
+[PASS] E7-05: HW_OVP FAULT 锁存保持
+[PASS] E7-05: HW_OVP RESET（已放电）-> INIT 清除
+[PASS] E7-05 HW_OCP 用例: 到达 RUN
+[PASS] E7-05: BKIN + Vout=12V -> 仍为 FAULT(0x01 HW_OCP)
+[PASS] E7-05 阈值边界用例: 到达 RUN
+[PASS] E7-05 边界: BKIN + Vout=56000mV（不大于 56V）-> HW_OCP
+[PASS] E7-05 阈值边界用例2: 到达 RUN
+[PASS] E7-05 边界: BKIN + Vout=56001mV（>56V）-> HW_OVP
+[PASS] E7-05 跨 tick 用例: 到达 RUN
+[PASS] E7-05: 前 1 tick Vout=57V 无 BKIN -> 仅累计软件 Vout OVP 1 次（未锁存）
+[PASS] E7-05: BKIN tick 最近 Vout=57V -> HW_OVP(0x0D)（优先于软件 Vout OVP）
+[PASS] E7-05 跨 tick 用例2: 到达 RUN
+[PASS] E7-05: BKIN tick 最新 Vout=12V -> HW_OCP(0x01)（用最近 tick 采样，不复用旧高值）
+[PASS] E7-10 过冲封波用例: 12V/1A 到达 RUN
+[PASS] E7-10: 12V/1A 稳态不封波（Vout=12.00V ≤ Vref_comp+300mV=12.40V）
+[PASS] E7-10 边界: Vout=Vref_comp+300mV(12400) 不封波（严格大于才封）
+[PASS] E7-10: Vout=12401mV(>Vref_comp+300mV) -> 立即封波 duty=0（含回调），锁存 ovs_suspend
+[PASS] E7-10: Vout=12201mV(> +100mV 释放阈值) 回差带内保持封波
+[PASS] E7-10 边界: Vout=Vref_comp+100mV(12200) 不解除（严格小于才解除）
+[PASS] E7-10: Vout=12199mV(<Vref_comp+100mV) -> 解除过冲封波
+[PASS] E7-10: 解除后恢复 Type III 发脉冲（duty>0）
+[PASS] E7-10 F2 开路/负载突卸用例: 12V/1A 到达 RUN
+[PASS] E7-10: 负载突卸前稳态无封波
+[PASS] E7-10 F2 开路/负载突卸: Vout 突升 12500mV -> 立即 duty=0 封波（不触发 FAULT）
+[PASS] E7-10: 仅 9.1k 预负载过冲 12.5V 保持 6ms 封波，不误触 Vout OVP(14V)/FAULT（过冲限制）
+[PASS] E7-10: Vout=12150mV（>12000+100mV）仍保持封波
+[PASS] E7-10: 过冲泄放到 12099mV（<12000+100mV）-> 解除封波恢复 RUN
+[PASS] E7-10 burst 过冲用例: 到达 RUN
+[PASS] E7-10: 空载 RUN 进入 burst
+[PASS] E7-10: burst 模式下 Vout=12500mV 过冲 -> 抑制 burst 脉冲（duty=0）
+[PASS] E7-10 BUCK_SOFT 过冲用例: 到达 BUCK_SOFT
+[PASS] E7-10: BUCK_SOFT 中 Vout=400mV > Vref_comp(50mV)+300mV -> 立即封波 duty=0
+[PASS] E7-10: BUCK_SOFT 过冲回落（Vout=100mV < Vref_comp+100mV）-> 解除封波
+[PASS] E7-10 55V 稳态用例: 到达 RUN
+[PASS] E7-10: 55V/0.45A 稳态不误触发过冲封波（Vref_comp=55.045V）
+[PASS] E7-10 加载用例: 到达 RUN
+[PASS] E7-10: RUN 加载 0→1A（Vout=12V）全程不误触发过冲封波
+[PASS] E7-10 下调设定用例: 到达 RUN
+[PASS] E7-10: RUN 下调设定 12V→11V（Vout 跟随 Vref_comp）不误触发过冲封波
+[PASS] E7-10 CC 路径用例: 到达 RUN
+[PASS] E7-10 CC 路径用例: 进入 CC
+[PASS] E7-10: CC 路径（mode_cv=0）不过冲封波（仅 CV 路径生效）
 [PASS] OLED 用例: 到达 RUN
 [PASS] OLED: 行0 实测电压/电流格式
 [PASS] OLED: 行1 设定值格式
@@ -353,7 +417,7 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 [PASS] app_logic_fault: 外部置 FAULT 并锁存故障码
 [PASS] app_logic_fault: 回调立即全关
 [PASS] app_logic_fault: 已锁存时保留原故障码
-== 255 checks, 0 failed ==
+== 318 checks, 0 failed ==
 === compile & run bsp/cmd/control/adc host test (HAL 桩: 非真实 HAL) ===
 == bsp/cmd/control/adc host tests (ECO-005 E5-27/32/33/34) ==
 [PASS] bsp_uart_parse: 33 例边界/非法值全部匹配（GET/SET V/I/VB/RATE/OUT/CSV/空行/超精度）
@@ -450,7 +514,7 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 syntax_check: PASS (非真实 HAL，仅语法检查)
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_loops.py ===
 Bode pass 65/65; Step pass 13/13
-written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json
+written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, eco007_report.md, eco007_results.json, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_system.py ===
 [precharge] 1.4433333333333331 32.5509619223214
 [envelope] True
@@ -521,8 +585,14 @@ written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_wavefor
    eco006-db 1.2W->25W counterfactual vmin 51.191 vmax 65.053 iLpk 2.203 guard_ms 0.0 rec 43.9 pass False
    eco006-db 25W->1.2W fixed vmin 63.948 vmax 66.577 iLpk 1.311 guard_ms 39.59 rec 430.7 pass False
    eco006-db 25W->1.2W counterfactual vmin 63.949 vmax 66.577 iLpk 1.311 guard_ms 39.26 rec 430.7 pass False
+[ECO-007] tvs6 pass True VIN_U9_max 32.679 margin 2.32 | F2 safety True strict_hold False all False
+   eco007 F2-open 12V/1A vmax 12.758 os 0.758 duty_max 0.1954 ilpk 1.045 ovp_pred False lofc False restore_dip 1.559 rec0.2 5.52
+   eco007 F2-open 55V/0.45A vmax 55.426 os 0.426 duty_max 0.8836 ilpk 0.483 ovp_pred False lofc False restore_dip 1.182 rec0.2 1.65
+   eco007 old-topo 12V设定/1A稳态 5ms 101.8 V/ 15.1 A; 0.2ms 14.5 V/ 5.3 A
+   eco007 old-topo 55V设定/0.45A稳态 5ms 67.2 V/ 2.1 A; 0.2ms 55.6 V/ 1.0 A
 report written: D:\work\AI_EDA\tools\sim\out\system_report.md
 report written: D:\work\AI_EDA\tools\sim\out\eco003_report.md
 report written: D:\work\AI_EDA\tools\sim\out\eco005_vbus_recheck.md
 report written: D:\work\AI_EDA\tools\sim\out\eco006_report.md
+report written: D:\work\AI_EDA\tools\sim\out\eco007_report.md
 ================ RESULT: ALL_PASS ================
