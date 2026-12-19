@@ -15,6 +15,9 @@ tools/test/test_pcb_probe.py — v1.6 PCB 前置探针产物校验（真实 EDA 
   F. 机械要素（Step 2.5）：4×M3 非金属化孔（MULTI Ø3.2mm，孔心 (6,6)(174,6)(6,114)(174,114)）、
      4 个孔禁布圆 r=4.6mm、隔离带禁布 50..56×全高（MULTI 规则 [2,5,6,7,8]）、铣槽引导线 52..54×全高（机械层 14）；
      回读一致；DRC 仅把骑跨件 T1/U4/PS1 标为禁止区域器件（ECO-008 E8-04 例外未加）
+  G. 铜层能力（Step 2.6）：2 脚顶层网络（LED10_A）2 段狗腿走线（顶层 12mil）、GND 通孔 Ø12/24mil、
+     底层 GND 实心覆铜 55×43mm（rebuild 1 个 poured / 1 fill）；DRC 前后：Connection Error 74→73 网络
+     （LED10_A 消除）、Clearance Error 5→5 叶（不新增）；过孔经覆铜连地未被 DRC 认可（已记 summary）
 """
 import glob
 import io
@@ -47,6 +50,7 @@ class TestPcbProbe(unittest.TestCase):
         cls.rep1 = load(os.path.join(OUT, '01_link_import_report.json'))
         cls.rep2 = load(os.path.join(OUT, '02_place_report.json'))
         cls.rep25 = load(os.path.join(OUT, '02b_mech_report.json'))
+        cls.rep26 = load(os.path.join(OUT, '02c_copper_report.json'))
         cls.rep3 = load(os.path.join(OUT, '03_check_report.json'))
         cls.place = load(os.path.join(ROOT, 'hardware', 'pcb', 'placement_v16.json'))
         cls.verify = load(os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'verify_main.json'))
@@ -285,6 +289,124 @@ class TestPcbProbe(unittest.TestCase):
         self.assertEqual(self.summary['mech']['slot_layer'], 14)
         self.assertEqual(self.summary['counts']['check_mech_pads'], 4)
         self.assertEqual(self.summary['counts']['check_regions'], 5)
+
+    # ---------------- G. 铜层能力探针（Step 2.6） ----------------
+    def test_g1_track_dogleg_two_segments(self):
+        rep = self.rep26
+        self.assertTrue(rep.get('pcbReady'))
+        self.assertTrue(rep.get('saved'))
+        pick = rep.get('trackPick') or {}
+        self.assertEqual(pick.get('net'), 'LED10_A', '最小可布 2 脚顶层网络应为 LED10_A（第 7 个候选）')
+        self.assertEqual(pick.get('candidatesTried'), 7)
+        self.assertLess(pick['doglegOffsetMil'], 0)
+        lines = rep.get('lines') or []
+        self.assertEqual(len(lines), 2, '狗腿走线应为 2 段')
+        a, m, b = pick['a'], pick['m'], pick['b']
+        for ln in lines:
+            self.assertEqual(ln['net'], 'LED10_A')
+            self.assertEqual(ln['layer'], 1, '走线在顶层(1)')
+            self.assertEqual(ln['w'], 12, '线宽 12mil')
+        self.assertAlmostEqual(lines[0]['sx'], a['x_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[0]['sy'], a['y_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[0]['ex'], m['x_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[0]['ey'], m['y_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[1]['sx'], m['x_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[1]['sy'], m['y_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[1]['ex'], b['x_mil'], delta=1e-3)
+        self.assertAlmostEqual(lines[1]['ey'], b['y_mil'], delta=1e-3)
+        # 走线不得穿过隔离带 50..56mm
+        for pt in (m, a, b):
+            self.assertFalse(50.0 < pt['x_mil'] / K < 56.0)
+
+    def test_g2_drc_connection_cleared_no_new_clearance(self):
+        before = {g['name']: g for g in self.rep26['drcBefore']}
+        after = {g['name']: g for g in self.rep26['drcAfter']}
+        ce0, ce1 = before['Connection Error'], after['Connection Error']
+        self.assertEqual(ce0['subCount'], 74)
+        self.assertEqual(ce1['subCount'], 73, '走通 1 个 2 脚网络后未连接网络数应 74→73')
+        self.assertEqual(ce0['leafCount'], 361)
+        self.assertEqual(ce1['leafCount'], 360)
+        self.assertIn('LED10_A', [s['name'] for s in ce0['subs']])
+        self.assertNotIn('LED10_A', [s['name'] for s in ce1['subs']], 'LED10_A 应不再报 Connection Error')
+        # 不新增 Clearance Error（走线/过孔/覆铜均不引入净空违规）
+        cl0, cl1 = before['Clearance Error'], after['Clearance Error']
+        self.assertEqual(cl0['leafCount'], 5)
+        self.assertEqual(cl1['leafCount'], 5, '不得新增净空违规')
+        self.assertEqual({s['name'] for s in cl0['subs']}, {s['name'] for s in cl1['subs']})
+        self.assertNotIn('SMD Pad to Track', {s['name'] for s in cl1['subs']})
+        # 已知 EDA 行为：GND 66→67（新增独立过孔未被 DRC 认作经覆铜连地）
+        gnd0 = next(s['n'] for s in ce0['subs'] if s['name'] == 'GND')
+        gnd1 = next(s['n'] for s in ce1['subs'] if s['name'] == 'GND')
+        self.assertEqual((gnd0, gnd1), (66, 67))
+
+    def test_g3_via_created_gnd_12_24(self):
+        vias = self.rep26.get('vias') or []
+        self.assertEqual(len(vias), 1)
+        v = vias[0]
+        self.assertEqual(v['net'], 'GND')
+        self.assertEqual(v['hole'], 12)
+        self.assertEqual(v['dia'], 24)
+        self.assertEqual(v['type'], 0, 'VIA=0 通孔')
+        spot = self.rep26['viaSpot']
+        self.assertEqual((spot['x_mm'], spot['y_mm']), (148, 92))
+        self.assertAlmostEqual(v['x'], spot['px'], delta=1e-3)
+        self.assertAlmostEqual(v['y'], spot['py'], delta=1e-3)
+        self.assertGreater(spot['dmin'], 1000, '过孔落点应距最近焊盘 >1000mil')
+        self.assertFalse(50.0 - 1.5 < spot['x_mm'] < 56.0 + 1.5, '过孔不得落在隔离带/带边')
+
+    def test_g4_pour_bottom_gnd_rebuilt(self):
+        pours = self.rep26.get('pours') or []
+        self.assertEqual(len(pours), 1)
+        p = pours[0]
+        self.assertEqual(p['net'], 'GND')
+        self.assertEqual(p['layer'], 2, '覆铜在底层(2)')
+        self.assertEqual(p['name'], 'PROBE_GND_POUR')
+        self.assertEqual(p['method'], 'solid')
+        self.assertEqual(p['priority'], 0)
+        src = p['src']
+        self.assertEqual(src[0], 'R')
+        H = self.summary['board']['h_mm']
+        self.assertAlmostEqual(src[1] / K, 123.0, delta=0.01)
+        self.assertAlmostEqual(H - src[2] / K, 63.0, delta=0.01)
+        self.assertAlmostEqual(src[3] / K, 43.0, delta=0.01)
+        self.assertAlmostEqual(src[4] / K, 55.0, delta=0.01)
+        self.assertEqual(self.rep26.get('pouredCount'), 1)
+        self.assertEqual((self.rep26.get('pouredSample') or {}).get('fillCount'), 1)
+        self.assertGreater(self.rep26.get('rebuildMs', -1), 0)
+        self.assertEqual((self.summary['copper']['pour']['poured_count']), 1)
+        self.assertEqual(self.summary['copper']['pour']['rect_mm'], [123.0, 63.0, 166.0, 118.0])
+
+    def test_g5_step3_readback_and_summary_copper(self):
+        lines = self.rep3.get('copperLines') or []
+        vias = self.rep3.get('copperVias') or []
+        pours = self.rep3.get('copperPours') or []
+        self.assertEqual(len(lines), 2)
+        self.assertEqual({l['net'] for l in lines}, {'LED10_A'})
+        self.assertEqual(len(vias), 1)
+        self.assertEqual((vias[0]['net'], vias[0]['hole'], vias[0]['dia']), ('GND', 12, 24))
+        self.assertEqual(len(pours), 1)
+        self.assertEqual((pours[0]['net'], pours[0]['layer'], pours[0]['name']), ('GND', 2, 'PROBE_GND_POUR'))
+        sc = self.summary['copper']
+        self.assertEqual(sc['track']['net'], 'LED10_A')
+        self.assertEqual(sc['track']['segments'], 2)
+        self.assertEqual(sc['track']['width_mil'], 12)
+        self.assertEqual((sc['via']['net'], sc['via']['hole_mil'], sc['via']['dia_mil']), ('GND', 12, 24))
+        self.assertEqual(sc['drc']['connection_nets_before'], 74)
+        self.assertEqual(sc['drc']['connection_nets_after'], 73)
+        self.assertEqual(sc['drc']['clearance_leafs_before'], 5)
+        self.assertEqual(sc['drc']['clearance_leafs_after'], 5)
+        c = self.summary['counts']
+        self.assertEqual((c['copper_lines'], c['copper_vias'], c['copper_pours']), (2, 1, 1))
+        self.assertIs(self.summary['gerber_generated'], False)
+
+    def test_g6_via_pour_connectivity_known_behavior_documented(self):
+        # EDA 4.1.128 无头：覆铜 fill 存在且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接 → 如实登记，不当作已连接
+        txt = self.summary['copper'].get('via_pour_connectivity', '')
+        self.assertIn('Via(GND)', txt)
+        self.assertEqual(self.summary['copper']['drc']['gnd_connection_after'], 67)
+        self.assertIn('copper', self.summary)
+        self.assertTrue(any('铜层能力' in n for n in self.summary.get('notes', [])))
+        self.assertTrue(any('未做' in n and '整板布线' in n for n in self.summary.get('notes', [])))
 
 
 if __name__ == '__main__':

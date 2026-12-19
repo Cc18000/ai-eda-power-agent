@@ -68,6 +68,22 @@ try {
   out.drcPass = await eda.pcb_Drc.check(true, false, false);
   out.drcMs = Date.now() - t0;
 } catch (e) { out.drcErr = String(e && e.message || e); }
+// 铜层能力探针回读：走线(Line) / 过孔(Via) / 覆铜(Pour)（Step 2.6）
+try {
+  const lids = (await eda.pcb_PrimitiveLine.getAllPrimitiveId()) || [];
+  const ls = lids.length ? ((await eda.pcb_PrimitiveLine.get(lids)) || []) : [];
+  out.copperLines = ls.map(l => ({ id: l.getState_PrimitiveId(), net: l.getState_Net(), layer: l.getState_Layer(), sx: l.getState_StartX(), sy: l.getState_StartY(), ex: l.getState_EndX(), ey: l.getState_EndY(), w: l.getState_LineWidth() }));
+} catch (e) { out.copperLinesErr = String(e && e.message || e); }
+try {
+  const vids = (await eda.pcb_PrimitiveVia.getAllPrimitiveId()) || [];
+  const vs = vids.length ? ((await eda.pcb_PrimitiveVia.get(vids)) || []) : [];
+  out.copperVias = vs.map(v => ({ id: v.getState_PrimitiveId(), net: v.getState_Net(), x: v.getState_X(), y: v.getState_Y(), hole: v.getState_HoleDiameter(), dia: v.getState_Diameter(), type: v.getState_ViaType() }));
+} catch (e) { out.copperViasErr = String(e && e.message || e); }
+try {
+  const pids = (await eda.pcb_PrimitivePour.getAllPrimitiveId()) || [];
+  const ps = pids.length ? ((await eda.pcb_PrimitivePour.get(pids)) || []) : [];
+  out.copperPours = ps.map(p => ({ id: p.getState_PrimitiveId(), net: p.getState_Net(), layer: p.getState_Layer(), name: p.getState_PourName(), method: p.getState_PourFillMethod(), priority: p.getState_PourPriority(), src: p.getState_ComplexPolygon && p.getState_ComplexPolygon().getSource() }));
+} catch (e) { out.copperPoursErr = String(e && e.message || e); }
 try {
   const t1 = Date.now();
   const d = await eda.pcb_Drc.check(true, false, true);

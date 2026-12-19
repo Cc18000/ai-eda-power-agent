@@ -12,7 +12,9 @@ hardware/eda/main_power/MainPower_24V_Isolated）：
   2.5) pcb_25_mech.tmpl.js：按 docs/21 §3 坐标试做机械要素——4×M3 非金属化安装孔（MULTI 焊盘 Ø3.2mm）、
      孔禁布圆 r=4.6mm（4 个 MULTI 禁止区域）、隔离带禁布 50..56mm×全高（MULTI 禁止区域）、
      隔离铣槽 52..54mm×全高引导线（机械层 14 闭合折线）
-  3) pcb_30_check.js：回读叠层/器件/板框/机械要素/网络/PCB 网表/PCB 级 DRC（未布线预期不通过）
+  2.6) pcb_26_copper.tmpl.js：走线/过孔/覆铜 能力探针——2 脚顶层网络 2 段狗腿走线（14mil 走廊）+
+     GND 通孔 Ø12/24mil + 底层 GND 实心覆铜 55×43mm（rebuildAllCopperRegions），记录 DRC 前后摘要
+  3) pcb_30_check.js：回读叠层/器件/板框/机械要素/铜层探针/网络/PCB 网表/PCB 级 DRC（未布线预期不通过）
 最后把副本工程复制回 hardware/eda/main_power_pcb/MainPower_PCB_probe/ 并落 *_report.json 与 probe_summary.json
 
 用法：python tools/eda/main_power/pcb_probe.py [--cli <lceda-pro>] [--workdir D:/work/YJ/Lceda_Pro/projects]
@@ -40,6 +42,7 @@ TMP = os.path.join(ROOT, '.workbuddy', 'overnight', 'tmp_pcb', 'pcb_probe')
 JS_LINK = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_10_link_import.js')
 JS_PLACE_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_20_place.tmpl.js')
 JS_MECH_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_25_mech.tmpl.js')
+JS_COPPER_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_26_copper.tmpl.js')
 JS_CHECK = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_30_check.js')
 MECH = {
     'hole_d_mm': 3.2,              # 4×M3 安装孔（非金属化；docs/21 §3.2）
@@ -50,6 +53,20 @@ MECH = {
     'band_x0_mm': 50.0, 'band_x1_mm': 56.0,   # 隔离带 6.0 mm 全高（docs/21 §3.3）
     'slot_x0_mm': 52.0, 'slot_x1_mm': 54.0,   # 铣槽 2.0 mm 全高（机械层引导线）
     'slot_layer': 14, 'slot_width_mil': 10,
+}
+# Step 2.6 走线/过孔/覆铜能力探针参数（只做能力验证，不是正式布线）
+COPPER = {
+    'track_width_mil': 12,
+    'track_margin_mil': 14,      # 线中心到异网焊盘外接圆的净空（RECT 用半对角线）
+    'track_edge_mm': 0.4,
+    'track_gap_step_mil': 10,
+    'track_gap_max_mil': 2000,
+    'via_net': 'GND',
+    'via_hole_mil': 12, 'via_dia_mil': 24,
+    'via_grid_mm': 2, 'via_margin_mm': 10, 'via_hole_clear_mm': 9.2,
+    'pour_net': 'GND', 'pour_layer': 2, 'pour_name': 'PROBE_GND_POUR',
+    'pour_fill': 'solid', 'pour_preserve_silos': False, 'pour_priority': 0, 'pour_line_mil': 10,
+    'pour_rect_mm': [123.0, 63.0, 166.0, 118.0],   # SEC 区 55×43 mm（避开隔离带 50..56 与孔禁布）
 }
 
 
@@ -219,6 +236,35 @@ def build_mech_cfg(w_mm, h_mm):
     }
 
 
+def build_copper_cfg(w_mm, h_mm):
+    """Step 2.6 走线/过孔/覆铜 能力探针注入配置"""
+    inset = MECH['hole_inset_mm']
+    holes = [[inset, inset], [w_mm - inset, inset], [inset, h_mm - inset], [w_mm - inset, h_mm - inset]]
+    return {
+        'board': {'w_mm': w_mm, 'h_mm': h_mm},
+        'band_x0_mm': MECH['band_x0_mm'], 'band_x1_mm': MECH['band_x1_mm'],
+        'holes_mm': holes,
+        'track': {'layer': 1, 'width_mil': COPPER['track_width_mil'], 'margin_mil': COPPER['track_margin_mil'],
+                  'edge_mm': COPPER['track_edge_mm'], 'gap_step_mil': COPPER['track_gap_step_mil'],
+                  'gap_max_mil': COPPER['track_gap_max_mil']},
+        'via': {'net': COPPER['via_net'], 'hole_mil': COPPER['via_hole_mil'], 'dia_mil': COPPER['via_dia_mil'],
+                'grid_mm': COPPER['via_grid_mm'], 'margin_mm': COPPER['via_margin_mm'],
+                'hole_clear_mm': COPPER['via_hole_clear_mm']},
+        'pour': {'net': COPPER['pour_net'], 'layer': COPPER['pour_layer'], 'name': COPPER['pour_name'],
+                 'fill': COPPER['pour_fill'], 'preserve_silos': COPPER['pour_preserve_silos'],
+                 'priority': COPPER['pour_priority'], 'line_mil': COPPER['pour_line_mil'],
+                 'rect_mm': list(COPPER['pour_rect_mm'])},
+    }
+
+
+def _drc_summary(groups):
+    """Step 2.6 DRC 摘要（[{name, subCount, leafCount, subs:[{name,n}]}]）→ 顶层字典"""
+    res = {}
+    for g in groups or []:
+        res[g.get('name')] = g
+    return res
+
+
 cli_global = CLI
 
 
@@ -241,6 +287,7 @@ def main():
     exp_nets = int(verify.get('nets_total', 74))
     cfg = build_cfg(placement, w_mm, h_mm)
     mech_cfg = build_mech_cfg(w_mm, h_mm)
+    copper_cfg = build_copper_cfg(w_mm, h_mm)
 
     target, eprj = prepare_project(a.workdir, a.cli)
     close_stale_sessions(a.cli, eprj)
@@ -279,6 +326,20 @@ def main():
             len([h for h in (rep25.get('holes') or []) if h.get('padId')]),
             len([k for k in (rep25.get('keepouts') or []) if k.get('id')]),
             (rep25.get('bandRegion') or {}).get('id'), (rep25.get('slot') or {}).get('layer'), rep25.get('saved')))
+
+        tpl_c = io.open(JS_COPPER_TPL, encoding='utf-8').read()
+        if '/*__CFG__*/null' not in tpl_c:
+            raise RuntimeError('copper template placeholder missing')
+        js26 = tpl_c.replace('/*__CFG__*/null', json.dumps(copper_cfg, ensure_ascii=False))
+        js26_path = os.path.join(TMP, 'pcb_26_copper_run.js')
+        with io.open(js26_path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(js26)
+        rep26 = invoke_js(sid, js26_path, 240000)
+        write_json(os.path.join(OUT_DIR, '02c_copper_report.json'), rep26)
+        print('[pcb_probe] step2.6 copper: trackNet=%s segs=%s via=%s pour=%s poured=%s saved=%s' % (
+            (rep26.get('trackPick') or {}).get('net'), len(rep26.get('lines') or []),
+            (rep26.get('viaCreated') or {}).get('id'), (rep26.get('pourCreated') or {}).get('name'),
+            rep26.get('pouredCount'), rep26.get('saved')))
 
         rep3 = invoke_js(sid, JS_CHECK, 300000)
         write_json(os.path.join(OUT_DIR, '03_check_report.json'), rep3)
@@ -341,6 +402,45 @@ def main():
     if flagged != straddle:
         problems.append('DRC prohibited devices %s != straddle parts %s' % (flagged, straddle))
 
+    # Step 2.6 走线/过孔/覆铜 能力探针断言
+    d0 = _drc_summary(rep26.get('drcBefore'))
+    d1 = _drc_summary(rep26.get('drcAfter'))
+    pick = rep26.get('trackPick') or {}
+    lines26 = rep26.get('lines') or []
+    vias26 = rep26.get('vias') or []
+    pours26 = rep26.get('pours') or []
+    ce0, ce1 = d0.get('Connection Error') or {}, d1.get('Connection Error') or {}
+    cl0, cl1 = d0.get('Clearance Error') or {}, d1.get('Clearance Error') or {}
+    if rep26.get('saved') is not True:
+        problems.append('copper saved != true')
+    if not pick.get('net') or len(lines26) != 2:
+        problems.append('copper lines %s != 2 (pick=%s)' % (len(lines26), pick.get('net')))
+    elif any(l.get('net') != pick['net'] or l.get('layer') != 1
+             or abs(l.get('w', 0) - COPPER['track_width_mil']) > 1e-6 for l in lines26):
+        problems.append('copper lines net/layer/width mismatch: %s' % json.dumps(lines26, ensure_ascii=False)[:300])
+    if len(vias26) != 1 or vias26[0].get('net') != COPPER['via_net'] \
+            or abs(vias26[0].get('hole', 0) - COPPER['via_hole_mil']) > 1e-6 \
+            or abs(vias26[0].get('dia', 0) - COPPER['via_dia_mil']) > 1e-6:
+        problems.append('copper via mismatch: %s' % json.dumps(vias26, ensure_ascii=False)[:300])
+    if len(pours26) != 1 or pours26[0].get('net') != COPPER['pour_net'] \
+            or pours26[0].get('layer') != COPPER['pour_layer'] or pours26[0].get('name') != COPPER['pour_name']:
+        problems.append('copper pour mismatch: %s' % json.dumps(pours26, ensure_ascii=False)[:300])
+    if rep26.get('pouredCount') != 1:
+        problems.append('copper pouredCount %s != 1' % rep26.get('pouredCount'))
+    if ce0.get('subCount') != exp_nets or ce1.get('subCount') != exp_nets - 1:
+        problems.append('copper connection nets %s -> %s (expect %s -> %s)' % (
+            ce0.get('subCount'), ce1.get('subCount'), exp_nets, exp_nets - 1))
+    elif any(s.get('name') == pick.get('net') for s in (ce1.get('subs') or [])):
+        problems.append('copper track did not clear Connection Error for %s' % pick.get('net'))
+    if cl0.get('leafCount') != cl1.get('leafCount'):
+        problems.append('copper introduced clearance errors: %s -> %s' % (cl0.get('leafCount'), cl1.get('leafCount')))
+    if len(rep3.get('copperLines') or []) != 2:
+        problems.append('check copperLines %s != 2' % len(rep3.get('copperLines') or []))
+    if len(rep3.get('copperVias') or []) != 1:
+        problems.append('check copperVias %s != 1' % len(rep3.get('copperVias') or []))
+    if len(rep3.get('copperPours') or []) != 1:
+        problems.append('check copperPours %s != 1' % len(rep3.get('copperPours') or []))
+
     summary = {
         'schema': 'ai_eda.pcb_probe_summary.v1',
         'version': 'v1.6',
@@ -381,6 +481,46 @@ def main():
             'pcb_netlist_components': rep3.get('pcbNetlistComponents'),
             'pcb_netlist_nets': rep3.get('pcbNetlistNets'),
             'outline_polylines_layer11': len(outlines),
+            'copper_lines': len(lines26),
+            'copper_vias': len(vias26),
+            'copper_pours': len(pours26),
+        },
+        'copper': {
+            'track': {
+                'net': pick.get('net'),
+                'dogleg_offset_mil': pick.get('doglegOffsetMil'),
+                'candidates_tried': pick.get('candidatesTried'),
+                'segments': len(lines26),
+                'width_mil': COPPER['track_width_mil'],
+                'layer': 1,
+                'endpoints_mil': {
+                    'a': pick.get('a'), 'm': pick.get('m'), 'b': pick.get('b'),
+                },
+            },
+            'via': {
+                'net': COPPER['via_net'],
+                'hole_mil': vias26[0].get('hole') if vias26 else None,
+                'dia_mil': vias26[0].get('dia') if vias26 else None,
+                'x_mm': (rep26.get('viaSpot') or {}).get('x_mm'),
+                'y_mm': (rep26.get('viaSpot') or {}).get('y_mm'),
+                'nearest_pad_clearance_mil': (rep26.get('viaSpot') or {}).get('dmin'),
+            },
+            'pour': {
+                'net': COPPER['pour_net'], 'layer': COPPER['pour_layer'], 'name': COPPER['pour_name'],
+                'method': COPPER['pour_fill'], 'rect_mm': list(COPPER['pour_rect_mm']),
+                'poured_count': rep26.get('pouredCount'),
+                'fill_count': (rep26.get('pouredSample') or {}).get('fillCount'),
+                'rebuild_ms': rep26.get('rebuildMs'),
+            },
+            'drc': {
+                'connection_nets_before': ce0.get('subCount'), 'connection_nets_after': ce1.get('subCount'),
+                'connection_leafs_before': ce0.get('leafCount'), 'connection_leafs_after': ce1.get('leafCount'),
+                'clearance_leafs_before': cl0.get('leafCount'), 'clearance_leafs_after': cl1.get('leafCount'),
+                'gnd_connection_after': next((s.get('n') for s in (ce1.get('subs') or []) if s.get('name') == 'GND'), None),
+            },
+            'via_pour_connectivity': ('EDA 4.1.128 无头实测：覆铜填充持久化且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接'
+                                      '（rebuild 后再重开复测一致）→ 过孔经覆铜连地未获 DRC 认可，正式布线阶段需另验'),
+            'note': '仅能力探针：单 2 脚网络 2 段狗腿走线 + 1 过孔 + 底层 55x43mm GND 覆铜；不是正式布线/铺铜，不产 Gerber',
         },
         'drc': {
             'pcb_drc_pass': rep3.get('drcPass'),
@@ -393,9 +533,10 @@ def main():
         },
         'gerber_generated': False,
         'notes': [
-            '仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线），非最终电气布局',
+            '仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线）'
+            ' + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜），非最终电气布局',
             '板框 180x120 与安装孔/隔离带/槽坐标取 docs/ECO/ECO-008-草案.md 方案 A2 与 docs/21 §3，签核前不代表 v1.6 已生效数值',
-            '未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、过孔/走线/铺铜、PCB DRC 清零、DFM、Gerber',
+            '未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、整板布线/铺铜、PCB DRC 清零、DFM、Gerber',
         ],
         'executed_at': time.strftime('%Y-%m-%d %H:%M:%S'),
     }

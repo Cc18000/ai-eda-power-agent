@@ -294,7 +294,7 @@ docs/19 §2.1 的强规则：初/次级铜-铜 ≥ **6.0 mm**（全层，含焊�
 | 3 | L1/L2/L3 绕制后成品外径实测 → 回填 env（现 30/46.5/49） | 绕制后 | 待实测 |
 | 4 | F1 座（C206887）实测高度（现估 22.0）、J1/J2 高（估 13.0） | 到料后 | 待实测 |
 | 5 | `docs/19` §12 勾选与偏差记录（D-01/D-02/H-01） | PCB 复评 | 待复评 |
-| 6 | EDA PCB：`tools/eda/main_power/pcb_*.js`（建板框/封装/网表导入/布局） | ECO-008 生效后 | **探针已跑通（§11：副本 139 件/74 网/4 层/180×120 板框/粗摆）**；正式布局/布线/铺铜/Gerber 仍待 ECO-008 签核 |
+| 6 | EDA PCB：`tools/eda/main_power/pcb_*.js`（建板框/封装/网表导入/布局/走线/铺铜） | ECO-008 生效后 | **探针已跑通（§11：副本 139 件/74 网/4 层/180×120 板框/粗摆/机械要素/单网络走线·过孔·覆铜能力）**；正式精布局/整板布线/铺铜/DRC 清零/Gerber 仍待 ECO-008 签核；过孔经覆铜连地 DRC 未认可待另验（踩坑 15） |
 | 7 | 打样/焊接/EVT（含 Rsh 四线、隔离耐压） | 甲方下单后 | 阻塞（R-07） |
 
 ---
@@ -313,9 +313,9 @@ bash tools/test/run_all.sh                   # 全量回归（含 test_pcb_place
 
 ---
 
-## 11. EDA 建板探针（2026-12-19 05:50 建板/粗摆跑通；07:50 补机械要素；仅可行性，不产 Gerber）
+## 11. EDA 建板探针（2026-12-19 05:50 建板/粗摆跑通；07:50 补机械要素；08:30 补走线/过孔/覆铜能力；仅可行性，不产 Gerber）
 
-> 产物：`hardware/eda/main_power_pcb/`（`MainPower_PCB_probe/` 工程副本 + 4 份 step report（含 `02b_mech_report.json`）+ `probe_summary.json` + README）；脚本：`tools/eda/main_power/pcb_probe.py` + `pcb_10_link_import.js` / `pcb_20_place.tmpl.js` / `pcb_25_mech.tmpl.js` / `pcb_30_check.js`；测试：`tools/test/test_pcb_probe.py` **20 项**（入 `run_all.sh`）。**只动副本，已签核 `hardware/eda/main_power/MainPower_24V_Isolated/` 未改（其 `pcb/PCB1.epcb2` 仍为 312 B 空占位）。**
+> 产物：`hardware/eda/main_power_pcb/`（`MainPower_PCB_probe/` 工程副本 + 5 份 step report（含 `02b_mech_report.json`、`02c_copper_report.json`）+ `probe_summary.json` + README）；脚本：`tools/eda/main_power/pcb_probe.py` + `pcb_10_link_import.js` / `pcb_20_place.tmpl.js` / `pcb_25_mech.tmpl.js` / `pcb_26_copper.tmpl.js` / `pcb_30_check.js`；测试：`tools/test/test_pcb_probe.py` **26 项**（入 `run_all.sh`）。**只动副本，已签核 `hardware/eda/main_power/MainPower_24V_Isolated/` 未改（其 `pcb/PCB1.epcb2` 仍为 312 B 空占位）。**
 
 | 项 | 实测结果 |
 | --- | --- |
@@ -325,7 +325,8 @@ bash tools/test/run_all.sh                   # 全量回归（含 test_pcb_place
 | 粗摆 | 139/139 件按 `placement_v16.json` 占位框中心落位：`X=cx·K, Y=(H−cy)·K`（K=39.37007874 mil/mm，y 翻转）；实测最大误差 **5.0e-5 mil**，旋转 56 件非 0 全一致，全在板框内（x 4.35–174.03 mm，y 1.76–117.80 mm）；`missing=[]`、`extra=[]` |
 | **机械要素（Step 2.5，新增）** | **安装孔** 4×M3 非金属化：`pcb_PrimitivePad.create(12,'',x,y,0,['ELLIPSE',Ø3.2mm],'',['ROUND',Ø3.2mm],…,metallization=false)` → MULTI(12) 独立焊盘 4 个，孔心 (6,6)(174,6)(6,114)(174,114)、Ø3.2 mm（125.984 mil）、空网络；**孔禁布** 4 个 MULTI 圆形区域 r=4.6 mm（Ø3.2+3.0 无铜），规则 `[2,5,6,7,8]`；**隔离带禁布** MULTI 矩形 50…56 mm × 全高 120 mm（同规则，名称 `ISO_BAND_KEEPOUT`）；**铣槽引导线** 机械层(14) 闭合折线 52…54 mm × 全高 120 mm、线宽 10 mil。回读：焊盘 393=389+4、层 12 焊盘 133=129 THT+4 孔、区域 5、层 14 折线 1，全部一致 |
 | PCB 级 DRC | `pcb_Drc.check(true,false,false)` → `false`（预期：未布线/未铺铜；2 组违规：Clearance Error + Connection Error）；`check(true,false,true)`（≈0.7 s）明细：`Device to Prohibited Region ×3 = U4/T1/PS1`（隔离带禁布含 NO_COMPONENTS，只标记 3 个骑跨件 → **正是 ECO-008 E8-04 需“仅这 3 件例外”的直接证据**，探针未加例外）、`Board Outline to SMD Pad ×2`（U10_2/Q8_2）、连接错误覆盖 74 网全部未布线；孔禁布圆未误报任何器件 |
-| 未做 | 精布局（原点偏移/Kelvin/热回路/栅极就近）、隔离带 3 件例外规则（区域拆/器件白名单）、过孔/走线/铺铜/内层平面分割、DRC 清零、DFM、Gerber —— 严格等 ECO-008 签核 + Round 5 之后 |
+| **铜层能力（Step 2.6，新增）** | **走线**：候选 10 个 2 脚顶层网络（`SD_B/SD_A/HO_B/LO_B/LO_A/HO_A/LED10_A/LED11_A/DRV_BOOST/I_SENSE`）直连段全部被相邻焊盘挡 → 自动狗腿搜索（中点在 a-b 垂直平分线上偏移 ±10..2000 mil，14 mil 净空）第 7 个候选 **LED10_A** 在 **-870 mil** 找到无违规 2 段路径：`(2718.7,2321.5)→(3973.93,1515.52)→(5138.9,2447.2)` mil，顶层(1) 宽 12 mil，2 段回读一致；**过孔**：`pcb_PrimitiveVia.create('GND', 5826.77, 1102.36, 12, 24)` 通孔 VIA=0，落点 (148,92) mm（全板 2mm 网格取最大焊盘净空 1277.9 mil，避开隔离带/孔禁布）；**覆铜**：底层(2) GND 实心覆铜边框 `PROBE_GND_POUR` 55×43 mm（123..166 × 63..118 mm）→ `rebuildAllCopperRegions()` 366 ms 返回 1 poured / 1 fill，矩形回读 `["R",4842.52,2244.09,1692.91,2165.35,0,0]`；**DRC 前后**：Connection Error 网络 74→73、叶 361→360（**LED10_A 消除**）；Clearance Error 叶 5→5（走线/过孔/覆铜**未新增净空违规**）；GND 66→67（+1 = 独立过孔，见踩坑 15） |
+| 未做 | 精布局（原点偏移/Kelvin/热回路/栅极就近）、隔离带 3 件例外规则（区域拆/器件白名单）、整板布线/铺铜/内层平面分割、DRC 清零、DFM、Gerber —— 严格等 ECO-008 签核 + Round 5 之后（走线/过孔/覆铜 API 已由 Step 2.6 单网络探针验证可用） |
 
 **CLI 4.1.128 PCB API 踩坑（可复用的关键结论）**
 1. **`importChanges(force=true)` 前必须让原理图与 PCB 同属一个 Board**：模板自带游离 `Board1/PCB1`、`createSchematic()` 建的原理图不在 Board 下 → 不建 Board 时 `importChanges` 恒 `false`；`createBoard(schUuid, pcbUuid)` 后一次成功（**不需要**手工 `pcb_PrimitiveComponent.create`）。
@@ -338,5 +339,10 @@ bash tools/test/run_all.sh                   # 全量回归（含 test_pcb_place
 8. 禁止区域用 `pcb_PrimitiveRegion.create(12, poly, [2,5,6,7,8], name, lineWidth, false)`；规则枚举 `NO_COMPONENTS=2 / NO_WIRES=5 / NO_FILLS=6 / NO_POURS=7 / NO_INNER_ELECTRICAL_LAYERS=8`。圆形/矩形路径分别为 `['CIRCLE', cx, cy, r]`、`['R', x, y, width, height, 0, 0]`（`(x,y)` 为 Y-up 下左上角）。保存重开后 `get()` 回读：区域 `ruleType` 顺序变为 `[2,6,5,7,8]`（按集合比较）、`getState_RegionName()` 丢失、`lineWidth` 变 0.2（仅轮廓线宽，不影响禁布几何）→ 断言只看几何 `src` 与规则集合。
 9. 机械层引导线 `pcb_PrimitivePolyline.create('', 14, poly, 10, false)`（`MECHANICAL=14`）；`pcb_PrimitivePolyline.get(ids)` 能同时读回层 11 板框与层 14 槽线，按 `getState_Layer()` 过滤。
 10. **坐标统一**：设计坐标原点左下、y 向上（mm）→ EDA `X=x·K, Y=(H−y)·K`（与摆放同一翻转）；本次孔/带/槽对 Y 对称，故翻转前后几何等价，`02b_mech_report.json` 仍按统一公式记录。
+11. **走线**：`pcb_PrimitiveLine.create(net, layer, sx, sy, ex, ey, width, lock)`；焊盘坐标取 `pcb_PrimitivePad.get()` 的 `getState_X/Y` 为**绝对坐标**（mil）。2 脚顶层网络只有 10 个，直连段全部被相邻异网焊盘挡（离线/在线走廊净空全为负）→ 探针用 2 段狗腿（中点在 a-b 垂直平分线上 ±10..2000 mil 扫描，步长 10）找到首条净空达标路径（LED10_A，-870 mil）。
+12. **焊盘净空模型坑**：RECT 焊盘外接圆必须用**半对角线** `hypot(w,h)/2`；先用 `max(w,h)/2` 时 LED10_A 仍被判与 `RL10_1`(3V3) 贴边 0.5 mil（角部伸出）。改半对角线后同网络同偏移（改 -870）Clearance Error 保持 5 叶不增。
+13. **过孔**：`pcb_PrimitiveVia.create(net, x, y, holeDiameter, diameter)`（`viaType` 省略=0 通孔；`diameter > holeDiameter`）；写盘重开后 `getState_*` 回读一致。
+14. **覆铜**：`pcb_PrimitivePour.create(net, layer, poly, 'solid', preserveSilos, name, priority, lineWidth, lock)`（`layer` 只能 1/2/内层；`net` 不能为空串）→ **必须再调 `rebuildAllCopperRegions()`** 才生成填充（返回 poured 数组，本次 1 个/366 ms）；`getAllPrimitiveId()+get()` 回读边框 `src=["R",x,y,w,h,0,0]`；`poured.getState_PourFills()` 是普通对象数组 `[{path:{complexPolygon:[[...]]},lineWidth,fill,id}]`（path 坐标为 1/10 mil 内部单位，非 `getState_*` 方法）。
+15. **已知未决（如实）**：底层 GND 覆铜 fill 持久化、几何完整覆盖过孔，但 `pcb_Drc` 仍报 `Via(GND): e0` Connection Error（保存重开 + 再次 rebuild 复测一致）→ **过孔经覆铜连地未获 DRC 认可**，正式布线阶段需另验（可能需 GUI 重铺/连通性设置或走线直连）；探针断言只校验物理存在/几何与 DRC 前后计数，不把“过孔经覆铜连地”当已证事实。
 
-**口径提醒**：探针的 180×120 板框 + 4×M3 孔 (6,6)(174,6)(6,114)(174,114) + 隔离带 50…56 / 槽 52…54 均 == **ECO-008 草案**方案 A2，**签核前不代表 v1.6 已生效数值**；粗摆 = 纯几何（封装原点=占位框中心），不是最终电气布局；不产 Gerber、不打板。
+**口径提醒**：探针的 180×120 板框 + 4×M3 孔 (6,6)(174,6)(6,114)(174,114) + 隔离带 50…56 / 槽 52…54 均 == **ECO-008 草案**方案 A2，**签核前不代表 v1.6 已生效数值**；粗摆 = 纯几何（封装原点=占位框中心）；Step 2.6 走线/过孔/覆铜只是**单网络能力探针**（LED10_A 2 段 + 1 过孔 + 底层 GND 55×43 mm），不是正式电气布局/布线；不产 Gerber、不打板。

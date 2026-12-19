@@ -46,7 +46,7 @@
 | **硬件详细设计计算书（逐模块公式/数值/选型理由/损耗，v1.6）** | [docs/14-硬件详细设计计算书.md](docs/14-硬件详细设计计算书.md) |
 | **控制与固件详细设计（时序/换算/状态机/环路/保护/协议，v1.6）** | [docs/15-控制与固件详细设计.md](docs/15-控制与固件详细设计.md)（实施现状以 [firmware/README.md](firmware/README.md) 为准） |
 | **PCB 布局约束与器件摆放计划（160×110mm 4 层，v1.6 对齐）** | [docs/19-PCB布局约束与器件摆放计划.md](docs/19-PCB布局约束与器件摆放计划.md) |
-| **PCB 摆位与封装锁实（1:1 courtyard 核算 / 隔离带骑跨 / 限高，v1.6；门禁结论 → ECO-008 草案；§11 EDA 建板探针跑通：板框/粗摆/安装孔/禁布/槽）** | [docs/21-PCB摆位与封装锁实.md](docs/21-PCB摆位与封装锁实.md)（§11 探针：`hardware/eda/main_power_pcb/` 副本 139 件/74 网/4 层/180×120 板框/4×M3 孔/孔与隔离带禁布/槽引导线/粗摆，非最终布局、无 Gerber） · 数据 `hardware/pcb/`（probe / lock / place_check / placement）· `tools/pcb/` + `tools/eda/main_power/pcb_probe.py` · 测试 `tools/test/test_pcb_place.py`（14 项）+ `test_pcb_probe.py`（20 项） |
+| **PCB 摆位与封装锁实（1:1 courtyard 核算 / 隔离带骑跨 / 限高，v1.6；门禁结论 → ECO-008 草案；§11 EDA 建板探针跑通：板框/粗摆/安装孔/禁布/槽/单网络走线·过孔·覆铜能力）** | [docs/21-PCB摆位与封装锁实.md](docs/21-PCB摆位与封装锁实.md)（§11 探针：`hardware/eda/main_power_pcb/` 副本 139 件/74 网/4 层/180×120 板框/4×M3 孔/孔与隔离带禁布/槽引导线/粗摆/铜层能力（LED10_A 2 段走线 + GND 过孔 + 底层 GND 覆铜），非最终布局、无 Gerber） · 数据 `hardware/pcb/`（probe / lock / place_check / placement）· `tools/pcb/` + `tools/eda/main_power/pcb_probe.py` · 测试 `tools/test/test_pcb_place.py`（14 项）+ `test_pcb_probe.py`（26 项） |
 | 项目执行总纲（授权/迭代环/验证判据/回退阶梯） | [docs/16-项目执行总纲与设计迭代框架.md](docs/16-项目执行总纲与设计迭代框架.md) |
 | v1 小模型定义 / 方案定稿 / 60V 量程与升降压分析 | [docs/07](docs/07-v1小模型定义.md) · [docs/08](docs/08-v1方案定稿.md) · [docs/06](docs/06-输出量程扩展到60V与升降压方案分析.md)（历史稿，已被 ECO-001/003/005/006/007 取代） |
 | **BOM v1.6（下单前权威版）** | [BOM_v1.6_summary.md](hardware/bom/BOM_v1.6_summary.md) · [BOM_v1.6.csv](hardware/bom/BOM_v1.6.csv) · 自检 [bom_v1.6_check.json](hardware/bom/bom_v1.6_check.json)（43/43） |

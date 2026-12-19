@@ -76,7 +76,70 @@
   "check_mech_polylines_layer14": 1,
   "pcb_netlist_components": 139,
   "pcb_netlist_nets": 74,
-  "outline_polylines_layer11": 1
+  "outline_polylines_layer11": 1,
+  "copper_lines": 2,
+  "copper_vias": 1,
+  "copper_pours": 1
+ },
+ "copper": {
+  "track": {
+   "net": "LED10_A",
+   "dogleg_offset_mil": -870,
+   "candidates_tried": 7,
+   "segments": 2,
+   "width_mil": 12,
+   "layer": 1,
+   "endpoints_mil": {
+    "a": {
+     "x_mil": 2718.7,
+     "y_mil": 2321.5,
+     "num": "1"
+    },
+    "m": {
+     "x_mil": 3973.9251126178,
+     "y_mil": 1515.5210615942678
+    },
+    "b": {
+     "x_mil": 5138.9,
+     "y_mil": 2447.2,
+     "num": "2"
+    }
+   }
+  },
+  "via": {
+   "net": "GND",
+   "hole_mil": 12,
+   "dia_mil": 24,
+   "x_mm": 148,
+   "y_mm": 92,
+   "nearest_pad_clearance_mil": 1277.9145970428958
+  },
+  "pour": {
+   "net": "GND",
+   "layer": 2,
+   "name": "PROBE_GND_POUR",
+   "method": "solid",
+   "rect_mm": [
+    123.0,
+    63.0,
+    166.0,
+    118.0
+   ],
+   "poured_count": 1,
+   "fill_count": 1,
+   "rebuild_ms": 366
+  },
+  "drc": {
+   "connection_nets_before": 74,
+   "connection_nets_after": 73,
+   "connection_leafs_before": 361,
+   "connection_leafs_after": 360,
+   "clearance_leafs_before": 5,
+   "clearance_leafs_after": 5,
+   "gnd_connection_after": 67
+  },
+  "via_pour_connectivity": "EDA 4.1.128 无头实测：覆铜填充持久化且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接（rebuild 后再重开复测一致）→ 过孔经覆铜连地未获 DRC 认可，正式布线阶段需另验",
+  "note": "仅能力探针：单 2 脚网络 2 段狗腿走线 + 1 过孔 + 底层 55x43mm GND 覆铜；不是正式布线/铺铜，不产 Gerber"
  },
  "drc": {
   "pcb_drc_pass": false,
@@ -84,8 +147,9 @@
   "obj_types": {
    "Device to Prohibited Region": 3,
    "Board Outline to SMD Pad": 2,
-   "SMD Pad": 256,
-   "TH Pad": 105
+   "SMD Pad": 254,
+   "TH Pad": 105,
+   "Via": 1
   },
   "prohibited_devices": [
    {
@@ -105,9 +169,9 @@
  },
  "gerber_generated": false,
  "notes": [
-  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线），非最终电气布局",
+  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线） + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜），非最终电气布局",
   "板框 180x120 与安装孔/隔离带/槽坐标取 docs/ECO/ECO-008-草案.md 方案 A2 与 docs/21 §3，签核前不代表 v1.6 已生效数值",
-  "未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、过孔/走线/铺铜、PCB DRC 清零、DFM、Gerber"
+  "未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、整板布线/铺铜、PCB DRC 清零、DFM、Gerber"
  ],
- "executed_at": "2026-12-19 07:46:36"
+ "executed_at": "2026-12-19 08:29:14"
 }

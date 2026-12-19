@@ -565,16 +565,16 @@
   },
   {
    "des": "L2",
-   "x": 3690.9448818897636,
-   "y": 1462.5984251968503,
+   "x": 3690.9449,
+   "y": 1462.5983999999999,
    "rotation": 0,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "L3",
-   "x": 3552.7559055118104,
-   "y": 3342.5196850393704,
+   "x": 3552.7559,
+   "y": 3342.5197,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -917,8 +917,8 @@
   },
   {
    "des": "RQ7G",
-   "x": 1036.9094488188978,
-   "y": 2249.98031496063,
+   "x": 1036.9094,
+   "y": 2249.9803,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -981,16 +981,16 @@
   },
   {
    "des": "RSD1",
-   "x": 1168.051181102362,
-   "y": 2216.751968503937,
+   "x": 1168.0512,
+   "y": 2216.752,
    "rotation": 90,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "RSD2",
-   "x": 708.1692913385825,
-   "y": 2159.311023622048,
+   "x": 708.1693,
+   "y": 2159.311,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -1013,8 +1013,8 @@
   },
   {
    "des": "R_DC",
-   "x": 872.5393700787401,
-   "y": 2159.311023622048,
+   "x": 872.5394,
+   "y": 2159.311,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -1174,7 +1174,7 @@
  ],
  "outlines": [
   {
-   "primitiveId": "34d603f5f8e17e92",
+   "primitiveId": "5e5ecb8eda899d20",
    "layer": 11,
    "lineWidth": 10,
    "points": [
@@ -1194,7 +1194,7 @@
  ],
  "mechPolylines": [
   {
-   "primitiveId": "a93f4e27452189a4",
+   "primitiveId": "dc33d18a8a86fdfd",
    "layer": 14,
    "lineWidth": 10,
    "points": [
@@ -1214,7 +1214,7 @@
  ],
  "mechPads": [
   {
-   "id": "eb43b39f7a2ec850",
+   "id": "4bdb25d2ba88f2ee",
    "layer": 12,
    "number": "",
    "x": 236.2,
@@ -1233,7 +1233,7 @@
    "padType": 0
   },
   {
-   "id": "ba31867d6a1cdcd9",
+   "id": "5773cac73da7c945",
    "layer": 12,
    "number": "",
    "x": 6850.4,
@@ -1252,7 +1252,7 @@
    "padType": 0
   },
   {
-   "id": "5fa9b908037871ff",
+   "id": "e7d25089094d2b2e",
    "layer": 12,
    "number": "",
    "x": 236.2,
@@ -1271,7 +1271,7 @@
    "padType": 0
   },
   {
-   "id": "726da1c3fe09a8bb",
+   "id": "33a7a4b0fd16dd71",
    "layer": 12,
    "number": "",
    "x": 6850.4,
@@ -1294,7 +1294,7 @@
  "nAllPads": 393,
  "regions": [
   {
-   "id": "f20ba4b84ccf3521",
+   "id": "a7c9a0a6d73dd82d",
    "layer": 12,
    "ruleType": [
     2,
@@ -1315,7 +1315,7 @@
    ]
   },
   {
-   "id": "59184824eb9bc915",
+   "id": "dd3cb01d6a3ea9e4",
    "layer": 12,
    "ruleType": [
     2,
@@ -1333,7 +1333,7 @@
    ]
   },
   {
-   "id": "afaaaf5c2d61a66e",
+   "id": "58f7de4c3c0a673d",
    "layer": 12,
    "ruleType": [
     2,
@@ -1351,7 +1351,7 @@
    ]
   },
   {
-   "id": "72c9a3ba468e01bc",
+   "id": "d52f2a8a64acb570",
    "layer": 12,
    "ruleType": [
     2,
@@ -1369,7 +1369,7 @@
    ]
   },
   {
-   "id": "c7f34c58281190e4",
+   "id": "377002d528d13457",
    "layer": 12,
    "ruleType": [
     2,
@@ -1467,18 +1467,71 @@
  "pcbNetlistComponents": 139,
  "pcbNetlistNets": 74,
  "drcPass": false,
- "drcMs": 683,
- "drcMs2": 685,
+ "drcMs": 542,
+ "copperLines": [
+  {
+   "id": "b6446b9971963fd8",
+   "net": "LED10_A",
+   "layer": 1,
+   "sx": 2718.7,
+   "sy": 2321.5,
+   "ex": 3973.9251126177996,
+   "ey": 1515.5210615942678,
+   "w": 12
+  },
+  {
+   "id": "049dfc310d7ce970",
+   "net": "LED10_A",
+   "layer": 1,
+   "sx": 3973.9251126177996,
+   "sy": 1515.5210615942678,
+   "ex": 5138.9,
+   "ey": 2447.2,
+   "w": 12
+  }
+ ],
+ "copperVias": [
+  {
+   "id": "eef57d6017ce9756",
+   "net": "GND",
+   "x": 5826.771653543308,
+   "y": 1102.3622047244094,
+   "hole": 12,
+   "dia": 24,
+   "type": 0
+  }
+ ],
+ "copperPours": [
+  {
+   "id": "0ddfe629cb5757ac",
+   "net": "GND",
+   "layer": 2,
+   "name": "PROBE_GND_POUR",
+   "method": "solid",
+   "priority": 0,
+   "src": [
+    "R",
+    4842.5197,
+    2244.0945,
+    1692.9134,
+    2165.3543,
+    0,
+    0
+   ]
+  }
+ ],
+ "drcMs2": 541,
  "drcViolationGroups": 2,
  "drcSample": [
   "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Device to Prohibited Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Device to Prohibited Region\",\"ruleName\":\"otherClearance\",\"ruleTypeName\":\"Other Spacing\",\"obj1\":{\"typeName\":\"Prohibited",
-  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"SMD Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(PGND): C_A6_2\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj"
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"SMD Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(PGND): C_A1_2\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj"
  ],
  "drcObjTypes": {
   "Device to Prohibited Region": 3,
   "Board Outline to SMD Pad": 2,
-  "SMD Pad": 256,
-  "TH Pad": 105
+  "SMD Pad": 254,
+  "TH Pad": 105,
+  "Via": 1
  },
  "drcProhibitedDevices": [
   {
