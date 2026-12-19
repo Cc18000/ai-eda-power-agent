@@ -93,3 +93,14 @@ python tools/eda/main_power/diff_eco007.py 06e23b8
 3. **DRC 剩余 5 warn**：4 组 `ATTRMATCHCODE`（96 件，MAP Value/属性与库目录标签差异）+ 1 组 `CHECKFLOATPIN`（28 个有意 NC 脚：T1-2/5、J3-1/2、U1/U5/U6/U7 未用脚）；0 error、无 `NETOBJECTONGRID`、无单脚网。
 4. **无 PCB / 结构辅材**：`pcb/PCB1.epcb2` 为空板；板框 160×110（E7-06）、BOM v1.6 结构/辅材/PCB 计数不在本 EDA 目录范围。
 5. **F2 位置回退后 PTC 压降**：位于反馈环外，由固件 0.10Ω 补偿（E7-03/§1.1 残差口径）；本目录只保证网络/器件位置按 E7-02 落地。
+
+## 渲染预览（PNG，由 4 页 SVG 无头渲染，仅供快速查看）
+
+| 页 | 文件 |
+|---|---|
+| 01 输入保护+逆变+T1 | `preview/01_Input_Inv_T1.png` |
+| 02 整流+LC+Boost+Buck+输出 | `preview/02_Rect_Boost_Buck_Out.png` |
+| 03 辅助电源（78M12/78M05/U4/PS1/U11） | `preview/03_Aux_Isolated_Power.png` |
+| 04 采样/保护/MCU/接口 | `preview/04_Sense_Protect_MCU.png` |
+
+说明：图纸为 **Source API 程序化生成** 的“引脚短引线 + 网络标签”紧凑风格（电气连接/网表/DRC 为准），模块未加框线与文字注释，版面留白较多且个别器件靠近标题栏；属于可读性待美化项（不影响网表/BOM/下单），如需“工业图纸版式”另立图纸美化变更并复跑 verify/DRC。
