@@ -2,21 +2,22 @@
 """Verify the AI_EDA Main Power schematic from the *real* JLCEDA Pro export.
 
 Inputs (all produced by the real client, no hand editing):
-  hardware/eda/main_power/Netlist_main_power.net      Protel2 netlist (sch_ManufactureData.getNetlistFile)
+  <base>/Netlist_main_power.net                        Protel2 netlist (default base hardware/eda/main_power_v18)
   hardware/eda/main_power/Schematic_main_power_<page>.svg  10 standalone page SVGs (ECO-008 v1.7: no zip dependency)
-  tools/eda/main_power/gen_report.json                  generator report (placed parts + resolved pin->net + lcsc_sync)
-  tools/eda/main_power/export_report.json               export/DRC report
-  hardware/bom/BOM_v1.6.csv                             BOM v1.6 authoritative (139 designators)
+  <base>/gen_report.json                               generator report (placed parts + resolved pin->net + lcsc_sync)
+  <base>/export_report.json                            export/DRC report
+  hardware/bom/BOM_v1.6.csv                             BOM v1.7 authoritative (139 designators)
   hardware/bom/LCSC_MAP_v1.6.json                       LCSC map v1.6 (source of lcsc_sync)
 
 Outputs:
-  hardware/eda/main_power/verify_main.json   pass/fail, key-net checks, net diff vs generator intent, stats, BOM v1.5 LCSC checks
-  hardware/eda/main_power/BOM_main_power.csv  BOM derived from the exported netlist (client getBomFile fails headless)
-  hardware/eda/main_power/bom_crosscheck.csv  BOM_main_power vs BOM_v1.6
-  hardware/eda/main_power/drc_summary.json    compact DRC summary
+  <base>/verify_main.json                    pass/fail, key-net checks, net diff vs generator intent, stats, BOM v1.5 LCSC checks
+  <base>/BOM_main_power.csv                  BOM derived from the exported netlist (client getBomFile fails headless)
+  <base>/bom_crosscheck.csv                  BOM_main_power vs BOM_v1.7
+  <base>/drc_summary.json                    compact DRC summary
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -25,9 +26,30 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-OUT_DIR = REPO / "hardware" / "eda" / "main_power"
+
+
+def _parse_args():
+    ap = argparse.ArgumentParser(description="Verify EDA main power schematic (default v1.8 dir)")
+    ap.add_argument("--base", default="hardware/eda/main_power_v18",
+                    help="deliverable dir containing Netlist/SVGs/reports (default hardware/eda/main_power_v18)")
+    ap.add_argument("--gen-report", default=None, help="override gen_report.json path")
+    ap.add_argument("--export-report", default=None, help="override export_report.json path")
+    a = ap.parse_args()
+    base = Path(a.base)
+    if not base.is_absolute():
+        base = REPO / base
+    return base.resolve(), a.gen_report, a.export_report
+
+
+OUT_DIR, _GEN_ARG, _EXPORT_ARG = _parse_args()
 NETLIST = OUT_DIR / "Netlist_main_power.net"
-BOM_V16 = REPO / "hardware" / "bom" / "BOM_v1.6.csv"
+GEN_REPORT_PATH = Path(_GEN_ARG) if _GEN_ARG else (OUT_DIR / "gen_report.json")
+if not GEN_REPORT_PATH.exists():
+    GEN_REPORT_PATH = HERE / "gen_report.json"
+EXPORT_REPORT_PATH = Path(_EXPORT_ARG) if _EXPORT_ARG else (OUT_DIR / "export_report.json")
+if not EXPORT_REPORT_PATH.exists():
+    EXPORT_REPORT_PATH = HERE / "export_report.json"
+BOM_V17 = REPO / "hardware" / "bom" / "BOM_v1.7.csv"
 LCSC_MAP = REPO / "hardware" / "bom" / "LCSC_MAP_v1.6.json"
 PAGES = ["00_Block_Diagram", "01_Input_Protection", "02_FullBridge_Power", "03_GateDriver_IR2104",
          "04_Transformer_Rectifier_LC", "05_Boost_Stage", "06_Buck_Stage", "07_Sense_Protection",
@@ -114,7 +136,8 @@ KEY_NETS: dict[str, set[str]] = {
     # ---- auxiliary supplies + digital isolation ----
     "12V_RAW":    {"PS1-6", "L4-1"},
     "12V_SEC":    {"L4-2", "C7-1", "C_A8-1", "C_A10-1", "U11-1", "U5-3", "U6-6", "D9-1", "C_DEC_U5-1", "C_DEC_U6-1"},
-    "5V_SEC":     {"U11-3", "C_A11-1", "C_A12-1", "C_D1-1", "C_DEC_U7-1", "C_DEC_U8-1", "U1-18", "U7-6", "J4-4", "U8-8"},
+    "5V_SEC":     {"U11-3", "C_A11-1", "C_A12-1", "C_DEC_U7-1", "C_DEC_U8-1", "D14-2", "U7-6", "J4-4", "U8-8"},
+    "5V_MCU":     {"D14-1", "U1-18", "C_D1-1"},
     "VIN_U9":     {"R9-2", "U9-1", "TVS6-1", "C_A1-1"},
     "12V_PRI":    {"U9-3", "C_A2-1", "C_A3-1", "U10-1", "U2-1", "U3-1", "D7-1", "D8-1", "RSD1-1", "RSD2-1"},
     "5V_PRI":     {"U10-3", "C_A4-1", "C_A6-1", "U4-8"},
@@ -211,8 +234,8 @@ def main() -> int:
     text = NETLIST.read_text(encoding="utf-8", errors="replace")
     comps = parse_components(text)
     nets = parse_nets(text)
-    gen = json.loads((HERE / "gen_report.json").read_text(encoding="utf-8")).get("value", {})
-    export = json.loads((HERE / "export_report.json").read_text(encoding="utf-8")).get("value", {})
+    gen = json.loads(GEN_REPORT_PATH.read_text(encoding="utf-8")).get("value", {})
+    export = json.loads(EXPORT_REPORT_PATH.read_text(encoding="utf-8")).get("value", {})
     exp = intent_nets(gen)
 
     # --- 1. key-net checks (hand-written expectations) ----------------------
@@ -260,18 +283,18 @@ def main() -> int:
         w.writeheader()
         w.writerows(rows)
 
-    # --- 6. cross-check against BOM v1.6 (ECO-007) --------------------------
-    bom16 = []
-    with BOM_V16.open(encoding="utf-8-sig", newline="") as f:
+    # --- 6. cross-check against BOM v1.7 (ECO-007) --------------------------
+    bom17 = []
+    with BOM_V17.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             r["_des"] = expand_designators(r.get("Designator", r.get("Designators", "")))
-            bom16.append(r)
+            bom17.append(r)
     cross = []
     tally = {"exact_lcsc": 0, "placeholder_lcsc": 0, "exact_mpn": 0, "substitute": 0, "not_in_bom": 0}
     lcsc_mismatch = []
     for c in sorted(comps, key=lambda x: x["DESIGNATOR"]):
         des = c["DESIGNATOR"]
-        hit = next((b for b in bom16 if des in b["_des"]), None)
+        hit = next((b for b in bom17 if des in b["_des"]), None)
         ours_id = (c.get("Supplier Part") or "").strip()
         ours_mpn = (c.get("Manufacturer Part") or "").strip().upper()
         row_lcsc = ((hit or {}).get("LCSC") or "").strip()
@@ -293,8 +316,8 @@ def main() -> int:
         tally[status] += 1
         cross.append({"Designator": des, "OurPart": c.get("PARTTYPE", ""), "OurValue": c.get("Value", ""),
                       "OurLCSC": ours_id, "OurMPN": c.get("Manufacturer Part", ""), "OurFootprint": c.get("FOOTPRINT", ""),
-                      "BOM16_Value": (hit or {}).get("Value_or_Spec", ""), "BOM16_MPN": row_mpn,
-                      "BOM16_LCSC": row_lcsc, "BOM16_Footprint": (hit or {}).get("Footprint", ""), "Status": status})
+                      "BOM17_Value": (hit or {}).get("Value_or_Spec", ""), "BOM17_MPN": row_mpn,
+                      "BOM17_LCSC": row_lcsc, "BOM17_Footprint": (hit or {}).get("Footprint", ""), "Status": status})
     with (OUT_DIR / "bom_crosscheck.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cross[0].keys()))
         w.writeheader()
@@ -322,7 +345,7 @@ def main() -> int:
     if svg_errors:
         problems.append(f"SVG errors: {svg_errors}")
     if lcsc_mismatch:
-        problems.append(f"BOM v1.6 LCSC mismatches: {len(lcsc_mismatch)}")
+        problems.append(f"BOM v1.7 LCSC mismatches: {len(lcsc_mismatch)}")
     if legacy_c99:
         problems.append(f"legacy/C99 rows in BOM_main_power: {legacy_c99}")
     if netlist_c99:
@@ -332,8 +355,13 @@ def main() -> int:
     elif lcsc_sync.get("diff"):
         problems.append(f"lcsc_sync diff: {lcsc_sync.get('diff')}")
 
+    try:
+        net_rel = str(NETLIST.relative_to(REPO)).replace("\\", "/")
+    except ValueError:
+        net_rel = str(NETLIST)
     result = {
-        "source": "hardware/eda/main_power/Netlist_main_power.net",
+        "base": str(OUT_DIR),
+        "source": net_rel,
         "schematic": gen.get("schematic"),
         "pages": PAGES,
         "components": len(comps),
@@ -348,8 +376,8 @@ def main() -> int:
                 "byRule": drc_out["byRule"]},
         "bom_rows": len(rows),
         "bom_crosscheck": tally,
-        "bom16_lcsc_match": len(comps) - len(lcsc_mismatch),
-        "bom16_lcsc_mismatch": lcsc_mismatch,
+        "bom17_lcsc_match": len(comps) - len(lcsc_mismatch),
+        "bom17_lcsc_mismatch": lcsc_mismatch,
         "legacy_c99_hits": legacy_c99,
         "lcsc_sync": {"source": lcsc_sync.get("source"), "map_version": lcsc_sync.get("map_version"),
                       "total": lcsc_sync.get("total"), "matched": lcsc_sync.get("matched"),

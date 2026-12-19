@@ -1,0 +1,76 @@
+{
+  "source": "hardware/bom/LCSC_MAP_v1.6.json",
+  "map_version": "v1.6",
+  "map_items": 139,
+  "gen_lcsc_sync": {
+    "source": "hardware/bom/LCSC_MAP_v1.6.json",
+    "total": 140,
+    "matched": 115,
+    "replaced_from_lib": 16,
+    "placeholder_count": 9,
+    "placeholder": [
+      {
+        "des": "F1",
+        "reason": "MAP C142702 不在客户端系统库；保留原 C3165649（0251002.MXL 轴向）符号占位，属性按 MAP；PCB 阶段换 5×20 玻璃管+座(C206887)",
+        "lib_lcsc": "C3165649",
+        "map_lcsc": "C142702"
+      },
+      {
+        "des": "C_DC1",
+        "reason": "MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装",
+        "lib_lcsc": "C3767651",
+        "map_lcsc": "C3775356"
+      },
+      {
+        "des": "C_DC2",
+        "reason": "MAP C3775356 不在客户端系统库；保留原 C3767651（TDK B32522 P=15）符号占位，属性按 MAP；PCB 阶段换 P=22.5 封装",
+        "lib_lcsc": "C3767651",
+        "map_lcsc": "C3775356"
+      },
+      {
+        "des": "T1",
+        "reason": "自绕磁件：保留占位符号 EE19-600:600-3+3；Value/属性按 MAP/BOM v1.6（EE30/PC40 20:20 0.6mm 自绕）；严禁按占位料号采购",
+        "lib_lcsc": "C9900292356",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "L1",
+        "reason": "自绕磁件：保留占位符号 CDRR157NP-221MC；Value/属性按 MAP/BOM v1.6（T106-26 49T 0.8mm）；严禁按占位料号采购",
+        "lib_lcsc": "C17442802",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "L2",
+        "reason": "自绕磁件：保留占位符号 AIAP-03-102K；Value/属性按 MAP/BOM v1.6（T157-26 98T 1.2mm）；严禁按占位料号采购",
+        "lib_lcsc": "C186779",
+        "map_lcsc": "自绕（外购磁材）"
+      },
+      {
+        "des": "C2",
+        "reason": "MAP C5178523 不在客户端系统库；采用系统库同规格 220µF/100V 16×25 P7.5（C150382）符号占位，属性按 MAP；PCB 阶段锁实封装",
+        "lib_lcsc": "C150382",
+        "map_lcsc": "C5178523"
+      },
+      {
+        "des": "C3",
+        "reason": "MAP C5178523 不在客户端系统库；采用系统库同规格 220µF/100V 16×25 P7.5（C150382）符号占位，属性按 MAP；PCB 阶段锁实封装",
+        "lib_lcsc": "C150382",
+        "map_lcsc": "C5178523"
+      },
+      {
+        "des": "L3",
+        "reason": "自绕磁件：保留占位符号 LGA0410-222KP52E；Value/属性按 MAP/BOM v1.6（T157-26 145T 1.2mm）；严禁按占位料号采购",
+        "lib_lcsc": "C723860",
+        "map_lcsc": "自绕（外购磁材）"
+      }
+    ],
+    "diff": []
+  },
+  "bom17_designators": 139,
+  "lcsc_mismatch": [],
+  "mpn_mismatch": [],
+  "value_mismatch": [],
+  "bom17_mismatch": [],
+  "c99_hits_in_bom_main": [],
+  "pass": true
+}

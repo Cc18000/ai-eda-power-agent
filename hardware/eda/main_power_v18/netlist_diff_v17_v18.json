@@ -1,0 +1,217 @@
+{
+  "old_rev": "8a7bac6",
+  "purpose": "ECO-010 / v1.8: prove ONLY D14 + 5V_MCU changes vs v1.7 (git 8a7bac6)",
+  "new_source": "hardware/eda/main_power_v18/Netlist_main_power.net",
+  "counts": {
+    "v17": {
+      "components": 139,
+      "nets": 74,
+      "pin_connections": 361
+    },
+    "v18": {
+      "components": 140,
+      "nets": 75,
+      "pin_connections": 363
+    },
+    "expected": {
+      "components": 140,
+      "nets": 75,
+      "pin_connections": 363,
+      "nc_pins": 28
+    },
+    "nc_pins": {
+      "v17": 28,
+      "v18": 28,
+      "identical": true
+    }
+  },
+  "nets": {
+    "ok": true,
+    "removed": [],
+    "added": [
+      "5V_MCU"
+    ],
+    "changed": {
+      "5V_SEC": {
+        "removed": [
+          "C_D1-1",
+          "U1-18"
+        ],
+        "added": [
+          "D14-2"
+        ]
+      }
+    },
+    "new_5V_MCU": [
+      "C_D1-1",
+      "D14-1",
+      "U1-18"
+    ],
+    "single_pin_nets": []
+  },
+  "components": {
+    "ok": true,
+    "added": [
+      "D14"
+    ],
+    "removed": [],
+    "attribute_changes_existing_139": {},
+    "new_D14": {
+      "lcsc": "C52191496",
+      "lib_lcsc": "C52191496",
+      "name": "SS36_C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，5V_SEC→U1-18 防倒灌）",
+      "page": "09_MCU_HMI",
+      "x": 170,
+      "y": 500,
+      "pins": [
+        "2:A=5V_SEC",
+        "1:K=5V_MCU"
+      ]
+    },
+    "D14_ok": true
+  },
+  "generator": {
+    "ok": true,
+    "attribute_or_position_changes": {
+      "D14": {
+        "v17": false,
+        "v18": true
+      }
+    },
+    "pin_net_changes": {
+      "C_D1": {
+        "v17": [
+          "1:1=5V_SEC",
+          "2:2=GND"
+        ],
+        "v18": [
+          "1:1=5V_MCU",
+          "2:2=GND"
+        ]
+      },
+      "U1": {
+        "v17": [
+          "10:PA15=NC",
+          "11:PB3=NC",
+          "12:PB4=NC",
+          "13:PB5=NC",
+          "14:PB6=OLED_SCL",
+          "15:PB7=OLED_SDA",
+          "16:PB8=NC",
+          "17:PB9=NC",
+          "18:+5V=5V_SEC",
+          "19:GND=GND",
+          "1:PB12=BKIN",
+          "20:+3.3V=3V3",
+          "21:VBAT=NC",
+          "22:PC13=PC13",
+          "23:PC14=NC",
+          "24:PC15=NC",
+          "25:PA0=VOUT_ADC",
+          "26:PA1=IOUT_ADC",
+          "27:PA2=USART2_TX",
+          "28:PA3=USART2_RX",
+          "29:PA4=VBUS_ADC",
+          "2:PB13=BKIN",
+          "30:PA5=VBOOST_ADC",
+          "31:PA6=NC",
+          "32:PA7=NC",
+          "33:PB0=KEY_SET",
+          "34:PB1=NC",
+          "35:PB10=NC",
+          "36:PB11=NC",
+          "37:RESET=NRST",
+          "38:+3.3V=3V3",
+          "39:GND=GND",
+          "3:PB14=PB14",
+          "40:GND=GND",
+          "4:PB15=NC",
+          "5:PA8=PWM_A_MCU",
+          "6:PA9=PWM_B_MCU",
+          "7:PA10=PWM_BUCK",
+          "8:PA11=PWM_BOOST",
+          "9:PA12=NC"
+        ],
+        "v18": [
+          "10:PA15=NC",
+          "11:PB3=NC",
+          "12:PB4=NC",
+          "13:PB5=NC",
+          "14:PB6=OLED_SCL",
+          "15:PB7=OLED_SDA",
+          "16:PB8=NC",
+          "17:PB9=NC",
+          "18:+5V=5V_MCU",
+          "19:GND=GND",
+          "1:PB12=BKIN",
+          "20:+3.3V=3V3",
+          "21:VBAT=NC",
+          "22:PC13=PC13",
+          "23:PC14=NC",
+          "24:PC15=NC",
+          "25:PA0=VOUT_ADC",
+          "26:PA1=IOUT_ADC",
+          "27:PA2=USART2_TX",
+          "28:PA3=USART2_RX",
+          "29:PA4=VBUS_ADC",
+          "2:PB13=BKIN",
+          "30:PA5=VBOOST_ADC",
+          "31:PA6=NC",
+          "32:PA7=NC",
+          "33:PB0=KEY_SET",
+          "34:PB1=NC",
+          "35:PB10=NC",
+          "36:PB11=NC",
+          "37:RESET=NRST",
+          "38:+3.3V=3V3",
+          "39:GND=GND",
+          "3:PB14=PB14",
+          "40:GND=GND",
+          "4:PB15=NC",
+          "5:PA8=PWM_A_MCU",
+          "6:PA9=PWM_B_MCU",
+          "7:PA10=PWM_BUCK",
+          "8:PA11=PWM_BOOST",
+          "9:PA12=NC"
+        ]
+      }
+    },
+    "allowed_pin_net_changes": [
+      "C_D1",
+      "U1"
+    ],
+    "nc_pins": [
+      "J3.1(1)",
+      "J3.2(2)",
+      "T1.2(2)",
+      "T1.5(5)",
+      "U1.10(PA15)",
+      "U1.11(PB3)",
+      "U1.12(PB4)",
+      "U1.13(PB5)",
+      "U1.16(PB8)",
+      "U1.17(PB9)",
+      "U1.21(VBAT)",
+      "U1.23(PC14)",
+      "U1.24(PC15)",
+      "U1.31(PA6)",
+      "U1.32(PA7)",
+      "U1.34(PB1)",
+      "U1.35(PB10)",
+      "U1.36(PB11)",
+      "U1.4(PB15)",
+      "U1.9(PA12)",
+      "U5.1(LO)",
+      "U5.14(NC)",
+      "U5.4(NC)",
+      "U5.8(NC)",
+      "U6.1(NC)",
+      "U6.5(OUTB#)",
+      "U6.8(NC)",
+      "U7.4(NC)"
+    ]
+  },
+  "pass": true
+}

@@ -1,4 +1,8 @@
-# tools/eda/main_power — 主电源原理图生成/导出/校验脚本（嘉立创 EDA CLI，**v1.7 / ECO-009 图纸规范化**；电气同 v1.6 / ECO-007）
+# tools/eda/main_power — 主电源原理图生成/导出/校验脚本（嘉立创 EDA CLI；v1.8 / ECO-010 脚本已更新）
+
+> **v1.8 / ECO-010 说明（2026-12-19）**：`gen_main_power.js` 已加 D14 / `5V_MCU` 及 v1.8 注释；`export_main_power.js` base 指向 `hardware/eda/main_power_v18/`；`extract_svgs.py` 默认输出 v18；`verify_main.py` 默认 `--base hardware/eda/main_power_v18`、65 关键网、BOM v1.7；新增 `diff_v17_v18.py`。v1.8 产物/命令见 `hardware/eda/main_power_v18/README.md`；旧 v1.7 工程与根导出未改动，以下 v1.7 说明保留作历史参考。
+>
+> 以下为 v1.7 / ECO-009 历史说明：
 
 配套产物见 `hardware/eda/main_power/`。全部通过**真实** JLCEDA Pro 4.1.128 CLI（`$CLI`，本机示例 `D:/tool/soft/lceda/lceda-pro/lceda-pro.exe`，`HALF_OFFLINE`）执行，无模拟/无手改工程文件。
 

@@ -2,12 +2,12 @@
 """Audit EDA LCSC/MPN/Value sync against hardware/bom/LCSC_MAP_v1.6.json.
 
 ECO-006/007 E6-04/E7: the authoritative map is hardware/bom/LCSC_MAP_v1.6.json
-(137 designators -> final LCSC / MPN / Value / note). gen_main_power.js embeds
+(140 designators -> final LCSC / MPN / Value / note). gen_main_power.js embeds
 the same fields per designator and reports lcsc_sync; this script re-checks it
-against gen_report.json, the exported netlist/BOM_main_power.csv and BOM_v1.6.csv.
+against gen_report.json, the exported netlist/BOM_main_power.csv and BOM_v1.7.csv.
 Re-runnable after every regeneration.
 
-Outputs: hardware/eda/main_power/lcsc_sync_report.json
+Outputs: hardware/eda/main_power_v18/lcsc_sync_report.json
 """
 from __future__ import annotations
 
@@ -20,9 +20,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 MAP_PATH = REPO / "hardware" / "bom" / "LCSC_MAP_v1.6.json"
-BOM16_PATH = REPO / "hardware" / "bom" / "BOM_v1.6.csv"
-OUT_DIR = REPO / "hardware" / "eda" / "main_power"
-GEN_REPORT = HERE / "gen_report.json"
+BOM17_PATH = REPO / "hardware" / "bom" / "BOM_v1.7.csv"
+OUT_DIR = REPO / "hardware" / "eda" / "main_power_v18"
+GEN_REPORT = OUT_DIR / "gen_report.json"
+if not GEN_REPORT.exists():
+    GEN_REPORT = HERE / "gen_report.json"
 BOM_MAIN = OUT_DIR / "BOM_main_power.csv"
 TVS6_VALUE_OVERRIDE = "SMAJ26A 26V TVS"
 
@@ -54,14 +56,14 @@ def main() -> int:
             for d in expand_designators(r.get("Designators", "")):
                 bom_main[d] = r
 
-    bom16 = {}
-    with BOM16_PATH.open(encoding="utf-8-sig", newline="") as f:
+    bom17 = {}
+    with BOM17_PATH.open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             for d in expand_designators(r.get("Designator", r.get("Designators", ""))):
                 if d in items:
-                    bom16[d] = r
+                    bom17[d] = r
 
-    lcsc_mismatch, mpn_mismatch, value_mismatch, bom16_mismatch = [], [], [], []
+    lcsc_mismatch, mpn_mismatch, value_mismatch, bom17_mismatch = [], [], [], []
     for d, it in sorted(items.items()):
         exp_lcsc = str(it["final_lcsc"])
         exp_mpn = str(it["mpn"])
@@ -79,9 +81,9 @@ def main() -> int:
         bm = bom_main.get(d)
         if not bm or (bm.get("SupplierPart(LCSC)") or "").strip() != exp_lcsc:
             lcsc_mismatch.append({"des": d, "bom_main": (bm or {}).get("SupplierPart(LCSC)"), "map": exp_lcsc})
-        b16 = bom16.get(d)
+        b16 = bom17.get(d)
         if not b16 or (b16.get("LCSC") or "").strip() != exp_lcsc:
-            bom16_mismatch.append({"des": d, "bom16": (b16 or {}).get("LCSC"), "map": exp_lcsc})
+            bom17_mismatch.append({"des": d, "bom17": (b16 or {}).get("LCSC"), "map": exp_lcsc})
 
     all_text = BOM_MAIN.read_text(encoding="utf-8-sig", errors="replace")
     c99_hits = sorted(set(re.findall(r"C99\d{4,}", all_text)))
@@ -99,13 +101,13 @@ def main() -> int:
             "placeholder": sync.get("placeholder") or [],
             "diff": sync.get("diff") or [],
         },
-        "bom16_designators": len(bom16),
+        "bom17_designators": len(bom17),
         "lcsc_mismatch": lcsc_mismatch,
         "mpn_mismatch": mpn_mismatch,
         "value_mismatch": value_mismatch,
-        "bom16_mismatch": bom16_mismatch,
+        "bom17_mismatch": bom17_mismatch,
         "c99_hits_in_bom_main": c99_hits,
-        "pass": not (lcsc_mismatch or mpn_mismatch or value_mismatch or bom16_mismatch or c99_hits or sync.get("diff")),
+        "pass": not (lcsc_mismatch or mpn_mismatch or value_mismatch or bom17_mismatch or c99_hits or sync.get("diff")),
     }
     (OUT_DIR / "lcsc_sync_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k not in ("gen_lcsc_sync",)}, ensure_ascii=False, indent=2))

@@ -1,0 +1,73 @@
+{
+  "total": 5,
+  "byType": {
+    "warn": 5
+  },
+  "byRule": {
+    "ATTRMATCHCODE": 4,
+    "CHECKFLOATPIN": 1
+  },
+  "items": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "nPrimitives": 30,
+      "sample": [
+        "J1($2I2)",
+        "TVS1($2I4)",
+        "RQ7G($2I7)",
+        "C0($2I8)",
+        "C0B($2I9)"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "nPrimitives": 30,
+      "sample": [
+        "RQ9PD($5I12)",
+        "C1($5I15)",
+        "R2($5I16)",
+        "R7($5I17)",
+        "RS2($5I18)"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "nPrimitives": 30,
+      "sample": [
+        "R1($8I3)",
+        "R6($8I4)",
+        "RS1($8I5)",
+        "C31($8I6)",
+        "RS4($8I8)"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "nPrimitives": 7,
+      "sample": [
+        "D10($10I3)",
+        "RL11($10I4)",
+        "D11($10I5)",
+        "C_D1($10I6)",
+        "C_D2($10I7)"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "nPrimitives": 28,
+      "sample": [
+        "2",
+        "5",
+        "1",
+        "5",
+        "8"
+      ]
+    }
+  ],
+  "errors": 0
+}

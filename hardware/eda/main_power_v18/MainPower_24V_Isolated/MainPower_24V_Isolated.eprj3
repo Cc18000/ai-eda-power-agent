@@ -1,0 +1,177 @@
+{
+  "name": "MainPower_24V_Isolated",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 23:43:18",
+  "updated_at": "2026-12-18 23:43:18",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI_EDA main power schematic: 24V isolated wide-output CNC power supply (BOM v1.2)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "3e15553a9d7f7359",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "37a859c8e0012f28": {
+        "uuid": "37a859c8e0012f28",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "74923e906f96bd3d": {
+        "uuid": "74923e906f96bd3d",
+        "name": "Schematic_main_power",
+        "board": "",
+        "source": "",
+        "version": "1797663029898",
+        "updateTime": 1797663029898
+      }
+    },
+    "sheets": {
+      "46c6666403ef894f": {
+        "uuid": "46c6666403ef894f",
+        "title": "00_Block_Diagram",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797663017250",
+        "updateTime": 1797663017250
+      },
+      "31282797ea02eb7c": {
+        "uuid": "31282797ea02eb7c",
+        "title": "01_Input_Protection",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797663027583",
+        "updateTime": 1797663027583
+      },
+      "f8790ed4cfaceec0": {
+        "uuid": "f8790ed4cfaceec0",
+        "title": "02_FullBridge_Power",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797663026054",
+        "updateTime": 1797663026054
+      },
+      "141e5e0b714b187a": {
+        "uuid": "141e5e0b714b187a",
+        "title": "03_GateDriver_IR2104",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797663026001",
+        "updateTime": 1797663026001
+      },
+      "c993c950383166ad": {
+        "uuid": "c993c950383166ad",
+        "title": "04_Transformer_Rectifier_LC",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797663028453",
+        "updateTime": 1797663028453
+      },
+      "d14f100e821d00e4": {
+        "uuid": "d14f100e821d00e4",
+        "title": "05_Boost_Stage",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797663028538",
+        "updateTime": 1797663028538
+      },
+      "21f313e99dfd17c5": {
+        "uuid": "21f313e99dfd17c5",
+        "title": "06_Buck_Stage",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797663027309",
+        "updateTime": 1797663027309
+      },
+      "2c307b5cd6de8e48": {
+        "uuid": "2c307b5cd6de8e48",
+        "title": "07_Sense_Protection",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797663029875",
+        "updateTime": 1797663029875
+      },
+      "3e19efb3b2cfa255": {
+        "uuid": "3e19efb3b2cfa255",
+        "title": "08_Aux_Power_Isolation",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 9,
+        "source": "",
+        "version": "1797663028268",
+        "updateTime": 1797663028268
+      },
+      "d2c8d2a376ceb76b": {
+        "uuid": "d2c8d2a376ceb76b",
+        "title": "09_MCU_HMI",
+        "schematic_uuid": "74923e906f96bd3d",
+        "zIndex": 10,
+        "source": "",
+        "version": "1797663029898",
+        "updateTime": 1797663029898
+      }
+    },
+    "pcbs": {
+      "5f9fa05ba7301231": {
+        "uuid": "5f9fa05ba7301231",
+        "title": "PCB1",
+        "board": "37a859c8e0012f28",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797608609999",
+        "updateTime": 1797608609999
+      }
+    },
+    "panels": {
+      "e260aacc7f7c2874": {
+        "uuid": "e260aacc7f7c2874",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "3e15553a9d7f7359",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
