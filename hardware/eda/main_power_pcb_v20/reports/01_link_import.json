@@ -1,0 +1,45 @@
+{
+ "step": "link_import",
+ "project": {
+  "uuid": "3406e2266c578a8e946740502b50c8033423d3db496b77ff35c2ff9a9d260014",
+  "friendlyName": "MainPower_PCB_v20a"
+ },
+ "pollCounts": {
+  "schematics": 1,
+  "pcbs": 1,
+  "boards": 1
+ },
+ "schUuid": "aef6b4afc5410cda",
+ "pcbUuid": "cdb5067bb645ec64",
+ "boardsBefore": [
+  {
+   "name": "Board1",
+   "uuid": "4dd560debfa88392",
+   "pcb": "PCB1"
+  }
+ ],
+ "linkedBefore": true,
+ "createdBoard": "Board1",
+ "boardsAfter": [
+  {
+   "name": "Board1",
+   "uuid": "4dd560debfa88392",
+   "pcb": "PCB1"
+  }
+ ],
+ "pcbReady": true,
+ "activated": true,
+ "compsBefore": 0,
+ "importOk": true,
+ "compsAfter": 88,
+ "netsAfter": 46,
+ "netsSample": [
+  "PGND",
+  "VIN_PROT",
+  "GND",
+  "VBUS",
+  "VBOOST",
+  "VOUT_F"
+ ],
+ "saved": true
+}

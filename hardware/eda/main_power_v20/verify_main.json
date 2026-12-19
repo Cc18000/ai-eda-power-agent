@@ -1,0 +1,407 @@
+{
+  "base": "D:\\work\\AI_EDA\\hardware\\eda\\main_power_v20",
+  "schematic": {
+    "uuid": "aef6b4afc5410cda",
+    "name": "Schematic_main_power",
+    "pages": [
+      "00_Block_Diagram",
+      "01_Input_Protection",
+      "02_Isolation_Module",
+      "03_Boost_Stage",
+      "04_Buck_Output",
+      "05_Sense_Protection",
+      "06_Aux_MCU_HMI"
+    ]
+  },
+  "pages": [
+    "00_Block_Diagram",
+    "01_Input_Protection",
+    "02_Isolation_Module",
+    "03_Boost_Stage",
+    "04_Buck_Output",
+    "05_Sense_Protection",
+    "06_Aux_MCU_HMI"
+  ],
+  "components": 88,
+  "nets_total": 46,
+  "pin_connections": 230,
+  "key_nets_checked": 46,
+  "key_nets_pass": 46,
+  "key_net_failures": {},
+  "intent_net_diff": [],
+  "drc": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0,
+    "byRule": {}
+  },
+  "nc_pins": 30,
+  "no_connect_marked": 30,
+  "grid": {
+    "grid": 10,
+    "alignedParts": 88,
+    "shiftedParts": 16,
+    "partialParts": []
+  },
+  "bom_rows": 49,
+  "bom_v20_lcsc_match": 88,
+  "bom_v20_exact": 88,
+  "bom_v20_mismatch": [],
+  "legacy_hits": [],
+  "svgs": [
+    {
+      "file": "Schematic_main_power_00_Block_Diagram.svg",
+      "bytes": 79373
+    },
+    {
+      "file": "Schematic_main_power_01_Input_Protection.svg",
+      "bytes": 98798
+    },
+    {
+      "file": "Schematic_main_power_02_Isolation_Module.svg",
+      "bytes": 86463
+    },
+    {
+      "file": "Schematic_main_power_03_Boost_Stage.svg",
+      "bytes": 110519
+    },
+    {
+      "file": "Schematic_main_power_04_Buck_Output.svg",
+      "bytes": 144565
+    },
+    {
+      "file": "Schematic_main_power_05_Sense_Protection.svg",
+      "bytes": 154942
+    },
+    {
+      "file": "Schematic_main_power_06_Aux_MCU_HMI.svg",
+      "bytes": 201950
+    }
+  ],
+  "nets": {
+    "12V_RAW": [
+      "L4-1",
+      "PS1-6"
+    ],
+    "12V_SEC": [
+      "C7-1",
+      "C_A10-1",
+      "C_A8-1",
+      "C_DEC_U5-1",
+      "C_DEC_U6-1",
+      "D9-1",
+      "L4-2",
+      "U11-1",
+      "U5-3",
+      "U6-6"
+    ],
+    "3V3": [
+      "C_D2-1",
+      "C_D3-1",
+      "J3-4",
+      "J5-1",
+      "R10-1",
+      "RL10-1",
+      "RP1-1",
+      "R_OCP-1",
+      "U1-20",
+      "U1-38",
+      "U5-9"
+    ],
+    "5V_MCU": [
+      "C_D1-1",
+      "D14-1",
+      "U1-18"
+    ],
+    "5V_SEC": [
+      "C_A11-1",
+      "C_A12-1",
+      "C_DEC_U7-1",
+      "C_DEC_U8-1",
+      "D14-2",
+      "J4-4",
+      "U11-3",
+      "U7-6",
+      "U8-8"
+    ],
+    "BKIN": [
+      "C_BKIN-1",
+      "R_OCP-2",
+      "U1-1",
+      "U1-2",
+      "U8-1",
+      "U8-7"
+    ],
+    "BST_BUCK": [
+      "C6-1",
+      "D9-2",
+      "U5-6"
+    ],
+    "DRV_BOOST": [
+      "RG5-1",
+      "U6-7"
+    ],
+    "DRV_BUCK": [
+      "RG6-1",
+      "U5-7"
+    ],
+    "G5": [
+      "Q5-1",
+      "RG5-2",
+      "RGS5-1"
+    ],
+    "G6": [
+      "Q6-1",
+      "RG6-2",
+      "RGS6-1"
+    ],
+    "GND": [
+      "C1-2",
+      "C2-2",
+      "C2B-2",
+      "C3-2",
+      "C31-2",
+      "C32-2",
+      "C33-2",
+      "C34-2",
+      "C3B-2",
+      "C3C-2",
+      "C3D-2",
+      "C7-2",
+      "C_A10-2",
+      "C_A11-2",
+      "C_A12-2",
+      "C_A8-2",
+      "C_BKIN-2",
+      "C_D1-2",
+      "C_D2-2",
+      "C_D3-2",
+      "C_DEC_U5-2",
+      "C_DEC_U6-2",
+      "C_DEC_U7-2",
+      "C_DEC_U8-2",
+      "C_OCP-2",
+      "D10-2",
+      "D11-2",
+      "D6-2",
+      "J2-2",
+      "J3-3",
+      "J4-3",
+      "J5-2",
+      "K1-2",
+      "K2-2",
+      "M1-4",
+      "PS1-4",
+      "Q5-3",
+      "R11-2",
+      "R4-2",
+      "R5-2",
+      "R6-2",
+      "R7-2",
+      "R8-2",
+      "RBP1-2",
+      "RGS5-2",
+      "RIN3-2",
+      "RP1-3",
+      "RSD3-1",
+      "U1-19",
+      "U1-39",
+      "U1-40",
+      "U11-2",
+      "U5-12",
+      "U5-13",
+      "U5-2",
+      "U6-3",
+      "U6-4",
+      "U7-2",
+      "U7-3",
+      "U7-7",
+      "U8-4"
+    ],
+    "IOUT_ADC": [
+      "C34-1",
+      "RS4-2",
+      "U1-26",
+      "U8-3"
+    ],
+    "I_SENSE": [
+      "RS4-1",
+      "U7-5"
+    ],
+    "KEY_SET": [
+      "K1-1",
+      "U1-33"
+    ],
+    "LED10_A": [
+      "D10-1",
+      "RL10-2"
+    ],
+    "LED11_A": [
+      "D11-1",
+      "RL11-2"
+    ],
+    "NRST": [
+      "K2-1",
+      "U1-37"
+    ],
+    "OCP_TH": [
+      "C_OCP-1",
+      "RP1-2",
+      "U8-2"
+    ],
+    "OLED_SCL": [
+      "J5-3",
+      "U1-14"
+    ],
+    "OLED_SDA": [
+      "J5-4",
+      "U1-15"
+    ],
+    "OVP_REF": [
+      "R10-2",
+      "R11-1",
+      "U8-6"
+    ],
+    "PC13": [
+      "RL11-1",
+      "U1-22"
+    ],
+    "PGND": [
+      "C0-2",
+      "C0B-2",
+      "C8-2",
+      "C_A7-2",
+      "J1-2",
+      "M1-2",
+      "PS1-2",
+      "RQ7G-2",
+      "TVS1-2"
+    ],
+    "PWM_BOOST": [
+      "RBP1-1",
+      "U1-8",
+      "U6-2"
+    ],
+    "PWM_BUCK": [
+      "RIN3-1",
+      "U1-7",
+      "U5-10"
+    ],
+    "Q7_G": [
+      "D12-2",
+      "Q7-1",
+      "RQ7G-1"
+    ],
+    "SD_BUCK": [
+      "RSD3-2",
+      "U5-11"
+    ],
+    "SW_BOOST": [
+      "D5-2",
+      "L2-2",
+      "Q5-2"
+    ],
+    "SW_BUCK": [
+      "C6-2",
+      "D6-1",
+      "L3-1",
+      "Q6-3",
+      "RGS6-2",
+      "U5-5"
+    ],
+    "USART2_RX": [
+      "J4-2",
+      "U1-28"
+    ],
+    "USART2_TX": [
+      "J4-1",
+      "U1-27"
+    ],
+    "VBOOST": [
+      "C2-1",
+      "C2B-1",
+      "D5-1",
+      "Q6-2",
+      "R3-1",
+      "R4-1"
+    ],
+    "VBOOST_ADC": [
+      "C33-1",
+      "RS3-2",
+      "U1-30"
+    ],
+    "VBOOST_DIV": [
+      "R3-2",
+      "R8-1",
+      "RS3-1"
+    ],
+    "VBUS": [
+      "C1-1",
+      "L2-1",
+      "M1-6",
+      "R2-1"
+    ],
+    "VBUS_ADC": [
+      "C32-1",
+      "RS2-2",
+      "U1-29"
+    ],
+    "VBUS_DIV": [
+      "R2-2",
+      "R7-1",
+      "RS2-1"
+    ],
+    "VIN": [
+      "F1-1",
+      "J1-1"
+    ],
+    "VIN_F": [
+      "F1-2",
+      "Q7-2",
+      "TVS1-1"
+    ],
+    "VIN_PROT": [
+      "C0-1",
+      "C0B-1",
+      "C8-1",
+      "C_A7-1",
+      "D12-1",
+      "M1-1",
+      "PS1-1",
+      "Q7-3"
+    ],
+    "VOUT": [
+      "F2-1",
+      "R1-1",
+      "R5-1",
+      "Rsh-2",
+      "U7-1"
+    ],
+    "VOUT_ADC": [
+      "C31-1",
+      "RS1-2",
+      "U1-25",
+      "U8-5"
+    ],
+    "VOUT_DIV": [
+      "R1-2",
+      "R6-1",
+      "RS1-1"
+    ],
+    "VOUT_F": [
+      "C3-1",
+      "C3B-1",
+      "C3C-1",
+      "C3D-1",
+      "L3-2",
+      "Rsh-1",
+      "U7-8"
+    ],
+    "VOUT_TERM": [
+      "F2-2",
+      "J2-1"
+    ]
+  },
+  "problems": [],
+  "pass": true
+}

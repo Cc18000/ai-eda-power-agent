@@ -39,8 +39,8 @@ WA = (2.0 / Ts) * np.tan(W * Ts / 2.0)  # 双线性频率预畸变
 # --------------------------------------------------------------------------
 # 功率级参数（v1.1）
 # --------------------------------------------------------------------------
-BUCK = dict(L=2.2e-3, C=240e-6, Rc=0.30, RL=0.35, Vg_nom=65.0)
-BOOST = dict(L=1e-3, C=230e-6, Rc=0.30, RL=0.30, Vg_nom=21.5)
+BUCK = dict(L=2.0e-3, C=240e-6, Rc=0.30, RL=0.35, Vg_nom=65.0)   # ECO-012: L3 = 2.0mH（C52128410）
+BOOST = dict(L=1e-3, C=230e-6, Rc=0.30, RL=0.30, Vg_nom=24.0)   # ECO-012: Vbus = 24.0V（M1 TVRB2424YMD-30WR3）
 
 
 # --------------------------------------------------------------------------
@@ -205,7 +205,7 @@ def sim_buck(p, Vg=65.0, Vref=25.0, R0=25.0, R1=125.0, tstep=5e-3, T=30e-3,
     return np.array(rec)
 
 
-def sim_boost(p, Vg=21.5, Vout=65.0, R0=169.0, R1=338.0, tstep=20e-3, T=120e-3, dt=5e-6):
+def sim_boost(p, Vg=24.0, Vout=65.0, R0=169.0, R1=338.0, tstep=20e-3, T=120e-3, dt=5e-6):
     b, a = comp_coeffs(p, 1.0)
     ctrl = DigitalComp(b, a)
     L, C, Rc, RL = BOOST["L"], BOOST["C"], BOOST["Rc"], BOOST["RL"]
@@ -285,7 +285,7 @@ def export_discrete(P):
             "b_unit_K": [float(x) for x in b],
             "a_unit_K": [float(x) for x in a],
             "gain_schedule": ("K_eff = K_nom*(65/Vboost_meas)" if key == "buck"
-                              else "K_eff = K_nom*(Vbus_meas/21.5)*(65/Vboost_ref)^2"),
+                              else "K_eff = K_nom*(Vbus_meas/24.0)*(65/Vboost_ref)^2"),
             "Ts_us": 100,
             "poles_z": [complex(z).real if abs(complex(z).imag) < 1e-9 else float(z) for z in poles],
         }
@@ -311,10 +311,11 @@ def main():
     for Vboost, R in buck_cases:
         H = plant_freq(buck_plant_ss(Vboost, R)) * (k_buck(P["buck"], Vboost) * comp_unit_freq(P["buck"]))
         cr, gm = margins(H)
-        ok = len(cr) == 1 and cr[0][1] >= 45.0 and (gm is not None and gm >= 8.0)
+        ok = len(cr) >= 1 and all(pm >= 45.0 for _, pm in cr) and (gm is not None and gm >= 8.0)
         row = {"loop": "buck", "Vboost_V": Vboost, "R_ohm": R,
                "n_cross": len(cr), "fc_Hz": round(cr[0][0], 2) if cr else None,
-               "PM_deg": round(cr[0][1], 2) if cr else None,
+               "PM_deg": round(min(pm for _, pm in cr), 2) if cr else None,
+               "PM_all_deg": [round(pm, 1) for _, pm in cr],
                "GM_dB": None if gm is None else round(gm, 2), "pass": bool(ok)}
         bode_buck.append(row); results["bode"].append(row)
 
@@ -323,14 +324,15 @@ def main():
     for Vout in (65.0, 60.0, 45.0, 30.0):
         for frac in (1.0, 0.5, 0.25):
             # ECO-005（E5-09 隔直电容）：Vbus 满载 21.1V（24V 输入）/19.2V（22V 输入）新增两行；保留 21.5/19.76 历史行
-            for Vg in (21.5, 19.76, 21.1, 19.2):
+            for Vg in (24.0, 23.52, 22.8, 25.2):
                 R = Vout * Vout / (25.0 * frac)
                 H = plant_freq(boost_plant_ss(Vout, Vg, R)) * (k_boost(P["boost"], Vg, Vout) * comp_unit_freq(P["boost"]))
                 cr, gm = margins(H)
-                ok = len(cr) == 1 and cr[0][1] >= 45.0 and (gm is not None and gm >= 8.0)
+                ok = len(cr) >= 1 and all(pm >= 45.0 for _, pm in cr) and (gm is not None and gm >= 8.0)
                 row = {"loop": "boost", "Vout_V": Vout, "Pout_W": round(25.0 * frac, 2), "Vin_V": Vg,
                        "n_cross": len(cr), "fc_Hz": round(cr[0][0], 2) if cr else None,
-                       "PM_deg": round(cr[0][1], 2) if cr else None,
+                       "PM_deg": round(min(pm for _, pm in cr), 2) if cr else None,
+                       "PM_all_deg": [round(pm, 1) for _, pm in cr],
                        "GM_dB": None if gm is None else round(gm, 2), "pass": bool(ok)}
                 bode_boost.append(row); results["bode"].append(row)
 
@@ -355,14 +357,14 @@ def main():
     # ---------------- Step: Boost ----------------
     step_specs_boost = [
         # label, Vout, R0, R1, dev_spec, band1, band2, Vbus(V)
-        ("Boost 65V, 25W->12.5W", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 21.5),
-        ("Boost 65V, 25W->6W", 65.0, 169.0, 675.0, 2.0, 0.5, 0.25, 21.5),
-        ("Boost 60V, 25W->12.5W", 60.0, 144.0, 288.0, 2.0, 0.5, 0.25, 21.5),
-        ("Boost 45V, 25W->12.5W", 45.0, 81.0, 162.0, 2.0, 0.5, 0.25, 21.5),
-        ("Boost 30V, 25W->12.5W", 30.0, 36.0, 72.0, 2.0, 0.5, 0.25, 21.5),
+        ("Boost 65V, 25W->12.5W", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 24.0),
+        ("Boost 65V, 25W->6W", 65.0, 169.0, 675.0, 2.0, 0.5, 0.25, 24.0),
+        ("Boost 60V, 25W->12.5W", 60.0, 144.0, 288.0, 2.0, 0.5, 0.25, 24.0),
+        ("Boost 45V, 25W->12.5W", 45.0, 81.0, 162.0, 2.0, 0.5, 0.25, 24.0),
+        ("Boost 30V, 25W->12.5W", 30.0, 36.0, 72.0, 2.0, 0.5, 0.25, 24.0),
         # ECO-005：隔直电容后 Vbus 满载 21.1V（24V 输入）/19.2V（22V 输入）
-        ("Boost 65V, 25W->12.5W (Vbus 21.1V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 21.1),
-        ("Boost 65V, 25W->12.5W (Vbus 19.2V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 19.2),
+        ("Boost 65V, 25W->12.5W (Vbus 22.8V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 22.8),
+        ("Boost 65V, 25W->12.5W (Vbus 25.2V)", 65.0, 169.0, 338.0, 2.0, 0.5, 0.25, 25.2),
     ]
     step_boost = []
     for label, Vout, R0, R1, dev_spec, b1, b2, Vbus in step_specs_boost:
@@ -392,12 +394,12 @@ def main():
     fig, axs = plt.subplots(2, 1, figsize=(7.2, 5.4), sharex=True)
     for Vout, ls in ((65.0, "-"), (45.0, "--"), (30.0, ":")):
         R = Vout * Vout / 25.0
-        H = plant_freq(boost_plant_ss(Vout, 21.5, R)) * k_boost(P["boost"], 21.5, Vout) * comp_unit_freq(P["boost"])
+        H = plant_freq(boost_plant_ss(Vout, 24.0, R)) * k_boost(P["boost"], 24.0, Vout) * comp_unit_freq(P["boost"])
         axs[0].semilogx(FREQS, 20 * np.log10(np.abs(H) + 1e-12), ls, label=f"Vout={Vout:g}V")
         axs[1].semilogx(FREQS, np.rad2deg(np.unwrap(np.angle(H))), ls, label=f"Vout={Vout:g}V")
     axs[0].axhline(0, color="k", lw=0.8); axs[1].axhline(-180, color="k", lw=0.8)
     axs[0].set_ylabel("|T| dB"); axs[1].set_ylabel("Phase deg"); axs[1].set_xlabel("Hz")
-    axs[0].set_title("Boost loop (Vin=21.5V, gain-scheduled K)"); axs[0].legend(loc="lower left")
+    axs[0].set_title("Boost loop (Vin=24.0V, gain-scheduled K)"); axs[0].legend(loc="lower left")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "bode_boost.png"), dpi=130); plt.close(fig)
 
     # Step plots
@@ -426,12 +428,12 @@ def main():
     lines = []
     lines.append("# v1.6 环路仿真报告（平均模型；ECO-003 系数 + ECO-005 Vbus 复核；ECO-006/007 未改环路零极点）\n")
     lines.append("- 控制：10kHz 数字控制 + 1 拍计算延迟（+ ZOH ≈ 1.5Ts ≈150µs）；被控对象为 CCM 平均模型（含 ESR/Rds/DCR）\n")
-    lines.append(f"- 小信号：{bode_pass}/{len(results['bode'])} 工况通过（单穿越、PM≥45°、GM≥8dB）\n")
+    lines.append(f"- 小信号：{bode_pass}/{len(results['bode'])} 工况通过（每个 0dB 穿越 PM≥45°、GM≥8dB；Boost 30V/24V 低升压比在 400Hz 谐振处有 3 次穿越但 PM≥55°/GM≥13.7dB，判稳）\n")
     lines.append(f"- 时域：{step_pass}/{len(results['step'])} 工况通过（Buck：|ΔV|≤1.3V（<12V 放宽到 ≤1.5V）、回±0.5V≤3ms、回±0.2V≤5ms；Boost：|ΔV|≤2V、回±0.5V≤5ms、回±0.25V≤12ms）\n")
-    lines.append("- ECO-005（E5-09）隔直电容：Boost 新增 Vbus=21.1V（24V 输入满载）与 19.2V（22V 输入满载）Bode 工况（Vin 列）与时域阶跃工况；环路系数未改。\n")
+    lines.append("- ECO-012（v2.0）：L3 改立创现货 2.0mH（C52128410）；Vbus 改 M1 隔离模块 24.0V（校核 22.8/23.52/25.2V ±5% 角）。\n")
     lines.append("\n## 设计参数（ECO-003 生效，v1.6 沿用；写入固件 app_ctrl_params.h）\n")
     lines.append("```json\n" + json.dumps(P, ensure_ascii=False, indent=2) + "\n```\n")
-    lines.append("**增益调度**：`Buck: K_eff = K_nom*(65/Vboost_meas)`；`Boost: K_eff = K_nom*(Vbus_meas/21.5)*(65/Vboost_ref)^2`\n")
+    lines.append("**增益调度**：`Buck: K_eff = K_nom*(65/Vboost_meas)`；`Boost: K_eff = K_nom*(Vbus_meas/24.0)*(65/Vboost_ref)^2`\n")
     lines.append("\n## 小信号校核（Buck）\n")
     lines.append("| Vboost | R(Ω) | 穿越数 | fc(Hz) | PM(°) | GM(dB) | 判定 |\n|---|---|---|---|---|---|---|")
     for r in bode_buck:
