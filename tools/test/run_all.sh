@@ -84,6 +84,11 @@ if [ -f tools/test/test_pcb_autoroute.py ]; then
   run "$PY" -m unittest discover -s tools/test -p "test_pcb_autoroute.py"
 fi
 
+if [ -f tools/test/test_pcb_plane_class.py ]; then
+  echo "=== pcb 探针 Step 2.9（极速引擎网络类线宽 + 内电层平面 use=plane 产物校验） ==="
+  run "$PY" -m unittest discover -s tools/test -p "test_pcb_plane_class.py"
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

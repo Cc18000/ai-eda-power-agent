@@ -1,0 +1,466 @@
+{
+ "schema": "ai_eda.pcb_plane_class_probe_summary.v1",
+ "version": "v1.6",
+ "status": "PASS",
+ "problems": [],
+ "board": {
+  "w_mm": 180.0,
+  "h_mm": 120.0,
+  "copper_layers": 4,
+  "outline_layer": 11
+ },
+ "source_project": "hardware/eda/main_power_pcb/MainPower_PCB_probe",
+ "project_copy_in_repo": false,
+ "project_copy_note": "布线后工程副本不复制回仓库（可由本脚本 ~30 s 复现）；证据为 02f_plane_class_report.json",
+ "engine": {
+  "api": "eda.pcb_Document.startAutoRouting(props) / getAutoJobStatus / getAutoJobLog（ULTRA_FAST 作业模型）",
+  "optimization": "EPCB_AutoRoutingOptimization.ULTRA_FAST = 2",
+  "existing_primitive_mode": "keep",
+  "engine_config": {
+   "grid": {
+    "pitch": 5.0
+   },
+   "layers": [
+    {
+     "id": 1,
+     "use": "signal",
+     "dir": "H"
+    },
+    {
+     "id": 2,
+     "use": "signal",
+     "dir": "V"
+    },
+    {
+     "id": 15,
+     "use": "plane",
+     "net": "GND"
+    },
+    {
+     "id": 16,
+     "use": "signal",
+     "dir": "H"
+    }
+   ],
+   "classes": [
+    {
+     "name": "PWR_WIDE",
+     "nets": [
+      "VIN",
+      "VIN_F",
+      "SW_A",
+      "SEC_A",
+      "SEC_B",
+      "VOUT",
+      "VOUT_F",
+      "VOUT_TERM",
+      "12V_PRI",
+      "12V_RAW",
+      "5V_PRI",
+      "5V_SEC"
+     ],
+     "width": 30,
+     "neck": 12,
+     "widths": [
+      30,
+      20,
+      12
+     ],
+     "priority": 30,
+     "layers": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "SIG_DEFAULT",
+     "nets": [
+      "*"
+     ],
+     "width": 12,
+     "neck": 8,
+     "priority": 10,
+     "layers": [
+      1,
+      2
+     ]
+    }
+   ],
+   "skipNets": [
+    "BST_B",
+    "BST_A",
+    "LO_A",
+    "LO_B",
+    "SW_B",
+    "SEC_B",
+    "VOUT_F",
+    "5V_SEC"
+   ]
+  },
+  "layers_before": [
+   {
+    "id": 1,
+    "name": "Top Layer",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 15,
+    "name": "Inner1",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 16,
+    "name": "Inner2",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   }
+  ],
+  "layers_after_save": [
+   {
+    "id": 1,
+    "name": "Top Layer",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 15,
+    "name": "Inner1",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   },
+   {
+    "id": 16,
+    "name": "Inner2",
+    "type": "SIGNAL",
+    "layerStatus": 1
+   }
+  ],
+  "plane_mode": "叠层不做修改（15/16 仍为 SIGNAL 类型）：仅由 engineConfig.layers 声明 id=15 use='plane' net='GND'；worker 只对 use==='plane' && type!=='PLANE' 的层在输出里追加整层正片铺铜请求，写回为 AUTO_GND_L15（solid）",
+  "exploration_boundary": "探索（docs/21 §11 踩坑 21）：pcb_Layer.modifyLayer(15/16,{type:'PLANE'}) 可用，但 ULTRA_FAST 板模型把铜层按 id 升序排成 [1,2,15,16]，worker 取 st.layers[0] 与 st.layers[last] 当 top/bottom 要求 use==='signal' → 4 层板只要 id 最大的铜层 16 不是 signal（engineConfig.layers 写 plane，或叠层类型改 PLANE），作业 ~1 s 在 20% 失败 AUTOROUTE_WORKER_FAILED: top and bottom layer must be signal layers，不写回几何"
+ },
+ "job": {
+  "state": "completed",
+  "progress": 100,
+  "partial": false,
+  "duration_ms": 10151,
+  "start_ms": 1,
+  "job_id": "fe-auto-mxtxgsnl-zsh1jh",
+  "log_n": 68,
+  "log_has_done": true,
+  "writeback_log": [
+   "info:已写回：过孔 381、导线 1447、新建铺铜 1、重建铺铜 2"
+  ],
+  "key_logs": [
+   "info:   0.2 grid 1423 x 951 pitch 5.0000 routing layers 1,2,16 nets 74 pairs 0 width tiers 8/10/12/20/30",
+   "info:   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 26.8 edgeExemptPads 2",
+   "info:   0.2 plane net GND IC pins, fails: ",
+   "info:   0.2 plane net GND fan-out, fails: ",
+   "info:   0.5 net SW_A open after first pass",
+   "info:   4.3 net Q8_G open after first pass",
+   "info:   5.7 net 3V3 open after first pass",
+   "info:   6.0 pathfinder converged at pass 4 reroutes 12",
+   "info:   6.0 segs 1725 vias 381 len 275126 violations 0 open 3V3(2) 5V_PRI(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2) planeOpen .4 sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) expanded 17578038 -> routes.json",
+   "info:已写回：过孔 381、导线 1447、新建铺铜 1、重建铺铜 2",
+   "info:极速引擎布线完成"
+  ]
+ },
+ "counts": {
+  "before": {
+   "lines": 6,
+   "vias": 2,
+   "pours": 1
+  },
+  "after": {
+   "lines": 1475,
+   "vias": 383,
+   "pours": 2
+  },
+  "lines_added": 1469,
+  "vias_added": 381,
+  "pours_added": 1,
+  "nets_with_copper": 64,
+  "nets_total": 74,
+  "components": 139
+ },
+ "readback": {
+  "layer_hist": {
+   "L1": 996,
+   "L2": 479
+  },
+  "width_hist": {
+   "8": 35,
+   "12": 1254,
+   "20": 21,
+   "30": 165
+  },
+  "via_hist": {
+   "12/24": 383
+  },
+  "pours_before": [
+   {
+    "layer": 2,
+    "net": "GND",
+    "name": "PROBE_GND_POUR",
+    "method": "solid"
+   }
+  ],
+  "pours_after": [
+   {
+    "layer": 2,
+    "net": "GND",
+    "name": "PROBE_GND_POUR",
+    "method": "solid"
+   },
+   {
+    "layer": 15,
+    "net": "GND",
+    "name": "AUTO_GND_L15",
+    "method": "solid"
+   }
+  ],
+  "new_pours": [
+   {
+    "layer": 15,
+    "net": "GND",
+    "name": "AUTO_GND_L15",
+    "method": "solid"
+   }
+  ],
+  "plane_layer_trace_lines": 0,
+  "nets_with_30mil": [
+   "12V_PRI",
+   "12V_RAW",
+   "5V_PRI",
+   "SEC_A",
+   "SW_A",
+   "VIN",
+   "VIN_F",
+   "VOUT",
+   "VOUT_TERM"
+  ],
+  "nets_with_8mil_neck": [
+   "12V_SEC",
+   "3V3",
+   "BST_BUCK",
+   "DRV_BUCK",
+   "G1",
+   "G5",
+   "LED11_A",
+   "OVP_REF",
+   "Q8_G",
+   "Q9_G",
+   "RECT_P",
+   "SD_B"
+  ],
+  "net_widths_selected": {
+   "SW_A": {
+    "12": 2,
+    "20": 7,
+    "30": 45
+   },
+   "12V_PRI": {
+    "20": 9,
+    "30": 41
+   },
+   "VOUT": {
+    "20": 3,
+    "30": 36
+   },
+   "GND": {
+    "12": 91
+   },
+   "3V3": {
+    "8": 6,
+    "12": 86
+   }
+  },
+  "top_nets": [
+   [
+    "3V3",
+    {
+     "lines": 92,
+     "vias": 20,
+     "widths": {
+      "8": 6,
+      "12": 86
+     }
+    }
+   ],
+   [
+    "GND",
+    {
+     "lines": 91,
+     "vias": 49,
+     "widths": {
+      "12": 91
+     }
+    }
+   ],
+   [
+    "PGND",
+    {
+     "lines": 86,
+     "vias": 17,
+     "widths": {
+      "12": 86
+     }
+    }
+   ],
+   [
+    "VIN_PROT",
+    {
+     "lines": 60,
+     "vias": 14,
+     "widths": {
+      "12": 60
+     }
+    }
+   ],
+   [
+    "SW_A",
+    {
+     "lines": 54,
+     "vias": 6,
+     "widths": {
+      "12": 2,
+      "20": 7,
+      "30": 45
+     }
+    }
+   ],
+   [
+    "12V_PRI",
+    {
+     "lines": 50,
+     "vias": 2,
+     "widths": {
+      "20": 9,
+      "30": 41
+     }
+    }
+   ],
+   [
+    "12V_SEC",
+    {
+     "lines": 49,
+     "vias": 11,
+     "widths": {
+      "8": 1,
+      "12": 48
+     }
+    }
+   ],
+   [
+    "VOUT_ADC",
+    {
+     "lines": 49,
+     "vias": 17,
+     "widths": {
+      "12": 49
+     }
+    }
+   ]
+  ]
+ },
+ "drc": {
+  "connection_nets_before": 72,
+  "connection_nets_after": 16,
+  "connection_leafs_before": 358,
+  "connection_leafs_after": 56,
+  "clearance_leafs_before": 5,
+  "clearance_leafs_after": 5,
+  "clearance_subs_after": [
+   {
+    "name": "Device to Prohibited Region",
+    "n": 3
+   },
+   {
+    "name": "Board Outline to SMD Pad",
+    "n": 2
+   }
+  ],
+  "open_nets_after": [
+   {
+    "net": "GND",
+    "leaves": 2
+   },
+   {
+    "net": "PGND",
+    "leaves": 4
+   },
+   {
+    "net": "VOUT_F",
+    "leaves": 7
+   },
+   {
+    "net": "BST_A",
+    "leaves": 3
+   },
+   {
+    "net": "SW_B",
+    "leaves": 8
+   },
+   {
+    "net": "BST_B",
+    "leaves": 3
+   },
+   {
+    "net": "5V_PRI",
+    "leaves": 2
+   },
+   {
+    "net": "3V3",
+    "leaves": 2
+   },
+   {
+    "net": "5V_SEC",
+    "leaves": 10
+   },
+   {
+    "net": "SEC_B",
+    "leaves": 3
+   },
+   {
+    "net": "LO_A",
+    "leaves": 2
+   },
+   {
+    "net": "LO_B",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_A",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_B",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_A_MCU",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_B_MCU",
+    "leaves": 2
+   }
+  ]
+ },
+ "gerber_generated": false,
+ "conclusion": "极速引擎 ULTRA_FAST 在 180×120 粗摆副本上按 engineConfig 规则化布线：classes 线宽分档生效（width tiers 8/10/12/20/30，30mil×165 段 / 20mil×21 段 / 12mil×1254 段 / 8mil neck×35 段）、classes[].layers=[1,2] 把走线限制在 L1/L2（layerHist {'L1': 996, 'L2': 479}）；engineConfig.layers 声明 15=plane(GND) 后引擎在 L15 自动新建整层实心铺铜 AUTO_GND_L15（铺铜 1→2，L15 无走线），作业 10.2 s completed 写回「过孔 381、导线 1447、新建铺铜 1、重建铺铜 2」；DRC Connection Error 72 网/358 叶 → 16 网/56 叶（残余 16 网与 Step 2.8 同集），Clearance Error 5→5 不新增。边界：不改叠层类型（15/16 保持 SIGNAL）；若把内层改成 PLANE 类型或把层 16 标为 plane，极速引擎因板模型按 id 升序取「top/bottom」在 20% 失败（踩坑 21）。仅能力探针，非正式布线，不产 Gerber。",
+ "executed_at": "2026-12-19 12:39:30"
+}
