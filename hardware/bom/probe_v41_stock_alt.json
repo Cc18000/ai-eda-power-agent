@@ -1,0 +1,1104 @@
+{
+ "devices": {
+  "C116705": {
+   "name": "SS310_C116705",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "电压:100V 电流:3A",
+    "Supplier Part": "C116705",
+    "Manufacturer": "晶导微电子",
+    "Manufacturer Part": "SS310",
+    "Supplier Footprint": "SMA(DO-214AC)",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/SS310/117959.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "a98141b3792e4b05a2bac7b6c10abf1a",
+    "Designator": "D?",
+    "Footprint": "ecca913011dd4e3f852523a57d3616c9",
+    "3D Model": "4f1e9ef2303f48b48aa8ce0cacf8d7b1",
+    "3D Model Title": "SMA_L4.4-W2.8-LS5.4-RD",
+    "3D Model Transform": "204.724,102.362,0,0,0,0,0,0,0",
+    "Diode Configuration": "1个独立式",
+    "Voltage - Forward(Vf@If)": "850mV@3A",
+    "Voltage - DC Reverse(Vr)": "100V",
+    "Current - Rectified": "3A",
+    "Reverse Leakage Current (Ir)": "300uA@100V",
+    "Operating Junction Temperature Range": "-55℃~+125℃",
+    "Non-Repetitive Peak Forward Surge Current": "80A",
+    "Power Dissipation": "-",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "4827964b7299430b9e4005a7887fb42d",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C54426045": {
+   "name": "SS310_C54426045",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "肖特基势垒二极管，采用无空隙模塑塑料技术，高可靠性",
+    "Supplier Part": "C54426045",
+    "Manufacturer": "luJing(鲁晶)",
+    "Manufacturer Part": "SS310",
+    "Supplier Footprint": "SMA",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/SS310/57750639.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "67e4148db84145708a27fd9ef8345f7a",
+    "Designator": "D?",
+    "Footprint": "dffaa38b54bb4363be4bbcfdde212f07",
+    "3D Model": "1d20a911e9694ba6aaf6e9207164e4da",
+    "3D Model Title": "SMA_L4.3-W2.6-LS5.1-RD",
+    "3D Model Transform": "196.4563,102.362,0,0,0,0,0.001,-0.001,0",
+    "Diode Configuration": "1个独立式",
+    "Voltage - Forward(Vf@If)": "850mV@3A",
+    "Voltage - DC Reverse(Vr)": "100V",
+    "Current - Rectified": "3A",
+    "Reverse Leakage Current (Ir)": "500uA@100V",
+    "Operating Junction Temperature Range": "-55℃~+125℃",
+    "Non-Repetitive Peak Forward Surge Current": "75A",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "0ea71c78265a480ea1fd21e462b9dba6",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C23212": {
+   "name": "0603WAF6801T5E",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 6.8kΩ ±1%",
+    "Supplier Part": "C23212",
+    "Manufacturer": "UNI-ROYAL(厚声)",
+    "Manufacturer Part": "0603WAF6801T5E",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Basic Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF6801T5E/23939.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "aebf32ecfe1749b0a8d81cbc7a9d746f",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "6.8kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "100mW",
+    "Voltage-Supply(Max)": "75V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "e2cd673089d84efc8ae5db715408598b",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C1589": {
+   "name": "CL10B103KB8NNNC",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "10nF ±10% 50V",
+    "Supplier Part": "C1589",
+    "Manufacturer": "SAMSUNG(三星)",
+    "Manufacturer Part": "CL10B103KB8NNNC",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "b179634282da4811901296db6ce1e91b",
+    "Designator": "C?",
+    "Footprint": "76d6c29a47804db487f8a92b2621751b",
+    "3D Model": "ac125912035d415993ca9572d50418b1",
+    "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+    "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+    "Value": "10nF",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V",
+    "Temperature Coefficient": "X7R",
+    "Name": "={Value}"
+   },
+   "uuid": "03a827702a5d447dbe9d3571f0aad427",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C41417332": {
+   "name": "HX PM2.54-1x20P ZC",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "1x20P 间距:2.54mm 直插",
+    "Supplier Part": "C41417332",
+    "Manufacturer": "hanxia(韩下)",
+    "Manufacturer Part": "HX PM2.54-1x20P ZC",
+    "Supplier Footprint": "插件,P=2.54mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/HX%2520PM2.54-1x20P%2520ZC/43243336.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "86db460c79c848ac8add5487aee3b48f",
+    "Designator": "U?",
+    "Footprint": "c2f697455602438dad0243fd4a5eb5ea",
+    "3D Model": "db7015f7ad9d48b8a3b1188db02e3429",
+    "3D Model Title": "HDR-F-2.54_1x20",
+    "3D Model Transform": "1999.996,100,0,0,0,0,0,0,-118.11",
+    "Holes Structure": "1x20P",
+    "Pitch": "2.54mm",
+    "Row Spacing": "-",
+    "Circular Hole / Square Hole": "方孔",
+    "Mounting Type": "直插",
+    "Number of Rows": "单排",
+    "Number of Positions": "20P",
+    "Current Rating": "3A",
+    "Voltage Rating (Max)": "1kV",
+    "Holes Direction": "顶部",
+    "Insulation Height": "8.5mm",
+    "Contact Material": "黄铜",
+    "Contact Plating": "金",
+    "Operating Temperature": "-40℃~+105℃",
+    "PIN Length": "3.2mm",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "6db1790a5a1940e393a71c66c4f499ff",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C50984": {
+   "name": "HDR-F_2.54_1x20P",
+   "fp": "",
+   "other": {
+    "Convert to PCB": "yes",
+    "Add into BOM": "yes",
+    "Designator": "H?",
+    "Supplier Part": "C50984",
+    "Supplier Footprint": "插件",
+    "Symbol": "8b70e2d330674db986322e50b2a01ad9",
+    "Footprint": "c2f697455602438dad0243fd4a5eb5ea",
+    "3D Model": "db7015f7ad9d48b8a3b1188db02e3429",
+    "3D Model Title": "HDR-F-2.54_1x20",
+    "3D Model Transform": "1999.996,100,0,0,0,0,0,0,-118.11"
+   },
+   "uuid": "d89cee8ff8a54ac9bc876eff51b04d35",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C354610": {
+   "name": "CKCS5040-10uH/M",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "10uH ±20%",
+    "Supplier Part": "C354610",
+    "Manufacturer": "CENKER(岑科)",
+    "Manufacturer Part": "CKCS5040-10uH/M",
+    "Supplier Footprint": "SMD,5x5mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/CKCS5040-10uH%252FM/330235.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "73bc8d7611274725bbb4b121d8f3aea6",
+    "Designator": "L?",
+    "Footprint": "f6a077b8b5354cc58fd1f2105e6168f4",
+    "3D Model": "fe9d5f5e40b34b15925cbf0563ba007c",
+    "3D Model Title": "IND-SMD_L5.0-W5.0-H4.0_FNR50XXS",
+    "3D Model Transform": "196.85,196.85394,0,0,0,0,0,0,0",
+    "Value": "10uH",
+    "Tolerance": "±20%",
+    "Current Rating": "2.1A",
+    "Current - Saturation(Isat)": "2.5A",
+    "DC Resistance(DCR)": "64mΩ",
+    "Type": "磁胶屏蔽电感",
+    "Name": "={Value}"
+   },
+   "uuid": "00622e6b826b438285cda0576f22d48e",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C431344": {
+   "name": "CMLW5040S100MST",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "10uH ±20%",
+    "Supplier Part": "C431344",
+    "Manufacturer": "Cybermax(思博科技)",
+    "Manufacturer Part": "CMLW5040S100MST",
+    "Supplier Footprint": "SMD,5x5mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/CMLW5040S100MST/427566.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "b6fddf1ea54645b583edbdda948ef86a",
+    "Designator": "L?",
+    "Footprint": "f8eac862dcea43ed825df663605e212e",
+    "3D Model": "a6d3f35a5675415b8bbbfdb4fa390ba3",
+    "3D Model Title": "IND-SMD_L5.0-W5.0_VLS5045EX-6R8M",
+    "3D Model Transform": "196.85,196.85,0,270,0,0,0,0.079,0",
+    "Value": "10uH",
+    "Tolerance": "±20%",
+    "Current Rating": "2.1A",
+    "Current - Saturation(Isat)": "2.9A",
+    "DC Resistance(DCR)": "55mΩ",
+    "Type": "磁胶屏蔽电感",
+    "Application Grade": "消费级",
+    "Name": "={Value}"
+   },
+   "uuid": "09af08904e85414fbb6fba372a0f5bc7",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C2992384": {
+   "name": "B2412S-2WR3_C2992384",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "2W定电压输入隔离非稳压单路输出DC/DC电源模块",
+    "Supplier Part": "C2992384",
+    "Manufacturer": "YLPTEC(易川)",
+    "Manufacturer Part": "B2412S-2WR3",
+    "Supplier Footprint": "SIP,19.5x7mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/B2412S-2WR3/3456887.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "3c47e852e9a943dbaf6d4df88a8a9302",
+    "Designator": "U?",
+    "Footprint": "77554baa96854fc083ebb1edbb327b03",
+    "3D Model": "7721b040e2e04851b03f00c78131a541",
+    "3D Model Title": "PWRM-TH_YLPTEC_BXXXXS-2WR3",
+    "3D Model Transform": "773.6205,277.5585,0,0,0,0,50,-102.283,-157.48",
+    "Type": "-",
+    "Number of Outputs": "1",
+    "Output Power": "2W",
+    "Voltage - Supply": "21.6V~26.4V",
+    "Conversion Efficiency": "89%",
+    "Output Voltage": "12V",
+    "Output Current(Max)": "166mA",
+    "Capacitive Load(Max)": "560uF",
+    "Isolation Voltage(Vrms)": "1.5kV",
+    "Features": "短路保护；自动故障恢复；过热保护",
+    "Operating Temperature": "-40℃~+85℃",
+    "Value": "100kHz",
+    "Quiescent Supply Current": "-",
+    "Ripple Noise": "50mVp-p",
+    "Length": "19.5mm",
+    "Width": "7mm",
+    "Height": "10mm",
+    "Voltage Regulation": "非稳压型",
+    "Name": "={Value}"
+   },
+   "uuid": "f663c6afe470474c858e237f0d5519aa",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C5365313": {
+   "name": "B2412S-2WR3_C5365313",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "直流隔离电源模块24V转12V短路保护",
+    "Supplier Part": "C5365313",
+    "Manufacturer": "HI-LINK(海凌科)",
+    "Manufacturer Part": "B2412S-2WR3",
+    "Supplier Footprint": "SIP-4",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/B2412S-2WR3/6196404.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "3a773ce9393d48eba570bd645cb247a5",
+    "Designator": "U?",
+    "Footprint": "b4130194d0244434a5b52e9eb9b452c4",
+    "3D Model": "dcaf391937544b84b5606fc56b860a83",
+    "3D Model Title": "PWRM-TH_IBXX05S-2WR3",
+    "3D Model Transform": "773.6205,277.5585,0,0,0,0,50.906,-100.669,-137.795",
+    "Type": "塑封型",
+    "Number of Outputs": "1",
+    "Output Power": "2W",
+    "Voltage - Supply": "21.6V~26.4V",
+    "Conversion Efficiency": "91%",
+    "Output Voltage": "12V",
+    "Output Current(Max)": "166mA",
+    "Capacitive Load(Max)": "560uF",
+    "Isolation Voltage(Vrms)": "1.5kV",
+    "Operating Temperature": "-40℃~+85℃",
+    "Value": "100kHz",
+    "Quiescent Supply Current": "1mA",
+    "Ripple Noise": "30mVp-p；80mVp-p",
+    "Length": "19.5mm",
+    "Width": "7mm",
+    "Height": "10mm",
+    "Voltage Regulation": "非稳压型",
+    "Name": "={Value}"
+   },
+   "uuid": "41bdab664f564f53aef6b7adc443e14a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C125331": null,
+  "C129949": {
+   "name": "INA240A2PWR",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "具有增强型PWM抑制功能的高侧和低侧双向零漂移电流感测放大器",
+    "Supplier Part": "C129949",
+    "Manufacturer": "TI(德州仪器)",
+    "Manufacturer Part": "INA240A2PWR",
+    "Supplier Footprint": "TSSOP-8",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/ina240.pdf",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "280e1ca6db714c13bda89aa72a3f82ca",
+    "Designator": "U?",
+    "Footprint": "df959d22eb714199a63813fd49ed330e",
+    "3D Model": "85577802f9634e7e85ffa2fd25a37b6f",
+    "3D Model Title": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL-2",
+    "3D Model Transform": "118.11,251.968,0,0,0,0,0,0,0",
+    "Number of Channels": "1",
+    "Vcm - Common Mode Voltage": "-4V~80V",
+    "Gain": "50V/V",
+    "Bandwidth": "400kHz",
+    "Ib - Input Bias Current": "90uA",
+    "Vos - Input Offset Voltage": "5uV",
+    "Operating Temperature": "-40℃~+125℃",
+    "Differential Voltage": "±80V",
+    "Single Supply": "2.7V~5.5V",
+    "Dual Supply": "-",
+    "Quiescent Current": "1.8mA",
+    "Output Current": "-",
+    "Input Offset Voltage Drift(Vos TC)": "250nV/℃",
+    "Slew Rate": "2V/us",
+    "Common Mode Rejection Ratio (CMRR)": "132dB",
+    "Noise density(eN)": "40nV/√Hz@1kHz",
+    "Features": "模拟输出接口；双向检测；零漂移/自动稳零；可编程输出基准电平",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "7e12e2e956d147748bfcc00812494df7",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C2060768": {
+   "name": "INA240A2DR",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "电流检测放大器指南",
+    "Supplier Part": "C2060768",
+    "Manufacturer": "TI(德州仪器)",
+    "Manufacturer Part": "INA240A2DR",
+    "Supplier Footprint": "SOIC-8",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/ina240.pdf",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "54f0851d17874e0993f65ca23aab5126",
+    "Designator": "U?",
+    "Footprint": "2e6932429ae745aea190762fe65ff34b",
+    "3D Model": "e81d2f7d937b4a6ab1dca543ff5d56a4",
+    "3D Model Title": "SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27",
+    "3D Model Transform": "192.913,236.22,0,0,0,0,0,0,0",
+    "Number of Channels": "1",
+    "Vcm - Common Mode Voltage": "-4V~80V",
+    "Gain": "50V/V",
+    "Bandwidth": "400kHz",
+    "Ib - Input Bias Current": "90uA",
+    "Vos - Input Offset Voltage": "5uV",
+    "Operating Temperature": "-40℃~+125℃",
+    "Differential Voltage": "±80V",
+    "Single Supply": "2.7V~5.5V",
+    "Dual Supply": "-",
+    "Quiescent Current": "1.8mA",
+    "Output Current": "-",
+    "Input Offset Voltage Drift(Vos TC)": "250nV/℃",
+    "Slew Rate": "2V/us",
+    "Common Mode Rejection Ratio (CMRR)": "132dB",
+    "Noise density(eN)": "40nV/√Hz@1kHz",
+    "Features": "模拟输出接口；双向检测；零漂移/自动稳零；可编程输出基准电平",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "b98f63f0007945e590c9349f30e985fe",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  }
+ },
+ "pins": {
+  "C116705": [
+   {
+    "n": "2",
+    "nm": "A",
+    "side": "right",
+    "x": 20,
+    "y": 0,
+    "pinId": "0e03f570b7011f3b-e3"
+   },
+   {
+    "n": "1",
+    "nm": "K",
+    "side": "left",
+    "x": -20,
+    "y": 0,
+    "pinId": "0e03f570b7011f3b-e7"
+   }
+  ],
+  "C54426045": [
+   {
+    "n": "2",
+    "nm": "A",
+    "side": "right",
+    "x": 140,
+    "y": 0,
+    "pinId": "442b0ad14accf844-e0"
+   },
+   {
+    "n": "1",
+    "nm": "K",
+    "side": "left",
+    "x": 100,
+    "y": 0,
+    "pinId": "442b0ad14accf844-e4"
+   }
+  ],
+  "C23212": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 260,
+    "y": 0,
+    "pinId": "bfdf12d2cc7fc6e0-e3"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 220,
+    "y": 0,
+    "pinId": "bfdf12d2cc7fc6e0-e7"
+   }
+  ],
+  "C1589": [
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 345,
+    "y": 0,
+    "pinId": "3bd2e3e0db659053-e5"
+   },
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 375,
+    "y": 0,
+    "pinId": "3bd2e3e0db659053-e9"
+   }
+  ],
+  "C41417332": [
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 460,
+    "y": 95,
+    "pinId": "65d4d2eef89da931-e5"
+   },
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "left",
+    "x": 460,
+    "y": 85,
+    "pinId": "65d4d2eef89da931-e9"
+   },
+   {
+    "n": "3",
+    "nm": "3",
+    "side": "left",
+    "x": 460,
+    "y": 75,
+    "pinId": "65d4d2eef89da931-e13"
+   },
+   {
+    "n": "4",
+    "nm": "4",
+    "side": "left",
+    "x": 460,
+    "y": 65,
+    "pinId": "65d4d2eef89da931-e17"
+   },
+   {
+    "n": "5",
+    "nm": "5",
+    "side": "left",
+    "x": 460,
+    "y": 55,
+    "pinId": "65d4d2eef89da931-e21"
+   },
+   {
+    "n": "6",
+    "nm": "6",
+    "side": "left",
+    "x": 460,
+    "y": 45,
+    "pinId": "65d4d2eef89da931-e25"
+   },
+   {
+    "n": "7",
+    "nm": "7",
+    "side": "left",
+    "x": 460,
+    "y": 35,
+    "pinId": "65d4d2eef89da931-e29"
+   },
+   {
+    "n": "8",
+    "nm": "8",
+    "side": "left",
+    "x": 460,
+    "y": 25,
+    "pinId": "65d4d2eef89da931-e33"
+   },
+   {
+    "n": "9",
+    "nm": "9",
+    "side": "left",
+    "x": 460,
+    "y": 15,
+    "pinId": "65d4d2eef89da931-e37"
+   },
+   {
+    "n": "10",
+    "nm": "10",
+    "side": "left",
+    "x": 460,
+    "y": 5,
+    "pinId": "65d4d2eef89da931-e41"
+   },
+   {
+    "n": "11",
+    "nm": "11",
+    "side": "left",
+    "x": 460,
+    "y": -5,
+    "pinId": "65d4d2eef89da931-e45"
+   },
+   {
+    "n": "12",
+    "nm": "12",
+    "side": "left",
+    "x": 460,
+    "y": -15,
+    "pinId": "65d4d2eef89da931-e49"
+   },
+   {
+    "n": "13",
+    "nm": "13",
+    "side": "left",
+    "x": 460,
+    "y": -25,
+    "pinId": "65d4d2eef89da931-e53"
+   },
+   {
+    "n": "14",
+    "nm": "14",
+    "side": "left",
+    "x": 460,
+    "y": -35,
+    "pinId": "65d4d2eef89da931-e57"
+   },
+   {
+    "n": "15",
+    "nm": "15",
+    "side": "left",
+    "x": 460,
+    "y": -45,
+    "pinId": "65d4d2eef89da931-e61"
+   },
+   {
+    "n": "16",
+    "nm": "16",
+    "side": "left",
+    "x": 460,
+    "y": -55,
+    "pinId": "65d4d2eef89da931-e65"
+   },
+   {
+    "n": "17",
+    "nm": "17",
+    "side": "left",
+    "x": 460,
+    "y": -65,
+    "pinId": "65d4d2eef89da931-e69"
+   },
+   {
+    "n": "18",
+    "nm": "18",
+    "side": "left",
+    "x": 460,
+    "y": -75,
+    "pinId": "65d4d2eef89da931-e73"
+   },
+   {
+    "n": "19",
+    "nm": "19",
+    "side": "left",
+    "x": 460,
+    "y": -85,
+    "pinId": "65d4d2eef89da931-e77"
+   },
+   {
+    "n": "20",
+    "nm": "20",
+    "side": "left",
+    "x": 460,
+    "y": -95,
+    "pinId": "65d4d2eef89da931-e81"
+   }
+  ],
+  "C50984": [
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 585,
+    "y": 95,
+    "pinId": "67d005bb9c8dd786-e17"
+   },
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "left",
+    "x": 585,
+    "y": 85,
+    "pinId": "67d005bb9c8dd786-e29"
+   },
+   {
+    "n": "3",
+    "nm": "3",
+    "side": "left",
+    "x": 585,
+    "y": 75,
+    "pinId": "67d005bb9c8dd786-e41"
+   },
+   {
+    "n": "4",
+    "nm": "4",
+    "side": "left",
+    "x": 585,
+    "y": 65,
+    "pinId": "67d005bb9c8dd786-e53"
+   },
+   {
+    "n": "5",
+    "nm": "5",
+    "side": "left",
+    "x": 585,
+    "y": 55,
+    "pinId": "67d005bb9c8dd786-e65"
+   },
+   {
+    "n": "6",
+    "nm": "6",
+    "side": "left",
+    "x": 585,
+    "y": 45,
+    "pinId": "67d005bb9c8dd786-e77"
+   },
+   {
+    "n": "7",
+    "nm": "7",
+    "side": "left",
+    "x": 585,
+    "y": 35,
+    "pinId": "67d005bb9c8dd786-e89"
+   },
+   {
+    "n": "8",
+    "nm": "8",
+    "side": "left",
+    "x": 585,
+    "y": 25,
+    "pinId": "67d005bb9c8dd786-e101"
+   },
+   {
+    "n": "9",
+    "nm": "9",
+    "side": "left",
+    "x": 585,
+    "y": 15,
+    "pinId": "67d005bb9c8dd786-e113"
+   },
+   {
+    "n": "10",
+    "nm": "10",
+    "side": "left",
+    "x": 585,
+    "y": 5,
+    "pinId": "67d005bb9c8dd786-e125"
+   },
+   {
+    "n": "11",
+    "nm": "11",
+    "side": "left",
+    "x": 585,
+    "y": -5,
+    "pinId": "67d005bb9c8dd786-e137"
+   },
+   {
+    "n": "12",
+    "nm": "12",
+    "side": "left",
+    "x": 585,
+    "y": -15,
+    "pinId": "67d005bb9c8dd786-e149"
+   },
+   {
+    "n": "13",
+    "nm": "13",
+    "side": "left",
+    "x": 585,
+    "y": -25,
+    "pinId": "67d005bb9c8dd786-e161"
+   },
+   {
+    "n": "14",
+    "nm": "14",
+    "side": "left",
+    "x": 585,
+    "y": -35,
+    "pinId": "67d005bb9c8dd786-e173"
+   },
+   {
+    "n": "15",
+    "nm": "15",
+    "side": "left",
+    "x": 585,
+    "y": -45,
+    "pinId": "67d005bb9c8dd786-e185"
+   },
+   {
+    "n": "16",
+    "nm": "16",
+    "side": "left",
+    "x": 585,
+    "y": -55,
+    "pinId": "67d005bb9c8dd786-e197"
+   },
+   {
+    "n": "17",
+    "nm": "17",
+    "side": "left",
+    "x": 585,
+    "y": -65,
+    "pinId": "67d005bb9c8dd786-e209"
+   },
+   {
+    "n": "18",
+    "nm": "18",
+    "side": "left",
+    "x": 585,
+    "y": -75,
+    "pinId": "67d005bb9c8dd786-e221"
+   },
+   {
+    "n": "19",
+    "nm": "19",
+    "side": "left",
+    "x": 585,
+    "y": -85,
+    "pinId": "67d005bb9c8dd786-e233"
+   },
+   {
+    "n": "20",
+    "nm": "20",
+    "side": "left",
+    "x": 585,
+    "y": -95,
+    "pinId": "67d005bb9c8dd786-e245"
+   }
+  ],
+  "C354610": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 740,
+    "y": 0,
+    "pinId": "0926ce30a71c5fa9-e3"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 700,
+    "y": 0,
+    "pinId": "0926ce30a71c5fa9-e7"
+   }
+  ],
+  "C431344": [
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 820,
+    "y": 0,
+    "pinId": "2ce8326666563586-e7"
+   },
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 860,
+    "y": 0,
+    "pinId": "2ce8326666563586-e11"
+   }
+  ],
+  "C2992384": [
+   {
+    "n": "6",
+    "nm": "+VO",
+    "side": "left",
+    "x": -20,
+    "y": -120,
+    "pinId": "b15512b5dfff968e-e3"
+   },
+   {
+    "n": "4",
+    "nm": "-Vo",
+    "side": "left",
+    "x": -20,
+    "y": -100,
+    "pinId": "b15512b5dfff968e-e7"
+   },
+   {
+    "n": "2",
+    "nm": "GND",
+    "side": "left",
+    "x": -20,
+    "y": -80,
+    "pinId": "b15512b5dfff968e-e11"
+   },
+   {
+    "n": "1",
+    "nm": "Vin",
+    "side": "left",
+    "x": -20,
+    "y": -70,
+    "pinId": "b15512b5dfff968e-e15"
+   }
+  ],
+  "C5365313": [
+   {
+    "n": "1",
+    "nm": "+VIN",
+    "side": "left",
+    "x": 75,
+    "y": -95,
+    "pinId": "65ce37b1267a0531-e5"
+   },
+   {
+    "n": "2",
+    "nm": "-VIN",
+    "side": "left",
+    "x": 75,
+    "y": -105,
+    "pinId": "65ce37b1267a0531-e9"
+   },
+   {
+    "n": "4",
+    "nm": "-VOUT",
+    "side": "right",
+    "x": 165,
+    "y": -105,
+    "pinId": "65ce37b1267a0531-e13"
+   },
+   {
+    "n": "6",
+    "nm": "+VOUT",
+    "side": "right",
+    "x": 165,
+    "y": -95,
+    "pinId": "65ce37b1267a0531-e17"
+   }
+  ],
+  "C129949": [
+   {
+    "n": "1",
+    "nm": "NC",
+    "side": "left",
+    "x": 190,
+    "y": -85,
+    "pinId": "63975d98eb591da9-e6"
+   },
+   {
+    "n": "2",
+    "nm": "IN+",
+    "side": "left",
+    "x": 190,
+    "y": -95,
+    "pinId": "63975d98eb591da9-e10"
+   },
+   {
+    "n": "3",
+    "nm": "IN-",
+    "side": "left",
+    "x": 190,
+    "y": -105,
+    "pinId": "63975d98eb591da9-e14"
+   },
+   {
+    "n": "4",
+    "nm": "GND",
+    "side": "left",
+    "x": 190,
+    "y": -115,
+    "pinId": "63975d98eb591da9-e18"
+   },
+   {
+    "n": "5",
+    "nm": "VS",
+    "side": "right",
+    "x": 290,
+    "y": -115,
+    "pinId": "63975d98eb591da9-e22"
+   },
+   {
+    "n": "6",
+    "nm": "REF2",
+    "side": "right",
+    "x": 290,
+    "y": -105,
+    "pinId": "63975d98eb591da9-e26"
+   },
+   {
+    "n": "7",
+    "nm": "REF1",
+    "side": "right",
+    "x": 290,
+    "y": -95,
+    "pinId": "63975d98eb591da9-e30"
+   },
+   {
+    "n": "8",
+    "nm": "OUT",
+    "side": "right",
+    "x": 290,
+    "y": -85,
+    "pinId": "63975d98eb591da9-e34"
+   }
+  ],
+  "C2060768": [
+   {
+    "n": "1",
+    "nm": "IN-",
+    "side": "left",
+    "x": 315,
+    "y": -85,
+    "pinId": "a1ab9a1de1441af7-e5"
+   },
+   {
+    "n": "2",
+    "nm": "GND",
+    "side": "left",
+    "x": 315,
+    "y": -95,
+    "pinId": "a1ab9a1de1441af7-e9"
+   },
+   {
+    "n": "3",
+    "nm": "REF2",
+    "side": "left",
+    "x": 315,
+    "y": -105,
+    "pinId": "a1ab9a1de1441af7-e13"
+   },
+   {
+    "n": "4",
+    "nm": "NC",
+    "side": "left",
+    "x": 315,
+    "y": -115,
+    "pinId": "a1ab9a1de1441af7-e17"
+   },
+   {
+    "n": "5",
+    "nm": "OUT",
+    "side": "right",
+    "x": 405,
+    "y": -115,
+    "pinId": "a1ab9a1de1441af7-e21"
+   },
+   {
+    "n": "6",
+    "nm": "VS",
+    "side": "right",
+    "x": 405,
+    "y": -105,
+    "pinId": "a1ab9a1de1441af7-e25"
+   },
+   {
+    "n": "7",
+    "nm": "REF1",
+    "side": "right",
+    "x": 405,
+    "y": -95,
+    "pinId": "a1ab9a1de1441af7-e29"
+   },
+   {
+    "n": "8",
+    "nm": "IN+",
+    "side": "right",
+    "x": 405,
+    "y": -85,
+    "pinId": "a1ab9a1de1441af7-e33"
+   }
+  ]
+ },
+ "placed": {
+  "C116705": {
+   "pid": "0e03f570b7011f3b"
+  },
+  "C54426045": {
+   "pid": "442b0ad14accf844"
+  },
+  "C23212": {
+   "pid": "bfdf12d2cc7fc6e0"
+  },
+  "C1589": {
+   "pid": "3bd2e3e0db659053"
+  },
+  "C41417332": {
+   "pid": "65d4d2eef89da931"
+  },
+  "C50984": {
+   "pid": "67d005bb9c8dd786"
+  },
+  "C354610": {
+   "pid": "0926ce30a71c5fa9"
+  },
+  "C431344": {
+   "pid": "2ce8326666563586"
+  },
+  "C2992384": {
+   "pid": "b15512b5dfff968e"
+  },
+  "C5365313": {
+   "pid": "65ce37b1267a0531"
+  },
+  "C129949": {
+   "pid": "63975d98eb591da9"
+  },
+  "C2060768": {
+   "pid": "a1ab9a1de1441af7"
+  }
+ },
+ "sch": {
+  "name": "Schematic1",
+  "pages": [],
+  "proj": "PV41SA_022452"
+ },
+ "created": [
+  "P2",
+  "P1"
+ ],
+ "probed_at": "2026-12-20 02:25:08",
+ "project": "PV41SA_022452"
+}

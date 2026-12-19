@@ -78,7 +78,53 @@
    }
   },
   "qty_C46550472": 2,
-  "eda_sync": "原理图 v4.1 已生成并导出（verify_main_v41.py: 129/129 LCSC+MPN crosscheck）"
+  "eda_sync": "原理图 v4.1 已生成并导出（verify_main_v41.py: 129/129 LCSC+MPN crosscheck）",
+  "stock_check_2026-12-20": {
+   "snapshot_time": "2026-12-20 02:15:49 (re-verified 02:21-02:26)",
+   "method": "wmsc.lcsc.com/ftps/wm/product/detail?productCode=<LCSC> stockNumber (domestic+overseas)",
+   "unique_lcsc": 75,
+   "purchase_qty_per_set": 177,
+   "query_failures": 0,
+   "gate_rule": "every LCSC item in stock with >=10 board sets coverage",
+   "gate_verdict": "FAIL - layout gate blocked pending decisions",
+   "recovery_report": "hardware/bom/STOCK_v4.1_RECOVERY.md",
+   "recovery_probe": "hardware/bom/probe_v41_stock_alt.json",
+   "zero_stock": {
+    "C142454": 0,
+    "C2060768": 0,
+    "C2103766": 0,
+    "C53244563": 0,
+    "C57112": 0
+   },
+   "api_no_data": {
+    "C84608": "wmsc detail result=null (item page 85779 exists)",
+    "C970829": "wmsc detail result=null (item page 1060572 exists)",
+    "C37354276": "wmsc detail result=null"
+   },
+   "low_stock": {
+    "C51484194": {
+     "stock": 9,
+     "boards": 9
+    },
+    "C39327599": {
+     "stock": 10,
+     "boards": 10
+    }
+   },
+   "proposed_substitutes_not_applied": {
+    "C142454 (D1,D2,D5,D6,D_RCD SS310)": "C15874 MDD SS310 SMA stock 313940 (alt C2848687 298720, C116705 9320 EDA-probed, C54426045 940)",
+    "C2103766 (R_RT 6.8k)": "C23212 UNI-ROYAL 0603WAF6801T5E stock 722100 (EDA-probed)",
+    "C57112 (C31-33 10nF)": "C1589 Samsung CL10B103KB8NNNC stock 930650 (EDA-probed)",
+    "C53244563 (H1,H2 1x20P header)": "C41417332 hanxia stock 2765 (EDA-probed) or C46595982 XFCN stock 2095 (pin 3.2mm exact); alt C50984 320",
+    "C84608 (L4 10uH)": "C167967 cjiang FNR5040S100MT stock 31290 (alt C7427121 25070, C354610 4600 EDA-probed); old code wmsc detail result=null",
+    "C970829 (PS1 B2412S-2WR3)": "C2992384 YLPTEC stock 1156 (EDA-probed) or C7500924 EVISUN 699; alt C5365313 12; old code wmsc detail result=null",
+    "C37354276 (TRM1 E0508)": "C125331 HIWA E0508 stock 1589 (off-board accessory, no EDA lib expected); old code wmsc detail result=null",
+    "C2060768 (U7 INA240A2DR)": "NO SOIC-8 gain-50 stock. 2A: TSSOP-8 C129949 INA240A2PWR (308, EDA-probed) or C544529 INA240A2QPWRQ1 (193) -> footprint + symbol pin-number remap (D vs PW pinout differs), no gain/firmware change; 2B: SOIC-8 INA240A1DR C2060769 (10842, gain 20) + Rsh/firmware recalibration (not recommended); 2C: order/restock C2060768",
+    "C51484194 (L2, stock 9)": "keep + confirm restock (9 boards) OR C53190548 PROD Tech 1mH 5A D=13mm THT stock 440 (ECO-012 had rejected it on L-I derating; needs re-decision + footprint + re-sim)",
+    "C39327599 (T1, stock 10)": "10 boards borderline (0 margin); order early / confirm restock; POE36PR-12ED only with redesign. L3 C52128410 stock 20 = next bottleneck"
+   },
+   "companion_mapping": "hardware/bom/stock_recovery_v41.json (2026-12-20 02:26, query/list candidates + A/B/C verdicts)"
+  }
  },
  "items": [
   {

@@ -1,0 +1,824 @@
+{
+ "report": "stock_recovery_v41",
+ "title": "BOM v4.1 立创现货缺口补救映射（LCSC stock recovery）",
+ "generated_at": "2026-12-20 02:26 +08:00",
+ "source_bom": "hardware/bom/BOM_v4.1.csv",
+ "baseline_stock_check": "hardware/bom/STOCK_v4.1.md (2026-12-20 02:15:49)",
+ "api": "GET https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=<Cxxxxx> ; list search POST https://wmsc.lcsc.com/ftps/wm/product/query/list",
+ "stock_snapshot_window": "2026-12-20 02:24:28 ~ 02:25:05 (GMT+8)",
+ "notes": [
+  "stock = LCSC global stockNumber at the snapshot window; may change intraday.",
+  "boards_cover = floor(stock / qty_per_board).",
+  "eda_svg = LCSC detail edaSvgInfo non-empty (EasyEDA symbol/footprint preview exists) -> EDA library likely resolvable; NOT verified with JLCEDA getByLcscIds here.",
+  "verdict: A = same spec/same footprint drop-in; B = BOM/LCSC-id/brand swap, footprint & pinout unchanged, no schematic/PCB change; C = footprint/symbol/design change required; D = no abundant in-stock replacement.",
+  "No schematic/BOM edits and no git commits were made by this report."
+ ],
+ "mapping": {
+  "C142454": {
+   "refs": [
+    "D5",
+    "D6",
+    "D1",
+    "D2",
+    "D_RCD"
+   ],
+   "qty_per_board": 5,
+   "old": {
+    "mpn": "SS310",
+    "brand": "Yenji Elec (元基)",
+    "pkg": "SMA(DO-214AC)",
+    "stock": 0,
+    "min_buy": 10,
+    "usd1": 0.0507
+   },
+   "status": "zero_stock",
+   "verdict": "A",
+   "new_lcsc": "C15874",
+   "mpn": "SS310",
+   "brand": "MDD(Microdiode Semiconductor)",
+   "pkg": "SMA(DO-214AC)",
+   "key_specs": "100V/3A Schottky; Vf 850mV@3A; Ir 300uA@100V; IFSM 80A; -55~+125C",
+   "stock": 313940,
+   "min_buy": 20,
+   "usd1": 0.0369,
+   "boards_cover": 62788,
+   "eda_svg": true,
+   "spec_difference": "Same 100V/3A SMA Schottky class; Vf/Ir equal to typical SS310; brand change only.",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C2848687",
+     "mpn": "SS310",
+     "brand": "GOODWORK",
+     "stock": 298720,
+     "min_buy": 20,
+     "usd1": 0.0362,
+     "boards_cover": 59744,
+     "eda_svg": true,
+     "note": "SMA 100V/3A; Ir 20uA; -65~+150C"
+    },
+    {
+     "lcsc": "C7420364",
+     "mpn": "SS310",
+     "brand": "R+O",
+     "stock": 280300,
+     "min_buy": 20,
+     "usd1": 0.0376,
+     "boards_cover": 56060,
+     "eda_svg": true,
+     "note": "SMA 100V/3A; Ir 50uA"
+    },
+    {
+     "lcsc": "C513470",
+     "mpn": "SS310",
+     "brand": "Slkor",
+     "stock": 111240,
+     "min_buy": 20,
+     "usd1": 0.0425,
+     "boards_cover": 22248,
+     "eda_svg": true,
+     "note": "SMA 100V/3A; Ir 100uA"
+    },
+    {
+     "lcsc": "C3014013",
+     "mpn": "SS310",
+     "brand": "FOSAN",
+     "stock": 79880,
+     "min_buy": 20,
+     "usd1": 0.0274,
+     "boards_cover": 15976,
+     "eda_svg": true,
+     "note": "SMA 100V/3A; Ir 20uA"
+    },
+    {
+     "lcsc": "C54426045",
+     "mpn": "SS310",
+     "brand": "luJing (鲁晶)",
+     "stock": 940,
+     "min_buy": 20,
+     "usd1": 0.028,
+     "boards_cover": 188,
+     "eda_svg": true,
+     "note": "Already listed in BOM as alternate; stock only 940"
+    }
+   ]
+  },
+  "C2060768": {
+   "refs": [
+    "U7"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "INA240A2DR",
+    "brand": "TI",
+    "pkg": "SOIC-8",
+    "stock": 0,
+    "min_buy": 1,
+    "usd1": 2.2163
+   },
+   "status": "zero_stock",
+   "verdict": "C",
+   "new_lcsc": "C544529",
+   "mpn": "INA240A2QPWRQ1",
+   "brand": "TI",
+   "pkg": "TSSOP-8",
+   "key_specs": "Gain 50 V/V; -4~80V CM; 400kHz; 2.7~5.5V; Vos 5uV; AEC-Q100 (Q1)",
+   "stock": 193,
+   "min_buy": 1,
+   "usd1": 4.4592,
+   "boards_cover": 193,
+   "eda_svg": true,
+   "spec_difference": "Exact same die/gain (50 V/V) and electrical specs; package TSSOP-8 instead of SOIC-8. TI datasheet Table 6-1: pin numbers differ between D (SOIC) and PW (TSSOP): GND 2->4, IN- 1->3, IN+ 8->2, NC 4->1, OUT 5->8, REF1 7->7, REF2 3->6, VS 6->5. No circuit/scaling change if the LCSC library part is used.",
+   "schematic_change": true,
+   "footprint_change": true,
+   "change_detail": "SOIC-8 -> TSSOP-8 footprint; symbol pin numbers remap (same pin names). NO gain/scaling change: I_SENSE stays 2.5V/A, OCP 2.9V=1.16A, firmware unchanged.",
+   "in_stock_exact_soic8_a2": false,
+   "alternatives": [
+    {
+     "lcsc": "C129949",
+     "mpn": "INA240A2PWR",
+     "brand": "TI",
+     "pkg": "TSSOP-8",
+     "stock": 308,
+     "min_buy": 1,
+     "usd1": 6.7361,
+     "boards_cover": 308,
+     "eda_svg": true,
+     "note": "Same gain 50, industrial grade, TSSOP-8; highest stock of exact-gain parts"
+    },
+    {
+     "lcsc": "C2060769",
+     "mpn": "INA240A1DR",
+     "brand": "TI",
+     "pkg": "SOIC-8",
+     "stock": 10842,
+     "min_buy": 1,
+     "usd1": 4.7305,
+     "boards_cover": 10842,
+     "eda_svg": true,
+     "note": "SOIC-8 drop-in footprint BUT gain 20 (not 50). To keep 2.5V/A change Rsh 0.05->0.125ohm; 0.125ohm 2512 not stocked; nearest 0.120ohm C2904255 (HoJLR2512-3W-120mR-1%, Milliohm, stock 2490, MOQ 10, $0.0755, EDA true) gives 2.4V/A (-4%): OCP 2.9V becomes 1.21A (+4%); needs schematic value change, firmware gain scaling and OCP recalibration. Alternative: 2x 0.25ohm (C2903484, stock 70340) in parallel = 0.125ohm exact, but adds a part/layout."
+    },
+    {
+     "lcsc": "C527535",
+     "mpn": "INA240A4DR",
+     "brand": "TI",
+     "pkg": "SOIC-8",
+     "stock": 1465,
+     "min_buy": 1,
+     "usd1": 3.0773,
+     "boards_cover": 1465,
+     "eda_svg": true,
+     "note": "SOIC-8, gain 200; would need Rsh 0.0125ohm (not stocked) -> same scaling problem; not recommended"
+    },
+    {
+     "lcsc": "C544538",
+     "mpn": "INA240A3PWR",
+     "brand": "TI",
+     "pkg": "TSSOP-8",
+     "stock": 2143,
+     "min_buy": 1,
+     "usd1": 4.7137,
+     "boards_cover": 2143,
+     "eda_svg": true,
+     "note": "Gain 100, TSSOP-8; would need Rsh 0.025ohm + threshold changes; not recommended"
+    },
+    {
+     "lcsc": "C2057365",
+     "mpn": "INA240A2QDRQ1",
+     "brand": "TI",
+     "pkg": "SOIC-8",
+     "stock": 0,
+     "min_buy": 1,
+     "usd1": 4.4311,
+     "boards_cover": 0,
+     "eda_svg": true,
+     "note": "Exact SOIC-8 gain 50, but stock 0"
+    },
+    {
+     "lcsc": "C2870362",
+     "mpn": "INA240A2EDRQ1",
+     "brand": "TI",
+     "pkg": "SOIC-8",
+     "stock": 0,
+     "min_buy": 1,
+     "usd1": 4.3087,
+     "boards_cover": 0,
+     "eda_svg": true,
+     "note": "Exact SOIC-8 gain 50, but stock 0"
+    }
+   ],
+   "lcsc_official_alternates": [
+    "C2060584 (INA240A3DR, SOIC-8, gain 100, stock 19)",
+    "C527535 (INA240A4DR, SOIC-8, gain 200, stock 1465)",
+    "C1512996 (INA240A3QDRQ1, stock 5)",
+    "C1346913 (INA240A4QDRQ1, stock 1)",
+    "C2058489 (INA240A4EDRQ1, stock 11)"
+   ]
+  },
+  "C2103766": {
+   "refs": [
+    "R_RT"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "ESR03EZPF6801",
+    "brand": "ROHM",
+    "pkg": "0603",
+    "stock": 0,
+    "min_buy": 1,
+    "usd1": 0.0121
+   },
+   "status": "zero_stock",
+   "verdict": "A",
+   "new_lcsc": "C23212",
+   "mpn": "0603WAF6801T5E",
+   "brand": "UNI-ROYAL (厚声)",
+   "pkg": "0603",
+   "key_specs": "6.8kohm ±1%; 100mW; 75V; ±100ppm/C; thick film; -55~+155C",
+   "stock": 722100,
+   "min_buy": 100,
+   "usd1": 0.0016,
+   "boards_cover": 722100,
+   "eda_svg": true,
+   "spec_difference": "None (same 6.8k 1% 0603; tolerance of RT stays ±1%, f=253kHz unchanged). Matches BOM's UNI-ROYAL 0603WAF family.",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C114632",
+     "mpn": "RC0603FR-076K8L",
+     "brand": "YAGEO",
+     "pkg": "0603",
+     "stock": 1180000,
+     "min_buy": 100,
+     "usd1": 0.0018,
+     "boards_cover": 1180000,
+     "eda_svg": true,
+     "note": "6.8k ±1% 100mW 75V ±100ppm; exact spec"
+    },
+    {
+     "lcsc": "C2106562",
+     "mpn": "RCS06036K80FKEA",
+     "brand": "VISHAY",
+     "pkg": "0603",
+     "stock": 13110,
+     "min_buy": 10,
+     "usd1": 0.0524,
+     "boards_cover": 13110,
+     "eda_svg": false,
+     "note": "LCSC official alternate"
+    }
+   ]
+  },
+  "C57112": {
+   "refs": [
+    "C31",
+    "C32",
+    "C33"
+   ],
+   "qty_per_board": 3,
+   "old": {
+    "mpn": "0603B103K500NT",
+    "brand": "FH (风华)",
+    "pkg": "0603",
+    "stock": 0,
+    "min_buy": 100,
+    "usd1": 0.0038
+   },
+   "status": "zero_stock",
+   "verdict": "A",
+   "new_lcsc": "C1589",
+   "mpn": "CL10B103KB8NNNC",
+   "brand": "Samsung Electro-Mechanics",
+   "pkg": "0603",
+   "key_specs": "10nF ±10% 50V X7R 0603",
+   "stock": 930650,
+   "min_buy": 50,
+   "usd1": 0.0067,
+   "boards_cover": 310216,
+   "eda_svg": true,
+   "spec_difference": "None (same 10nF ±10% 50V X7R 0603; RC filter time constant unchanged). Same Samsung family as C1588/C14858/C96446 already in BOM.",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C100042",
+     "mpn": "CC0603KRX7R9BB103",
+     "brand": "YAGEO",
+     "pkg": "0603",
+     "stock": 5128900,
+     "min_buy": 100,
+     "usd1": 0.004,
+     "boards_cover": 1709633,
+     "eda_svg": true,
+     "note": "10nF ±10% 50V X7R 0603; highest stock, lowest price"
+    },
+    {
+     "lcsc": "C5204935",
+     "mpn": "AM03B103K500AT",
+     "brand": "FH",
+     "pkg": "0603",
+     "stock": 54500,
+     "min_buy": 100,
+     "usd1": 0.0074,
+     "boards_cover": 18166,
+     "eda_svg": true,
+     "note": "LCSC official alternate (FH, AEC-Q200)"
+    },
+    {
+     "lcsc": "C327421",
+     "mpn": "0603B103K500AT",
+     "brand": "FH",
+     "pkg": "0603",
+     "stock": 5000,
+     "min_buy": 50,
+     "usd1": 0.015,
+     "boards_cover": 1666,
+     "eda_svg": true,
+     "note": "LCSC official alternate"
+    }
+   ]
+  },
+  "C53244563": {
+   "refs": [
+    "H1",
+    "H2"
+   ],
+   "qty_per_board": 2,
+   "old": {
+    "mpn": "PM2.54-1-20P-Z",
+    "brand": "XYECONN (辛译)",
+    "pkg": "Through Hole P=2.54mm 1x20P female, 8.5mm",
+    "stock": 0,
+    "min_buy": 1,
+    "usd1": 0.3616
+   },
+   "status": "zero_stock",
+   "verdict": "B",
+   "new_lcsc": "C46595982",
+   "mpn": "PM254V-11-20-H85",
+   "brand": "XFCN",
+   "pkg": "Through Hole, P=2.54mm, 1x20P",
+   "key_specs": "Female header 20P single row; 2.54mm; THT; insulation height 8.5mm; pin length 3.2mm; square hole; 3A; -40~+105C (plating not listed)",
+   "stock": 2095,
+   "min_buy": 5,
+   "usd1": 0.2321,
+   "boards_cover": 1047,
+   "eda_svg": true,
+   "spec_difference": "Same 1x20P 2.54mm straight female header, 8.5mm plastic height, square hole, 3A, pin length 3.2mm (identical to original). Brand XFCN (same brand as J3-J5 PZ254V-11-04P). Pin footprint identical (20 x 2.54mm single row).",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C2905423",
+     "mpn": "KH-2.54FH-1X20P-H8.5",
+     "brand": "kinghelm",
+     "pkg": "Through Hole P=2.54mm",
+     "stock": 6760,
+     "min_buy": 5,
+     "usd1": 0.2515,
+     "boards_cover": 3380,
+     "eda_svg": true,
+     "note": "Highest stock; 1x20P female, 8.5mm, square hole, gold, brass, 3A, -40~+105C; pin length 3.0mm (-0.2mm vs original 3.2mm)"
+    },
+    {
+     "lcsc": "C22373906",
+     "mpn": "HC-PM254-8.5H-1x20PZ",
+     "brand": "Hong Cheng",
+     "pkg": "Through Hole P=2.54mm",
+     "stock": 4664,
+     "min_buy": 11,
+     "usd1": 0.2037,
+     "boards_cover": 2332,
+     "eda_svg": true,
+     "note": "1x20P female, 8.5mm, square hole, gold, 3A, pin 3.0mm; MOQ 11"
+    },
+    {
+     "lcsc": "C53202183",
+     "mpn": "254PM-1x20P-V",
+     "brand": "LXWCONN",
+     "pkg": "Through Hole P=2.54mm",
+     "stock": 920,
+     "min_buy": 5,
+     "usd1": 0.2137,
+     "boards_cover": 460,
+     "eda_svg": true,
+     "note": "1x20P female, 8.5mm, square hole, gold, 3A, pin 3.2mm"
+    },
+    {
+     "lcsc": "C7500785",
+     "mpn": "FH2.54-09-20PZD",
+     "brand": "XUNPU",
+     "pkg": "Through Hole P=2.54mm",
+     "stock": 725,
+     "min_buy": 5,
+     "usd1": 0.3163,
+     "boards_cover": 362,
+     "eda_svg": true,
+     "note": "1x20P female, 8.5mm, square hole, gold, 3A, pin 3.2mm (was 1159 on 12-19)"
+    }
+   ]
+  },
+  "C84608": {
+   "refs": [
+    "L4"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "SWPA5040S100MT",
+    "brand": "Sunlord (顺络)",
+    "pkg": "SMD 5x5x4mm shielded",
+    "stock": null,
+    "note": "detail API returns no result (delisted/obsolete)"
+   },
+   "status": "no_product_record_delisted",
+   "verdict": "B",
+   "new_lcsc": "C167967",
+   "mpn": "FNR5040S100MT",
+   "brand": "cjiang (长江微电)",
+   "pkg": "SMD 5x5mm (5040)",
+   "key_specs": "10uH ±20%; Irms 2.35A; Isat 2.7A; DCR 83mOhm; magnetic shielded; 5x5mm",
+   "stock": 31290,
+   "min_buy": 10,
+   "usd1": 0.0933,
+   "boards_cover": 31290,
+   "eda_svg": true,
+   "spec_difference": "Near-identical to SWPA5040S100MT (orig: 10uH ±20%, Irms 2.1A, Isat 2.9A, DCR 83mOhm, 5x5mm). DCR identical 83mOhm, Isat 2.7A (still >13x the ~0.2A L4 load), Irms higher. Same 5040 (5x5mm) 2-pad SMD footprint family; verify pad geometry against current PCB land (IND-SMD_L5.0-W5.0).",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C7427121",
+     "mpn": "ANR5040T100M",
+     "brand": "APV",
+     "pkg": "SMD 5x5mm",
+     "stock": 25070,
+     "min_buy": 10,
+     "usd1": 0.0427,
+     "boards_cover": 25070,
+     "eda_svg": true,
+     "note": "10uH ±20%, Irms 2.4A, Isat 2.9A, magnetic shielded, 5x5mm; DCR not listed on LCSC page (confirm datasheet)"
+    },
+    {
+     "lcsc": "C181721",
+     "mpn": "SMMS0530-100M",
+     "brand": "Shun Xiang Nuo",
+     "pkg": "SMD 5.5x5.2mm molded",
+     "stock": 78020,
+     "min_buy": 5,
+     "usd1": 0.126,
+     "boards_cover": 78020,
+     "eda_svg": true,
+     "note": "10uH ±20%, Irms 3.2A, Isat 3.5A, DCR 125mOhm, molded; body 5.5x5.2mm slightly larger than 5x5 land - check pads"
+    },
+    {
+     "lcsc": "C128692",
+     "mpn": "SMMS0630-100M",
+     "brand": "Shun Xiang Nuo",
+     "pkg": "SMD 7.3x6.6mm molded",
+     "stock": 97615,
+     "min_buy": 5,
+     "usd1": 0.0908,
+     "boards_cover": 97615,
+     "eda_svg": true,
+     "note": "10uH, Irms 4.5A, Isat 5.5A, DCR 68mOhm; 6x6 class -> would need 6x6 footprint"
+    }
+   ],
+   "dead_old_alternatives": [
+    "C79272 (SWPA6045S100MT) - detail API no result",
+    "C5363717 (APSWPA6045S100MTF) - detail API no result"
+   ]
+  },
+  "C970829": {
+   "refs": [
+    "PS1"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "B2412S-2WR3",
+    "brand": "Mornsun (金升阳)",
+    "pkg": "SIP, 19.7x7.1mm (SIP-4)",
+    "stock": null,
+    "note": "detail API returns no result (delisted); stock was 32 on 12-19"
+   },
+   "status": "no_product_record_delisted",
+   "verdict": "B",
+   "new_lcsc": "C2992384",
+   "mpn": "B2412S-2WR3",
+   "brand": "YLPTEC",
+   "pkg": "SIP, 19.5x7mm (SIP-4)",
+   "key_specs": "21.6~26.4V in -> 12V / 166mA / 2W; isolation 1.5kVrms; eff 89%; ripple 50mVp-p; 100kHz; -40~+85C; short-circuit/overheat protection",
+   "stock": 1156,
+   "min_buy": 1,
+   "usd1": 2.3084,
+   "boards_cover": 1156,
+   "eda_svg": true,
+   "spec_difference": "Pin-compatible clone of Mornsun B2412S-2WR3 (same MPN, SIP-4 19.5x7mm, industry-standard B_S-2WR3 pinout 1=+Vin, 2=-Vin, 4=-Vo(0V), 6=+Vo per Mornsun B_S-2WR3 datasheet; footprint PWRM-TH_BXXXXS-2WR3 unchanged). Differences vs original Mornsun: operating temp -40~+85C (orig -40~+105C); switching 100kHz (orig 260kHz); ripple 50mV (orig 75mV); efficiency 89% (orig 84%). Load ~43% of 2W; output caps 10uF/25V unchanged. First-article check pin positions/polarity and ripple before power-up.",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C7500924",
+     "mpn": "B2412S-2WR3",
+     "brand": "EVISUN",
+     "pkg": "SIP, 19.7x7mm (SIP-4)",
+     "stock": 699,
+     "min_buy": 1,
+     "usd1": 1.5691,
+     "boards_cover": 699,
+     "eda_svg": true,
+     "note": "21.6~26.4V -> 12V 167mA 2W; 1.5kVrms; 200-340kHz; ripple 75mV; -40~+105C; plastic encapsulated"
+    },
+    {
+     "lcsc": "C22749783",
+     "mpn": "B2412S-2W",
+     "brand": "YLPTEC",
+     "pkg": "SIP, 19.5x7mm",
+     "stock": 566,
+     "min_buy": 1,
+     "usd1": 1.6274,
+     "boards_cover": 566,
+     "eda_svg": true,
+     "note": "Older 2W version naming; 21.6~26.4V -> 12V 167mA; 1.5kVrms; -40~+85C; 300kHz"
+    },
+    {
+     "lcsc": "C19272706",
+     "mpn": "B2412S-3WR2",
+     "brand": "EVISUN",
+     "pkg": "SIP-4",
+     "stock": 158,
+     "min_buy": 1,
+     "usd1": 1.939,
+     "boards_cover": 158,
+     "eda_svg": true,
+     "note": "3W version (12V 250mA), same input range; 3W may exceed 2W isolation/thermal class assumptions - only if 2W unavailable"
+    },
+    {
+     "lcsc": "C55376137",
+     "mpn": "B2412S-2WR3",
+     "brand": "DEXU Electronics",
+     "pkg": "SIP, 19.6x7mm",
+     "stock": 125,
+     "min_buy": 1,
+     "usd1": 1.3311,
+     "boards_cover": 125,
+     "eda_svg": false,
+     "note": "No EDA model on LCSC"
+    },
+    {
+     "lcsc": "C55019965",
+     "mpn": "B2412S-2WR3",
+     "brand": "GDHUIZHI",
+     "pkg": "SIP, 19.5x7mm",
+     "stock": 50,
+     "min_buy": 1,
+     "usd1": 1.3881,
+     "boards_cover": 50,
+     "eda_svg": false,
+     "note": "No EDA model on LCSC"
+    },
+    {
+     "lcsc": "C5365313",
+     "mpn": "B2412S-2WR3",
+     "brand": "HI-LINK",
+     "pkg": "SIP-4",
+     "stock": 12,
+     "min_buy": 1,
+     "usd1": 1.3466,
+     "boards_cover": 12,
+     "eda_svg": true,
+     "note": "Stock only 12 - not enough"
+    }
+   ],
+   "mornsun_original_listings": "Search 'B2412S-2WR3' total 10 listings, none branded Mornsun; Mornsun original C970829 has no product detail record -> must use clone brand."
+  },
+  "C37354276": {
+   "refs": [
+    "TRM1"
+   ],
+   "qty_per_board": 1,
+   "on_pcb": false,
+   "old": {
+    "mpn": "W E0508 (UPUN 友邦)",
+    "brand": "UPUN",
+    "pkg": "wire ferrule, bag of 1000",
+    "stock": null,
+    "note": "detail API returns no result (delisted)"
+   },
+   "status": "no_product_record_delisted",
+   "verdict": "A (accessory, not on PCB)",
+   "new_lcsc": "C125331",
+   "mpn": "E0508",
+   "brand": "HIWA",
+   "pkg": "ferrule 0.5mm2 (22AWG), copper tube 8mm, overall 14mm",
+   "key_specs": "E0508 tubular insulated ferrule; 0.5mm2; copper tube 8mm; total 14mm; pure copper; red jacket",
+   "stock": 1589,
+   "min_buy": 1,
+   "usd1": 0.0181,
+   "boards_cover": 1589,
+   "eda_svg": false,
+   "spec_difference": "Same 0.5mm2 E0508 ferrule; MOQ 1 pc (buy 20-50 pcs for prototypes); color red vs original white; brass vs pure copper for the other listing. Not a PCB part - no EDA model needed.",
+   "schematic_change": false,
+   "footprint_change": false,
+   "alternatives": [
+    {
+     "lcsc": "C22387874",
+     "mpn": "E0508",
+     "brand": "Toponelec",
+     "pkg": "ferrule 0.5mm2, 14.5mm",
+     "stock": 12000,
+     "min_buy": 50,
+     "usd1": 0.0064,
+     "boards_cover": 12000,
+     "eda_svg": false,
+     "note": "Brass contact, red jacket, tail width 3mm, overall 14.5mm; MOQ 50"
+    },
+    {
+     "lcsc": null,
+     "note": "Alternatively drop TRM1 from BOM and buy E0508 / SV1.25-3 ferrules locally (few pcs) - lead decision"
+    }
+   ]
+  },
+  "C51484194": {
+   "refs": [
+    "L2"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "XR106125T102MV1L",
+    "brand": "XR (祥如)",
+    "pkg": "THT toroid D=33mm, 33.0x15.6x10.0mm, P=15.00mm",
+    "stock": 9,
+    "min_buy": 1,
+    "usd1": 2.6509
+   },
+   "status": "low_stock_9",
+   "verdict": "C (alt) / keep original = 9 boards only",
+   "new_lcsc": "C53190548",
+   "mpn": "PDMTAT3321-102MLG",
+   "brand": "PROD Tech",
+   "pkg": "Through Hole, D=13mm (2-pin radial)",
+   "key_specs": "1mH ±20%; 5A rated current; DCR 80mOhm; -40~+105C; wire-wound THT; Isat not listed on LCSC",
+   "stock": 440,
+   "min_buy": 1,
+   "usd1": 2.3117,
+   "boards_cover": 440,
+   "eda_svg": true,
+   "spec_difference": "1mH ±20% kept; current rating 5A >> Boost requirement (Iavg_in ~0.78A, ripple ~0.29App, Ipk ~0.92A at 14W); DCR 80mOhm lower than original est. 130-150mOhm (loss ~49mW at 0.78A). Isat not specified by LCSC -> request datasheet / L@1A bias check on first article. Footprint/shape changes: D=33mm toroid P=15.00mm -> D=13mm radial THT (pin spacing from datasheet) - PCB layout change; schematic unchanged (2 terminals). ECO-012 currently locks L2 to C51484194 -> needs ECO to change.",
+   "schematic_change": false,
+   "footprint_change": true,
+   "alternatives": [
+    {
+     "lcsc": "C5273925",
+     "mpn": "PDMTAT5728F-102MLG",
+     "brand": "PROD Tech",
+     "pkg": "THT toroid D=55mm",
+     "stock": 41,
+     "min_buy": 1,
+     "usd1": 8.5579,
+     "boards_cover": 41,
+     "eda_svg": true,
+     "note": "1mH ±20%, 11.5A, DCR 32mOhm; stock 41; very large (D=55mm) and expensive - last resort"
+    },
+    {
+     "lcsc": "C52128410",
+     "mpn": "XR106125T202MV1L-2S",
+     "brand": "XR",
+     "pkg": "THT toroid D=32mm",
+     "stock": 20,
+     "min_buy": 1,
+     "usd1": 6.2579,
+     "boards_cover": 20,
+     "eda_svg": true,
+     "note": "L3's 2.0mH 5A/8A part; could serve both L2+L3 (2 pcs/board -> 10 boards) but inductance +100% halves ripple (0.29->0.145App) -> re-sim; not recommended as primary"
+    },
+    {
+     "lcsc": null,
+     "note": "Keep C51484194 (stock 9): covers 9 boards only, below the 10-board minimum; pre-order/backorder if retained"
+    }
+   ]
+  },
+  "C39327599": {
+   "refs": [
+    "T1"
+   ],
+   "qty_per_board": 1,
+   "old": {
+    "mpn": "POE40Q-24ED",
+    "brand": "Coilcraft",
+    "pkg": "SMD 14.5x13.0mm H14.0mm, 10-pad",
+    "stock": 10,
+    "min_buy": 1,
+    "usd1": 7.1043
+   },
+   "status": "low_stock_10",
+   "verdict": "D",
+   "new_lcsc": null,
+   "mpn": null,
+   "brand": null,
+   "pkg": "SMD 14.5x13mm",
+   "key_specs": "Lm 27.8uH ±15%, Lk <=0.14uH, Isat 3.7A typ, 1:1:0.5, 1500Vrms, 250kHz, AEC-Q200",
+   "stock": 10,
+   "min_buy": 1,
+   "usd1": 7.1043,
+   "boards_cover": 10,
+   "eda_svg": false,
+   "spec_difference": "No abundant in-stock LCSC replacement. Stock 10 = 10 boards: borderline PASS on >=10-board minimum but far below the >=50-board target. Recommend ordering samples/T1 early and confirming replenishment with LCSC; re-check stock at order time.",
+   "schematic_change": null,
+   "footprint_change": null,
+   "alternatives": [
+    {
+     "lcsc": "C39773733",
+     "mpn": "POE36PR-12ED",
+     "brand": "Coilcraft",
+     "pkg": "SMD 14.5x13mm",
+     "stock": 25,
+     "min_buy": 1,
+     "usd1": 7.4906,
+     "boards_cover": 25,
+     "eda_svg": false,
+     "note": "NOT drop-in: 41uH ±10%, 1:0.375:0.375:0.375 (two 12V windings in series for 24V), Isat 4.2A, Lk 0.28uH, reflected voltage 32.7V (vs 24.5V) -> redesign RCD clamp (~55V), slope compensation/R_CS, re-verify Vds & loop; also stock 25 only (25 boards)"
+    },
+    {
+     "lcsc": "C5340768",
+     "mpn": "POE51Q-24ED",
+     "brand": "Coilcraft",
+     "pkg": "SMD 14.5x13mm",
+     "stock": 0,
+     "min_buy": 1,
+     "usd1": 7.1043,
+     "boards_cover": 0,
+     "eda_svg": false,
+     "note": "LCSC stock 0 - watch for restock; also different Lm 22.2uH would need redesign"
+    },
+    {
+     "lcsc": "C22402405",
+     "mpn": "POE40Q-12ED",
+     "brand": "Coilcraft",
+     "pkg": "SMD-10P",
+     "stock": 0,
+     "min_buy": 1,
+     "usd1": 7.0944,
+     "boards_cover": 0,
+     "eda_svg": false,
+     "note": "12V output version, stock 0; not suitable"
+    },
+    {
+     "lcsc": "C37824837",
+     "mpn": "POE51Q-48ED",
+     "brand": "Coilcraft",
+     "pkg": "SMD 14.5x13mm",
+     "stock": 1,
+     "min_buy": 1,
+     "usd1": 7.1352,
+     "boards_cover": 1,
+     "eda_svg": false,
+     "note": "48V output, stock 1; not suitable"
+    }
+   ]
+  }
+ },
+ "watchlist": {
+  "C52128410": {
+   "refs": [
+    "L3"
+   ],
+   "qty_per_board": 1,
+   "mpn": "XR106125T202MV1L-2S",
+   "brand": "XR",
+   "pkg": "THT toroid D=32mm",
+   "stock": 20,
+   "min_buy": 1,
+   "usd1": 6.2579,
+   "boards_cover": 20,
+   "eda_svg": true,
+   "note": "Next bottleneck after the zero/9/10 items: 20 boards only (below >=50-board target). Not <10 so not a hard fail; pre-order or evaluate alternative 2.0mH 5A/8A THT toroid."
+  },
+  "C47344445": {
+   "refs": [
+    "DUP1..DUP10"
+   ],
+   "qty_per_board": 10,
+   "mpn": "dbx-mm-r-20cm",
+   "brand": "HUIJUN",
+   "stock": 370,
+   "min_buy": 5,
+   "usd1": 0.1253,
+   "boards_cover": 37,
+   "eda_svg": false,
+   "note": "37 boards (below >=50 target, above 10). Dupont jumper wires; easy to source elsewhere or reorder."
+  }
+ },
+ "other_lines": "75 unique LCSC ids total. 9 ids are <10 boards (C142454, C2060768, C2103766, C37354276, C53244563, C57112, C84608, C970829 zero/no-record + C51484194 = 9) and T1 C39327599 = 10 boards. The remaining 65 ids all have boards_cover >= 20: L3 C52128410 = 20 and DUP C47344445 = 37 are watch items; the other 63 are >= 66 (next lowest C7501313 SW washers 66.2 boards, C49023391 buttons 212.5, C150382 caps 217). No other line <10 boards or with unknown stock. The 3 'no product record' (delisted) codes are C84608, C970829, C37354276; 5 zero-stock listed codes are C142454, C2060768, C2103766, C57112, C53244563.",
+ "lead_decisions": [
+  "1) SS310: approve C15874 (MDD) as new BOM id (alternates C2848687/C7420364).",
+  "2) INA240: choose (a) exact gain-50 TSSOP-8 C544529 (193 pcs, $4.46) / C129949 (308 pcs, $6.74) + footprint & symbol pin-number change SOIC-8->TSSOP-8 (no scaling/firmware change), or (b) keep SOIC-8 with INA240A1DR C2060769 (10,842 pcs) + Rsh 0.05->0.12ohm (C2904255) giving 2.4V/A (-4%) -> schematic value + firmware scaling/OCP recalibration; or (c) accept 2x0.25ohm (C2903484) parallel Rsh = 0.125ohm exact (schematic+layout change). Exact gain-50 SOIC-8 is NOT in stock at LCSC.",
+  "3) Header: approve C46595982 (XFCN, 2,095 pcs, pin 3.2mm exact) or C2905423 (kinghelm, 6,760 pcs, pin 3.0mm, gold).",
+  "4) L4: approve C167967 (cjiang FNR5040S100MT, 31,290 pcs) primary; C7427121 (APV) alternate.",
+  "5) PS1: approve clone C2992384 (YLPTEC, 1,156 pcs, -40~+85C) or C7500924 (EVISUN, 699 pcs, -40~+105C); accept non-Mornsun brand and first-article pin/ripple check.",
+  "6) L2: ECO-012 locks C51484194 (stock 9 -> 9 boards, fails 10-board minimum). Approve ECO to switch to C53190548 (PROD Tech, 440 pcs, D=13mm THT -> PCB footprint change) or pre-order original.",
+  "7) T1: no abundant-stock alternative exists; order early / confirm restock; POE36PR-12ED (25 pcs) only if redesign (RCD/slope comp/R_CS) is accepted. T1=10 is borderline pass on >=10 minimum, fail on >=50 target.",
+  "8) TRM1: replace with C125331 (HIWA, MOQ 1) or drop from BOM and buy locally."
+ ]
+}
