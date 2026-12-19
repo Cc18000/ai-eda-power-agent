@@ -74,7 +74,7 @@ DB_CASES = [
     ("db_to_25w", "1.2W->25W", "3521Ω 1.2W (1.0–1.5W deadband, CV/DCM settled) -> 169Ω 25W", 3521.0, 169.0, T_LOAD_DB_SETTLE, T_END_DB_TO_25W),
     ("25w_to_db", "25W->1.2W", "169Ω 25W -> 3521Ω 1.2W (deadband)", 169.0, 3521.0, T_LOAD_CORE, T_END_25W_TO_DB),
 ]
-VBUS_LIST = [("nominal", 24.0), ("worst_22v8", 22.8)]   # ECO-012: M1 24V
+VBUS_LIST = [("nominal", 21.5), ("worst_19v2", 19.2)]
 STRATEGIES = [("fixed", "soft_only"), ("counterfactual", "always")]
 
 
@@ -162,7 +162,7 @@ def run(ss=None) -> dict:
     ks = float(eco_b["soft_kscale_x"])
     guard = float(eco_b["guard_margin_mv"]) / 1000.0
     hys = float(eco_b["light_burst_hys_mv"]) / 1000.0
-    cap = {"Vbus_nominal_V": 24.0, "Vbus_worst_V": 22.8, "Vout_V": 65.0,
+    cap = {"Vbus_nominal_V": 21.5, "Vbus_worst_V": 19.2, "Vout_V": 65.0,
            "soft_kscale_x": ks, "guard_margin_V": guard, "burst_hys_V": hys,
            "duty_max": float(eco_b["duty_max"]), "slew_per_tick": SLEW_PER_TICK,
            "il_hard_limit_A": IL_HARD_LIMIT_A, "il_target_A": IL_TARGET_A,
@@ -200,7 +200,7 @@ def run(ss=None) -> dict:
     db_rows = []
     for key, direction, desc, r0, r1, tl, tend in DB_CASES:
         for sname, smode in STRATEGIES:
-            row, _ = _run_one(r0, r1, tl, tend, 24.0, smode, direction,
+            row, _ = _run_one(r0, r1, tl, tend, 21.5, smode, direction,
                               RECOVER_25_TO_DB_MS if direction == "25W->1.2W" else RECOVER_LIMIT_MS,
                               allow_guard=(direction == "25W->1.2W"))
             row.update({"case_key": key, "case": desc, "vbus_label": "nominal",
