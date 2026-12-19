@@ -1,0 +1,122 @@
+* v4.0 downstream full chain (Boost -> Buck) — start_55v_0p27A
+* VSET=55.0V, Ilimit=0.2909090909090909A, load I0=0.27A -> I1=0.27A at t=0.2s, tstop=0.25s
+* switching-level power stages 50kHz + continuous-time equivalent of frozen Type III (10kHz discrete)
+.include "D:/work/AI_EDA/tools/sim/ltspice/models_v40.lib"
+.options plotwinsize=0
+.options reltol=3e-3 abstol=1e-8 vntol=1e-4 method=gear
+
+.param VSET=55.0 VBSET=65 ILIM=0.2909090909090909 I0=0.27 I1=0.27 TSTEP=0.2 RL0=203.7037037037037 RL1=203.7037037037037
+
+* ---------------- bus (flyback verified separately: 21.2V) ----------------
+Vbus vbus 0 21.2
+C1 vbus 0 470u Rser=0.03
+Rbleed vbus 0 4.7k
+
+* ---------------- 50kHz sawtooth ----------------
+Vsaw saw 0 PULSE(0 1 0 19.9u 1n 1n 20u)
+
+* ---------------- Boost power stage ----------------
+L2 vbus sw_b 1m Rser=0.25
+M5 sw_b g5b 0 IRF540N
+D5 sw_b vboost SS310
+C2 vboost 0 220u Rser=0.10
+C2B vboost 0 10u Rser=0.02
+R4 vboost 0 22k
+
+* ---------------- Buck power stage ----------------
+M6 vboost g6b sw_k IRF540N
+D6 0 sw_k SS310
+L3 sw_k vout_f 2.0m Rser=0.30
+C3 vout_f 0 220u Rser=0.10
+C3B vout_f 0 10u Rser=0.02
+C3C vout_f 0 10u Rser=0.02
+C3D vout_f 0 100n Rser=0.01
+R5 vout_f 0 10k
+Rsh vout_f vout 0.05
+R_F2 vout vout_j 0.10
+* programmable load (tanh step, enabled only when output is up)
+Bload vout_j 0 I=V(vout_j)/(RL0+(RL1-RL0)*0.5*(1+tanh((time-TSTEP)/50u)))
+
+* ---------------- fault latch (BKIN): OCP 1.16A, OVP Vout 57.9V, Vboost 72V ----------------
+Bf 0 flt I=10m*0.5*(1+tanh((I(Rsh)-1.16)/0.005))+10m*0.5*(1+tanh((V(vout)-57.9)/0.02))+10m*0.5*(1+tanh((V(vboost)-72)/0.05))
+Cf flt 0 100p
+Rf flt 0 1G
+
+* ---------------- Boost controller (Type III equivalent, K_eff=K*(Vbus/21.5)*(65/Vref)^2, x18 soft) ----------------
+Vref5 ref5 0 PWL(0 0 0.1625 65)
+Bkf kf 0 V=1+17*0.5*(1-tanh((V(ref5)-64.7)/0.05))
+Be5 e5 0 V=V(ref5)-V(vboost)
+Bint5 0 x5 I=V(e5)
+Cx5 x5 0 1
+Rx5 x5 0 1G
+Bz5 0 z5 I=49718.274948149876*(V(x5)-V(z5))
+Cz5 z5 0 1
+Rz5 z5 0 1G
+By5 y5 0 V=152.9736456537444*V(x5)-151.9736456537444*V(z5)
+Bw5 0 w5 I=138713.65287883556*(V(y5)-V(w5))
+Cw5 w5 0 1
+Rw5 w5 0 1G
+Bq5 q5 0 V=106.92989947240154*V(y5)-105.92989947240154*V(w5)
+* duty = limit(dff + Ktot*Kfac*(vbus/21.5)*(65/ref)^2*q5, 0, 0.88); dff = max(0, 1-vbus/ref)
+Bd5 duty5 0 V=limit(if(V(ref5)>V(vbus),1-V(vbus)/V(ref5),0)+20913.357596596958*V(kf)*(V(vbus)/21.5)*(65/max(V(ref5),2))*(65/max(V(ref5),2))*V(q5),0,0.88)
+
+* ---------------- Buck controller (Type III equivalent, K_eff=K*(65/Vboost), CV/CC min-select) ----------------
+Vrefb refb 0 PWL(0 0 0.11 55)
+Bev ev 0 V=V(refb)-V(vout)
+Bei ei 0 V=10*(ILIM-I(Rsh))
+Beb eb 0 V=0.5*(V(ev)+V(ei)-sqrt((V(ev)-V(ei))*(V(ev)-V(ei))+0.0004))
+Bint6 0 x6 I=V(eb)
+Cx6 x6 0 1
+Rx6 x6 0 1G
+Bz6 0 z6 I=157079.63267948964*(V(x6)-V(z6))
+Cz6 z6 0 1
+Rz6 z6 0 1G
+By6 y6 0 V=248.2612280112548*V(x6)-247.2612280112548*V(z6)
+Bw6 0 w6 I=502654.8245743669*(V(y6)-V(w6))
+Cw6 w6 0 1
+Rw6 w6 0 1G
+Bq6 q6 0 V=533.5145148625807*V(y6)-532.5145148625807*V(w6)
+Bd6 duty6 0 V=limit(V(refb)/V(vboost)+699492.2011420239*(65/V(vboost))*V(q6),0,0.95)
+
+* ---------------- PWM + gate drives ----------------
+Bpwm5 pwm5 0 V=if((V(saw)<V(duty5))&(V(flt)<2.5)&(V(vboost)<66.5),1,0)
+Bpwm6 pwm6 0 V=if((V(saw)<V(duty6))&(V(flt)<2.5),1,0)
+Bg5 g5d 0 V=12*V(pwm5)
+Rg5 g5d g5b 10
+Bg6 g6d sw_k V=12*V(pwm6)
+Rg6 g6d g6b 10
+
+.save V(vbus) V(vboost) V(vout) V(vout_f) V(sw_b) V(sw_k) V(g5b) V(g6b) V(duty5) V(duty6) V(ref5) V(refb) V(flt) V(opto_k) I(L2) I(L3) I(Rsh) I(Vbus)
+.ic V(vbus)=21.2 V(vboost)=21.2 V(vout)=0 V(vout_f)=0 V(vout_j)=0 V(flt)=0
+.tran 0 0.25 0 100n uic
+.meas tran vbus_avg AVG V(vbus) FROM 0.24 TO 0.25
+.meas tran vboost_avg AVG V(vboost) FROM 0.24 TO 0.25
+.meas tran vboost_max MAX V(vboost) FROM 0 TO 0.25
+.meas tran vboost_min MIN V(vboost) FROM 0 TO 0.25
+.meas tran vboost_pp PP V(vboost) FROM 0.24 TO 0.25
+.meas tran vout_avg AVG V(vout) FROM 0.24 TO 0.25
+.meas tran vout_max MAX V(vout) FROM 0 TO 0.25
+.meas tran vout_min MIN V(vout) FROM 0 TO 0.25
+.meas tran vout_pp PP V(vout) FROM 0.24 TO 0.25
+.meas tran vout_end FIND V(vout) AT=0.25
+.meas tran voutf_avg AVG V(vout_f) FROM 0.24 TO 0.25
+.meas tran irsh_avg AVG I(Rsh) FROM 0.24 TO 0.25
+.meas tran irsh_max MAX I(Rsh) FROM 0 TO 0.25
+.meas tran il2_max MAX I(L2) FROM 0 TO 0.25
+.meas tran il2_min MIN I(L2) FROM 0 TO 0.25
+.meas tran il3_max MAX I(L3) FROM 0 TO 0.25
+.meas tran il3_min MIN I(L3) FROM 0 TO 0.25
+.meas tran il3_avg AVG I(L3) FROM 0.24 TO 0.25
+.meas tran il3_pp PP I(L3) FROM 0.24 TO 0.25
+.meas tran ivbus_avg AVG I(Vbus) FROM 0.24 TO 0.25
+.meas tran swb_max MAX V(sw_b) FROM 0 TO 0.25
+.meas tran swk_max MAX V(sw_k) FROM 0 TO 0.25
+.meas tran swk_min MIN V(sw_k) FROM 0 TO 0.25
+.meas tran flt_max MAX V(flt) FROM 0 TO 0.25
+.meas tran flt_end FIND V(flt) AT=0.25
+.meas tran duty5_avg AVG V(duty5) FROM 0.24 TO 0.25
+.meas tran duty6_avg AVG V(duty6) FROM 0.24 TO 0.25
+.meas tran duty6_max MAX V(duty6) FROM 0 TO 0.25
+.meas tran t_vout_90 WHEN V(vout)=49.5 RISE=1
+.meas tran t_vout_99 WHEN V(vout)=54.45 RISE=1
+.end

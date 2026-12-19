@@ -1,0 +1,15 @@
+* models_v40.lib — device / behavioral models for the v4.0 LTspice simulation
+* (ECO-015 frozen design: T1 POE40Q-24ED, UC3843 current mode, Boost Q5, Buck Q6)
+
+* ---- SS310: 3A 100V Schottky (Vf~0.53V @1A, Cj~200pF, no reverse recovery) ----
+.model SS310 D(Is=2e-8 N=1.06 Rs=0.05 Bv=100 Ibv=10u Cjo=220p M=0.42 Vj=0.45 Tt=1n Eg=0.69 Xti=2)
+
+* ---- IRF540N: 100V N-MOSFET, Rds(on) ~0.075 Ohm @Vgs=12 (Rd 45m + Rs 25m + Rb 5m + channel) ----
+.model IRF540N VDMOS(Rg=2.0 Vto=3.3 Kp=22 Lambda=0.01 Rd=45m Rs=25m Rb=5m
++ Cgs=1.4n Cgdmax=0.9n Cgdmin=30p A=0.5 Cjo=1.0n Is=1e-12 N=1.05)
+
+* ---- PC817 LED (Vf ~1.15V @ 1mA .. 1.25V @ 10mA) ----
+.model PC817_LED D(Is=2e-19 N=1.9 Rs=8 Cjo=20p)
+
+* ---- ideal-ish set diode for the behavioural PWM latch ----
+.model DSET D(Is=1e-9 N=1 Rs=10 Cjo=5p)
