@@ -61,7 +61,7 @@ uint16_t ps_ilimit_ma(uint32_t vout_set_mv, uint16_t iset_ma);
 uint32_t ps_buck_k_q16(uint32_t vboost_meas_mv);
 
 /**
- * @brief Boost 电压环增益调度：K_eff = K_nom × (Vbus/24.0V) × (65V/Vboost_ref)^2（ECO-012：Vbus 24V）
+ * @brief Boost 电压环增益调度：K_eff = K_nom × (Vbus/21.5V) × (65V/Vboost_ref)^2
  * @param vbus_meas_mv 实测 Vbus（mV）
  * @param vboost_ref_mv 斜坡后的 Vboost 参考（mV）
  * @return K_eff（Q16）

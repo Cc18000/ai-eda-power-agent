@@ -23,9 +23,6 @@
       "n_cross": 1,
       "fc_Hz": 42.77,
       "PM_deg": 93.26,
-      "PM_all_deg": [
-        93.3
-      ],
       "GM_dB": 19.58,
       "pass": true
     },
@@ -36,9 +33,6 @@
       "n_cross": 1,
       "fc_Hz": 324.69,
       "PM_deg": 81.13,
-      "PM_all_deg": [
-        81.1
-      ],
       "GM_dB": 16.88,
       "pass": true
     },
@@ -49,9 +43,6 @@
       "n_cross": 1,
       "fc_Hz": 352.8,
       "PM_deg": 61.93,
-      "PM_all_deg": [
-        61.9
-      ],
       "GM_dB": 16.71,
       "pass": true
     },
@@ -62,9 +53,6 @@
       "n_cross": 1,
       "fc_Hz": 358.59,
       "PM_deg": 54.82,
-      "PM_all_deg": [
-        54.8
-      ],
       "GM_dB": 16.65,
       "pass": true
     },
@@ -75,9 +63,6 @@
       "n_cross": 1,
       "fc_Hz": 360.69,
       "PM_deg": 50.93,
-      "PM_all_deg": [
-        50.9
-      ],
       "GM_dB": 16.61,
       "pass": true
     },
@@ -88,9 +73,6 @@
       "n_cross": 1,
       "fc_Hz": 361.28,
       "PM_deg": 49.52,
-      "PM_all_deg": [
-        49.5
-      ],
       "GM_dB": 16.6,
       "pass": true
     },
@@ -101,9 +83,6 @@
       "n_cross": 1,
       "fc_Hz": 42.77,
       "PM_deg": 93.26,
-      "PM_all_deg": [
-        93.3
-      ],
       "GM_dB": 19.58,
       "pass": true
     },
@@ -114,9 +93,6 @@
       "n_cross": 1,
       "fc_Hz": 324.69,
       "PM_deg": 81.13,
-      "PM_all_deg": [
-        81.1
-      ],
       "GM_dB": 16.88,
       "pass": true
     },
@@ -127,9 +103,6 @@
       "n_cross": 1,
       "fc_Hz": 352.8,
       "PM_deg": 61.93,
-      "PM_all_deg": [
-        61.9
-      ],
       "GM_dB": 16.71,
       "pass": true
     },
@@ -140,9 +113,6 @@
       "n_cross": 1,
       "fc_Hz": 358.59,
       "PM_deg": 54.82,
-      "PM_all_deg": [
-        54.8
-      ],
       "GM_dB": 16.65,
       "pass": true
     },
@@ -153,9 +123,6 @@
       "n_cross": 1,
       "fc_Hz": 360.69,
       "PM_deg": 50.93,
-      "PM_all_deg": [
-        50.9
-      ],
       "GM_dB": 16.61,
       "pass": true
     },
@@ -166,9 +133,6 @@
       "n_cross": 1,
       "fc_Hz": 361.28,
       "PM_deg": 49.52,
-      "PM_all_deg": [
-        49.5
-      ],
       "GM_dB": 16.6,
       "pass": true
     },
@@ -179,9 +143,6 @@
       "n_cross": 1,
       "fc_Hz": 42.77,
       "PM_deg": 93.26,
-      "PM_all_deg": [
-        93.3
-      ],
       "GM_dB": 19.58,
       "pass": true
     },
@@ -192,9 +153,6 @@
       "n_cross": 1,
       "fc_Hz": 324.69,
       "PM_deg": 81.13,
-      "PM_all_deg": [
-        81.1
-      ],
       "GM_dB": 16.88,
       "pass": true
     },
@@ -205,9 +163,6 @@
       "n_cross": 1,
       "fc_Hz": 352.8,
       "PM_deg": 61.93,
-      "PM_all_deg": [
-        61.9
-      ],
       "GM_dB": 16.71,
       "pass": true
     },
@@ -218,9 +173,6 @@
       "n_cross": 1,
       "fc_Hz": 358.59,
       "PM_deg": 54.82,
-      "PM_all_deg": [
-        54.8
-      ],
       "GM_dB": 16.65,
       "pass": true
     },
@@ -231,9 +183,6 @@
       "n_cross": 1,
       "fc_Hz": 360.69,
       "PM_deg": 50.93,
-      "PM_all_deg": [
-        50.9
-      ],
       "GM_dB": 16.61,
       "pass": true
     },
@@ -241,696 +190,528 @@
       "loop": "boost",
       "Vout_V": 65.0,
       "Pout_W": 25.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "n_cross": 1,
-      "fc_Hz": 158.7,
-      "PM_deg": 53.61,
-      "PM_all_deg": [
-        53.6
-      ],
-      "GM_dB": 27.2,
+      "fc_Hz": 144.23,
+      "PM_deg": 50.56,
+      "GM_dB": 27.68,
       "pass": true
     },
     {
       "loop": "boost",
       "Vout_V": 65.0,
       "Pout_W": 25.0,
-      "Vin_V": 23.52,
+      "Vin_V": 19.76,
       "n_cross": 1,
-      "fc_Hz": 154.83,
-      "PM_deg": 53.62,
-      "PM_all_deg": [
-        53.6
-      ],
-      "GM_dB": 27.47,
+      "fc_Hz": 130.05,
+      "PM_deg": 50.53,
+      "GM_dB": 28.69,
       "pass": true
     },
     {
       "loop": "boost",
       "Vout_V": 65.0,
       "Pout_W": 25.0,
-      "Vin_V": 22.8,
+      "Vin_V": 21.1,
       "n_cross": 1,
-      "fc_Hz": 149.04,
-      "PM_deg": 53.65,
-      "PM_all_deg": [
-        53.6
-      ],
-      "GM_dB": 27.88,
+      "fc_Hz": 140.96,
+      "PM_deg": 50.54,
+      "GM_dB": 27.91,
       "pass": true
     },
     {
       "loop": "boost",
       "Vout_V": 65.0,
       "Pout_W": 25.0,
-      "Vin_V": 25.2,
+      "Vin_V": 19.2,
       "n_cross": 1,
-      "fc_Hz": 168.44,
-      "PM_deg": 53.65,
-      "PM_all_deg": [
-        53.6
-      ],
+      "fc_Hz": 125.52,
+      "PM_deg": 50.57,
+      "GM_dB": 29.02,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 145.24,
+      "PM_deg": 50.19,
+      "GM_dB": 28.83,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 131.16,
+      "PM_deg": 49.99,
+      "GM_dB": 30.1,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 141.99,
+      "PM_deg": 50.13,
+      "GM_dB": 29.12,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 126.66,
+      "PM_deg": 49.97,
+      "GM_dB": 30.53,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 145.73,
+      "PM_deg": 50.02,
+      "GM_dB": 29.3,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 131.69,
+      "PM_deg": 49.74,
+      "GM_dB": 30.69,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 142.49,
+      "PM_deg": 49.94,
+      "GM_dB": 29.61,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 65.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 127.21,
+      "PM_deg": 49.68,
+      "GM_dB": 31.16,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 158.68,
+      "PM_deg": 50.86,
+      "GM_dB": 26.29,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 143.11,
+      "PM_deg": 50.69,
+      "GM_dB": 27.3,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 155.08,
+      "PM_deg": 50.8,
       "GM_dB": 26.52,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 12.5,
-      "Vin_V": 24.0,
-      "n_cross": 1,
-      "fc_Hz": 159.68,
-      "PM_deg": 53.16,
-      "PM_all_deg": [
-        53.2
-      ],
-      "GM_dB": 28.06,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 12.5,
-      "Vin_V": 23.52,
-      "n_cross": 1,
-      "fc_Hz": 155.83,
-      "PM_deg": 53.13,
-      "PM_all_deg": [
-        53.1
-      ],
-      "GM_dB": 28.38,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 12.5,
-      "Vin_V": 22.8,
-      "n_cross": 1,
-      "fc_Hz": 150.07,
-      "PM_deg": 53.09,
-      "PM_all_deg": [
-        53.1
-      ],
-      "GM_dB": 28.87,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 12.5,
-      "Vin_V": 25.2,
-      "n_cross": 1,
-      "fc_Hz": 169.37,
-      "PM_deg": 53.29,
-      "PM_all_deg": [
-        53.3
-      ],
-      "GM_dB": 27.28,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 6.25,
-      "Vin_V": 24.0,
-      "n_cross": 1,
-      "fc_Hz": 160.16,
-      "PM_deg": 52.95,
-      "PM_all_deg": [
-        52.9
-      ],
-      "GM_dB": 28.42,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 6.25,
-      "Vin_V": 23.52,
-      "n_cross": 1,
-      "fc_Hz": 156.32,
-      "PM_deg": 52.89,
-      "PM_all_deg": [
-        52.9
-      ],
-      "GM_dB": 28.75,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 6.25,
-      "Vin_V": 22.8,
-      "n_cross": 1,
-      "fc_Hz": 150.58,
-      "PM_deg": 52.83,
-      "PM_all_deg": [
-        52.8
-      ],
-      "GM_dB": 29.27,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 65.0,
-      "Pout_W": 6.25,
-      "Vin_V": 25.2,
-      "n_cross": 1,
-      "fc_Hz": 169.83,
-      "PM_deg": 53.11,
-      "PM_all_deg": [
-        53.1
-      ],
-      "GM_dB": 27.59,
-      "pass": true
-    },
-    {
-      "loop": "boost",
       "Vout_V": 60.0,
       "Pout_W": 25.0,
-      "Vin_V": 24.0,
+      "Vin_V": 19.2,
       "n_cross": 1,
-      "fc_Hz": 174.66,
-      "PM_deg": 53.82,
-      "PM_all_deg": [
-        53.8
-      ],
-      "GM_dB": 25.8,
+      "fc_Hz": 138.14,
+      "PM_deg": 50.68,
+      "GM_dB": 27.62,
       "pass": true
     },
     {
       "loop": "boost",
       "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 159.78,
+      "PM_deg": 50.57,
+      "GM_dB": 27.43,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 144.31,
+      "PM_deg": 50.24,
+      "GM_dB": 28.71,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 156.2,
+      "PM_deg": 50.48,
+      "GM_dB": 27.72,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 139.37,
+      "PM_deg": 50.17,
+      "GM_dB": 29.13,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 160.32,
+      "PM_deg": 50.44,
+      "GM_dB": 27.9,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 144.89,
+      "PM_deg": 50.03,
+      "GM_dB": 29.29,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 156.75,
+      "PM_deg": 50.33,
+      "GM_dB": 28.21,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 60.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 139.97,
+      "PM_deg": 49.92,
+      "GM_dB": 29.76,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
       "Pout_W": 25.0,
-      "Vin_V": 23.52,
+      "Vin_V": 21.5,
       "n_cross": 1,
-      "fc_Hz": 170.4,
-      "PM_deg": 53.79,
-      "PM_all_deg": [
-        53.8
-      ],
-      "GM_dB": 26.08,
+      "fc_Hz": 224.35,
+      "PM_deg": 52.46,
+      "GM_dB": 21.28,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 25.0,
-      "Vin_V": 22.8,
+      "Vin_V": 19.76,
       "n_cross": 1,
-      "fc_Hz": 164.04,
-      "PM_deg": 53.77,
-      "PM_all_deg": [
-        53.8
-      ],
-      "GM_dB": 26.49,
+      "fc_Hz": 201.95,
+      "PM_deg": 51.95,
+      "GM_dB": 22.29,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 25.0,
-      "Vin_V": 25.2,
+      "Vin_V": 21.1,
       "n_cross": 1,
-      "fc_Hz": 185.39,
-      "PM_deg": 53.93,
-      "PM_all_deg": [
-        53.9
-      ],
-      "GM_dB": 25.13,
+      "fc_Hz": 219.15,
+      "PM_deg": 52.34,
+      "GM_dB": 21.51,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 194.87,
+      "PM_deg": 51.81,
+      "GM_dB": 22.62,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 45.0,
       "Pout_W": 12.5,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "n_cross": 1,
-      "fc_Hz": 175.73,
-      "PM_deg": 53.45,
-      "PM_all_deg": [
-        53.4
-      ],
-      "GM_dB": 26.67,
+      "fc_Hz": 225.94,
+      "PM_deg": 52.6,
+      "GM_dB": 22.42,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 12.5,
-      "Vin_V": 23.52,
+      "Vin_V": 19.76,
       "n_cross": 1,
-      "fc_Hz": 171.49,
-      "PM_deg": 53.38,
-      "PM_all_deg": [
-        53.4
-      ],
-      "GM_dB": 26.99,
+      "fc_Hz": 203.63,
+      "PM_deg": 51.94,
+      "GM_dB": 23.7,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 12.5,
-      "Vin_V": 22.8,
+      "Vin_V": 21.1,
       "n_cross": 1,
-      "fc_Hz": 165.16,
-      "PM_deg": 53.3,
-      "PM_all_deg": [
-        53.3
-      ],
-      "GM_dB": 27.48,
+      "fc_Hz": 220.75,
+      "PM_deg": 52.45,
+      "GM_dB": 22.71,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 12.5,
-      "Vin_V": 25.2,
+      "Vin_V": 19.2,
       "n_cross": 1,
-      "fc_Hz": 186.42,
-      "PM_deg": 53.65,
-      "PM_all_deg": [
-        53.6
-      ],
-      "GM_dB": 25.89,
+      "fc_Hz": 196.58,
+      "PM_deg": 51.73,
+      "GM_dB": 24.12,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 6.25,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "n_cross": 1,
-      "fc_Hz": 176.26,
-      "PM_deg": 53.27,
-      "PM_all_deg": [
-        53.3
-      ],
-      "GM_dB": 27.02,
+      "fc_Hz": 226.74,
+      "PM_deg": 52.68,
+      "GM_dB": 22.89,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 6.25,
-      "Vin_V": 23.52,
+      "Vin_V": 19.76,
       "n_cross": 1,
-      "fc_Hz": 172.02,
-      "PM_deg": 53.18,
-      "PM_all_deg": [
-        53.2
-      ],
-      "GM_dB": 27.36,
+      "fc_Hz": 204.46,
+      "PM_deg": 51.94,
+      "GM_dB": 24.28,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 6.25,
-      "Vin_V": 22.8,
+      "Vin_V": 21.1,
       "n_cross": 1,
-      "fc_Hz": 165.71,
-      "PM_deg": 53.07,
-      "PM_all_deg": [
-        53.1
-      ],
-      "GM_dB": 27.88,
+      "fc_Hz": 221.56,
+      "PM_deg": 52.51,
+      "GM_dB": 23.2,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 60.0,
+      "Vout_V": 45.0,
       "Pout_W": 6.25,
-      "Vin_V": 25.2,
+      "Vin_V": 19.2,
       "n_cross": 1,
-      "fc_Hz": 186.93,
+      "fc_Hz": 197.43,
+      "PM_deg": 51.7,
+      "GM_dB": 24.75,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 376.74,
       "PM_deg": 53.51,
-      "PM_all_deg": [
-        53.5
-      ],
-      "GM_dB": 26.2,
+      "GM_dB": 14.19,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 45.0,
+      "Vout_V": 30.0,
       "Pout_W": 25.0,
-      "Vin_V": 24.0,
+      "Vin_V": 19.76,
       "n_cross": 1,
-      "fc_Hz": 247.46,
+      "fc_Hz": 335.78,
+      "PM_deg": 53.32,
+      "GM_dB": 15.22,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 25.0,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 367.13,
+      "PM_deg": 53.48,
+      "GM_dB": 14.43,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 25.0,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 323.04,
+      "PM_deg": 53.22,
+      "GM_dB": 15.55,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 379.65,
+      "PM_deg": 54.85,
+      "GM_dB": 15.32,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 338.74,
+      "PM_deg": 54.51,
+      "GM_dB": 16.61,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 21.1,
+      "n_cross": 1,
+      "fc_Hz": 370.05,
+      "PM_deg": 54.79,
+      "GM_dB": 15.62,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 12.5,
+      "Vin_V": 19.2,
+      "n_cross": 1,
+      "fc_Hz": 326.03,
+      "PM_deg": 54.35,
+      "GM_dB": 17.04,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.5,
+      "n_cross": 1,
+      "fc_Hz": 381.27,
+      "PM_deg": 55.52,
+      "GM_dB": 15.79,
+      "pass": true
+    },
+    {
+      "loop": "boost",
+      "Vout_V": 30.0,
+      "Pout_W": 6.25,
+      "Vin_V": 19.76,
+      "n_cross": 1,
+      "fc_Hz": 340.35,
       "PM_deg": 55.11,
-      "PM_all_deg": [
-        55.1
-      ],
-      "GM_dB": 20.78,
+      "GM_dB": 17.19,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 25.0,
-      "Vin_V": 23.52,
+      "Vout_V": 30.0,
+      "Pout_W": 6.25,
+      "Vin_V": 21.1,
       "n_cross": 1,
-      "fc_Hz": 241.25,
-      "PM_deg": 55.02,
-      "PM_all_deg": [
-        55.0
-      ],
-      "GM_dB": 21.06,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 25.0,
-      "Vin_V": 22.8,
-      "n_cross": 1,
-      "fc_Hz": 232.04,
-      "PM_deg": 54.88,
-      "PM_all_deg": [
-        54.9
-      ],
-      "GM_dB": 21.47,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 25.0,
-      "Vin_V": 25.2,
-      "n_cross": 1,
-      "fc_Hz": 263.17,
-      "PM_deg": 55.35,
-      "PM_all_deg": [
-        55.3
-      ],
-      "GM_dB": 20.11,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 12.5,
-      "Vin_V": 24.0,
-      "n_cross": 1,
-      "fc_Hz": 249.03,
-      "PM_deg": 55.13,
-      "PM_all_deg": [
-        55.1
-      ],
-      "GM_dB": 21.65,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 12.5,
-      "Vin_V": 23.52,
-      "n_cross": 1,
-      "fc_Hz": 242.85,
-      "PM_deg": 55.0,
-      "PM_all_deg": [
-        55.0
-      ],
-      "GM_dB": 21.97,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 12.5,
-      "Vin_V": 22.8,
-      "n_cross": 1,
-      "fc_Hz": 233.66,
-      "PM_deg": 54.8,
-      "PM_all_deg": [
-        54.8
-      ],
-      "GM_dB": 22.46,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 12.5,
-      "Vin_V": 25.2,
-      "n_cross": 1,
-      "fc_Hz": 264.72,
+      "fc_Hz": 371.66,
       "PM_deg": 55.45,
-      "PM_all_deg": [
-        55.4
-      ],
-      "GM_dB": 20.87,
+      "GM_dB": 16.1,
       "pass": true
     },
     {
       "loop": "boost",
-      "Vout_V": 45.0,
+      "Vout_V": 30.0,
       "Pout_W": 6.25,
-      "Vin_V": 24.0,
+      "Vin_V": 19.2,
       "n_cross": 1,
-      "fc_Hz": 249.82,
-      "PM_deg": 55.15,
-      "PM_all_deg": [
-        55.1
-      ],
-      "GM_dB": 22.0,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 6.25,
-      "Vin_V": 23.52,
-      "n_cross": 1,
-      "fc_Hz": 243.64,
-      "PM_deg": 55.0,
-      "PM_all_deg": [
-        55.0
-      ],
-      "GM_dB": 22.34,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 6.25,
-      "Vin_V": 22.8,
-      "n_cross": 1,
-      "fc_Hz": 234.46,
-      "PM_deg": 54.77,
-      "PM_all_deg": [
-        54.8
-      ],
-      "GM_dB": 22.86,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 45.0,
-      "Pout_W": 6.25,
-      "Vin_V": 25.2,
-      "n_cross": 1,
-      "fc_Hz": 265.49,
-      "PM_deg": 55.51,
-      "PM_all_deg": [
-        55.5
-      ],
-      "GM_dB": 21.18,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 25.0,
-      "Vin_V": 24.0,
-      "n_cross": 3,
-      "fc_Hz": 54.74,
-      "PM_deg": 55.29,
-      "PM_all_deg": [
-        144.0,
-        166.3,
-        55.3
-      ],
-      "GM_dB": 13.69,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 25.0,
-      "Vin_V": 23.52,
-      "n_cross": 3,
-      "fc_Hz": 54.84,
-      "PM_deg": 55.34,
-      "PM_all_deg": [
-        143.9,
-        165.5,
-        55.3
-      ],
-      "GM_dB": 13.96,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 25.0,
-      "Vin_V": 22.8,
-      "n_cross": 3,
-      "fc_Hz": 55.0,
-      "PM_deg": 55.39,
-      "PM_all_deg": [
-        143.7,
-        164.2,
-        55.4
-      ],
-      "GM_dB": 14.38,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 25.0,
-      "Vin_V": 25.2,
-      "n_cross": 3,
-      "fc_Hz": 54.54,
-      "PM_deg": 55.11,
-      "PM_all_deg": [
-        144.2,
-        168.2,
-        55.1
-      ],
-      "GM_dB": 13.0,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 12.5,
-      "Vin_V": 24.0,
-      "n_cross": 3,
-      "fc_Hz": 57.24,
-      "PM_deg": 56.4,
-      "PM_all_deg": [
-        146.4,
-        166.9,
-        56.4
-      ],
-      "GM_dB": 14.54,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 12.5,
-      "Vin_V": 23.52,
-      "n_cross": 3,
-      "fc_Hz": 57.51,
-      "PM_deg": 56.41,
-      "PM_all_deg": [
-        146.5,
-        166.0,
-        56.4
-      ],
-      "GM_dB": 14.87,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 12.5,
-      "Vin_V": 22.8,
-      "n_cross": 3,
-      "fc_Hz": 57.96,
-      "PM_deg": 56.41,
-      "PM_all_deg": [
-        146.5,
-        164.7,
-        56.4
-      ],
-      "GM_dB": 15.36,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 12.5,
-      "Vin_V": 25.2,
-      "n_cross": 3,
-      "fc_Hz": 56.68,
-      "PM_deg": 56.3,
-      "PM_all_deg": [
-        146.4,
-        168.8,
-        56.3
-      ],
-      "GM_dB": 13.75,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 6.25,
-      "Vin_V": 24.0,
-      "n_cross": 3,
-      "fc_Hz": 58.68,
-      "PM_deg": 56.95,
-      "PM_all_deg": [
-        147.8,
-        167.0,
-        57.0
-      ],
-      "GM_dB": 14.89,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 6.25,
-      "Vin_V": 23.52,
-      "n_cross": 3,
-      "fc_Hz": 59.06,
-      "PM_deg": 56.95,
-      "PM_all_deg": [
-        147.9,
-        166.1,
-        57.0
-      ],
-      "GM_dB": 15.23,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 6.25,
-      "Vin_V": 22.8,
-      "n_cross": 3,
-      "fc_Hz": 59.74,
-      "PM_deg": 56.92,
-      "PM_all_deg": [
-        148.1,
-        164.7,
-        56.9
-      ],
-      "GM_dB": 15.76,
-      "pass": true
-    },
-    {
-      "loop": "boost",
-      "Vout_V": 30.0,
-      "Pout_W": 6.25,
-      "Vin_V": 25.2,
-      "n_cross": 3,
-      "fc_Hz": 57.88,
-      "PM_deg": 56.89,
-      "PM_all_deg": [
-        147.6,
-        169.0,
-        56.9
-      ],
-      "GM_dB": 14.06,
+      "fc_Hz": 327.65,
+      "PM_deg": 54.93,
+      "GM_dB": 17.66,
       "pass": true
     }
   ],
@@ -1020,9 +801,9 @@
       "pass": true
     },
     {
-      "dev_V": 0.681,
-      "t_band1_ms": 2.25,
-      "t_band2_ms": 3.0,
+      "dev_V": 0.76,
+      "t_band1_ms": 2.75,
+      "t_band2_ms": 3.25,
       "final_V": 65.0,
       "dev_pass": true,
       "band1_pass": true,
@@ -1030,13 +811,13 @@
       "loop": "boost",
       "case": "Boost 65V, 25W->12.5W",
       "Vout_V": 65.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
-      "dev_V": 1.017,
-      "t_band1_ms": 2.75,
-      "t_band2_ms": 5.0,
+      "dev_V": 1.133,
+      "t_band1_ms": 3.0,
+      "t_band2_ms": 5.75,
       "final_V": 65.0,
       "dev_pass": true,
       "band1_pass": true,
@@ -1044,13 +825,13 @@
       "loop": "boost",
       "case": "Boost 65V, 25W->6W",
       "Vout_V": 65.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
-      "dev_V": 0.671,
-      "t_band1_ms": 2.0,
-      "t_band2_ms": 2.75,
+      "dev_V": 0.737,
+      "t_band1_ms": 2.5,
+      "t_band2_ms": 3.0,
       "final_V": 60.0,
       "dev_pass": true,
       "band1_pass": true,
@@ -1058,13 +839,13 @@
       "loop": "boost",
       "case": "Boost 60V, 25W->12.5W",
       "Vout_V": 60.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
-      "dev_V": 0.609,
-      "t_band1_ms": 1.5,
-      "t_band2_ms": 2.0,
+      "dev_V": 0.683,
+      "t_band1_ms": 1.75,
+      "t_band2_ms": 2.25,
       "final_V": 45.0,
       "dev_pass": true,
       "band1_pass": true,
@@ -1072,13 +853,13 @@
       "loop": "boost",
       "case": "Boost 45V, 25W->12.5W",
       "Vout_V": 45.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
-      "dev_V": 0.533,
-      "t_band1_ms": 0.75,
-      "t_band2_ms": 1.25,
+      "dev_V": 0.59,
+      "t_band1_ms": 1.0,
+      "t_band2_ms": 1.5,
       "final_V": 30.0,
       "dev_pass": true,
       "band1_pass": true,
@@ -1086,35 +867,35 @@
       "loop": "boost",
       "case": "Boost 30V, 25W->12.5W",
       "Vout_V": 30.0,
-      "Vin_V": 24.0,
+      "Vin_V": 21.5,
       "pass": true
     },
     {
-      "dev_V": 0.732,
-      "t_band1_ms": 2.5,
-      "t_band2_ms": 3.25,
+      "dev_V": 0.78,
+      "t_band1_ms": 2.75,
+      "t_band2_ms": 3.5,
       "final_V": 65.0,
       "dev_pass": true,
       "band1_pass": true,
       "band2_pass": true,
       "loop": "boost",
-      "case": "Boost 65V, 25W->12.5W (Vbus 22.8V)",
+      "case": "Boost 65V, 25W->12.5W (Vbus 21.1V)",
       "Vout_V": 65.0,
-      "Vin_V": 22.8,
+      "Vin_V": 21.1,
       "pass": true
     },
     {
-      "dev_V": 0.641,
-      "t_band1_ms": 2.0,
-      "t_band2_ms": 2.75,
+      "dev_V": 0.892,
+      "t_band1_ms": 3.25,
+      "t_band2_ms": 3.75,
       "final_V": 65.0,
       "dev_pass": true,
       "band1_pass": true,
       "band2_pass": true,
       "loop": "boost",
-      "case": "Boost 65V, 25W->12.5W (Vbus 25.2V)",
+      "case": "Boost 65V, 25W->12.5W (Vbus 19.2V)",
       "Vout_V": 65.0,
-      "Vin_V": 25.2,
+      "Vin_V": 19.2,
       "pass": true
     }
   ]

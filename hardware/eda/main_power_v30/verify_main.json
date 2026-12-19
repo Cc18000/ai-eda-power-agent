@@ -1,0 +1,625 @@
+{
+  "base": "D:\\work\\AI_EDA\\hardware\\eda\\main_power_v30",
+  "source": "hardware/eda/main_power_v30/Netlist_main_power.net",
+  "schematic": {
+    "uuid": "abe9b57142ab56d0",
+    "name": "Schematic_main_power",
+    "pages": [
+      "00_Block_Diagram",
+      "01_Input_Protection",
+      "02_FullBridge_Power",
+      "03_GateDriver_IR2104",
+      "04_Transformer_Rectifier_LC",
+      "05_Boost_Stage",
+      "06_Buck_Stage",
+      "07_Sense_Protection",
+      "08_Aux_Power_Isolation",
+      "09_MCU_HMI"
+    ]
+  },
+  "pages": [
+    "00_Block_Diagram",
+    "01_Input_Protection",
+    "02_FullBridge_Power",
+    "03_GateDriver_IR2104",
+    "04_Transformer_Rectifier_LC",
+    "05_Boost_Stage",
+    "06_Buck_Stage",
+    "07_Sense_Protection",
+    "08_Aux_Power_Isolation",
+    "09_MCU_HMI"
+  ],
+  "components": 140,
+  "nets_total": 75,
+  "pin_connections": 363,
+  "expected_pin_connections": 363,
+  "key_nets_checked": 65,
+  "key_nets_pass": 65,
+  "key_net_failures": {},
+  "intent_net_diff": [],
+  "drc": {
+    "errors": 0,
+    "warnings": 0,
+    "byRule": {}
+  },
+  "bom_rows": 60,
+  "bom_crosscheck": {
+    "exact_lcsc": 139,
+    "placeholder_lcsc": 1,
+    "exact_mpn": 0,
+    "substitute": 0,
+    "not_in_bom": 0
+  },
+  "bom17_lcsc_match": 140,
+  "bom17_lcsc_mismatch": [],
+  "legacy_c99_hits": [],
+  "lcsc_sync": {
+    "source": "hardware/bom/LCSC_MAP_v1.6.json",
+    "map_version": "v1.6",
+    "total": 140,
+    "matched": 140,
+    "replaced_from_lib": 0,
+    "placeholder_count": 0,
+    "placeholder": [],
+    "diff": []
+  },
+  "svgs": [
+    {
+      "file": "Schematic_main_power_00_Block_Diagram.svg",
+      "bytes": 82041
+    },
+    {
+      "file": "Schematic_main_power_01_Input_Protection.svg",
+      "bytes": 95657
+    },
+    {
+      "file": "Schematic_main_power_02_FullBridge_Power.svg",
+      "bytes": 109975
+    },
+    {
+      "file": "Schematic_main_power_03_GateDriver_IR2104.svg",
+      "bytes": 125639
+    },
+    {
+      "file": "Schematic_main_power_04_Transformer_Rectifier_LC.svg",
+      "bytes": 121772
+    },
+    {
+      "file": "Schematic_main_power_05_Boost_Stage.svg",
+      "bytes": 118305
+    },
+    {
+      "file": "Schematic_main_power_06_Buck_Stage.svg",
+      "bytes": 138139
+    },
+    {
+      "file": "Schematic_main_power_07_Sense_Protection.svg",
+      "bytes": 137233
+    },
+    {
+      "file": "Schematic_main_power_08_Aux_Power_Isolation.svg",
+      "bytes": 150282
+    },
+    {
+      "file": "Schematic_main_power_09_MCU_HMI.svg",
+      "bytes": 178160
+    }
+  ],
+  "nets": {
+    "12V_PRI": [
+      "C_A2-1",
+      "C_A3-1",
+      "D7-1",
+      "D8-1",
+      "RSD1-1",
+      "RSD2-1",
+      "U10-1",
+      "U2-1",
+      "U3-1",
+      "U9-3"
+    ],
+    "12V_RAW": [
+      "L4-1",
+      "PS1-6"
+    ],
+    "12V_SEC": [
+      "C7-1",
+      "C_A10-1",
+      "C_A8-1",
+      "C_DEC_U5-1",
+      "C_DEC_U6-1",
+      "D9-1",
+      "L4-2",
+      "U11-1",
+      "U5-3",
+      "U6-6"
+    ],
+    "3V3": [
+      "C_A5-1",
+      "C_D2-1",
+      "C_D3-1",
+      "J3-4",
+      "J5-1",
+      "R10-1",
+      "RL10-1",
+      "RP1-1",
+      "R_OCP-1",
+      "U1-20",
+      "U1-38",
+      "U4-1",
+      "U5-9"
+    ],
+    "5V_MCU": [
+      "C_D1-1",
+      "D14-1",
+      "U1-18"
+    ],
+    "5V_PRI": [
+      "C_A4-1",
+      "C_A6-1",
+      "U10-3",
+      "U4-8"
+    ],
+    "5V_SEC": [
+      "C_A11-1",
+      "C_A12-1",
+      "C_DEC_U7-1",
+      "C_DEC_U8-1",
+      "D14-2",
+      "J4-4",
+      "U11-3",
+      "U7-6",
+      "U8-8"
+    ],
+    "BKIN": [
+      "C_BKIN-1",
+      "R_OCP-2",
+      "U1-1",
+      "U1-2",
+      "U8-1",
+      "U8-7"
+    ],
+    "BST_A": [
+      "C4-1",
+      "D7-2",
+      "U2-8"
+    ],
+    "BST_B": [
+      "C5-1",
+      "D8-2",
+      "U3-8"
+    ],
+    "BST_BUCK": [
+      "C6-1",
+      "D9-2",
+      "U5-6"
+    ],
+    "DRV_BOOST": [
+      "RG5-1",
+      "U6-7"
+    ],
+    "DRV_BUCK": [
+      "RG6-1",
+      "U5-7"
+    ],
+    "G1": [
+      "Q1-1",
+      "RG1-2",
+      "RGS1-1"
+    ],
+    "G2": [
+      "Q2-1",
+      "RG2-2",
+      "RGS2-1"
+    ],
+    "G3": [
+      "Q3-1",
+      "RG3-2",
+      "RGS3-1"
+    ],
+    "G4": [
+      "Q4-1",
+      "RG4-2",
+      "RGS4-1"
+    ],
+    "G5": [
+      "Q5-1",
+      "RG5-2",
+      "RGS5-1"
+    ],
+    "G6": [
+      "Q6-1",
+      "RG6-2",
+      "RGS6-1"
+    ],
+    "GND": [
+      "C1-2",
+      "C2-2",
+      "C2B-2",
+      "C3-2",
+      "C31-2",
+      "C32-2",
+      "C33-2",
+      "C34-2",
+      "C3B-2",
+      "C3C-2",
+      "C3D-2",
+      "C7-2",
+      "C_A10-2",
+      "C_A11-2",
+      "C_A12-2",
+      "C_A5-2",
+      "C_A8-2",
+      "C_BKIN-2",
+      "C_D1-2",
+      "C_D2-2",
+      "C_D3-2",
+      "C_DEC_U5-2",
+      "C_DEC_U6-2",
+      "C_DEC_U7-2",
+      "C_DEC_U8-2",
+      "C_OCP-2",
+      "D10-2",
+      "D11-2",
+      "D3-2",
+      "D4-2",
+      "D6-2",
+      "J2-2",
+      "J3-3",
+      "J4-3",
+      "J5-2",
+      "K1-2",
+      "K2-2",
+      "PS1-4",
+      "Q5-3",
+      "Q9-2",
+      "R11-2",
+      "R4-2",
+      "R5-2",
+      "R6-2",
+      "R7-2",
+      "R8-2",
+      "RBP1-2",
+      "RGS5-2",
+      "RIN3-2",
+      "RP1-3",
+      "RQ9PD-2",
+      "RSD3-1",
+      "U1-19",
+      "U1-39",
+      "U1-40",
+      "U11-2",
+      "U4-4",
+      "U5-12",
+      "U5-13",
+      "U5-2",
+      "U6-3",
+      "U6-4",
+      "U7-2",
+      "U7-3",
+      "U7-7",
+      "U8-4"
+    ],
+    "HO_A": [
+      "RG1-1",
+      "U2-7"
+    ],
+    "HO_B": [
+      "RG3-1",
+      "U3-7"
+    ],
+    "IOUT_ADC": [
+      "C34-1",
+      "RS4-2",
+      "U1-26",
+      "U8-3"
+    ],
+    "I_SENSE": [
+      "RS4-1",
+      "U7-5"
+    ],
+    "KEY_SET": [
+      "K1-1",
+      "U1-33"
+    ],
+    "LED10_A": [
+      "D10-1",
+      "RL10-2"
+    ],
+    "LED11_A": [
+      "D11-1",
+      "RL11-2"
+    ],
+    "LO_A": [
+      "RG2-1",
+      "U2-5"
+    ],
+    "LO_B": [
+      "RG4-1",
+      "U3-5"
+    ],
+    "NRST": [
+      "K2-1",
+      "U1-37"
+    ],
+    "OCP_TH": [
+      "C_OCP-1",
+      "RP1-2",
+      "U8-2"
+    ],
+    "OLED_SCL": [
+      "J5-3",
+      "U1-14"
+    ],
+    "OLED_SDA": [
+      "J5-4",
+      "U1-15"
+    ],
+    "OVP_REF": [
+      "R10-2",
+      "R11-1",
+      "U8-6"
+    ],
+    "PB14": [
+      "RQ9G-1",
+      "U1-3"
+    ],
+    "PC13": [
+      "RL11-1",
+      "U1-22"
+    ],
+    "PGND": [
+      "C0-2",
+      "C0B-2",
+      "C8-2",
+      "C_A1-2",
+      "C_A2-2",
+      "C_A3-2",
+      "C_A4-2",
+      "C_A6-2",
+      "C_A7-2",
+      "J1-2",
+      "PS1-2",
+      "Q2-3",
+      "Q4-3",
+      "RGS2-2",
+      "RGS4-2",
+      "RIN1-2",
+      "RIN2-2",
+      "RQ7G-2",
+      "TVS1-2",
+      "TVS3-2",
+      "TVS5-2",
+      "TVS6-2",
+      "U10-2",
+      "U2-4",
+      "U3-4",
+      "U4-5",
+      "U9-2"
+    ],
+    "PWM_A": [
+      "RIN1-1",
+      "U2-2",
+      "U4-7"
+    ],
+    "PWM_A_MCU": [
+      "U1-5",
+      "U4-2"
+    ],
+    "PWM_B": [
+      "RIN2-1",
+      "U3-2",
+      "U4-6"
+    ],
+    "PWM_BOOST": [
+      "RBP1-1",
+      "U1-8",
+      "U6-2"
+    ],
+    "PWM_BUCK": [
+      "RIN3-1",
+      "U1-7",
+      "U5-10"
+    ],
+    "PWM_B_MCU": [
+      "U1-6",
+      "U4-3"
+    ],
+    "Q7_G": [
+      "D12-2",
+      "Q7-1",
+      "RQ7G-1"
+    ],
+    "Q8_G": [
+      "D13-2",
+      "Q8-1",
+      "Q9-3",
+      "RQ8GS-1"
+    ],
+    "Q9_G": [
+      "Q9-1",
+      "RQ9G-2",
+      "RQ9PD-1"
+    ],
+    "RECT_P": [
+      "D1-1",
+      "D13-1",
+      "D2-1",
+      "NTC1-1",
+      "Q8-3",
+      "RQ8GS-2"
+    ],
+    "SD_A": [
+      "RSD1-2",
+      "U2-3"
+    ],
+    "SD_B": [
+      "RSD2-2",
+      "U3-3"
+    ],
+    "SD_BUCK": [
+      "RSD3-2",
+      "U5-11"
+    ],
+    "SEC_A": [
+      "D1-2",
+      "D3-1",
+      "T1-4"
+    ],
+    "SEC_B": [
+      "D2-2",
+      "D4-1",
+      "T1-6"
+    ],
+    "SW_A": [
+      "C4-2",
+      "C_DC1-1",
+      "C_DC2-1",
+      "Q1-3",
+      "Q2-2",
+      "RGS1-2",
+      "R_DC-2",
+      "TVS2-2",
+      "TVS3-1",
+      "U2-6"
+    ],
+    "SW_B": [
+      "C5-2",
+      "Q3-3",
+      "Q4-2",
+      "RGS3-2",
+      "T1-3",
+      "TVS4-2",
+      "TVS5-1",
+      "U3-6"
+    ],
+    "SW_BOOST": [
+      "D5-2",
+      "L2-2",
+      "Q5-2"
+    ],
+    "SW_BUCK": [
+      "C6-2",
+      "D6-1",
+      "L3-1",
+      "Q6-3",
+      "RGS6-2",
+      "U5-5"
+    ],
+    "T1_P": [
+      "C_DC1-2",
+      "C_DC2-2",
+      "R_DC-1",
+      "T1-1"
+    ],
+    "USART2_RX": [
+      "J4-2",
+      "U1-28"
+    ],
+    "USART2_TX": [
+      "J4-1",
+      "U1-27"
+    ],
+    "VBOOST": [
+      "C2-1",
+      "C2B-1",
+      "D5-1",
+      "Q6-2",
+      "R3-1",
+      "R4-1"
+    ],
+    "VBOOST_ADC": [
+      "C33-1",
+      "RS3-2",
+      "U1-30"
+    ],
+    "VBOOST_DIV": [
+      "R3-2",
+      "R8-1",
+      "RS3-1"
+    ],
+    "VBUS": [
+      "C1-1",
+      "L1-2",
+      "L2-1",
+      "R2-1"
+    ],
+    "VBUS_ADC": [
+      "C32-1",
+      "RS2-2",
+      "U1-29"
+    ],
+    "VBUS_DIV": [
+      "R2-2",
+      "R7-1",
+      "RS2-1"
+    ],
+    "VIN": [
+      "F1-1",
+      "J1-1"
+    ],
+    "VIN_F": [
+      "F1-2",
+      "Q7-2",
+      "TVS1-1"
+    ],
+    "VIN_PROT": [
+      "C0-1",
+      "C0B-1",
+      "C8-1",
+      "C_A7-1",
+      "D12-1",
+      "PS1-1",
+      "Q1-2",
+      "Q3-2",
+      "Q7-3",
+      "R9-1",
+      "TVS2-1",
+      "TVS4-1"
+    ],
+    "VIN_U9": [
+      "C_A1-1",
+      "R9-2",
+      "TVS6-1",
+      "U9-1"
+    ],
+    "VOUT": [
+      "F2-1",
+      "R1-1",
+      "R5-1",
+      "Rsh-2",
+      "U7-1"
+    ],
+    "VOUT_ADC": [
+      "C31-1",
+      "RS1-2",
+      "U1-25",
+      "U8-5"
+    ],
+    "VOUT_DIV": [
+      "R1-2",
+      "R6-1",
+      "RS1-1"
+    ],
+    "VOUT_F": [
+      "C3-1",
+      "C3B-1",
+      "C3C-1",
+      "C3D-1",
+      "L3-2",
+      "Rsh-1",
+      "U7-8"
+    ],
+    "VOUT_TERM": [
+      "F2-2",
+      "J2-1"
+    ],
+    "V_NTC": [
+      "L1-1",
+      "NTC1-2",
+      "Q8-2"
+    ]
+  },
+  "problems": [],
+  "pass": true
+}

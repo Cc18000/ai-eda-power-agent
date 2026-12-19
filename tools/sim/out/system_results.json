@@ -113,29 +113,29 @@
   "boost": [
    {
     "Vout_V": 30,
-    "D": 0.2,
-    "I_CCM_boundary_A": 0.0384,
+    "D": 0.2833,
+    "I_CCM_boundary_A": 0.0437,
     "I_bleed_22k_A": 0.0014,
     "mode_at_bleed": "DCM"
    },
    {
     "Vout_V": 45,
-    "D": 0.4667,
-    "I_CCM_boundary_A": 0.0597,
+    "D": 0.5222,
+    "I_CCM_boundary_A": 0.0536,
     "I_bleed_22k_A": 0.002,
     "mode_at_bleed": "DCM"
    },
    {
     "Vout_V": 60,
-    "D": 0.6,
-    "I_CCM_boundary_A": 0.0576,
+    "D": 0.6417,
+    "I_CCM_boundary_A": 0.0494,
     "I_bleed_22k_A": 0.0027,
     "mode_at_bleed": "DCM"
    },
    {
     "Vout_V": 65,
-    "D": 0.6308,
-    "I_CCM_boundary_A": 0.0559,
+    "D": 0.6692,
+    "I_CCM_boundary_A": 0.0476,
     "I_bleed_22k_A": 0.003,
     "mode_at_bleed": "DCM"
    }
@@ -536,17 +536,17 @@
     "case": "Boost 65V light (22k bleed)",
     "vset_V": 65.0,
     "t_end_ms": 550.0,
-    "vmax_V": 66.409,
-    "overshoot_V": 1.409,
-    "t_settle_0p5V_ms": 152.6,
-    "final_V": 64.958,
-    "steady_mean_V": 64.994,
-    "steady_pp_mV": 635.6,
+    "vmax_V": 66.339,
+    "overshoot_V": 1.339,
+    "t_settle_0p5V_ms": 158.3,
+    "final_V": 64.795,
+    "steady_mean_V": 64.999,
+    "steady_pp_mV": 621.1,
     "steady_min_V": 64.705,
-    "steady_max_V": 65.341,
-    "il_peak_A": 0.44,
-    "burst_fraction": 0.69,
-    "soft_fraction": 0.31,
+    "steady_max_V": 65.326,
+    "il_peak_A": 0.49,
+    "burst_fraction": 0.68,
+    "soft_fraction": 0.32,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -561,17 +561,17 @@
     "case": "Boost 65V 6.5W (650Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.192,
-    "overshoot_V": 0.192,
-    "t_settle_0p5V_ms": 101.4,
-    "final_V": 64.955,
-    "steady_mean_V": 64.979,
-    "steady_pp_mV": 115.5,
-    "steady_min_V": 64.949,
-    "steady_max_V": 65.065,
-    "il_peak_A": 0.73,
+    "vmax_V": 65.157,
+    "overshoot_V": 0.157,
+    "t_settle_0p5V_ms": 107.7,
+    "final_V": 64.943,
+    "steady_mean_V": 64.971,
+    "steady_pp_mV": 130.9,
+    "steady_min_V": 64.937,
+    "steady_max_V": 65.068,
+    "il_peak_A": 0.78,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.4,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -581,17 +581,17 @@
     "case": "Boost 65V 25W (169Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.156,
-    "overshoot_V": 0.156,
-    "t_settle_0p5V_ms": 102.1,
-    "final_V": 64.719,
-    "steady_mean_V": 64.806,
-    "steady_pp_mV": 353.2,
-    "steady_min_V": 64.699,
-    "steady_max_V": 65.052,
-    "il_peak_A": 1.48,
+    "vmax_V": 65.112,
+    "overshoot_V": 0.112,
+    "t_settle_0p5V_ms": 108.5,
+    "final_V": 64.679,
+    "steady_mean_V": 64.778,
+    "steady_pp_mV": 394.5,
+    "steady_min_V": 64.658,
+    "steady_max_V": 65.053,
+    "il_peak_A": 1.61,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.4,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -603,17 +603,17 @@
     "case": "Boost 45V light (10k)",
     "vset_V": 45.0,
     "t_end_ms": 400.0,
-    "vmax_V": 46.173,
-    "overshoot_V": 1.173,
-    "t_settle_0p5V_ms": 88.9,
-    "final_V": 45.192,
-    "steady_mean_V": 45.01,
-    "steady_pp_mV": 635.5,
-    "steady_min_V": 44.689,
-    "steady_max_V": 45.324,
-    "il_peak_A": 0.31,
-    "burst_fraction": 0.74,
-    "soft_fraction": 0.26,
+    "vmax_V": 46.197,
+    "overshoot_V": 1.197,
+    "t_settle_0p5V_ms": 97.2,
+    "final_V": 45.216,
+    "steady_mean_V": 45.004,
+    "steady_pp_mV": 642.1,
+    "steady_min_V": 44.688,
+    "steady_max_V": 45.331,
+    "il_peak_A": 0.38,
+    "burst_fraction": 0.71,
+    "soft_fraction": 0.29,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -623,17 +623,17 @@
     "case": "Boost 30V light (22k)",
     "vset_V": 30.0,
     "t_end_ms": 350.0,
-    "vmax_V": 30.652,
-    "overshoot_V": 0.652,
-    "t_settle_0p5V_ms": 37.6,
-    "final_V": 29.951,
-    "steady_mean_V": 30.015,
-    "steady_pp_mV": 607.1,
+    "vmax_V": 30.835,
+    "overshoot_V": 0.835,
+    "t_settle_0p5V_ms": 60.6,
+    "final_V": 30.205,
+    "steady_mean_V": 30.01,
+    "steady_pp_mV": 611.9,
     "steady_min_V": 29.701,
-    "steady_max_V": 30.308,
-    "il_peak_A": 0.22,
-    "burst_fraction": 0.82,
-    "soft_fraction": 0.18,
+    "steady_max_V": 30.312,
+    "il_peak_A": 0.24,
+    "burst_fraction": 0.75,
+    "soft_fraction": 0.25,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -643,17 +643,17 @@
     "case": "Boost 60V 6.5W (554Ω)",
     "vset_V": 60.0,
     "t_end_ms": 300.0,
-    "vmax_V": 60.207,
-    "overshoot_V": 0.207,
-    "t_settle_0p5V_ms": 88.9,
-    "final_V": 59.962,
-    "steady_mean_V": 59.997,
-    "steady_pp_mV": 127.3,
-    "steady_min_V": 59.956,
-    "steady_max_V": 60.083,
-    "il_peak_A": 0.68,
+    "vmax_V": 60.159,
+    "overshoot_V": 0.159,
+    "t_settle_0p5V_ms": 95.3,
+    "final_V": 59.95,
+    "steady_mean_V": 59.976,
+    "steady_pp_mV": 124.5,
+    "steady_min_V": 59.943,
+    "steady_max_V": 60.068,
+    "il_peak_A": 0.75,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.33,
+    "soft_fraction": 0.35,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
@@ -667,91 +667,91 @@
   "w65_pass": true,
   "steady_burst": {
    "vmin_V": 64.705,
-   "vmax_V": 65.341,
-   "pp_mV": 635.6,
-   "mean_V": 65.001,
-   "period_ms_mean": 44.68,
+   "vmax_V": 65.326,
+   "pp_mV": 621.1,
+   "mean_V": 65.006,
+   "period_ms_mean": 44.7,
    "freq_Hz": 22.4,
    "n_cycles": 6,
    "no_5V_overshoot": true
   },
   "guard": {
-   "guard_on_peak_V": 66.573,
-   "guard_off_peak_V": 67.472,
-   "guard_trigger_samples": 2069,
+   "guard_on_peak_V": 66.577,
+   "guard_off_peak_V": 67.376,
+   "guard_trigger_samples": 2070,
    "guard_on_fault": false,
    "threshold_V": 66.5,
    "guard_clamped": true,
-   "reaction_overshoot_mV": 72.5
+   "reaction_overshoot_mV": 76.7
   },
   "abs_ovp": {
-   "peak_with_guard_off_V": 65.86,
-   "fault_latched": false,
-   "fault_time_ms": null,
+   "peak_with_guard_off_V": 72.4,
+   "fault_latched": true,
+   "fault_time_ms": 116.7,
    "abs_threshold_V": 72.0
   },
   "mode_switch": [
    {
     "case": "Boost light -> 6.5W @250ms",
-    "peak_post_V": 65.266,
-    "min_post_V": 64.525,
-    "max_excursion_V": 0.475,
-    "il_peak_post_A": 0.49,
+    "peak_post_V": 65.146,
+    "min_post_V": 64.489,
+    "max_excursion_V": 0.511,
+    "il_peak_post_A": 0.52,
     "burst_fraction_post": 0.0,
     "guard_samples": 0,
-    "final_V": 64.955,
+    "final_V": 64.942,
     "pass": true
    },
    {
     "case": "Boost light -> 25W @250ms",
-    "peak_post_V": 65.227,
-    "min_post_V": 63.436,
-    "max_excursion_V": 1.564,
-    "il_peak_post_A": 1.54,
+    "peak_post_V": 65.092,
+    "min_post_V": 63.281,
+    "max_excursion_V": 1.719,
+    "il_peak_post_A": 1.7,
     "burst_fraction_post": 0.0,
     "guard_samples": 0,
-    "final_V": 64.719,
+    "final_V": 64.679,
     "pass": true
    },
    {
     "case": "Boost 6.5W -> light @250ms",
-    "peak_post_V": 66.119,
+    "peak_post_V": 66.002,
     "min_post_V": 64.705,
-    "max_excursion_V": 1.119,
-    "il_peak_post_A": 0.42,
+    "max_excursion_V": 1.002,
+    "il_peak_post_A": 0.43,
     "burst_fraction_post": 0.98,
     "guard_samples": 0,
-    "final_V": 64.963,
+    "final_V": 65.096,
     "pass": true
    },
    {
     "case": "Boost 25W -> light @250ms",
-    "peak_post_V": 66.573,
-    "min_post_V": 64.705,
-    "max_excursion_V": 1.573,
-    "il_peak_post_A": 1.2,
+    "peak_post_V": 66.577,
+    "min_post_V": 64.706,
+    "max_excursion_V": 1.577,
+    "il_peak_post_A": 1.31,
     "burst_fraction_post": 0.96,
-    "guard_samples": 2069,
-    "final_V": 64.977,
+    "guard_samples": 2070,
+    "final_V": 64.97,
     "pass": true
    }
   ],
   "all_required_pass": true
  },
  "buck_boost_ripple": {
-  "vboost_burst_pp_mV": 632.3,
-  "vboost_burst_period_ms": 44.6,
+  "vboost_burst_pp_mV": 620.9,
+  "vboost_burst_period_ms": 44.7,
   "buck_12V_0p1A_cv": {
    "vboost_const_ripple_mV": 38.99,
-   "vboost_burst_ripple_mV": 42.85,
-   "delta_mV": 3.86,
+   "vboost_burst_ripple_mV": 42.47,
+   "delta_mV": 3.47,
    "mean_const_V": 12.016,
-   "mean_burst_V": 12.0155,
-   "mean_shift_mV": -0.43
+   "mean_burst_V": 12.0156,
+   "mean_shift_mV": -0.39
   },
   "buck_12V_no_load_burst": {
    "vboost_const_pp_mV": 74.7,
-   "vboost_burst_pp_mV": 74.6,
+   "vboost_burst_pp_mV": 74.7,
    "delta_mV": -0.0,
    "mean_const_V": 11.998,
    "mean_burst_V": 11.9982
@@ -1696,1407 +1696,1087 @@
    {
     "Vout": 30.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 19.76,
     "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     55.0,
-     104.8,
-     389.0
-    ],
-    "pm": [
-     143.7,
-     164.2,
-     55.4
-    ],
-    "GM": 14.38,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     52.5,
-     126.4,
-     529.9
-    ],
-    "pm": [
-     142.5,
-     170.5,
-     46.0
-    ],
-    "GM": 9.75,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     54.5,
-     108.2,
-     396.7
-    ],
-    "pm": [
-     143.3,
-     164.7,
-     61.7
-    ],
-    "GM": 13.9,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     54.8,
-     106.1,
-     402.0
-    ],
-    "pm": [
-     143.7,
-     164.9,
-     49.7
-    ],
-    "GM": 13.56,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     60.2,
-     84.0,
-     307.1
-    ],
-    "pm": [
-     145.0,
-     155.0,
-     52.2
-    ],
-    "GM": 15.97,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     54.9,
-     105.7,
-     387.0
-    ],
-    "pm": [
-     143.6,
-     164.1,
-     63.1
-    ],
-    "GM": 12.68,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     52.3,
-     111.6,
-     381.1
-    ],
-    "pm": [
-     140.9,
-     163.0,
-     61.5
-    ],
-    "GM": 14.47,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     50.4,
-     134.0,
-     519.1
-    ],
-    "pm": [
-     140.2,
-     169.0,
-     58.9
-    ],
-    "GM": 9.76,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     54.8,
-     107.3,
-     406.0
-    ],
-    "pm": [
-     143.9,
-     165.5,
-     55.3
-    ],
-    "GM": 13.96,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     52.6,
-     128.6,
-     554.9
-    ],
-    "pm": [
-     142.7,
-     171.5,
-     45.1
-    ],
-    "GM": 9.3,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     54.4,
-     110.6,
-     414.5
-    ],
-    "pm": [
-     143.5,
-     166.0,
-     61.6
-    ],
-    "GM": 13.43,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     54.6,
-     108.6,
-     419.5
-    ],
-    "pm": [
-     143.9,
-     166.2,
-     49.6
-    ],
-    "GM": 13.2,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     59.3,
-     87.3,
-     319.8
-    ],
-    "pm": [
-     144.9,
-     156.6,
-     52.3
-    ],
-    "GM": 15.56,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     54.7,
-     108.2,
-     404.3
-    ],
-    "pm": [
-     143.8,
-     165.4,
-     63.2
-    ],
-    "GM": 12.22,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     52.4,
-     113.7,
-     398.4
-    ],
-    "pm": [
-     141.2,
-     164.3,
-     61.1
-    ],
-    "GM": 14.05,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     50.6,
-     135.8,
-     545.1
-    ],
-    "pm": [
-     140.5,
-     170.1,
-     57.8
-    ],
-    "GM": 9.29,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     54.7,
-     109.0,
-     417.6
-    ],
-    "pm": [
-     144.0,
-     166.3,
-     55.3
-    ],
-    "GM": 13.69,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     52.6,
-     130.0,
-     572.0
-    ],
-    "pm": [
-     142.8,
-     172.2,
-     44.5
-    ],
-    "GM": 9.01,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     54.3,
-     112.2,
-     426.6
-    ],
-    "pm": [
-     143.6,
-     166.8,
-     61.5
-    ],
-    "GM": 13.12,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     54.6,
-     110.2,
-     431.4
-    ],
-    "pm": [
-     144.0,
-     167.0,
-     49.5
-    ],
-    "GM": 12.96,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     58.8,
-     89.3,
-     328.4
-    ],
-    "pm": [
-     144.9,
-     157.7,
-     52.4
-    ],
-    "GM": 15.29,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     54.7,
-     109.8,
-     416.1
-    ],
-    "pm": [
-     143.9,
-     166.2,
-     63.3
-    ],
-    "GM": 11.92,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     52.4,
-     115.1,
-     410.1
-    ],
-    "pm": [
-     141.5,
-     165.1,
-     60.8
-    ],
-    "GM": 13.77,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     50.7,
-     137.0,
-     562.9
-    ],
-    "pm": [
-     140.8,
-     170.8,
-     57.2
-    ],
-    "GM": 8.98,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     54.5,
-     112.9,
-     447.2
-    ],
-    "pm": [
-     144.2,
-     168.2,
-     55.1
-    ],
-    "GM": 13.0,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     52.6,
-     133.5,
-     615.9
-    ],
-    "pm": [
-     143.1,
-     173.7,
-     42.8
-    ],
-    "GM": 8.29,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     54.2,
-     116.0,
-     457.6
-    ],
-    "pm": [
-     143.9,
-     168.7,
-     61.2
-    ],
-    "GM": 12.36,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     54.4,
-     114.1,
-     461.8
-    ],
-    "pm": [
-     144.2,
-     168.9,
-     49.3
-    ],
-    "GM": 12.36,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     57.9,
-     94.0,
-     350.3
-    ],
-    "pm": [
-     144.9,
-     160.0,
-     52.6
-    ],
-    "GM": 14.63,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     54.5,
-     113.7,
-     446.3
-    ],
-    "pm": [
-     144.2,
-     168.1,
-     63.4
-    ],
-    "GM": 11.17,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     52.5,
-     118.5,
-     440.0
-    ],
-    "pm": [
-     142.0,
-     167.1,
-     60.2
-    ],
-    "GM": 13.08,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     50.9,
-     140.0,
-     609.0
-    ],
-    "pm": [
-     141.3,
-     172.5,
-     55.4
-    ],
-    "GM": 8.22,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     59.7,
-     96.8,
-     393.7
-    ],
-    "pm": [
-     148.1,
-     164.7,
-     56.9
-    ],
-    "GM": 15.76,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     56.0,
-     119.1,
-     535.6
-    ],
-    "pm": [
-     145.8,
-     171.6,
-     48.3
-    ],
-    "GM": 11.01,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     58.9,
-     100.4,
-     401.8
-    ],
-    "pm": [
-     147.2,
-     165.0,
-     62.9
-    ],
-    "GM": 14.73,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     59.4,
-     98.2,
-     406.4
-    ],
-    "pm": [
-     148.4,
-     166.0,
-     51.7
-    ],
-    "GM": 15.71,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L+20,C+20,delay+30%",
     "n_cross": 1,
     "fc": [
-     311.1
-    ],
-    "pm": [
-     53.0
-    ],
-    "GM": 17.54,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     59.6,
-     97.7,
-     393.1
-    ],
-    "pm": [
-     148.0,
-     164.8,
-     64.6
-    ],
-    "GM": 13.68,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     58.4,
-     100.5,
-     387.4
-    ],
-    "pm": [
-     146.0,
-     163.4,
-     62.7
-    ],
-    "GM": 15.79,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     55.1,
-     123.3,
-     528.8
-    ],
-    "pm": [
-     144.3,
-     170.0,
-     60.8
-    ],
-    "GM": 10.62,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     59.1,
-     100.0,
-     410.7
-    ],
-    "pm": [
-     147.9,
-     166.1,
-     57.0
-    ],
-    "GM": 15.23,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     55.7,
-     121.7,
-     560.6
-    ],
-    "pm": [
-     145.8,
-     172.7,
-     47.5
-    ],
-    "GM": 10.48,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     58.4,
-     103.4,
-     419.6
-    ],
-    "pm": [
-     147.1,
-     166.4,
-     62.9
-    ],
-    "GM": 14.19,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     58.8,
-     101.3,
-     423.9
-    ],
-    "pm": [
-     148.1,
-     167.4,
-     51.8
-    ],
-    "GM": 15.2,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     323.8
+     335.8
     ],
     "pm": [
      53.3
     ],
-    "GM": 17.02,
+    "GM": 15.22,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
     "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     58.9,
-     100.8,
-     410.5
-    ],
-    "pm": [
-     147.8,
-     166.2,
-     64.8
-    ],
-    "GM": 13.15,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     57.9,
-     103.3,
-     404.6
-    ],
-    "pm": [
-     146.0,
-     164.7,
-     62.4
-    ],
-    "GM": 15.27,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.9,
-     125.7,
-     554.9
-    ],
-    "pm": [
-     144.4,
-     171.1,
-     59.9
-    ],
-    "GM": 10.09,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     58.7,
-     102.0,
-     422.3
-    ],
-    "pm": [
-     147.8,
-     167.0,
-     57.0
-    ],
-    "GM": 14.89,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
     "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
+    "n_cross": 1,
     "fc": [
-     55.6,
-     123.4,
-     577.7
+     454.1
     ],
     "pm": [
-     145.8,
-     173.3,
-     46.9
+     46.7
     ],
-    "GM": 10.13,
+    "GM": 10.72,
     "pass": true,
-    "single": false,
+    "single": true,
     "pm_ok": true
    },
    {
     "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
     "corner": "L-20,C+20",
-    "n_cross": 3,
+    "n_cross": 1,
     "fc": [
-     58.1,
-     105.3,
-     431.7
+     341.5
     ],
     "pm": [
-     147.0,
-     167.2,
-     62.8
+     59.8
     ],
-    "GM": 13.85,
+    "GM": 15.01,
     "pass": true,
-    "single": false,
+    "single": true,
     "pm_ok": true
    },
    {
     "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
     "corner": "L+20,C-20",
-    "n_cross": 3,
+    "n_cross": 1,
     "fc": [
-     58.4,
-     103.3,
+     347.3
+    ],
+    "pm": [
+     47.7
+    ],
+    "GM": 14.12,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     266.6
+    ],
+    "pm": [
+     49.3
+    ],
+    "GM": 16.74,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     333.7
+    ],
+    "pm": [
+     60.0
+    ],
+    "GM": 13.77,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     327.4
+    ],
+    "pm": [
+     60.3
+    ],
+    "GM": 15.32,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     441.7
+    ],
+    "pm": [
+     59.6
+    ],
+    "GM": 10.88,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     376.7
+    ],
+    "pm": [
+     53.5
+    ],
+    "GM": 14.19,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     514.1
+    ],
+    "pm": [
+     44.9
+    ],
+    "GM": 9.61,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     384.3
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 13.81,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     389.4
+    ],
+    "pm": [
+     47.9
+    ],
+    "GM": 13.26,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     297.3
+    ],
+    "pm": [
+     49.9
+    ],
+    "GM": 15.75,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     375.1
+    ],
+    "pm": [
+     60.7
+    ],
+    "GM": 12.58,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     369.0
+    ],
+    "pm": [
+     59.6
+    ],
+    "GM": 14.29,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     503.7
+    ],
+    "pm": [
+     57.3
+    ],
+    "GM": 9.68,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     367.1
+    ],
+    "pm": [
+     53.5
+    ],
+    "GM": 14.43,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     499.9
+    ],
+    "pm": [
+     45.3
+    ],
+    "GM": 9.86,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     374.3
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 14.08,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     379.5
+    ],
+    "pm": [
+     47.9
+    ],
+    "GM": 13.46,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     290.1
+    ],
+    "pm": [
+     49.8
+    ],
+    "GM": 15.98,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     365.4
+    ],
+    "pm": [
+     60.6
+    ],
+    "GM": 12.85,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     359.2
+    ],
+    "pm": [
+     59.7
+    ],
+    "GM": 14.52,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     489.1
+    ],
+    "pm": [
+     57.8
+    ],
+    "GM": 9.95,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     323.0
+    ],
+    "pm": [
+     53.2
+    ],
+    "GM": 15.55,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
      435.7
     ],
     "pm": [
-     148.0,
-     168.3,
-     51.7
+     47.2
     ],
-    "GM": 14.86,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     67.9,
-     77.6,
-     332.4
-    ],
-    "pm": [
-     151.5,
-     156.0,
-     53.4
-    ],
-    "GM": 16.68,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     58.5,
-     102.8,
-     422.3
-    ],
-    "pm": [
-     147.7,
-     167.1,
-     65.0
-    ],
-    "GM": 12.8,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     57.6,
-     105.2,
-     416.2
-    ],
-    "pm": [
-     146.0,
-     165.6,
-     62.2
-    ],
-    "GM": 14.92,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.8,
-     127.2,
-     572.7
-    ],
-    "pm": [
-     144.5,
-     171.8,
-     59.3
-    ],
-    "GM": 9.73,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 3,
-    "fc": [
-     57.9,
-     106.6,
-     451.9
-    ],
-    "pm": [
-     147.6,
-     169.0,
-     56.9
-    ],
-    "GM": 14.06,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     55.3,
-     127.4,
-     621.7
-    ],
-    "pm": [
-     145.8,
-     174.8,
-     45.4
-    ],
-    "GM": 9.29,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 3,
-    "fc": [
-     57.4,
-     109.8,
-     462.8
-    ],
-    "pm": [
-     146.9,
-     169.2,
-     62.7
-    ],
-    "GM": 13.0,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 3,
-    "fc": [
-     57.6,
-     107.9,
-     466.2
-    ],
-    "pm": [
-     147.8,
-     170.2,
-     51.6
-    ],
-    "GM": 14.05,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     63.6,
-     85.8,
-     354.3
-    ],
-    "pm": [
-     149.6,
-     159.7,
-     53.7
-    ],
-    "GM": 15.86,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 3,
-    "fc": [
-     57.8,
-     107.4,
-     452.7
-    ],
-    "pm": [
-     147.5,
-     169.1,
-     65.2
-    ],
-    "GM": 11.97,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     57.0,
-     109.5,
-     446.1
-    ],
-    "pm": [
-     146.0,
-     167.6,
-     61.7
-    ],
-    "GM": 14.09,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 30.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.6,
-     131.0,
-     618.8
-    ],
-    "pm": [
-     144.6,
-     173.3,
-     57.6
-    ],
-    "GM": 8.89,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     232.0
-    ],
-    "pm": [
-     54.9
-    ],
-    "GM": 21.47,
+    "GM": 11.08,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
-    "Vout": 45.0,
+    "Vout": 30.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     59.6,
-     85.8,
-     304.6
-    ],
-    "pm": [
-     144.0,
-     154.4,
-     53.8
-    ],
-    "GM": 16.91,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 19.2,
     "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
-     233.3
+     328.3
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 15.41,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     334.2
+    ],
+    "pm": [
+     47.6
+    ],
+    "GM": 14.39,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     257.0
+    ],
+    "pm": [
+     49.0
+    ],
+    "GM": 17.05,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     320.9
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 14.16,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     314.4
+    ],
+    "pm": [
+     60.6
+    ],
+    "GM": 15.66,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     422.7
+    ],
+    "pm": [
+     60.3
+    ],
+    "GM": 11.28,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     340.4
+    ],
+    "pm": [
+     55.1
+    ],
+    "GM": 17.19,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     459.6
+    ],
+    "pm": [
+     49.4
+    ],
+    "GM": 12.48,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     346.6
+    ],
+    "pm": [
+     61.2
+    ],
+    "GM": 16.21,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     351.5
+    ],
+    "pm": [
+     50.2
+    ],
+    "GM": 17.06,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     270.5
+    ],
+    "pm": [
+     50.3
+    ],
+    "GM": 18.95,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     339.5
+    ],
+    "pm": [
+     61.8
+    ],
+    "GM": 15.13,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     333.7
+    ],
+    "pm": [
+     61.7
+    ],
+    "GM": 17.23,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     451.3
+    ],
+    "pm": [
+     61.8
+    ],
+    "GM": 12.12,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     381.3
+    ],
+    "pm": [
+     55.5
+    ],
+    "GM": 15.79,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     519.5
+    ],
+    "pm": [
+     47.7
+    ],
+    "GM": 11.06,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     389.3
+    ],
+    "pm": [
+     61.4
+    ],
+    "GM": 14.77,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     393.5
+    ],
+    "pm": [
+     50.6
+    ],
+    "GM": 15.71,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     301.1
+    ],
+    "pm": [
+     51.2
+    ],
+    "GM": 17.56,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     381.0
+    ],
+    "pm": [
+     62.7
+    ],
+    "GM": 13.71,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     375.1
+    ],
+    "pm": [
+     61.2
+    ],
+    "GM": 15.83,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     513.2
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 10.68,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     371.7
+    ],
+    "pm": [
+     55.4
+    ],
+    "GM": 16.1,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     505.4
+    ],
+    "pm": [
+     48.1
+    ],
+    "GM": 11.38,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     379.3
+    ],
+    "pm": [
+     61.4
+    ],
+    "GM": 15.09,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     383.6
+    ],
+    "pm": [
+     50.5
+    ],
+    "GM": 16.01,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     294.0
+    ],
+    "pm": [
+     51.1
+    ],
+    "GM": 17.87,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     371.2
     ],
     "pm": [
      62.6
     ],
-    "GM": 21.0,
+    "GM": 14.03,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     365.4
+    ],
+    "pm": [
+     61.3
+    ],
+    "GM": 16.14,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     498.5
+    ],
+    "pm": [
+     60.3
+    ],
+    "GM": 11.0,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     327.6
+    ],
+    "pm": [
+     54.9
+    ],
+    "GM": 17.66,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     441.2
+    ],
+    "pm": [
+     49.8
+    ],
+    "GM": 12.96,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     333.3
+    ],
+    "pm": [
+     61.1
+    ],
+    "GM": 16.69,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
     "corner": "L+20,C-20",
     "n_cross": 1,
     "fc": [
-     240.6
+     338.4
     ],
     "pm": [
-     49.1
+     50.0
     ],
-    "GM": 20.66,
+    "GM": 17.51,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     260.9
+    ],
+    "pm": [
+     50.0
+    ],
+    "GM": 19.41,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     326.7
+    ],
+    "pm": [
+     61.5
+    ],
+    "GM": 15.61,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     320.9
+    ],
+    "pm": [
+     61.8
+    ],
+    "GM": 17.71,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 30.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     432.3
+    ],
+    "pm": [
+     62.4
+    ],
+    "GM": 12.61,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3104,14 +2784,354 @@
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 19.76,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     201.9
+    ],
+    "pm": [
+     52.0
+    ],
+    "GM": 22.29,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     263.5
+    ],
+    "pm": [
+     52.6
+    ],
+    "GM": 17.85,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     202.3
+    ],
+    "pm": [
+     60.0
+    ],
+    "GM": 22.1,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     209.7
+    ],
+    "pm": [
+     46.1
+    ],
+    "GM": 21.19,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
     "corner": "L+20,C+20,delay+30%",
     "n_cross": 1,
     "fc": [
-     188.0
+     164.4
     ],
     "pm": [
-     49.3
+     45.7
+    ],
+    "GM": 23.8,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     200.4
+    ],
+    "pm": [
+     56.6
+    ],
+    "GM": 20.85,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     191.1
+    ],
+    "pm": [
+     64.9
+    ],
+    "GM": 22.4,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     247.8
+    ],
+    "pm": [
+     69.3
+    ],
+    "GM": 17.99,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     224.4
+    ],
+    "pm": [
+     52.5
+    ],
+    "GM": 21.28,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     294.5
+    ],
+    "pm": [
+     52.1
+    ],
+    "GM": 16.75,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     225.7
+    ],
+    "pm": [
+     60.0
+    ],
+    "GM": 20.9,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     232.6
+    ],
+    "pm": [
+     46.8
+    ],
+    "GM": 20.34,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     181.9
+    ],
+    "pm": [
+     46.5
+    ],
+    "GM": 22.83,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     222.7
+    ],
+    "pm": [
+     57.5
+    ],
+    "GM": 19.68,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     214.5
+    ],
+    "pm": [
+     63.7
+    ],
+    "GM": 21.37,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     280.2
+    ],
+    "pm": [
+     67.4
+    ],
+    "GM": 16.8,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     219.1
+    ],
+    "pm": [
+     52.3
+    ],
+    "GM": 21.51,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     287.3
+    ],
+    "pm": [
+     52.2
+    ],
+    "GM": 17.0,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     220.3
+    ],
+    "pm": [
+     60.0
+    ],
+    "GM": 21.17,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     227.2
+    ],
+    "pm": [
+     46.7
+    ],
+    "GM": 20.54,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     177.8
+    ],
+    "pm": [
+     46.3
     ],
     "GM": 23.05,
     "pass": true,
@@ -3121,16 +3141,16 @@
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 21.1,
     "corner": "ESR+50%",
     "n_cross": 1,
     "fc": [
-     230.1
+     217.5
     ],
     "pm": [
-     60.4
+     57.3
     ],
-    "GM": 19.78,
+    "GM": 19.94,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3138,16 +3158,16 @@
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 21.1,
     "corner": "RL+50%",
     "n_cross": 1,
     "fc": [
-     221.9
+     209.1
     ],
     "pm": [
-     66.5
+     64.0
     ],
-    "GM": 21.56,
+    "GM": 21.6,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3155,37 +3175,33 @@
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 22.8,
+    "Vin": 21.1,
     "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
+    "n_cross": 1,
     "fc": [
-     54.6,
-     97.8,
-     289.6
+     272.7
     ],
     "pm": [
-     139.0,
-     152.9,
-     69.8
+     67.8
     ],
-    "GM": 16.89,
+    "GM": 17.07,
     "pass": true,
-    "single": false,
+    "single": true,
     "pm_ok": true
    },
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 23.52,
+    "Vin": 19.2,
     "corner": "nom",
     "n_cross": 1,
     "fc": [
-     241.3
+     194.9
     ],
     "pm": [
-     55.0
+     51.8
     ],
-    "GM": 21.06,
+    "GM": 22.62,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3193,450 +3209,14 @@
    {
     "Vout": 45.0,
     "Pout_W": 25.0,
-    "Vin": 23.52,
+    "Vin": 19.2,
     "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     58.9,
-     88.8,
-     317.5
-    ],
-    "pm": [
-     144.0,
-     156.0,
-     53.5
-    ],
-    "GM": 16.47,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
-     242.9
+     253.7
     ],
     "pm": [
-     62.6
-    ],
-    "GM": 20.53,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     250.0
-    ],
-    "pm": [
-     49.3
-    ],
-    "GM": 20.3,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     195.2
-    ],
-    "pm": [
-     49.5
-    ],
-    "GM": 22.65,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     239.3
-    ],
-    "pm": [
-     60.7
-    ],
-    "GM": 19.32,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     231.5
-    ],
-    "pm": [
-     66.0
-    ],
-    "GM": 21.14,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.5,
-     99.8,
-     302.9
-    ],
-    "pm": [
-     139.5,
-     154.4,
-     69.1
-    ],
-    "GM": 16.43,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     247.5
-    ],
-    "pm": [
-     55.1
-    ],
-    "GM": 20.78,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     58.4,
-     90.7,
-     326.1
-    ],
-    "pm": [
-     144.0,
-     157.0,
-     53.3
-    ],
-    "GM": 16.18,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     249.4
-    ],
-    "pm": [
-     62.6
-    ],
-    "GM": 20.22,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     256.4
-    ],
-    "pm": [
-     49.5
-    ],
-    "GM": 20.06,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     200.0
-    ],
-    "pm": [
-     49.7
-    ],
-    "GM": 22.38,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     245.5
-    ],
-    "pm": [
-     60.8
-    ],
-    "GM": 19.02,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     237.9
-    ],
-    "pm": [
-     65.7
-    ],
-    "GM": 20.86,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.5,
-     101.1,
-     311.9
-    ],
-    "pm": [
-     139.8,
-     155.3,
-     68.6
-    ],
-    "GM": 16.12,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     263.2
-    ],
-    "pm": [
-     55.3
-    ],
-    "GM": 20.11,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     57.6,
-     95.1,
-     348.1
-    ],
-    "pm": [
-     144.1,
-     159.3,
      52.8
-    ],
-    "GM": 15.48,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     265.7
-    ],
-    "pm": [
-     62.6
-    ],
-    "GM": 19.47,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     272.5
-    ],
-    "pm": [
-     49.8
-    ],
-    "GM": 19.46,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     212.1
-    ],
-    "pm": [
-     50.1
-    ],
-    "GM": 21.72,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     261.2
-    ],
-    "pm": [
-     61.3
-    ],
-    "GM": 18.29,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 3,
-    "fc": [
-     64.1,
-     74.4,
-     254.1
-    ],
-    "pm": [
-     143.8,
-     147.6,
-     65.2
-    ],
-    "GM": 20.18,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     54.4,
-     104.4,
-     334.6
-    ],
-    "pm": [
-     140.4,
-     157.6,
-     67.5
-    ],
-    "GM": 15.37,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     234.5
-    ],
-    "pm": [
-     54.8
-    ],
-    "GM": 22.86,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     307.6
-    ],
-    "pm": [
-     54.2
     ],
     "GM": 18.2,
     "pass": true,
@@ -3645,68 +3225,102 @@
    },
    {
     "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
     "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
-     235.9
+     194.9
     ],
     "pm": [
-     62.4
+     60.1
     ],
-    "GM": 21.83,
+    "GM": 22.49,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
     "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
     "corner": "L+20,C-20",
     "n_cross": 1,
     "fc": [
-     243.0
+     202.5
     ],
     "pm": [
-     49.2
+     45.8
     ],
-    "GM": 22.82,
+    "GM": 21.46,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
     "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
     "corner": "L+20,C+20,delay+30%",
     "n_cross": 1,
     "fc": [
-     190.0
+     158.9
     ],
     "pm": [
-     48.8
+     45.5
     ],
-    "GM": 24.64,
+    "GM": 24.12,
     "pass": true,
     "single": true,
     "pm_ok": true
    },
    {
     "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
     "corner": "ESR+50%",
     "n_cross": 1,
     "fc": [
-     233.0
+     193.3
     ],
     "pm": [
-     60.2
+     56.4
     ],
-    "GM": 20.78,
+    "GM": 21.24,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     183.6
+    ],
+    "pm": [
+     65.3
+    ],
+    "GM": 22.73,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     237.6
+    ],
+    "pm": [
+     70.0
+    ],
+    "GM": 18.38,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3714,14 +3328,150 @@
    {
     "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Vin": 19.76,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     204.5
+    ],
+    "pm": [
+     51.9
+    ],
+    "GM": 24.28,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     266.6
+    ],
+    "pm": [
+     53.0
+    ],
+    "GM": 19.63,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     205.0
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 23.3,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     212.1
+    ],
+    "pm": [
+     46.3
+    ],
+    "GM": 24.15,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     166.5
+    ],
+    "pm": [
+     45.4
+    ],
+    "GM": 26.03,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     203.3
+    ],
+    "pm": [
+     56.6
+    ],
+    "GM": 22.22,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
     "corner": "RL+50%",
     "n_cross": 1,
     "fc": [
-     225.6
+     195.1
     ],
     "pm": [
-     65.7
+     63.9
+    ],
+    "GM": 24.32,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     253.3
+    ],
+    "pm": [
+     68.8
+    ],
+    "GM": 19.25,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     226.7
+    ],
+    "pm": [
+     52.7
     ],
     "GM": 22.89,
     "pass": true,
@@ -3731,37 +3481,16 @@
    {
     "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     63.9,
-     83.7,
-     294.7
-    ],
-    "pm": [
-     144.8,
-     151.8,
-     69.4
-    ],
-    "GM": 17.78,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "nom",
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
     "n_cross": 1,
     "fc": [
-     243.6
+     297.5
     ],
     "pm": [
-     55.0
+     52.7
     ],
-    "GM": 22.34,
+    "GM": 18.23,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3769,37 +3498,16 @@
    {
     "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     69.3,
-     75.6,
-     320.4
-    ],
-    "pm": [
-     150.5,
-     153.2,
-     53.9
-    ],
-    "GM": 17.67,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
+    "Vin": 21.5,
     "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
-     245.5
+     228.3
     ],
     "pm": [
-     62.4
+     60.0
     ],
-    "GM": 21.3,
+    "GM": 21.87,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3807,16 +3515,16 @@
    {
     "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 23.52,
+    "Vin": 21.5,
     "corner": "L+20,C-20",
     "n_cross": 1,
     "fc": [
-     252.4
+     234.9
     ],
     "pm": [
-     49.5
+     47.3
     ],
-    "GM": 22.31,
+    "GM": 22.81,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -3824,935 +3532,14 @@
    {
     "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 23.52,
+    "Vin": 21.5,
     "corner": "L+20,C+20,delay+30%",
     "n_cross": 1,
     "fc": [
-     197.2
-    ],
-    "pm": [
-     49.2
-    ],
-    "GM": 24.12,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     242.1
-    ],
-    "pm": [
-     60.6
-    ],
-    "GM": 20.26,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     235.0
-    ],
-    "pm": [
-     65.4
-    ],
-    "GM": 22.37,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     62.5,
-     87.3,
-     307.9
-    ],
-    "pm": [
-     144.7,
-     153.6,
-     68.9
-    ],
-    "GM": 17.24,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     249.8
-    ],
-    "pm": [
-     55.1
-    ],
-    "GM": 22.0,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     66.3,
-     80.2,
-     329.1
-    ],
-    "pm": [
-     149.3,
-     155.3,
-     53.8
-    ],
-    "GM": 17.33,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     251.9
-    ],
-    "pm": [
-     62.5
-    ],
-    "GM": 20.96,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     258.7
-    ],
-    "pm": [
-     49.7
-    ],
-    "GM": 21.98,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     202.0
-    ],
-    "pm": [
-     49.4
-    ],
-    "GM": 23.79,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     248.3
-    ],
-    "pm": [
-     60.9
-    ],
-    "GM": 19.91,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     241.4
-    ],
-    "pm": [
-     65.2
-    ],
-    "GM": 22.03,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     61.7,
-     89.4,
-     316.8
-    ],
-    "pm": [
-     144.6,
-     154.7,
-     68.5
-    ],
-    "GM": 16.9,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     265.5
-    ],
-    "pm": [
-     55.5
-    ],
-    "GM": 21.18,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 3,
-    "fc": [
-     63.0,
-     87.3,
-     351.0
-    ],
-    "pm": [
-     148.1,
-     158.6,
-     53.4
-    ],
-    "GM": 16.5,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     268.2
-    ],
-    "pm": [
-     62.6
-    ],
-    "GM": 20.12,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     274.7
-    ],
-    "pm": [
-     50.2
-    ],
-    "GM": 21.17,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     214.0
-    ],
-    "pm": [
-     49.9
-    ],
-    "GM": 22.97,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     264.0
-    ],
-    "pm": [
-     61.5
-    ],
-    "GM": 19.09,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     257.5
-    ],
-    "pm": [
-     64.9
-    ],
-    "GM": 21.21,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 45.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 3,
-    "fc": [
-     60.3,
-     94.3,
-     339.4
-    ],
-    "pm": [
-     144.6,
-     157.2,
-     67.6
-    ],
-    "GM": 16.06,
-    "pass": true,
-    "single": false,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     149.0
-    ],
-    "pm": [
-     53.6
-    ],
-    "GM": 27.88,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     191.1
-    ],
-    "pm": [
-     57.0
-    ],
-    "GM": 23.35,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     146.4
-    ],
-    "pm": [
-     64.2
-    ],
-    "GM": 27.41,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     156.1
-    ],
-    "pm": [
-     46.3
-    ],
-    "GM": 27.07,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     122.9
-    ],
-    "pm": [
-     46.5
-    ],
-    "GM": 29.46,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     147.7
-    ],
-    "pm": [
-     57.6
-    ],
-    "GM": 26.2,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     134.3
-    ],
-    "pm": [
-     73.3
-    ],
-    "GM": 27.97,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 22.8,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     170.4
-    ],
-    "pm": [
-     80.1
-    ],
-    "GM": 23.32,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     154.8
-    ],
-    "pm": [
-     53.6
-    ],
-    "GM": 27.47,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     198.9
-    ],
-    "pm": [
-     56.6
-    ],
-    "GM": 22.92,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     152.5
-    ],
-    "pm": [
-     63.8
-    ],
-    "GM": 26.94,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     162.0
+     183.8
     ],
     "pm": [
      46.4
-    ],
-    "GM": 26.71,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     127.5
-    ],
-    "pm": [
-     46.6
-    ],
-    "GM": 29.06,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     153.5
-    ],
-    "pm": [
-     57.7
-    ],
-    "GM": 25.74,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     140.8
-    ],
-    "pm": [
-     72.4
-    ],
-    "GM": 27.55,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 23.52,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     179.0
-    ],
-    "pm": [
-     78.8
-    ],
-    "GM": 22.86,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     158.7
-    ],
-    "pm": [
-     53.6
-    ],
-    "GM": 27.2,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     204.1
-    ],
-    "pm": [
-     56.4
-    ],
-    "GM": 22.63,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     156.6
-    ],
-    "pm": [
-     63.6
-    ],
-    "GM": 26.64,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     165.9
-    ],
-    "pm": [
-     46.5
-    ],
-    "GM": 26.47,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     130.5
-    ],
-    "pm": [
-     46.7
-    ],
-    "GM": 28.79,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     157.3
-    ],
-    "pm": [
-     57.8
-    ],
-    "GM": 25.44,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     145.0
-    ],
-    "pm": [
-     71.8
-    ],
-    "GM": 27.28,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     184.8
-    ],
-    "pm": [
-     78.1
-    ],
-    "GM": 22.56,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     168.4
-    ],
-    "pm": [
-     53.6
-    ],
-    "GM": 26.52,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     217.2
-    ],
-    "pm": [
-     56.0
-    ],
-    "GM": 21.93,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     166.9
-    ],
-    "pm": [
-     63.2
-    ],
-    "GM": 25.89,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     175.8
-    ],
-    "pm": [
-     46.9
-    ],
-    "GM": 25.88,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     138.2
-    ],
-    "pm": [
-     46.9
-    ],
-    "GM": 28.13,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     167.0
-    ],
-    "pm": [
-     58.0
-    ],
-    "GM": 24.7,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     155.6
-    ],
-    "pm": [
-     70.5
-    ],
-    "GM": 26.59,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 25.0,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     199.1
-    ],
-    "pm": [
-     76.3
-    ],
-    "GM": 21.81,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     150.6
-    ],
-    "pm": [
-     52.8
-    ],
-    "GM": 29.27,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     193.0
-    ],
-    "pm": [
-     56.3
     ],
     "GM": 24.65,
     "pass": true,
@@ -4760,18 +3547,868 @@
     "pm_ok": true
    },
    {
-    "Vout": 65.0,
+    "Vout": 45.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     225.5
+    ],
+    "pm": [
+     57.7
+    ],
+    "GM": 20.81,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     218.2
+    ],
+    "pm": [
+     63.3
+    ],
+    "GM": 22.92,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     285.3
+    ],
+    "pm": [
+     67.4
+    ],
+    "GM": 17.82,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     221.6
+    ],
+    "pm": [
+     52.5
+    ],
+    "GM": 23.2,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     290.3
+    ],
+    "pm": [
+     52.8
+    ],
+    "GM": 18.54,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
     "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
-     148.2
+     222.9
     ],
     "pm": [
-     63.1
+     60.0
     ],
-    "GM": 28.25,
+    "GM": 22.19,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     229.6
+    ],
+    "pm": [
+     47.1
+    ],
+    "GM": 23.11,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     179.8
+    ],
+    "pm": [
+     46.2
+    ],
+    "GM": 24.96,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     220.3
+    ],
+    "pm": [
+     57.5
+    ],
+    "GM": 21.13,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     212.8
+    ],
+    "pm": [
+     63.4
+    ],
+    "GM": 23.23,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     277.9
+    ],
+    "pm": [
+     67.7
+    ],
+    "GM": 18.14,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     197.4
+    ],
+    "pm": [
+     51.7
+    ],
+    "GM": 24.75,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     256.9
+    ],
+    "pm": [
+     53.1
+    ],
+    "GM": 20.1,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     197.7
+    ],
+    "pm": [
+     59.7
+    ],
+    "GM": 23.78,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     205.0
+    ],
+    "pm": [
+     46.0
+    ],
+    "GM": 24.61,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     161.0
+    ],
+    "pm": [
+     45.1
+    ],
+    "GM": 26.49,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     196.2
+    ],
+    "pm": [
+     56.3
+    ],
+    "GM": 22.7,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     187.8
+    ],
+    "pm": [
+     64.2
+    ],
+    "GM": 24.79,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 45.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     243.2
+    ],
+    "pm": [
+     69.3
+    ],
+    "GM": 19.73,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     130.1
+    ],
+    "pm": [
+     50.5
+    ],
+    "GM": 28.69,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     165.7
+    ],
+    "pm": [
+     55.2
+    ],
+    "GM": 24.27,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     126.9
+    ],
+    "pm": [
+     61.3
+    ],
+    "GM": 28.5,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     136.7
+    ],
+    "pm": [
+     43.0
+    ],
+    "GM": 27.6,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     107.8
+    ],
+    "pm": [
+     42.9
+    ],
+    "GM": 30.2,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     129.0
+    ],
+    "pm": [
+     53.8
+    ],
+    "GM": 27.26,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     114.8
+    ],
+    "pm": [
+     71.1
+    ],
+    "GM": 28.8,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     144.1
+    ],
+    "pm": [
+     79.3
+    ],
+    "GM": 24.4,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     144.2
+    ],
+    "pm": [
+     50.6
+    ],
+    "GM": 27.68,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     184.7
+    ],
+    "pm": [
+     54.4
+    ],
+    "GM": 23.19,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     141.9
+    ],
+    "pm": [
+     60.6
+    ],
+    "GM": 27.31,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     151.0
+    ],
+    "pm": [
+     43.5
+    ],
+    "GM": 26.75,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     119.0
+    ],
+    "pm": [
+     43.2
+    ],
+    "GM": 29.23,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     143.1
+    ],
+    "pm": [
+     54.1
+    ],
+    "GM": 26.09,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     130.6
+    ],
+    "pm": [
+     68.9
+    ],
+    "GM": 27.77,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     165.5
+    ],
+    "pm": [
+     76.1
+    ],
+    "GM": 23.22,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     141.0
+    ],
+    "pm": [
+     50.5
+    ],
+    "GM": 27.91,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     180.3
+    ],
+    "pm": [
+     54.6
+    ],
+    "GM": 23.44,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     138.4
+    ],
+    "pm": [
+     60.7
+    ],
+    "GM": 27.58,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     147.7
+    ],
+    "pm": [
+     43.4
+    ],
+    "GM": 26.95,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     116.4
+    ],
+    "pm": [
+     43.1
+    ],
+    "GM": 29.45,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     139.9
+    ],
+    "pm": [
+     54.1
+    ],
+    "GM": 26.35,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     126.9
+    ],
+    "pm": [
+     69.4
+    ],
+    "GM": 28.01,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 21.1,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     160.6
+    ],
+    "pm": [
+     76.7
+    ],
+    "GM": 23.49,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     125.5
+    ],
+    "pm": [
+     50.6
+    ],
+    "GM": 29.02,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     159.6
+    ],
+    "pm": [
+     55.5
+    ],
+    "GM": 24.63,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     122.1
+    ],
+    "pm": [
+     61.6
+    ],
+    "GM": 28.89,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     132.1
+    ],
+    "pm": [
+     42.8
+    ],
+    "GM": 27.86,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     104.1
+    ],
+    "pm": [
+     42.8
+    ],
+    "GM": 30.51,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     124.5
+    ],
+    "pm": [
+     53.8
+    ],
+    "GM": 27.65,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     109.7
+    ],
+    "pm": [
+     72.0
+    ],
+    "GM": 29.13,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 25.0,
+    "Vin": 19.2,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     137.2
+    ],
+    "pm": [
+     80.5
+    ],
+    "GM": 24.79,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -4779,14 +4416,201 @@
    {
     "Vout": 65.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Vin": 19.76,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     131.7
+    ],
+    "pm": [
+     49.7
+    ],
+    "GM": 30.69,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     167.8
+    ],
+    "pm": [
+     54.5
+    ],
+    "GM": 26.06,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     128.8
+    ],
+    "pm": [
+     60.2
+    ],
+    "GM": 29.7,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
     "corner": "L+20,C-20",
     "n_cross": 1,
     "fc": [
-     157.6
+     138.3
     ],
     "pm": [
-     45.6
+     42.4
+    ],
+    "GM": 30.56,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     109.1
+    ],
+    "pm": [
+     42.0
+    ],
+    "GM": 32.43,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     130.8
+    ],
+    "pm": [
+     53.0
+    ],
+    "GM": 28.63,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     118.1
+    ],
+    "pm": [
+     68.7
+    ],
+    "GM": 30.73,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.76,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     148.8
+    ],
+    "pm": [
+     76.7
+    ],
+    "GM": 25.67,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     145.7
+    ],
+    "pm": [
+     50.0
+    ],
+    "GM": 29.3,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     186.6
+    ],
+    "pm": [
+     54.0
+    ],
+    "GM": 24.67,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     143.6
+    ],
+    "pm": [
+     59.8
+    ],
+    "GM": 28.28,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     152.4
+    ],
+    "pm": [
+     43.2
     ],
     "GM": 29.23,
     "pass": true,
@@ -4796,16 +4620,254 @@
    {
     "Vout": 65.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Vin": 21.5,
     "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     120.3
+    ],
+    "pm": [
+     42.6
+    ],
+    "GM": 31.06,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     144.8
+    ],
+    "pm": [
+     53.6
+    ],
+    "GM": 27.22,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     133.4
+    ],
+    "pm": [
+     67.2
+    ],
+    "GM": 29.33,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.5,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     169.3
+    ],
+    "pm": [
+     74.4
+    ],
+    "GM": 24.25,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     142.5
+    ],
+    "pm": [
+     49.9
+    ],
+    "GM": 29.61,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     182.2
+    ],
+    "pm": [
+     54.1
+    ],
+    "GM": 24.98,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L-20,C+20",
+    "n_cross": 1,
+    "fc": [
+     140.2
+    ],
+    "pm": [
+     59.9
+    ],
+    "GM": 28.6,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     149.2
+    ],
+    "pm": [
+     43.0
+    ],
+    "GM": 29.53,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     117.7
+    ],
+    "pm": [
+     42.5
+    ],
+    "GM": 31.37,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "ESR+50%",
+    "n_cross": 1,
+    "fc": [
+     141.5
+    ],
+    "pm": [
+     53.4
+    ],
+    "GM": 27.53,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "RL+50%",
+    "n_cross": 1,
+    "fc": [
+     129.9
+    ],
+    "pm": [
+     67.5
+    ],
+    "GM": 29.64,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 21.1,
+    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
+    "n_cross": 1,
+    "fc": [
+     164.6
+    ],
+    "pm": [
+     74.9
+    ],
+    "GM": 24.57,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "nom",
+    "n_cross": 1,
+    "fc": [
+     127.2
+    ],
+    "pm": [
+     49.7
+    ],
+    "GM": 31.16,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C-20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     161.8
+    ],
+    "pm": [
+     54.7
+    ],
+    "GM": 26.53,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L-20,C+20",
     "n_cross": 1,
     "fc": [
      124.1
     ],
     "pm": [
-     45.6
+     60.4
     ],
-    "GM": 31.05,
+    "GM": 30.18,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -4813,67 +4875,50 @@
    {
     "Vout": 65.0,
     "Pout_W": 6.25,
-    "Vin": 22.8,
+    "Vin": 19.2,
+    "corner": "L+20,C-20",
+    "n_cross": 1,
+    "fc": [
+     133.7
+    ],
+    "pm": [
+     42.2
+    ],
+    "GM": 31.01,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
+    "corner": "L+20,C+20,delay+30%",
+    "n_cross": 1,
+    "fc": [
+     105.5
+    ],
+    "pm": [
+     41.9
+    ],
+    "GM": 32.9,
+    "pass": true,
+    "single": true,
+    "pm_ok": true
+   },
+   {
+    "Vout": 65.0,
+    "Pout_W": 6.25,
+    "Vin": 19.2,
     "corner": "ESR+50%",
     "n_cross": 1,
     "fc": [
-     149.4
-    ],
-    "pm": [
-     56.8
-    ],
-    "GM": 27.19,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     137.3
-    ],
-    "pm": [
-     71.1
-    ],
-    "GM": 29.31,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 22.8,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     174.4
-    ],
-    "pm": [
-     78.0
-    ],
-    "GM": 24.21,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     156.3
+     126.3
     ],
     "pm": [
      52.9
     ],
-    "GM": 28.75,
+    "GM": 29.1,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -4881,101 +4926,16 @@
    {
     "Vout": 65.0,
     "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     200.7
-    ],
-    "pm": [
-     56.1
-    ],
-    "GM": 24.13,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     154.2
-    ],
-    "pm": [
-     62.9
-    ],
-    "GM": 27.72,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     163.4
-    ],
-    "pm": [
-     45.9
-    ],
-    "GM": 28.73,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     128.7
-    ],
-    "pm": [
-     45.8
-    ],
-    "GM": 30.54,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     155.1
-    ],
-    "pm": [
-     56.9
-    ],
-    "GM": 26.67,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 23.52,
+    "Vin": 19.2,
     "corner": "RL+50%",
     "n_cross": 1,
     "fc": [
-     143.6
+     113.2
     ],
     "pm": [
-     70.4
+     69.2
     ],
-    "GM": 28.79,
+    "GM": 31.2,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -4983,288 +4943,16 @@
    {
     "Vout": 65.0,
     "Pout_W": 6.25,
-    "Vin": 23.52,
+    "Vin": 19.2,
     "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
     "n_cross": 1,
     "fc": [
-     182.8
+     142.1
     ],
     "pm": [
-     77.0
+     77.6
     ],
-    "GM": 23.68,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     160.2
-    ],
-    "pm": [
-     52.9
-    ],
-    "GM": 28.42,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     205.9
-    ],
-    "pm": [
-     56.0
-    ],
-    "GM": 23.79,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     158.3
-    ],
-    "pm": [
-     62.8
-    ],
-    "GM": 27.37,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     167.3
-    ],
-    "pm": [
-     46.0
-    ],
-    "GM": 28.4,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     131.7
-    ],
-    "pm": [
-     45.9
-    ],
-    "GM": 30.2,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     159.0
-    ],
-    "pm": [
-     57.1
-    ],
-    "GM": 26.33,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     147.7
-    ],
-    "pm": [
-     70.0
-    ],
-    "GM": 28.45,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 24.0,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     188.4
-    ],
-    "pm": [
-     76.4
-    ],
-    "GM": 23.34,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "nom",
-    "n_cross": 1,
-    "fc": [
-     169.8
-    ],
-    "pm": [
-     53.1
-    ],
-    "GM": 27.59,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C-20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     218.9
-    ],
-    "pm": [
-     55.7
-    ],
-    "GM": 22.96,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L-20,C+20",
-    "n_cross": 1,
-    "fc": [
-     168.4
-    ],
-    "pm": [
-     62.5
-    ],
-    "GM": 26.54,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C-20",
-    "n_cross": 1,
-    "fc": [
-     177.1
-    ],
-    "pm": [
-     46.5
-    ],
-    "GM": 27.6,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "L+20,C+20,delay+30%",
-    "n_cross": 1,
-    "fc": [
-     139.4
-    ],
-    "pm": [
-     46.3
-    ],
-    "GM": 29.39,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "ESR+50%",
-    "n_cross": 1,
-    "fc": [
-     168.6
-    ],
-    "pm": [
-     57.4
-    ],
-    "GM": 25.51,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "RL+50%",
-    "n_cross": 1,
-    "fc": [
-     158.1
-    ],
-    "pm": [
-     69.0
-    ],
-    "GM": 27.62,
-    "pass": true,
-    "single": true,
-    "pm_ok": true
-   },
-   {
-    "Vout": 65.0,
-    "Pout_W": 6.25,
-    "Vin": 25.2,
-    "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
-    "n_cross": 1,
-    "fc": [
-     202.4
-    ],
-    "pm": [
-     75.1
-    ],
-    "GM": 22.51,
+    "GM": 26.15,
     "pass": true,
     "single": true,
     "pm_ok": true
@@ -5286,12 +4974,12 @@
    "n": 192,
    "pass": 192,
    "pass_fc460": 192,
-   "single": 114,
+   "single": 192,
    "pm_ok": 192,
-   "worst_PM": 42.8,
-   "worst_GM": 8.22,
-   "fc_TOL_min": 50.4,
-   "fc_TOL_max": 621.7,
+   "worst_PM": 41.9,
+   "worst_GM": 9.61,
+   "fc_TOL_min": 104.1,
+   "fc_TOL_max": 519.5,
    "fails": []
   },
   "nominal": {
@@ -5301,60 +4989,60 @@
     324.7,
     361.3
    ],
-   "boost65_fc": 158.7,
-   "boost65_PM": 53.6,
-   "boost65_GM": 27.2
+   "boost65_fc": 144.2,
+   "boost65_PM": 50.6,
+   "boost65_GM": 27.68
   }
  },
  "eco005_vbus_recheck": {
   "cdc": {
-   "C_DC_F": 0.0,
-   "C_DC_rated_V": 0.0,
-   "Xc_ohm": 0.0,
+   "C_DC_F": 9.4e-06,
+   "C_DC_rated_V": 63.0,
+   "Xc_ohm": 0.3386,
    "rows": [
     {
      "Vin_V": 22.0,
-     "Vbus_noload_V": 24.0,
-     "Iin_A": 1.249,
-     "Irms_pri_A": null,
-     "Xc_ohm": 0.0,
-     "dV_Cdc_V": 0.0,
-     "Vbus_full_load_V": 24.0,
-     "Vbus_check_V": 24.0,
-     "Dmax": 0.6308,
+     "Vbus_noload_V": 19.756,
+     "Iin_A": 1.438,
+     "Irms_pri_A": 1.477,
+     "Xc_ohm": 0.3386,
+     "dV_Cdc_V": 0.5,
+     "Vbus_full_load_V": 19.256,
+     "Vbus_check_V": 19.2,
+     "Dmax": 0.7046,
      "Dmax_limit": 0.88,
-     "UVLO_margin_V": 6.5,
-     "OVP_margin_V": 3.5,
+     "UVLO_margin_V": 1.7,
+     "OVP_margin_V": 8.3,
      "pass": true
     },
     {
      "Vin_V": 24.0,
-     "Vbus_noload_V": 24.0,
-     "Iin_A": 1.145,
-     "Irms_pri_A": null,
-     "Xc_ohm": 0.0,
-     "dV_Cdc_V": 0.0,
-     "Vbus_full_load_V": 24.0,
-     "Vbus_check_V": 24.0,
-     "Dmax": 0.6308,
+     "Vbus_noload_V": 21.652,
+     "Iin_A": 1.319,
+     "Irms_pri_A": 1.354,
+     "Xc_ohm": 0.3386,
+     "dV_Cdc_V": 0.459,
+     "Vbus_full_load_V": 21.193,
+     "Vbus_check_V": 21.1,
+     "Dmax": 0.6754,
      "Dmax_limit": 0.88,
-     "UVLO_margin_V": 6.5,
-     "OVP_margin_V": 3.5,
+     "UVLO_margin_V": 3.6,
+     "OVP_margin_V": 6.4,
      "pass": true
     },
     {
      "Vin_V": 26.0,
-     "Vbus_noload_V": 24.0,
-     "Iin_A": 1.057,
-     "Irms_pri_A": null,
-     "Xc_ohm": 0.0,
-     "dV_Cdc_V": 0.0,
-     "Vbus_full_load_V": 24.0,
-     "Vbus_check_V": 24.0,
-     "Dmax": 0.6308,
+     "Vbus_noload_V": 23.548,
+     "Iin_A": 1.217,
+     "Irms_pri_A": 1.25,
+     "Xc_ohm": 0.3386,
+     "dV_Cdc_V": 0.423,
+     "Vbus_full_load_V": 23.125,
+     "Vbus_check_V": 23.1,
+     "Dmax": 0.6446,
      "Dmax_limit": 0.88,
-     "UVLO_margin_V": 6.5,
-     "OVP_margin_V": 3.5,
+     "UVLO_margin_V": 5.6,
+     "OVP_margin_V": 4.4,
      "pass": true
     }
    ],
@@ -5364,49 +5052,49 @@
    {
     "n": 48,
     "pass": 48,
-    "single": 30,
+    "single": 48,
     "pm_ok": 48,
-    "worst_PM": 45.6,
-    "worst_GM": 9.75,
-    "fc_min": 50.4,
-    "fc_max": 535.6,
-    "Vbus_V": 22.8,
+    "worst_PM": 42.0,
+    "worst_GM": 10.72,
+    "fc_min": 107.8,
+    "fc_max": 459.6,
+    "Vbus_V": 19.76,
+    "baseline": true
+   },
+   {
+    "n": 48,
+    "pass": 48,
+    "single": 48,
+    "pm_ok": 48,
+    "worst_PM": 42.6,
+    "worst_GM": 9.61,
+    "fc_min": 119.0,
+    "fc_max": 519.5,
+    "Vbus_V": 21.5,
+    "baseline": true
+   },
+   {
+    "n": 48,
+    "pass": 48,
+    "single": 48,
+    "pm_ok": 48,
+    "worst_PM": 42.5,
+    "worst_GM": 9.86,
+    "fc_min": 116.4,
+    "fc_max": 505.4,
+    "Vbus_V": 21.1,
     "baseline": false
    },
    {
     "n": 48,
     "pass": 48,
-    "single": 29,
+    "single": 48,
     "pm_ok": 48,
-    "worst_PM": 45.1,
-    "worst_GM": 9.29,
-    "fc_min": 50.6,
-    "fc_max": 560.6,
-    "Vbus_V": 23.52,
-    "baseline": true
-   },
-   {
-    "n": 48,
-    "pass": 48,
-    "single": 28,
-    "pm_ok": 48,
-    "worst_PM": 44.5,
-    "worst_GM": 8.98,
-    "fc_min": 50.7,
-    "fc_max": 577.7,
-    "Vbus_V": 24.0,
-    "baseline": true
-   },
-   {
-    "n": 48,
-    "pass": 48,
-    "single": 27,
-    "pm_ok": 48,
-    "worst_PM": 42.8,
-    "worst_GM": 8.22,
-    "fc_min": 50.9,
-    "fc_max": 621.7,
-    "Vbus_V": 25.2,
+    "worst_PM": 41.9,
+    "worst_GM": 11.08,
+    "fc_min": 104.1,
+    "fc_max": 441.2,
+    "Vbus_V": 19.2,
     "baseline": false
    }
   ],
@@ -5414,29 +5102,29 @@
    {
     "n": 12,
     "pass": 12,
-    "worst_PM": 52.9,
-    "worst_GM": 13.69,
-    "fc_min": 54.7,
-    "fc_max": 249.8,
-    "Vbus_V": 24.0
+    "worst_PM": 49.7,
+    "worst_GM": 15.55,
+    "fc_min": 125.5,
+    "fc_max": 327.6,
+    "Vbus_V": 19.2
    },
    {
     "n": 12,
     "pass": 12,
-    "worst_PM": 52.9,
-    "worst_GM": 13.69,
-    "fc_min": 54.7,
-    "fc_max": 249.8,
-    "Vbus_V": 24.0
+    "worst_PM": 49.9,
+    "worst_GM": 14.43,
+    "fc_min": 141.0,
+    "fc_max": 371.7,
+    "Vbus_V": 21.1
    },
    {
     "n": 12,
     "pass": 12,
-    "worst_PM": 52.9,
-    "worst_GM": 13.69,
-    "fc_min": 54.7,
-    "fc_max": 249.8,
-    "Vbus_V": 24.0
+    "worst_PM": 50.4,
+    "worst_GM": 13.25,
+    "fc_min": 157.4,
+    "fc_max": 420.9,
+    "Vbus_V": 23.1
    }
   ],
   "time": [
@@ -5444,43 +5132,43 @@
     "case": "Boost 65V light (22k bleed)",
     "vset_V": 65.0,
     "t_end_ms": 550.0,
-    "vmax_V": 66.409,
-    "overshoot_V": 1.409,
-    "t_settle_0p5V_ms": 152.6,
-    "final_V": 64.958,
-    "steady_mean_V": 64.994,
-    "steady_pp_mV": 635.6,
+    "vmax_V": 66.347,
+    "overshoot_V": 1.347,
+    "t_settle_0p5V_ms": 167.6,
+    "final_V": 64.835,
+    "steady_mean_V": 65.017,
+    "steady_pp_mV": 635.3,
     "steady_min_V": 64.705,
     "steady_max_V": 65.341,
-    "il_peak_A": 0.44,
-    "burst_fraction": 0.69,
-    "soft_fraction": 0.31,
+    "il_peak_A": 0.51,
+    "burst_fraction": 0.66,
+    "soft_fraction": 0.34,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
-    "burst_period_ms_mean": 44.7,
+    "Vbus_V": 19.2,
+    "burst_period_ms_mean": 44.58,
     "pass": true
    },
    {
     "case": "Boost 65V 6.5W (650Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.192,
-    "overshoot_V": 0.192,
-    "t_settle_0p5V_ms": 101.4,
-    "final_V": 64.955,
-    "steady_mean_V": 64.979,
-    "steady_pp_mV": 115.5,
-    "steady_min_V": 64.949,
-    "steady_max_V": 65.065,
-    "il_peak_A": 0.73,
+    "vmax_V": 65.167,
+    "overshoot_V": 0.167,
+    "t_settle_0p5V_ms": 113.6,
+    "final_V": 64.928,
+    "steady_mean_V": 64.961,
+    "steady_pp_mV": 145.7,
+    "steady_min_V": 64.923,
+    "steady_max_V": 65.069,
+    "il_peak_A": 0.83,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.41,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 19.2,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5488,21 +5176,21 @@
     "case": "Boost 65V 25W (169Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.156,
-    "overshoot_V": 0.156,
-    "t_settle_0p5V_ms": 102.1,
-    "final_V": 64.719,
-    "steady_mean_V": 64.806,
-    "steady_pp_mV": 353.2,
-    "steady_min_V": 64.699,
-    "steady_max_V": 65.052,
-    "il_peak_A": 1.48,
+    "vmax_V": 65.223,
+    "overshoot_V": 0.223,
+    "t_settle_0p5V_ms": 114.4,
+    "final_V": 64.632,
+    "steady_mean_V": 64.701,
+    "steady_pp_mV": 425.8,
+    "steady_min_V": 64.608,
+    "steady_max_V": 65.034,
+    "il_peak_A": 1.87,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.41,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 19.2,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5510,65 +5198,65 @@
     "case": "Boost 30V light (22k)",
     "vset_V": 30.0,
     "t_end_ms": 350.0,
-    "vmax_V": 30.652,
-    "overshoot_V": 0.652,
-    "t_settle_0p5V_ms": 37.6,
-    "final_V": 29.951,
-    "steady_mean_V": 30.015,
-    "steady_pp_mV": 607.1,
+    "vmax_V": 31.037,
+    "overshoot_V": 1.037,
+    "t_settle_0p5V_ms": 84.8,
+    "final_V": 29.721,
+    "steady_mean_V": 29.975,
+    "steady_pp_mV": 615.9,
     "steady_min_V": 29.701,
-    "steady_max_V": 30.308,
-    "il_peak_A": 0.22,
-    "burst_fraction": 0.82,
-    "soft_fraction": 0.18,
+    "steady_max_V": 30.316,
+    "il_peak_A": 0.23,
+    "burst_fraction": 0.68,
+    "soft_fraction": 0.32,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
-    "burst_period_ms_mean": 66.6,
+    "Vbus_V": 19.2,
+    "burst_period_ms_mean": 65.85,
     "pass": true
    },
    {
     "case": "Boost 65V light (22k bleed)",
     "vset_V": 65.0,
     "t_end_ms": 550.0,
-    "vmax_V": 66.409,
-    "overshoot_V": 1.409,
-    "t_settle_0p5V_ms": 152.6,
-    "final_V": 64.958,
-    "steady_mean_V": 64.994,
-    "steady_pp_mV": 635.6,
+    "vmax_V": 66.34,
+    "overshoot_V": 1.34,
+    "t_settle_0p5V_ms": 159.8,
+    "final_V": 64.774,
+    "steady_mean_V": 65.002,
+    "steady_pp_mV": 624.1,
     "steady_min_V": 64.705,
-    "steady_max_V": 65.341,
-    "il_peak_A": 0.44,
-    "burst_fraction": 0.69,
-    "soft_fraction": 0.31,
+    "steady_max_V": 65.329,
+    "il_peak_A": 0.51,
+    "burst_fraction": 0.68,
+    "soft_fraction": 0.32,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
-    "burst_period_ms_mean": 44.7,
+    "Vbus_V": 21.1,
+    "burst_period_ms_mean": 44.58,
     "pass": true
    },
    {
     "case": "Boost 65V 6.5W (650Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.192,
-    "overshoot_V": 0.192,
-    "t_settle_0p5V_ms": 101.4,
-    "final_V": 64.955,
-    "steady_mean_V": 64.979,
-    "steady_pp_mV": 115.5,
-    "steady_min_V": 64.949,
-    "steady_max_V": 65.065,
-    "il_peak_A": 0.73,
+    "vmax_V": 65.13,
+    "overshoot_V": 0.13,
+    "t_settle_0p5V_ms": 108.8,
+    "final_V": 64.94,
+    "steady_mean_V": 64.969,
+    "steady_pp_mV": 133.6,
+    "steady_min_V": 64.935,
+    "steady_max_V": 65.068,
+    "il_peak_A": 0.75,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.4,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.1,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5576,21 +5264,21 @@
     "case": "Boost 65V 25W (169Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.156,
-    "overshoot_V": 0.156,
-    "t_settle_0p5V_ms": 102.1,
-    "final_V": 64.719,
-    "steady_mean_V": 64.806,
-    "steady_pp_mV": 353.2,
-    "steady_min_V": 64.699,
-    "steady_max_V": 65.052,
-    "il_peak_A": 1.48,
+    "vmax_V": 65.236,
+    "overshoot_V": 0.236,
+    "t_settle_0p5V_ms": 109.5,
+    "final_V": 64.671,
+    "steady_mean_V": 64.773,
+    "steady_pp_mV": 401.9,
+    "steady_min_V": 64.651,
+    "steady_max_V": 65.053,
+    "il_peak_A": 1.63,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.4,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.1,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5598,43 +5286,43 @@
     "case": "Boost 30V light (22k)",
     "vset_V": 30.0,
     "t_end_ms": 350.0,
-    "vmax_V": 30.652,
-    "overshoot_V": 0.652,
-    "t_settle_0p5V_ms": 37.6,
-    "final_V": 29.951,
-    "steady_mean_V": 30.015,
-    "steady_pp_mV": 607.1,
-    "steady_min_V": 29.701,
-    "steady_max_V": 30.308,
+    "vmax_V": 30.87,
+    "overshoot_V": 0.87,
+    "t_settle_0p5V_ms": 64.6,
+    "final_V": 30.242,
+    "steady_mean_V": 29.999,
+    "steady_pp_mV": 611.7,
+    "steady_min_V": 29.7,
+    "steady_max_V": 30.312,
     "il_peak_A": 0.22,
-    "burst_fraction": 0.82,
-    "soft_fraction": 0.18,
+    "burst_fraction": 0.74,
+    "soft_fraction": 0.26,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
-    "burst_period_ms_mean": 66.6,
+    "Vbus_V": 21.1,
+    "burst_period_ms_mean": 65.95,
     "pass": true
    },
    {
     "case": "Boost 65V light (22k bleed)",
     "vset_V": 65.0,
     "t_end_ms": 550.0,
-    "vmax_V": 66.409,
-    "overshoot_V": 1.409,
-    "t_settle_0p5V_ms": 152.6,
-    "final_V": 64.958,
+    "vmax_V": 66.326,
+    "overshoot_V": 1.326,
+    "t_settle_0p5V_ms": 151.9,
+    "final_V": 64.975,
     "steady_mean_V": 64.994,
-    "steady_pp_mV": 635.6,
+    "steady_pp_mV": 639.1,
     "steady_min_V": 64.705,
-    "steady_max_V": 65.341,
-    "il_peak_A": 0.44,
+    "steady_max_V": 65.344,
+    "il_peak_A": 0.46,
     "burst_fraction": 0.69,
     "soft_fraction": 0.31,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 23.1,
     "burst_period_ms_mean": 44.7,
     "pass": true
    },
@@ -5642,21 +5330,21 @@
     "case": "Boost 65V 6.5W (650Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.192,
-    "overshoot_V": 0.192,
-    "t_settle_0p5V_ms": 101.4,
-    "final_V": 64.955,
-    "steady_mean_V": 64.979,
-    "steady_pp_mV": 115.5,
-    "steady_min_V": 64.949,
-    "steady_max_V": 65.065,
-    "il_peak_A": 0.73,
+    "vmax_V": 65.281,
+    "overshoot_V": 0.281,
+    "t_settle_0p5V_ms": 103.7,
+    "final_V": 64.951,
+    "steady_mean_V": 64.976,
+    "steady_pp_mV": 121.0,
+    "steady_min_V": 64.945,
+    "steady_max_V": 65.066,
+    "il_peak_A": 0.72,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.38,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 23.1,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5664,21 +5352,21 @@
     "case": "Boost 65V 25W (169Ω)",
     "vset_V": 65.0,
     "t_end_ms": 300.0,
-    "vmax_V": 65.156,
-    "overshoot_V": 0.156,
-    "t_settle_0p5V_ms": 102.1,
-    "final_V": 64.719,
-    "steady_mean_V": 64.806,
-    "steady_pp_mV": 353.2,
-    "steady_min_V": 64.699,
+    "vmax_V": 65.145,
+    "overshoot_V": 0.145,
+    "t_settle_0p5V_ms": 104.4,
+    "final_V": 64.706,
+    "steady_mean_V": 64.797,
+    "steady_pp_mV": 367.2,
+    "steady_min_V": 64.685,
     "steady_max_V": 65.052,
-    "il_peak_A": 1.48,
+    "il_peak_A": 1.51,
     "burst_fraction": 0.0,
-    "soft_fraction": 0.37,
+    "soft_fraction": 0.38,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
+    "Vbus_V": 23.1,
     "burst_period_ms_mean": null,
     "pass": true
    },
@@ -5686,284 +5374,74 @@
     "case": "Boost 30V light (22k)",
     "vset_V": 30.0,
     "t_end_ms": 350.0,
-    "vmax_V": 30.652,
-    "overshoot_V": 0.652,
-    "t_settle_0p5V_ms": 37.6,
-    "final_V": 29.951,
-    "steady_mean_V": 30.015,
-    "steady_pp_mV": 607.1,
+    "vmax_V": 30.688,
+    "overshoot_V": 0.688,
+    "t_settle_0p5V_ms": 43.1,
+    "final_V": 30.002,
+    "steady_mean_V": 30.023,
+    "steady_pp_mV": 609.5,
     "steady_min_V": 29.701,
-    "steady_max_V": 30.308,
-    "il_peak_A": 0.22,
-    "burst_fraction": 0.82,
-    "soft_fraction": 0.18,
+    "steady_max_V": 30.31,
+    "il_peak_A": 0.2,
+    "burst_fraction": 0.8,
+    "soft_fraction": 0.2,
     "guard_samples": 0,
     "fault": false,
     "soft_done": true,
-    "Vbus_V": 24.0,
-    "burst_period_ms_mean": 66.6,
+    "Vbus_V": 23.1,
+    "burst_period_ms_mean": 66.3,
     "pass": true
    }
   ],
   "vin26_info": [
    {
-    "Vbus_V": 23.52,
+    "Vbus_V": 23.55,
     "Vout_V": 30.0,
     "Pout_W": 25.0,
     "non_single": [
      {
-      "corner": "nom",
-      "n_cross": 3,
-      "fc": [
-       54.8,
-       107.3,
-       406.0
-      ],
-      "pm": [
-       143.9,
-       165.5,
-       55.3
-      ],
-      "GM": 13.96
-     },
-     {
-      "corner": "L-20,C-20,delay+30%",
-      "n_cross": 3,
-      "fc": [
-       52.6,
-       128.6,
-       554.9
-      ],
-      "pm": [
-       142.7,
-       171.5,
-       45.1
-      ],
-      "GM": 9.3
-     },
-     {
-      "corner": "L-20,C+20",
-      "n_cross": 3,
-      "fc": [
-       54.4,
-       110.6,
-       414.5
-      ],
-      "pm": [
-       143.5,
-       166.0,
-       61.6
-      ],
-      "GM": 13.43
-     },
-     {
-      "corner": "L+20,C-20",
-      "n_cross": 3,
-      "fc": [
-       54.6,
-       108.6,
-       419.5
-      ],
-      "pm": [
-       143.9,
-       166.2,
-       49.6
-      ],
-      "GM": 13.2
-     },
-     {
-      "corner": "L+20,C+20,delay+30%",
-      "n_cross": 3,
-      "fc": [
-       59.3,
-       87.3,
-       319.8
-      ],
-      "pm": [
-       144.9,
-       156.6,
-       52.3
-      ],
-      "GM": 15.56
-     },
-     {
-      "corner": "ESR+50%",
-      "n_cross": 3,
-      "fc": [
-       54.7,
-       108.2,
-       404.3
-      ],
-      "pm": [
-       143.8,
-       165.4,
-       63.2
-      ],
-      "GM": 12.22
-     },
-     {
-      "corner": "RL+50%",
-      "n_cross": 3,
-      "fc": [
-       52.4,
-       113.7,
-       398.4
-      ],
-      "pm": [
-       141.2,
-       164.3,
-       61.1
-      ],
-      "GM": 14.05
-     },
-     {
       "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
       "n_cross": 3,
       "fc": [
-       50.6,
-       135.8,
-       545.1
+       80.6,
+       89.8,
+       582.9
       ],
       "pm": [
-       140.5,
-       170.1,
-       57.8
+       156.3,
+       159.7,
+       54.4
       ],
-      "GM": 9.29
+      "GM": 8.32
      }
     ],
     "pass_pm_gm": true
    },
    {
-    "Vbus_V": 25.2,
+    "Vbus_V": 23.1,
     "Vout_V": 30.0,
     "Pout_W": 25.0,
     "non_single": [
      {
-      "corner": "nom",
-      "n_cross": 3,
-      "fc": [
-       54.5,
-       112.9,
-       447.2
-      ],
-      "pm": [
-       144.2,
-       168.2,
-       55.1
-      ],
-      "GM": 13.0
-     },
-     {
-      "corner": "L-20,C-20,delay+30%",
-      "n_cross": 3,
-      "fc": [
-       52.6,
-       133.5,
-       615.9
-      ],
-      "pm": [
-       143.1,
-       173.7,
-       42.8
-      ],
-      "GM": 8.29
-     },
-     {
-      "corner": "L-20,C+20",
-      "n_cross": 3,
-      "fc": [
-       54.2,
-       116.0,
-       457.6
-      ],
-      "pm": [
-       143.9,
-       168.7,
-       61.2
-      ],
-      "GM": 12.36
-     },
-     {
-      "corner": "L+20,C-20",
-      "n_cross": 3,
-      "fc": [
-       54.4,
-       114.1,
-       461.8
-      ],
-      "pm": [
-       144.2,
-       168.9,
-       49.3
-      ],
-      "GM": 12.36
-     },
-     {
-      "corner": "L+20,C+20,delay+30%",
-      "n_cross": 3,
-      "fc": [
-       57.9,
-       94.0,
-       350.3
-      ],
-      "pm": [
-       144.9,
-       160.0,
-       52.6
-      ],
-      "GM": 14.63
-     },
-     {
-      "corner": "ESR+50%",
-      "n_cross": 3,
-      "fc": [
-       54.5,
-       113.7,
-       446.3
-      ],
-      "pm": [
-       144.2,
-       168.1,
-       63.4
-      ],
-      "GM": 11.17
-     },
-     {
-      "corner": "RL+50%",
-      "n_cross": 3,
-      "fc": [
-       52.5,
-       118.5,
-       440.0
-      ],
-      "pm": [
-       142.0,
-       167.1,
-       60.2
-      ],
-      "GM": 13.08
-     },
-     {
       "corner": "all worst (L-20,C-20,ESR+50,RL+50,delay+30%)",
       "n_cross": 3,
       "fc": [
-       50.9,
-       140.0,
-       609.0
+       81.4,
+       88.0,
+       564.9
       ],
       "pm": [
-       141.3,
-       172.5,
-       55.4
+       156.3,
+       158.8,
+       55.1
       ],
-      "GM": 8.22
+      "GM": 8.61
      }
     ],
     "pass_pm_gm": true
    }
   ],
-  "worst_il_peak_25W_A": 1.48,
+  "worst_il_peak_25W_A": 1.87,
   "pass": true
  },
  "eco006": {
@@ -5971,8 +5449,8 @@
   "issue": "E6-03 / R2R-02",
   "status": "v1.6-effective (ECO-007)",
   "params": {
-   "Vbus_nominal_V": 24.0,
-   "Vbus_worst_V": 22.8,
+   "Vbus_nominal_V": 21.5,
+   "Vbus_worst_V": 19.2,
    "Vout_V": 65.0,
    "soft_kscale_x": 18.0,
    "guard_margin_V": 1.5,
@@ -5989,24 +5467,24 @@
   "core": [
    {
     "direction": "light->25W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 63.436,
-     "vmax_post_V": 65.227,
-     "il_peak_post_A": 1.537,
+     "vmin_post_V": 63.281,
+     "vmax_post_V": 65.092,
+     "il_peak_post_A": 1.699,
      "guard_post_samples": 0,
      "guard_post_ms": 0.0,
      "guard_triggered": false,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 10.3,
-     "final_mean_V": 64.806,
-     "final_pp_mV": 353.0,
+     "recover_ms": 11.3,
+     "final_mean_V": 64.778,
+     "final_pp_mV": 394.5,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 65.032,
-     "pre_step_pp_mV": 634.4,
+     "pre_step_mean_V": 65.014,
+     "pre_step_pp_mV": 620.9,
      "end_burst": false
     },
     "criteria": {
@@ -6027,24 +5505,24 @@
    },
    {
     "direction": "light->25W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 49.983,
-     "vmax_post_V": 67.33,
-     "il_peak_post_A": 7.896,
-     "guard_post_samples": 2065,
-     "guard_post_ms": 4.13,
+     "vmin_post_V": 56.048,
+     "vmax_post_V": 66.902,
+     "il_peak_post_A": 6.585,
+     "guard_post_samples": 340,
+     "guard_post_ms": 0.68,
      "guard_triggered": true,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 95.8,
-     "final_mean_V": 65.82,
-     "final_pp_mV": 1783.9,
+     "recover_ms": 36.8,
+     "final_mean_V": 64.792,
+     "final_pp_mV": 481.8,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 65.032,
-     "pre_step_pp_mV": 634.4,
+     "pre_step_mean_V": 65.014,
+     "pre_step_pp_mV": 620.9,
      "end_burst": false
     },
     "criteria": {
@@ -6052,7 +5530,7 @@
      "iL_peak<2.5A(L2_Isat)": false,
      "无越过guard/OVP(fault/72V/峰值)": false,
      "恢复<= 20ms(±0.5V保持)": false,
-     "终值65±0.5V且pp<=800mV": false,
+     "终值65±0.5V且pp<=800mV": true,
      "模式切换正确(退出/进入burst)": true
     },
     "pass": false,
@@ -6065,24 +5543,24 @@
    },
    {
     "direction": "25W->light",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 64.705,
-     "vmax_post_V": 66.573,
-     "il_peak_post_A": 1.202,
-     "guard_post_samples": 2069,
+     "vmin_post_V": 64.706,
+     "vmax_post_V": 66.577,
+     "il_peak_post_A": 1.311,
+     "guard_post_samples": 2070,
      "guard_post_ms": 4.14,
      "guard_triggered": true,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 45.7,
-     "final_mean_V": 64.961,
-     "final_pp_mV": 634.4,
+     "recover_ms": 45.6,
+     "final_mean_V": 64.96,
+     "final_pp_mV": 621.0,
      "burst_fraction_post": 0.958,
      "t_burst_first_ms": 7.2,
      "t_burst_last_ms": 170.0,
-     "pre_step_mean_V": 64.806,
-     "pre_step_pp_mV": 353.0,
+     "pre_step_mean_V": 64.778,
+     "pre_step_pp_mV": 394.3,
      "end_burst": true
     },
     "criteria": {
@@ -6103,24 +5581,176 @@
    },
    {
     "direction": "25W->light",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
      "vmin_post_V": 64.705,
-     "vmax_post_V": 66.573,
-     "il_peak_post_A": 1.202,
-     "guard_post_samples": 2095,
-     "guard_post_ms": 4.19,
+     "vmax_post_V": 66.577,
+     "il_peak_post_A": 1.311,
+     "guard_post_samples": 2199,
+     "guard_post_ms": 4.4,
+     "guard_triggered": true,
+     "fault": false,
+     "ovp_gt_72V": false,
+     "recover_ms": 45.6,
+     "final_mean_V": 64.96,
+     "final_pp_mV": 620.9,
+     "burst_fraction_post": 0.958,
+     "t_burst_first_ms": 7.2,
+     "t_burst_last_ms": 170.0,
+     "pre_step_mean_V": 64.778,
+     "pre_step_pp_mV": 394.3,
+     "end_burst": true
+    },
+    "criteria": {
+     "Vboost_min>=58.0V(Buck所需最低母线)": true,
+     "iL_peak<2.5A(L2_Isat)": true,
+     "无越过guard/OVP(fault/72V/峰值)": true,
+     "恢复<= 100ms(±0.5V保持)": true,
+     "终值65±0.5V且pp<=800mV": true,
+     "模式切换正确(退出/进入burst)": true
+    },
+    "pass": true,
+    "il_target_2A_ok": true,
+    "case_key": "25w_to_light",
+    "case": "169Ω 25W -> 22k bleed (≈2.95mA)",
+    "vbus_label": "nominal",
+    "strategy": "counterfactual",
+    "slew_mode": "always"
+   },
+   {
+    "direction": "light->25W",
+    "Vbus_V": 19.2,
+    "metric": {
+     "vmin_post_V": 63.006,
+     "vmax_post_V": 65.11,
+     "il_peak_post_A": 1.944,
+     "guard_post_samples": 0,
+     "guard_post_ms": 0.0,
+     "guard_triggered": false,
+     "fault": false,
+     "ovp_gt_72V": false,
+     "recover_ms": 13.2,
+     "final_mean_V": 64.701,
+     "final_pp_mV": 426.0,
+     "burst_fraction_post": 0.0,
+     "t_burst_first_ms": null,
+     "t_burst_last_ms": null,
+     "pre_step_mean_V": 64.987,
+     "pre_step_pp_mV": 631.9,
+     "end_burst": false
+    },
+    "criteria": {
+     "Vboost_min>=58.0V(Buck所需最低母线)": true,
+     "iL_peak<2.5A(L2_Isat)": true,
+     "无越过guard/OVP(fault/72V/峰值)": true,
+     "恢复<= 20ms(±0.5V保持)": true,
+     "终值65±0.5V且pp<=800mV": true,
+     "模式切换正确(退出/进入burst)": true
+    },
+    "pass": true,
+    "il_target_2A_ok": true,
+    "case_key": "light_to_25w",
+    "case": "22k bleed (≈2.95mA/0.19W, burst) -> 169Ω 25W",
+    "vbus_label": "worst_19v2",
+    "strategy": "fixed",
+    "slew_mode": "soft_only"
+   },
+   {
+    "direction": "light->25W",
+    "Vbus_V": 19.2,
+    "metric": {
+     "vmin_post_V": 55.943,
+     "vmax_post_V": 66.875,
+     "il_peak_post_A": 6.911,
+     "guard_post_samples": 209,
+     "guard_post_ms": 0.42,
+     "guard_triggered": true,
+     "fault": false,
+     "ovp_gt_72V": false,
+     "recover_ms": 37.0,
+     "final_mean_V": 64.715,
+     "final_pp_mV": 519.4,
+     "burst_fraction_post": 0.0,
+     "t_burst_first_ms": null,
+     "t_burst_last_ms": null,
+     "pre_step_mean_V": 64.987,
+     "pre_step_pp_mV": 631.9,
+     "end_burst": false
+    },
+    "criteria": {
+     "Vboost_min>=58.0V(Buck所需最低母线)": false,
+     "iL_peak<2.5A(L2_Isat)": false,
+     "无越过guard/OVP(fault/72V/峰值)": false,
+     "恢复<= 20ms(±0.5V保持)": false,
+     "终值65±0.5V且pp<=800mV": true,
+     "模式切换正确(退出/进入burst)": true
+    },
+    "pass": false,
+    "il_target_2A_ok": false,
+    "case_key": "light_to_25w",
+    "case": "22k bleed (≈2.95mA/0.19W, burst) -> 169Ω 25W",
+    "vbus_label": "worst_19v2",
+    "strategy": "counterfactual",
+    "slew_mode": "always"
+   },
+   {
+    "direction": "25W->light",
+    "Vbus_V": 19.2,
+    "metric": {
+     "vmin_post_V": 64.706,
+     "vmax_post_V": 66.58,
+     "il_peak_post_A": 1.473,
+     "guard_post_samples": 2224,
+     "guard_post_ms": 4.45,
+     "guard_triggered": true,
+     "fault": false,
+     "ovp_gt_72V": false,
+     "recover_ms": 45.6,
+     "final_mean_V": 64.96,
+     "final_pp_mV": 633.0,
+     "burst_fraction_post": 0.958,
+     "t_burst_first_ms": 7.2,
+     "t_burst_last_ms": 170.0,
+     "pre_step_mean_V": 64.701,
+     "pre_step_pp_mV": 425.7,
+     "end_burst": true
+    },
+    "criteria": {
+     "Vboost_min>=58.0V(Buck所需最低母线)": true,
+     "iL_peak<2.5A(L2_Isat)": true,
+     "无越过guard/OVP(fault/72V/峰值)": true,
+     "恢复<= 100ms(±0.5V保持)": true,
+     "终值65±0.5V且pp<=800mV": true,
+     "模式切换正确(退出/进入burst)": true
+    },
+    "pass": true,
+    "il_target_2A_ok": true,
+    "case_key": "25w_to_light",
+    "case": "169Ω 25W -> 22k bleed (≈2.95mA)",
+    "vbus_label": "worst_19v2",
+    "strategy": "fixed",
+    "slew_mode": "soft_only"
+   },
+   {
+    "direction": "25W->light",
+    "Vbus_V": 19.2,
+    "metric": {
+     "vmin_post_V": 64.705,
+     "vmax_post_V": 66.58,
+     "il_peak_post_A": 1.473,
+     "guard_post_samples": 2171,
+     "guard_post_ms": 4.34,
      "guard_triggered": true,
      "fault": false,
      "ovp_gt_72V": false,
      "recover_ms": 45.5,
      "final_mean_V": 64.96,
-     "final_pp_mV": 632.3,
+     "final_pp_mV": 634.5,
      "burst_fraction_post": 0.958,
      "t_burst_first_ms": 7.2,
      "t_burst_last_ms": 170.0,
-     "pre_step_mean_V": 64.806,
-     "pre_step_pp_mV": 353.0,
+     "pre_step_mean_V": 64.701,
+     "pre_step_pp_mV": 425.7,
      "end_burst": true
     },
     "criteria": {
@@ -6135,159 +5765,7 @@
     "il_target_2A_ok": true,
     "case_key": "25w_to_light",
     "case": "169Ω 25W -> 22k bleed (≈2.95mA)",
-    "vbus_label": "nominal",
-    "strategy": "counterfactual",
-    "slew_mode": "always"
-   },
-   {
-    "direction": "light->25W",
-    "Vbus_V": 22.8,
-    "metric": {
-     "vmin_post_V": 63.334,
-     "vmax_post_V": 65.116,
-     "il_peak_post_A": 1.611,
-     "guard_post_samples": 0,
-     "guard_post_ms": 0.0,
-     "guard_triggered": false,
-     "fault": false,
-     "ovp_gt_72V": false,
-     "recover_ms": 10.9,
-     "final_mean_V": 64.793,
-     "final_pp_mV": 372.2,
-     "burst_fraction_post": 0.0,
-     "t_burst_first_ms": null,
-     "t_burst_last_ms": null,
-     "pre_step_mean_V": 65.019,
-     "pre_step_pp_mV": 637.6,
-     "end_burst": false
-    },
-    "criteria": {
-     "Vboost_min>=58.0V(Buck所需最低母线)": true,
-     "iL_peak<2.5A(L2_Isat)": true,
-     "无越过guard/OVP(fault/72V/峰值)": true,
-     "恢复<= 20ms(±0.5V保持)": true,
-     "终值65±0.5V且pp<=800mV": true,
-     "模式切换正确(退出/进入burst)": true
-    },
-    "pass": true,
-    "il_target_2A_ok": true,
-    "case_key": "light_to_25w",
-    "case": "22k bleed (≈2.95mA/0.19W, burst) -> 169Ω 25W",
-    "vbus_label": "worst_22v8",
-    "strategy": "fixed",
-    "slew_mode": "soft_only"
-   },
-   {
-    "direction": "light->25W",
-    "Vbus_V": 22.8,
-    "metric": {
-     "vmin_post_V": 56.114,
-     "vmax_post_V": 66.814,
-     "il_peak_post_A": 6.173,
-     "guard_post_samples": 280,
-     "guard_post_ms": 0.56,
-     "guard_triggered": true,
-     "fault": false,
-     "ovp_gt_72V": false,
-     "recover_ms": 37.6,
-     "final_mean_V": 64.808,
-     "final_pp_mV": 457.8,
-     "burst_fraction_post": 0.0,
-     "t_burst_first_ms": null,
-     "t_burst_last_ms": null,
-     "pre_step_mean_V": 65.019,
-     "pre_step_pp_mV": 637.6,
-     "end_burst": false
-    },
-    "criteria": {
-     "Vboost_min>=58.0V(Buck所需最低母线)": false,
-     "iL_peak<2.5A(L2_Isat)": false,
-     "无越过guard/OVP(fault/72V/峰值)": false,
-     "恢复<= 20ms(±0.5V保持)": false,
-     "终值65±0.5V且pp<=800mV": true,
-     "模式切换正确(退出/进入burst)": true
-    },
-    "pass": false,
-    "il_target_2A_ok": false,
-    "case_key": "light_to_25w",
-    "case": "22k bleed (≈2.95mA/0.19W, burst) -> 169Ω 25W",
-    "vbus_label": "worst_22v8",
-    "strategy": "counterfactual",
-    "slew_mode": "always"
-   },
-   {
-    "direction": "25W->light",
-    "Vbus_V": 22.8,
-    "metric": {
-     "vmin_post_V": 64.706,
-     "vmax_post_V": 66.575,
-     "il_peak_post_A": 1.253,
-     "guard_post_samples": 2105,
-     "guard_post_ms": 4.21,
-     "guard_triggered": true,
-     "fault": false,
-     "ovp_gt_72V": false,
-     "recover_ms": 45.6,
-     "final_mean_V": 64.961,
-     "final_pp_mV": 636.5,
-     "burst_fraction_post": 0.958,
-     "t_burst_first_ms": 7.2,
-     "t_burst_last_ms": 170.0,
-     "pre_step_mean_V": 64.793,
-     "pre_step_pp_mV": 371.7,
-     "end_burst": true
-    },
-    "criteria": {
-     "Vboost_min>=58.0V(Buck所需最低母线)": true,
-     "iL_peak<2.5A(L2_Isat)": true,
-     "无越过guard/OVP(fault/72V/峰值)": true,
-     "恢复<= 100ms(±0.5V保持)": true,
-     "终值65±0.5V且pp<=800mV": true,
-     "模式切换正确(退出/进入burst)": true
-    },
-    "pass": true,
-    "il_target_2A_ok": true,
-    "case_key": "25w_to_light",
-    "case": "169Ω 25W -> 22k bleed (≈2.95mA)",
-    "vbus_label": "worst_22v8",
-    "strategy": "fixed",
-    "slew_mode": "soft_only"
-   },
-   {
-    "direction": "25W->light",
-    "Vbus_V": 22.8,
-    "metric": {
-     "vmin_post_V": 64.705,
-     "vmax_post_V": 66.575,
-     "il_peak_post_A": 1.253,
-     "guard_post_samples": 2154,
-     "guard_post_ms": 4.31,
-     "guard_triggered": true,
-     "fault": false,
-     "ovp_gt_72V": false,
-     "recover_ms": 45.6,
-     "final_mean_V": 64.961,
-     "final_pp_mV": 636.5,
-     "burst_fraction_post": 0.958,
-     "t_burst_first_ms": 7.2,
-     "t_burst_last_ms": 170.0,
-     "pre_step_mean_V": 64.793,
-     "pre_step_pp_mV": 371.7,
-     "end_burst": true
-    },
-    "criteria": {
-     "Vboost_min>=58.0V(Buck所需最低母线)": true,
-     "iL_peak<2.5A(L2_Isat)": true,
-     "无越过guard/OVP(fault/72V/峰值)": true,
-     "恢复<= 100ms(±0.5V保持)": true,
-     "终值65±0.5V且pp<=800mV": true,
-     "模式切换正确(退出/进入burst)": true
-    },
-    "pass": true,
-    "il_target_2A_ok": true,
-    "case_key": "25w_to_light",
-    "case": "169Ω 25W -> 22k bleed (≈2.95mA)",
-    "vbus_label": "worst_22v8",
+    "vbus_label": "worst_19v2",
     "strategy": "counterfactual",
     "slew_mode": "always"
    }
@@ -6297,24 +5775,24 @@
   "extended_deadband": [
    {
     "direction": "1.2W->25W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 51.077,
-     "vmax_post_V": 65.052,
-     "il_peak_post_A": 1.897,
+     "vmin_post_V": 51.19,
+     "vmax_post_V": 65.053,
+     "il_peak_post_A": 2.203,
      "guard_post_samples": 0,
      "guard_post_ms": 0.0,
      "guard_triggered": false,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 44.9,
-     "final_mean_V": 64.806,
-     "final_pp_mV": 354.4,
+     "recover_ms": 43.9,
+     "final_mean_V": 64.778,
+     "final_pp_mV": 394.8,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 64.964,
-     "pre_step_pp_mV": 66.0,
+     "pre_step_mean_V": 65.062,
+     "pre_step_pp_mV": 69.2,
      "end_burst": false
     },
     "criteria": {
@@ -6326,7 +5804,7 @@
      "模式切换正确(退出/进入burst)": true
     },
     "pass": false,
-    "il_target_2A_ok": true,
+    "il_target_2A_ok": false,
     "case_key": "db_to_25w",
     "case": "3521Ω 1.2W (1.0–1.5W deadband, CV/DCM settled) -> 169Ω 25W",
     "vbus_label": "nominal",
@@ -6335,24 +5813,24 @@
    },
    {
     "direction": "1.2W->25W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 51.076,
-     "vmax_post_V": 65.052,
-     "il_peak_post_A": 1.897,
+     "vmin_post_V": 51.191,
+     "vmax_post_V": 65.053,
+     "il_peak_post_A": 2.203,
      "guard_post_samples": 0,
      "guard_post_ms": 0.0,
      "guard_triggered": false,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 44.9,
-     "final_mean_V": 64.806,
-     "final_pp_mV": 354.4,
+     "recover_ms": 43.9,
+     "final_mean_V": 64.778,
+     "final_pp_mV": 394.8,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 64.964,
-     "pre_step_pp_mV": 66.1,
+     "pre_step_mean_V": 65.062,
+     "pre_step_pp_mV": 69.0,
      "end_burst": false
     },
     "criteria": {
@@ -6364,7 +5842,7 @@
      "模式切换正确(退出/进入burst)": true
     },
     "pass": false,
-    "il_target_2A_ok": true,
+    "il_target_2A_ok": false,
     "case_key": "db_to_25w",
     "case": "3521Ω 1.2W (1.0–1.5W deadband, CV/DCM settled) -> 169Ω 25W",
     "vbus_label": "nominal",
@@ -6373,24 +5851,24 @@
    },
    {
     "direction": "25W->1.2W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 63.949,
-     "vmax_post_V": 66.586,
-     "il_peak_post_A": 1.202,
-     "guard_post_samples": 25366,
-     "guard_post_ms": 50.73,
+     "vmin_post_V": 63.948,
+     "vmax_post_V": 66.577,
+     "il_peak_post_A": 1.311,
+     "guard_post_samples": 19797,
+     "guard_post_ms": 39.59,
      "guard_triggered": true,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 420.7,
-     "final_mean_V": 65.018,
-     "final_pp_mV": 133.7,
+     "recover_ms": 430.7,
+     "final_mean_V": 65.075,
+     "final_pp_mV": 61.5,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 64.806,
-     "pre_step_pp_mV": 353.0,
+     "pre_step_mean_V": 64.778,
+     "pre_step_pp_mV": 394.3,
      "end_burst": false
     },
     "criteria": {
@@ -6411,24 +5889,24 @@
    },
    {
     "direction": "25W->1.2W",
-    "Vbus_V": 24.0,
+    "Vbus_V": 21.5,
     "metric": {
-     "vmin_post_V": 63.948,
-     "vmax_post_V": 66.586,
-     "il_peak_post_A": 1.202,
-     "guard_post_samples": 25392,
-     "guard_post_ms": 50.78,
+     "vmin_post_V": 63.949,
+     "vmax_post_V": 66.577,
+     "il_peak_post_A": 1.311,
+     "guard_post_samples": 19632,
+     "guard_post_ms": 39.26,
      "guard_triggered": true,
      "fault": false,
      "ovp_gt_72V": false,
-     "recover_ms": 420.7,
-     "final_mean_V": 65.018,
-     "final_pp_mV": 133.8,
+     "recover_ms": 430.7,
+     "final_mean_V": 65.075,
+     "final_pp_mV": 61.4,
      "burst_fraction_post": 0.0,
      "t_burst_first_ms": null,
      "t_burst_last_ms": null,
-     "pre_step_mean_V": 64.806,
-     "pre_step_pp_mV": 353.0,
+     "pre_step_mean_V": 64.778,
+     "pre_step_pp_mV": 394.3,
      "end_burst": false
     },
     "criteria": {

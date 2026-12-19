@@ -83,12 +83,12 @@ int main(void)
     uint32_t kb35 = ps_buck_k_q16(35000);
     CHECK(abs((int)kb65 - (int)BUCK_K_NOM_Q16) <= 2, "Buck K_eff @65V == K_nom");
     CHECK(fabs((double)kb35 / kb65 - 65000.0 / 35000.0) < 0.005, "Buck K_eff scales 65/Vboost");
-    uint32_t kb_nom = ps_boost_k_q16(24000, 65000);
-    CHECK(abs((int)kb_nom - (int)BOOST_K_NOM_Q16) <= 5, "Boost K_eff @24.0V/65V == K_nom");
-    uint32_t kb30 = ps_boost_k_q16(24000, 30000);
+    uint32_t kb_nom = ps_boost_k_q16(21500, 65000);
+    CHECK(abs((int)kb_nom - (int)BOOST_K_NOM_Q16) <= 5, "Boost K_eff @21.5V/65V == K_nom");
+    uint32_t kb30 = ps_boost_k_q16(21500, 30000);
     CHECK(fabs((double)kb30 / kb_nom - (65.0 / 30.0) * (65.0 / 30.0)) < 0.02, "Boost K_eff scales (65/Vref)^2");
-    uint32_t kb_vbus = ps_boost_k_q16(22800, 65000);
-    CHECK(fabs((double)kb_vbus / kb_nom - 22800.0 / 24000.0) < 0.01, "Boost K_eff scales Vbus/24.0");
+    uint32_t kb_vbus = ps_boost_k_q16(19760, 65000);
+    CHECK(fabs((double)kb_vbus / kb_nom - 19760.0 / 21500.0) < 0.01, "Boost K_eff scales Vbus/21.5");
 
     /* 5) 保护掩码 */
     CHECK(ps_protect_mask(25000, 65000, 21600, 25000, 65000, 500) == 0, "protect: normal -> none");

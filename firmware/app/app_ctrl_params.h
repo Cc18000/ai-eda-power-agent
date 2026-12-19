@@ -1,7 +1,7 @@
 /**
  * @file app_ctrl_params.h
  * @brief 电源控制参数（由 tools/sim/gen_fw_params.py 自动生成，请勿手改）
- * @details v2.0 基线 v1.6 + ECO-012：Vbus 24.0V（M1 隔离模块，VBUS_K_SCHED_REF_MV=24000）、L3 2.0mH；其余环路系数/阈值沿用 ECO-003/005/006/007。
+ * @details 基线 v1.6：ECO-001 + ECO-002 + ECO-003 + ECO-005 + ECO-006 + ECO-007（v1.6 生效；ECO-007 未改环路系数/D1–D4 阈值宏，新增 E7-03 F2 PTC 压降补偿 2 宏与 E7-10 Buck 过冲封波 2 宏）。
  *          - 电压环：10kHz 数字 Type III（双线性离散，Ts=100us，含 1 拍延迟整定）。
  *          - 系数 b/a 为单位增益离散系数（Q31）；实际增益 = K_eff × 误差，先乘再入环。
  *          - ECO-003：Buck 轻载 burst/滞回、0.8A/25W 软启限流、Boost 增益×18 软启+OVP 守卫+轻载 burst。
@@ -51,11 +51,11 @@
 
 /* ---------- 增益调度（Q16，整数运算） ---------- */
 /* Buck: K_eff = K_nom * (65V / Vboost_meas) */
-/* Boost: K_eff = K_nom * (Vbus_meas / 24.0V) * (65V / Vboost_ref)^2  (ECO-012: M1 24V Vbus) */
+/* Boost: K_eff = K_nom * (Vbus_meas / 21.5V) * (65V / Vboost_ref)^2 */
 #define BUCK_K_NOM_Q16          346105u
 #define BOOST_K_NOM_Q16         83789u
 #define VBUCK_K_SCHED_REF_MV    65000u
-#define VBUS_K_SCHED_REF_MV     24000u    /**< ECO-012: Vbus 24.0V（M1 TVRB2424YMD-30WR3） */
+#define VBUS_K_SCHED_REF_MV     21500u
 
 /* ---------- Type III 离散系数（单位增益 K=1；Q31，b0..b3 / a1..a3，a0=1） ---------- */
 /* 复用方式：err_scaled = K_eff * (Vref - Vout) [Q16 V] -> biquad_step_q31 -> duty 修正 [Q16] */
