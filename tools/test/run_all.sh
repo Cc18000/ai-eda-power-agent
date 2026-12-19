@@ -89,6 +89,11 @@ if [ -f tools/test/test_pcb_plane_class.py ]; then
   run "$PY" -m unittest discover -s tools/test -p "test_pcb_plane_class.py"
 fi
 
+if [ -f tools/test/test_pcb_dir_pref.py ]; then
+  echo "=== pcb 探针 Step 2.10（极速引擎层方向偏好 layers[].dir/bias 取向量化产物校验） ==="
+  run "$PY" -m unittest discover -s tools/test -p "test_pcb_dir_pref.py"
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

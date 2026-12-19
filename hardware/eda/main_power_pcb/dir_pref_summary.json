@@ -1,0 +1,820 @@
+{
+ "schema": "ai_eda.pcb_dir_pref_probe_summary.v1",
+ "version": "v1.6",
+ "status": "PASS",
+ "problems": [],
+ "board": {
+  "w_mm": 180.0,
+  "h_mm": 120.0,
+  "copper_layers": 4,
+  "outline_layer": 11
+ },
+ "source_project": "hardware/eda/main_power_pcb/MainPower_PCB_probe",
+ "project_copy_in_repo": false,
+ "project_copy_note": "每组布线后副本不复制回仓库（可由本脚本 ~1.5 min 复现）；证据为 02g_dir_pref_*_report.json",
+ "engine": {
+  "api": "eda.pcb_Document.startAutoRouting(props) / getAutoJobStatus / getAutoJobLog（ULTRA_FAST 作业模型）",
+  "optimization": "EPCB_AutoRoutingOptimization.ULTRA_FAST = 2",
+  "existing_primitive_mode": "keep",
+  "grid_pitch_mil": 5.0,
+  "classes": [
+   {
+    "name": "PWR_WIDE",
+    "nets": [
+     "VIN",
+     "VIN_F",
+     "SW_A",
+     "SEC_A",
+     "SEC_B",
+     "VOUT",
+     "VOUT_F",
+     "VOUT_TERM",
+     "12V_PRI",
+     "12V_RAW",
+     "5V_PRI",
+     "5V_SEC"
+    ],
+    "width": 30,
+    "neck": 12,
+    "widths": [
+     30,
+     20,
+     12
+    ],
+    "priority": 30,
+    "layers": [
+     1,
+     2
+    ]
+   },
+   {
+    "name": "SIG_DEFAULT",
+    "nets": [
+     "*"
+    ],
+    "width": 12,
+    "neck": 8,
+    "priority": 10,
+    "layers": [
+     1,
+     2
+    ]
+   }
+  ],
+  "skip_nets": [
+   "BST_B",
+   "BST_A",
+   "LO_A",
+   "LO_B",
+   "SW_B",
+   "SEC_B",
+   "VOUT_F",
+   "5V_SEC"
+  ],
+  "stack_types_untouched": "叠层不改（15/16 仍 SIGNAL 类型）；plane 仅由 engineConfig.layers 声明 {id:15,use:\"plane\",net:\"GND\"}；dir/bias 是 layers[] 上的引擎配置项",
+  "config_scope": "除 layers[].dir / bias 外，三组 engineConfig 完全相同（pitch 5 / plane L15 GND / classes PWR_WIDE+SIG_DEFAULT / skipNets 8 难网）"
+ },
+ "variants": {
+  "baseline_hvh": {
+   "name": "baseline_hvh",
+   "project_copy": "MainPower_PCB_dir_baseline_hvh",
+   "layers": [
+    {
+     "id": 1,
+     "use": "signal",
+     "dir": "H"
+    },
+    {
+     "id": 2,
+     "use": "signal",
+     "dir": "V"
+    },
+    {
+     "id": 15,
+     "use": "plane",
+     "net": "GND"
+    },
+    {
+     "id": 16,
+     "use": "signal",
+     "dir": "H"
+    }
+   ],
+   "job": {
+    "state": "completed",
+    "progress": 100,
+    "partial": false,
+    "duration_ms": 10147,
+    "job_id": "fe-auto-mxtz76wn-6np6pc",
+    "log_n": 68,
+    "writeback_log": [
+     "info:已写回：过孔 381、导线 1447、新建铺铜 1、重建铺铜 2"
+    ],
+    "key_logs": [
+     "info:   0.2 grid 1423 x 951 pitch 5.0000 routing layers 1,2,16 nets 74 pairs 0 width tiers 8/10/12/20/30",
+     "info:   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 26.8 edgeExemptPads 2",
+     "info:   0.2 plane net GND IC pins, fails: ",
+     "info:   0.2 plane net GND fan-out, fails: ",
+     "info:   0.5 net SW_A open after first pass",
+     "info:   4.3 net Q8_G open after first pass",
+     "info:   5.8 net 3V3 open after first pass",
+     "info:   6.0 pathfinder converged at pass 4 reroutes 12",
+     "info:   6.0 segs 1725 vias 381 len 275126 violations 0 open 3V3(2) 5V_PRI(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2) planeOpen .4 sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) expanded 17578038 -> routes.json",
+     "info:已写回：过孔 381、导线 1447、新建铺铜 1、重建铺铜 2",
+     "info:极速引擎布线完成"
+    ]
+   },
+   "counts": {
+    "before": {
+     "lines": 6,
+     "vias": 2,
+     "pours": 1
+    },
+    "after": {
+     "lines": 1475,
+     "vias": 383,
+     "pours": 2
+    }
+   },
+   "readback": {
+    "layer_hist": {
+     "L1": 996,
+     "L2": 479
+    },
+    "width_hist": {
+     "8": 35,
+     "12": 1254,
+     "20": 21,
+     "30": 165
+    },
+    "via_hist": {
+     "12/24": 383
+    },
+    "pours_after": [
+     {
+      "layer": 2,
+      "net": "GND",
+      "name": "PROBE_GND_POUR",
+      "method": "solid"
+     },
+     {
+      "layer": 15,
+      "net": "GND",
+      "name": "AUTO_GND_L15",
+      "method": "solid"
+     }
+    ],
+    "plane_layer_trace_lines": 0,
+    "orient": {
+     "L1": {
+      "H": {
+       "n": 304,
+       "len": 76036
+      },
+      "V": {
+       "n": 121,
+       "len": 5172.1
+      },
+      "D": {
+       "n": 571,
+       "len": 62694.6
+      }
+     },
+     "L2": {
+      "H": {
+       "n": 52,
+       "len": 3386.4
+      },
+      "V": {
+       "n": 180,
+       "len": 86299.4
+      },
+      "D": {
+       "n": 247,
+       "len": 46449.2
+      }
+     }
+    },
+    "orient_share_pct": {
+     "L1": {
+      "H": 52.8,
+      "V": 3.6,
+      "D": 43.6,
+      "len_total": 143902.7
+     },
+     "L2": {
+      "H": 2.5,
+      "V": 63.4,
+      "D": 34.1,
+      "len_total": 136135.0
+     }
+    }
+   },
+   "drc": {
+    "connection_nets_before": 72,
+    "connection_nets_after": 16,
+    "connection_leafs_before": 358,
+    "connection_leafs_after": 56,
+    "clearance_leafs_before": 5,
+    "clearance_leafs_after": 5,
+    "clearance_subs_after": [
+     {
+      "name": "Device to Prohibited Region",
+      "n": 3
+     },
+     {
+      "name": "Board Outline to SMD Pad",
+      "n": 2
+     }
+    ],
+    "open_nets_after": [
+     {
+      "net": "GND",
+      "leaves": 2
+     },
+     {
+      "net": "PGND",
+      "leaves": 4
+     },
+     {
+      "net": "VOUT_F",
+      "leaves": 7
+     },
+     {
+      "net": "BST_A",
+      "leaves": 3
+     },
+     {
+      "net": "SW_B",
+      "leaves": 8
+     },
+     {
+      "net": "BST_B",
+      "leaves": 3
+     },
+     {
+      "net": "5V_PRI",
+      "leaves": 2
+     },
+     {
+      "net": "3V3",
+      "leaves": 2
+     },
+     {
+      "net": "5V_SEC",
+      "leaves": 10
+     },
+     {
+      "net": "SEC_B",
+      "leaves": 3
+     },
+     {
+      "net": "LO_A",
+      "leaves": 2
+     },
+     {
+      "net": "LO_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A_MCU",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B_MCU",
+      "leaves": 2
+     }
+    ]
+   },
+   "desc": "H/V/H 方向偏好，bias 默认 0.45（= Step 2.9 配置，复现性对照）"
+  },
+  "nodir": {
+   "name": "nodir",
+   "project_copy": "MainPower_PCB_dir_nodir",
+   "layers": [
+    {
+     "id": 1,
+     "use": "signal"
+    },
+    {
+     "id": 2,
+     "use": "signal"
+    },
+    {
+     "id": 15,
+     "use": "plane",
+     "net": "GND"
+    },
+    {
+     "id": 16,
+     "use": "signal"
+    }
+   ],
+   "job": {
+    "state": "completed",
+    "progress": 100,
+    "partial": false,
+    "duration_ms": 8275,
+    "job_id": "fe-auto-mxtz7nmq-1pqnh1",
+    "log_n": 70,
+    "writeback_log": [
+     "info:已写回：过孔 370、导线 1525、新建铺铜 1、重建铺铜 2"
+    ],
+    "key_logs": [
+     "info:   0.2 grid 1423 x 951 pitch 5.0000 routing layers 1,2,16 nets 74 pairs 0 width tiers 8/10/12/20/30",
+     "info:   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 26.8 edgeExemptPads 2",
+     "info:   0.2 plane net GND IC pins, fails: ",
+     "info:   0.2 plane net GND fan-out, fails: ",
+     "info:   0.4 net SW_A open after first pass",
+     "info:   3.0 net Q8_G open after first pass",
+     "info:   3.2 net RECT_P open after first pass",
+     "info:   4.1 pathfinder converged at pass 4 reroutes 19",
+     "info:   4.1 segs 1803 vias 370 len 275447 violations 0 open 3V3(2) 5V_PRI(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2) planeOpen .4 sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) expanded 10809133 -> routes.json",
+     "info:已写回：过孔 370、导线 1525、新建铺铜 1、重建铺铜 2",
+     "info:极速引擎布线完成"
+    ]
+   },
+   "counts": {
+    "before": {
+     "lines": 6,
+     "vias": 2,
+     "pours": 1
+    },
+    "after": {
+     "lines": 1555,
+     "vias": 372,
+     "pours": 2
+    }
+   },
+   "readback": {
+    "layer_hist": {
+     "L1": 1031,
+     "L2": 524
+    },
+    "width_hist": {
+     "8": 32,
+     "12": 1343,
+     "20": 13,
+     "30": 167
+    },
+    "via_hist": {
+     "12/24": 372
+    },
+    "pours_after": [
+     {
+      "layer": 2,
+      "net": "GND",
+      "name": "PROBE_GND_POUR",
+      "method": "solid"
+     },
+     {
+      "layer": 15,
+      "net": "GND",
+      "name": "AUTO_GND_L15",
+      "method": "solid"
+     }
+    ],
+    "plane_layer_trace_lines": 0,
+    "orient": {
+     "L1": {
+      "H": {
+       "n": 228,
+       "len": 30656
+      },
+      "V": {
+       "n": 210,
+       "len": 40994
+      },
+      "D": {
+       "n": 593,
+       "len": 68821.6
+      }
+     },
+     "L2": {
+      "H": {
+       "n": 124,
+       "len": 45986.4
+      },
+      "V": {
+       "n": 131,
+       "len": 41888.1
+      },
+      "D": {
+       "n": 269,
+       "len": 52033.7
+      }
+     }
+    },
+    "orient_share_pct": {
+     "L1": {
+      "H": 21.8,
+      "V": 29.2,
+      "D": 49.0,
+      "len_total": 140471.6
+     },
+     "L2": {
+      "H": 32.9,
+      "V": 29.9,
+      "D": 37.2,
+      "len_total": 139908.2
+     }
+    }
+   },
+   "drc": {
+    "connection_nets_before": 72,
+    "connection_nets_after": 16,
+    "connection_leafs_before": 358,
+    "connection_leafs_after": 56,
+    "clearance_leafs_before": 5,
+    "clearance_leafs_after": 5,
+    "clearance_subs_after": [
+     {
+      "name": "Device to Prohibited Region",
+      "n": 3
+     },
+     {
+      "name": "Board Outline to SMD Pad",
+      "n": 2
+     }
+    ],
+    "open_nets_after": [
+     {
+      "net": "GND",
+      "leaves": 2
+     },
+     {
+      "net": "PGND",
+      "leaves": 4
+     },
+     {
+      "net": "VOUT_F",
+      "leaves": 7
+     },
+     {
+      "net": "BST_A",
+      "leaves": 3
+     },
+     {
+      "net": "SW_B",
+      "leaves": 8
+     },
+     {
+      "net": "BST_B",
+      "leaves": 3
+     },
+     {
+      "net": "5V_PRI",
+      "leaves": 2
+     },
+     {
+      "net": "3V3",
+      "leaves": 2
+     },
+     {
+      "net": "5V_SEC",
+      "leaves": 10
+     },
+     {
+      "net": "SEC_B",
+      "leaves": 3
+     },
+     {
+      "net": "LO_A",
+      "leaves": 2
+     },
+     {
+      "net": "LO_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A_MCU",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B_MCU",
+      "leaves": 2
+     }
+    ]
+   },
+   "desc": "无 dir：三层 signal 均无方向偏好"
+  },
+  "hvh_bias15": {
+   "name": "hvh_bias15",
+   "project_copy": "MainPower_PCB_dir_hvh_bias15",
+   "layers": [
+    {
+     "id": 1,
+     "use": "signal",
+     "dir": "H",
+     "bias": 1.5
+    },
+    {
+     "id": 2,
+     "use": "signal",
+     "dir": "V",
+     "bias": 1.5
+    },
+    {
+     "id": 15,
+     "use": "plane",
+     "net": "GND"
+    },
+    {
+     "id": 16,
+     "use": "signal",
+     "dir": "H",
+     "bias": 1.5
+    }
+   ],
+   "job": {
+    "state": "completed",
+    "progress": 100,
+    "partial": false,
+    "duration_ms": 8219,
+    "job_id": "fe-auto-mxtz83kc-cdhnhd",
+    "log_n": 62,
+    "writeback_log": [
+     "info:已写回：过孔 339、导线 1144、新建铺铜 1、重建铺铜 2"
+    ],
+    "key_logs": [
+     "info:   0.2 grid 1423 x 951 pitch 5.0000 routing layers 1,2,16 nets 74 pairs 0 width tiers 8/10/12/20/30",
+     "info:   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 26.8 edgeExemptPads 2",
+     "info:   0.2 plane net GND IC pins, fails: ",
+     "info:   0.2 plane net GND fan-out, fails: ",
+     "info:   0.5 net SW_A open after first pass",
+     "info:   0.6 net Q7_G open after first pass",
+     "info:   1.4 net VIN_PROT open after first pass",
+     "info:   5.3 net 3V3 open after first pass",
+     "info:   5.5 pathfinder converged at pass 3 reroutes 9",
+     "info:   5.5 segs 1374 vias 339 len 301673 violations 0 open 3V3(2) 5V_PRI(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2) planeOpen .4 sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) expanded 15772668 -> routes.json",
+     "info:已写回：过孔 339、导线 1144、新建铺铜 1、重建铺铜 2",
+     "info:极速引擎布线完成"
+    ]
+   },
+   "counts": {
+    "before": {
+     "lines": 6,
+     "vias": 2,
+     "pours": 1
+    },
+    "after": {
+     "lines": 1200,
+     "vias": 341,
+     "pours": 2
+    }
+   },
+   "readback": {
+    "layer_hist": {
+     "L1": 827,
+     "L2": 373
+    },
+    "width_hist": {
+     "8": 22,
+     "12": 1005,
+     "20": 20,
+     "30": 153
+    },
+    "via_hist": {
+     "12/24": 341
+    },
+    "pours_after": [
+     {
+      "layer": 2,
+      "net": "GND",
+      "name": "PROBE_GND_POUR",
+      "method": "solid"
+     },
+     {
+      "layer": 15,
+      "net": "GND",
+      "name": "AUTO_GND_L15",
+      "method": "solid"
+     }
+    ],
+    "plane_layer_trace_lines": 0,
+    "orient": {
+     "L1": {
+      "H": {
+       "n": 341,
+       "len": 131671.7
+      },
+      "V": {
+       "n": 66,
+       "len": 2543.4
+      },
+      "D": {
+       "n": 420,
+       "len": 13435.7
+      }
+     },
+     "L2": {
+      "H": {
+       "n": 12,
+       "len": 350.7
+      },
+      "V": {
+       "n": 225,
+       "len": 151613.6
+      },
+      "D": {
+       "n": 136,
+       "len": 7012.5
+      }
+     }
+    },
+    "orient_share_pct": {
+     "L1": {
+      "H": 89.2,
+      "V": 1.7,
+      "D": 9.1,
+      "len_total": 147650.8
+     },
+     "L2": {
+      "H": 0.2,
+      "V": 95.4,
+      "D": 4.4,
+      "len_total": 158976.8
+     }
+    }
+   },
+   "drc": {
+    "connection_nets_before": 72,
+    "connection_nets_after": 16,
+    "connection_leafs_before": 358,
+    "connection_leafs_after": 56,
+    "clearance_leafs_before": 5,
+    "clearance_leafs_after": 5,
+    "clearance_subs_after": [
+     {
+      "name": "Device to Prohibited Region",
+      "n": 3
+     },
+     {
+      "name": "Board Outline to SMD Pad",
+      "n": 2
+     }
+    ],
+    "open_nets_after": [
+     {
+      "net": "GND",
+      "leaves": 2
+     },
+     {
+      "net": "PGND",
+      "leaves": 4
+     },
+     {
+      "net": "VOUT_F",
+      "leaves": 7
+     },
+     {
+      "net": "BST_A",
+      "leaves": 3
+     },
+     {
+      "net": "SW_B",
+      "leaves": 8
+     },
+     {
+      "net": "BST_B",
+      "leaves": 3
+     },
+     {
+      "net": "5V_PRI",
+      "leaves": 2
+     },
+     {
+      "net": "3V3",
+      "leaves": 2
+     },
+     {
+      "net": "5V_SEC",
+      "leaves": 10
+     },
+     {
+      "net": "SEC_B",
+      "leaves": 3
+     },
+     {
+      "net": "LO_A",
+      "leaves": 2
+     },
+     {
+      "net": "LO_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_A_MCU",
+      "leaves": 2
+     },
+     {
+      "net": "PWM_B_MCU",
+      "leaves": 2
+     }
+    ]
+   },
+   "desc": "H/V/H + bias=1.5（加强方向偏置）"
+  }
+ },
+ "comparison": {
+  "orient_share_pct": {
+   "baseline_hvh": {
+    "L1": {
+     "H": 52.8,
+     "V": 3.6,
+     "D": 43.6,
+     "len_total": 143902.7
+    },
+    "L2": {
+     "H": 2.5,
+     "V": 63.4,
+     "D": 34.1,
+     "len_total": 136135.0
+    }
+   },
+   "nodir": {
+    "L1": {
+     "H": 21.8,
+     "V": 29.2,
+     "D": 49.0,
+     "len_total": 140471.6
+    },
+    "L2": {
+     "H": 32.9,
+     "V": 29.9,
+     "D": 37.2,
+     "len_total": 139908.2
+    }
+   },
+   "hvh_bias15": {
+    "L1": {
+     "H": 89.2,
+     "V": 1.7,
+     "D": 9.1,
+     "len_total": 147650.8
+    },
+    "L2": {
+     "H": 0.2,
+     "V": 95.4,
+     "D": 4.4,
+     "len_total": 158976.8
+    }
+   }
+  },
+  "counts_after": {
+   "baseline_hvh": {
+    "lines": 1475,
+    "vias": 383,
+    "pours": 2
+   },
+   "nodir": {
+    "lines": 1555,
+    "vias": 372,
+    "pours": 2
+   },
+   "hvh_bias15": {
+    "lines": 1200,
+    "vias": 341,
+    "pours": 2
+   }
+  },
+  "duration_ms": {
+   "baseline_hvh": 10147,
+   "nodir": 8275,
+   "hvh_bias15": 8219
+  },
+  "findings": [
+   "dir 生效：H/V/H 时 L1 水平 52.8%、L2 垂直 63.4%（长度占比）；去掉 dir 后 L1 H/V 21.8/29.2%、L2 H/V 32.9/29.9%（近各向同性）",
+   "bias 是软偏好：bias=1.5 时 L1 水平 89.2%、L2 垂直 95.4%，仍保留斜线 D（L1 9.1% / L2 4.4%），反向 H/V <2%",
+   "代价：强偏好过孔 383→341（−42），但总铜长 275126→301673 mil（+9.6%）；无偏好过孔 372、总长 275447 mil",
+   "三组 DRC 一致：Connection 72 网/358 叶→16 网/56 叶、Clearance 5→5 不新增；铺铜均 = PROBE_GND_POUR + AUTO_GND_L15"
+  ]
+ },
+ "gerber_generated": false,
+ "conclusion": "极速引擎 layers[].dir 方向偏好真实生效且量级可测（按走线长度占比）：baseline H/V/H → L1 水平 52.8% / L2 垂直 63.4%；nodir → L1 H 21.8%/V 29.2%、L2 H 32.9%/V 29.9%（近各向同性）；hvh_bias15（bias 1.5，默认 0.45）→ L1 水平 89.2% / L2 垂直 95.4%，但保留斜线 D（L1 9.1% / L2 4.4%）说明 bias 是软偏好而非硬约束。三组作业均 ~8–10 s completed（jobMs 7.6/7.9/10.2 s）、确定性；DRC 一致（Connection 72/358→16/56、Clearance 5→5 不新增），铺铜均新建 AUTO_GND_L15，走线仅 L1/L2（L15/L16 0 段）。强偏好以 +9.6% 总铜长换 −42 过孔（383→341）。仅能力探针，非正式布线，不产 Gerber。",
+ "executed_at": "2026-12-19 13:28:43"
+}

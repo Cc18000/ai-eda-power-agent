@@ -1,0 +1,1105 @@
+{
+ "step": "dir_pref",
+ "pcbReady": true,
+ "activated": true,
+ "layersBefore": [
+  {
+   "id": 1,
+   "name": "Top Layer",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 2,
+   "name": "Bottom Layer",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 15,
+   "name": "Inner1",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 16,
+   "name": "Inner2",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  }
+ ],
+ "drcBefore": [
+  {
+   "name": "Clearance Error",
+   "subCount": 2,
+   "leafCount": 5,
+   "subs": [
+    {
+     "name": "Device to Prohibited Region",
+     "n": 3
+    },
+    {
+     "name": "Board Outline to SMD Pad",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Connection Error",
+   "subCount": 72,
+   "leafCount": 358,
+   "subs": [
+    {
+     "name": "GND",
+     "n": 67
+    },
+    {
+     "name": "PGND",
+     "n": 27
+    },
+    {
+     "name": "VIN_PROT",
+     "n": 12
+    },
+    {
+     "name": "VBUS",
+     "n": 4
+    },
+    {
+     "name": "VBOOST",
+     "n": 6
+    },
+    {
+     "name": "VOUT_F",
+     "n": 7
+    },
+    {
+     "name": "SW_A",
+     "n": 10
+    },
+    {
+     "name": "BST_A",
+     "n": 3
+    },
+    {
+     "name": "SW_B",
+     "n": 8
+    },
+    {
+     "name": "BST_B",
+     "n": 3
+    },
+    {
+     "name": "SW_BUCK",
+     "n": 6
+    },
+    {
+     "name": "BST_BUCK",
+     "n": 3
+    },
+    {
+     "name": "12V_SEC",
+     "n": 10
+    },
+    {
+     "name": "VOUT_ADC",
+     "n": 4
+    },
+    {
+     "name": "VBUS_ADC",
+     "n": 3
+    },
+    {
+     "name": "VBOOST_ADC",
+     "n": 3
+    },
+    {
+     "name": "IOUT_ADC",
+     "n": 4
+    },
+    {
+     "name": "VIN_U9",
+     "n": 4
+    },
+    {
+     "name": "12V_PRI",
+     "n": 10
+    },
+    {
+     "name": "5V_PRI",
+     "n": 4
+    },
+    {
+     "name": "3V3",
+     "n": 13
+    },
+    {
+     "name": "5V_SEC",
+     "n": 10
+    },
+    {
+     "name": "BKIN",
+     "n": 6
+    },
+    {
+     "name": "T1_P",
+     "n": 4
+    },
+    {
+     "name": "OCP_TH",
+     "n": 3
+    },
+    {
+     "name": "SEC_A",
+     "n": 3
+    },
+    {
+     "name": "RECT_P",
+     "n": 6
+    },
+    {
+     "name": "SEC_B",
+     "n": 3
+    },
+    {
+     "name": "SW_BOOST",
+     "n": 3
+    },
+    {
+     "name": "LED11_A",
+     "n": 2
+    },
+    {
+     "name": "Q7_G",
+     "n": 3
+    },
+    {
+     "name": "Q8_G",
+     "n": 4
+    },
+    {
+     "name": "VIN",
+     "n": 2
+    },
+    {
+     "name": "VIN_F",
+     "n": 3
+    },
+    {
+     "name": "VOUT",
+     "n": 5
+    },
+    {
+     "name": "VOUT_TERM",
+     "n": 2
+    },
+    {
+     "name": "USART2_TX",
+     "n": 2
+    },
+    {
+     "name": "USART2_RX",
+     "n": 2
+    },
+    {
+     "name": "OLED_SCL",
+     "n": 2
+    },
+    {
+     "name": "OLED_SDA",
+     "n": 2
+    },
+    {
+     "name": "KEY_SET",
+     "n": 2
+    },
+    {
+     "name": "V_NTC",
+     "n": 3
+    },
+    {
+     "name": "12V_RAW",
+     "n": 2
+    },
+    {
+     "name": "G1",
+     "n": 3
+    },
+    {
+     "name": "G2",
+     "n": 3
+    },
+    {
+     "name": "G3",
+     "n": 3
+    },
+    {
+     "name": "G4",
+     "n": 3
+    },
+    {
+     "name": "G5",
+     "n": 3
+    },
+    {
+     "name": "G6",
+     "n": 3
+    },
+    {
+     "name": "Q9_G",
+     "n": 3
+    },
+    {
+     "name": "VOUT_DIV",
+     "n": 3
+    },
+    {
+     "name": "VBUS_DIV",
+     "n": 3
+    },
+    {
+     "name": "VBOOST_DIV",
+     "n": 3
+    },
+    {
+     "name": "OVP_REF",
+     "n": 3
+    },
+    {
+     "name": "PWM_BOOST",
+     "n": 3
+    },
+    {
+     "name": "HO_A",
+     "n": 2
+    },
+    {
+     "name": "LO_A",
+     "n": 2
+    },
+    {
+     "name": "HO_B",
+     "n": 2
+    },
+    {
+     "name": "LO_B",
+     "n": 2
+    },
+    {
+     "name": "DRV_BOOST",
+     "n": 2
+    },
+    {
+     "name": "DRV_BUCK",
+     "n": 2
+    },
+    {
+     "name": "PWM_A",
+     "n": 3
+    },
+    {
+     "name": "PWM_B",
+     "n": 3
+    },
+    {
+     "name": "PWM_BUCK",
+     "n": 3
+    },
+    {
+     "name": "PC13",
+     "n": 2
+    },
+    {
+     "name": "PB14",
+     "n": 2
+    },
+    {
+     "name": "I_SENSE",
+     "n": 2
+    },
+    {
+     "name": "SD_A",
+     "n": 2
+    },
+    {
+     "name": "SD_B",
+     "n": 2
+    },
+    {
+     "name": "SD_BUCK",
+     "n": 2
+    },
+    {
+     "name": "PWM_A_MCU",
+     "n": 2
+    },
+    {
+     "name": "PWM_B_MCU",
+     "n": 2
+    }
+   ]
+  }
+ ],
+ "countsBefore": {
+  "lines": 6,
+  "vias": 2,
+  "pours": 1
+ },
+ "poursBefore": [
+  {
+   "layer": 2,
+   "net": "GND",
+   "name": "PROBE_GND_POUR",
+   "method": "solid"
+  }
+ ],
+ "job": {
+  "jobId": "fe-auto-mxtz76wn-6np6pc"
+ },
+ "startMs": 1,
+ "timeline": [
+  {
+   "t": 0,
+   "state": "running",
+   "progress": 2
+  },
+  {
+   "t": 10,
+   "state": "completed",
+   "progress": 100,
+   "partial": false
+  }
+ ],
+ "finalStatus": {
+  "jobId": "fe-auto-mxtz76wn-6np6pc",
+  "state": "completed",
+  "progress": 100,
+  "partial": false
+ },
+ "jobMs": 10147,
+ "logSummary": {
+  "n": 68,
+  "lines": [
+   "info:读取板模型 2%",
+   "info:板模型就绪：4 层、393 焊盘、74 网络",
+   "info:布线计算 10%",
+   "info:布线计算 20%",
+   "info:   0.2 grid 1423 x 951 pitch 5.0000 routing layers 1,2,16 nets 74 pairs 0 width tiers 8/10/12/20/30",
+   "info:   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 26.8 edgeExemptPads 2",
+   "info:   0.2 existing copper kept: wires 3 skipped 0",
+   "info:   0.2 sealed precheck: .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) (18ms)",
+   "info:   0.2 thermal pad vias 11 reserved pin escapes 24",
+   "info:   0.2 decoupling: bound 0 failed ",
+   "info:   0.2 plane net GND IC pins, fails: ",
+   "info:   0.2 local nets 0 failed ",
+   "info:   0.2 pairs done, edges 0 failed 0 pair states 0",
+   "info:   0.2 plane net GND fan-out, fails: ",
+   "info:   0.5 net SW_A open after first pass",
+   "info:   4.3 net Q8_G open after first pass",
+   "info:   5.8 net 3V3 open after first pass",
+   "info:   6.0 pathfinder converged at pass 4 reroutes 12",
+   "info:   6.0 net round 0 open -",
+   "info:   6.0 segs 1725 vias 381 len 275126 violations 0 open 3V3(2) 5V_PRI(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2) planeOpen .4 sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .5(PGND) .7(PWM_A) .2(PWM_A_MCU) .6(PWM_B) .3(PWM_B_MCU) expanded 17578038 -> routes.json",
+   "info:布线算法已在 Worker 内完成，耗时 6039ms",
+   "info:布线完成，共 16 条过程日志",
+   "info:几何清洗 88%",
+   "info:几何清洗：折叠极短段 0，合并共线段 240",
+   "info:写回画布 92%",
+   "info:写回-createVias 93%",
+   "info:写回-createVias 93%",
+   "info:写回-createVias 93%",
+   "info:写回-createVias 93%",
+   "info:写回-createVias 94%",
+   "info:写回-createVias 94%",
+   "info:写回-createVias 94%",
+   "info:写回-createVias 95%",
+   "info:写回-createVias 95%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 96%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 97%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 98%",
+   "info:写回-createLines 99%",
+   "info:写回-createLines 99%",
+   "info:写回-pour 99%",
+   "info:写回-done 100%",
+   "info:已写回：过孔 381、导线 1447、新建铺铜 1、重建铺铜 2",
+   "info:极速引擎布线完成"
+  ],
+  "progress": {
+   "progress": 1
+  }
+ },
+ "saved": true,
+ "readback": {
+  "lines": 1475,
+  "vias": 383,
+  "byNet": {
+   "LED10_A": {
+    "lines": 2,
+    "vias": 0,
+    "widths": {
+     "12": 2
+    }
+   },
+   "NRST": {
+    "lines": 4,
+    "vias": 1,
+    "widths": {
+     "12": 4
+    }
+   },
+   "12V_PRI": {
+    "lines": 50,
+    "vias": 2,
+    "widths": {
+     "20": 9,
+     "30": 41
+    }
+   },
+   "12V_RAW": {
+    "lines": 4,
+    "vias": 1,
+    "widths": {
+     "30": 4
+    }
+   },
+   "12V_SEC": {
+    "lines": 49,
+    "vias": 11,
+    "widths": {
+     "8": 1,
+     "12": 48
+    }
+   },
+   "3V3": {
+    "lines": 92,
+    "vias": 20,
+    "widths": {
+     "8": 6,
+     "12": 86
+    }
+   },
+   "5V_PRI": {
+    "lines": 9,
+    "vias": 0,
+    "widths": {
+     "20": 1,
+     "30": 8
+    }
+   },
+   "BKIN": {
+    "lines": 37,
+    "vias": 9,
+    "widths": {
+     "12": 37
+    }
+   },
+   "BST_BUCK": {
+    "lines": 26,
+    "vias": 5,
+    "widths": {
+     "8": 1,
+     "12": 25
+    }
+   },
+   "DRV_BOOST": {
+    "lines": 11,
+    "vias": 4,
+    "widths": {
+     "12": 11
+    }
+   },
+   "DRV_BUCK": {
+    "lines": 11,
+    "vias": 2,
+    "widths": {
+     "8": 2,
+     "12": 9
+    }
+   },
+   "G1": {
+    "lines": 22,
+    "vias": 1,
+    "widths": {
+     "8": 6,
+     "12": 16
+    }
+   },
+   "G2": {
+    "lines": 11,
+    "vias": 3,
+    "widths": {
+     "12": 11
+    }
+   },
+   "G3": {
+    "lines": 10,
+    "vias": 1,
+    "widths": {
+     "12": 10
+    }
+   },
+   "G4": {
+    "lines": 13,
+    "vias": 3,
+    "widths": {
+     "12": 13
+    }
+   },
+   "G5": {
+    "lines": 19,
+    "vias": 0,
+    "widths": {
+     "8": 4,
+     "12": 15
+    }
+   },
+   "G6": {
+    "lines": 17,
+    "vias": 2,
+    "widths": {
+     "12": 17
+    }
+   },
+   "GND": {
+    "lines": 91,
+    "vias": 49,
+    "widths": {
+     "12": 91
+    }
+   },
+   "HO_A": {
+    "lines": 7,
+    "vias": 2,
+    "widths": {
+     "12": 7
+    }
+   },
+   "HO_B": {
+    "lines": 11,
+    "vias": 2,
+    "widths": {
+     "12": 11
+    }
+   },
+   "IOUT_ADC": {
+    "lines": 32,
+    "vias": 12,
+    "widths": {
+     "12": 32
+    }
+   },
+   "I_SENSE": {
+    "lines": 14,
+    "vias": 6,
+    "widths": {
+     "12": 14
+    }
+   },
+   "KEY_SET": {
+    "lines": 6,
+    "vias": 2,
+    "widths": {
+     "12": 6
+    }
+   },
+   "LED11_A": {
+    "lines": 28,
+    "vias": 4,
+    "widths": {
+     "8": 4,
+     "12": 24
+    }
+   },
+   "OCP_TH": {
+    "lines": 37,
+    "vias": 19,
+    "widths": {
+     "12": 37
+    }
+   },
+   "OLED_SCL": {
+    "lines": 9,
+    "vias": 1,
+    "widths": {
+     "12": 9
+    }
+   },
+   "OLED_SDA": {
+    "lines": 9,
+    "vias": 1,
+    "widths": {
+     "12": 9
+    }
+   },
+   "OVP_REF": {
+    "lines": 19,
+    "vias": 6,
+    "widths": {
+     "8": 1,
+     "12": 18
+    }
+   },
+   "PB14": {
+    "lines": 5,
+    "vias": 1,
+    "widths": {
+     "12": 5
+    }
+   },
+   "PC13": {
+    "lines": 13,
+    "vias": 2,
+    "widths": {
+     "12": 13
+    }
+   },
+   "PGND": {
+    "lines": 86,
+    "vias": 17,
+    "widths": {
+     "12": 86
+    }
+   },
+   "PWM_A": {
+    "lines": 10,
+    "vias": 0,
+    "widths": {
+     "12": 10
+    }
+   },
+   "PWM_B": {
+    "lines": 7,
+    "vias": 2,
+    "widths": {
+     "12": 7
+    }
+   },
+   "PWM_BOOST": {
+    "lines": 16,
+    "vias": 6,
+    "widths": {
+     "12": 16
+    }
+   },
+   "PWM_BUCK": {
+    "lines": 20,
+    "vias": 7,
+    "widths": {
+     "12": 20
+    }
+   },
+   "Q7_G": {
+    "lines": 16,
+    "vias": 4,
+    "widths": {
+     "12": 16
+    }
+   },
+   "Q8_G": {
+    "lines": 47,
+    "vias": 12,
+    "widths": {
+     "8": 4,
+     "12": 43
+    }
+   },
+   "Q9_G": {
+    "lines": 12,
+    "vias": 2,
+    "widths": {
+     "8": 1,
+     "12": 11
+    }
+   },
+   "RECT_P": {
+    "lines": 46,
+    "vias": 12,
+    "widths": {
+     "8": 3,
+     "12": 43
+    }
+   },
+   "SD_A": {
+    "lines": 13,
+    "vias": 2,
+    "widths": {
+     "12": 13
+    }
+   },
+   "SD_B": {
+    "lines": 10,
+    "vias": 0,
+    "widths": {
+     "8": 2,
+     "12": 8
+    }
+   },
+   "SD_BUCK": {
+    "lines": 13,
+    "vias": 4,
+    "widths": {
+     "12": 13
+    }
+   },
+   "SEC_A": {
+    "lines": 11,
+    "vias": 3,
+    "widths": {
+     "30": 11
+    }
+   },
+   "SW_A": {
+    "lines": 54,
+    "vias": 6,
+    "widths": {
+     "12": 2,
+     "20": 7,
+     "30": 45
+    }
+   },
+   "SW_BOOST": {
+    "lines": 12,
+    "vias": 3,
+    "widths": {
+     "12": 12
+    }
+   },
+   "SW_BUCK": {
+    "lines": 41,
+    "vias": 16,
+    "widths": {
+     "12": 41
+    }
+   },
+   "T1_P": {
+    "lines": 22,
+    "vias": 3,
+    "widths": {
+     "12": 22
+    }
+   },
+   "USART2_RX": {
+    "lines": 14,
+    "vias": 4,
+    "widths": {
+     "12": 14
+    }
+   },
+   "USART2_TX": {
+    "lines": 11,
+    "vias": 4,
+    "widths": {
+     "12": 11
+    }
+   },
+   "VBOOST": {
+    "lines": 43,
+    "vias": 14,
+    "widths": {
+     "12": 43
+    }
+   },
+   "VBOOST_ADC": {
+    "lines": 20,
+    "vias": 9,
+    "widths": {
+     "12": 20
+    }
+   },
+   "VBOOST_DIV": {
+    "lines": 13,
+    "vias": 5,
+    "widths": {
+     "12": 13
+    }
+   },
+   "VBUS": {
+    "lines": 24,
+    "vias": 8,
+    "widths": {
+     "12": 24
+    }
+   },
+   "VBUS_ADC": {
+    "lines": 23,
+    "vias": 10,
+    "widths": {
+     "12": 23
+    }
+   },
+   "VBUS_DIV": {
+    "lines": 14,
+    "vias": 4,
+    "widths": {
+     "12": 14
+    }
+   },
+   "VIN": {
+    "lines": 5,
+    "vias": 1,
+    "widths": {
+     "30": 5
+    }
+   },
+   "VIN_F": {
+    "lines": 10,
+    "vias": 5,
+    "widths": {
+     "20": 1,
+     "30": 9
+    }
+   },
+   "VIN_PROT": {
+    "lines": 60,
+    "vias": 14,
+    "widths": {
+     "12": 60
+    }
+   },
+   "VIN_U9": {
+    "lines": 13,
+    "vias": 4,
+    "widths": {
+     "12": 13
+    }
+   },
+   "VOUT": {
+    "lines": 39,
+    "vias": 4,
+    "widths": {
+     "20": 3,
+     "30": 36
+    }
+   },
+   "VOUT_ADC": {
+    "lines": 49,
+    "vias": 17,
+    "widths": {
+     "12": 49
+    }
+   },
+   "VOUT_DIV": {
+    "lines": 18,
+    "vias": 4,
+    "widths": {
+     "12": 18
+    }
+   },
+   "VOUT_TERM": {
+    "lines": 6,
+    "vias": 1,
+    "widths": {
+     "30": 6
+    }
+   },
+   "V_NTC": {
+    "lines": 9,
+    "vias": 4,
+    "widths": {
+     "12": 9
+    }
+   }
+  },
+  "layerHist": {
+   "L1": 996,
+   "L2": 479
+  },
+  "widthHist": {
+   "8": 35,
+   "12": 1254,
+   "20": 21,
+   "30": 165
+  },
+  "viaHist": {
+   "12/24": 383
+  },
+  "orient": {
+   "L1": {
+    "H": {
+     "n": 304,
+     "len": 76036
+    },
+    "V": {
+     "n": 121,
+     "len": 5172.1
+    },
+    "D": {
+     "n": 571,
+     "len": 62694.6
+    }
+   },
+   "L2": {
+    "H": {
+     "n": 52,
+     "len": 3386.4
+    },
+    "V": {
+     "n": 180,
+     "len": 86299.4
+    },
+    "D": {
+     "n": 247,
+     "len": 46449.2
+    }
+   }
+  },
+  "pours": [
+   {
+    "layer": 2,
+    "net": "GND",
+    "name": "PROBE_GND_POUR",
+    "method": "solid"
+   },
+   {
+    "layer": 15,
+    "net": "GND",
+    "name": "AUTO_GND_L15",
+    "method": "solid"
+   }
+  ]
+ },
+ "countsAfter": {
+  "lines": 1475,
+  "vias": 383,
+  "pours": 2
+ },
+ "layersAfterSave": [
+  {
+   "id": 1,
+   "name": "Top Layer",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 2,
+   "name": "Bottom Layer",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 15,
+   "name": "Inner1",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  },
+  {
+   "id": 16,
+   "name": "Inner2",
+   "type": "SIGNAL",
+   "layerStatus": 1
+  }
+ ],
+ "drcAfter": [
+  {
+   "name": "Clearance Error",
+   "subCount": 2,
+   "leafCount": 5,
+   "subs": [
+    {
+     "name": "Device to Prohibited Region",
+     "n": 3
+    },
+    {
+     "name": "Board Outline to SMD Pad",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "Connection Error",
+   "subCount": 16,
+   "leafCount": 56,
+   "subs": [
+    {
+     "name": "GND",
+     "n": 2
+    },
+    {
+     "name": "PGND",
+     "n": 4
+    },
+    {
+     "name": "VOUT_F",
+     "n": 7
+    },
+    {
+     "name": "BST_A",
+     "n": 3
+    },
+    {
+     "name": "SW_B",
+     "n": 8
+    },
+    {
+     "name": "BST_B",
+     "n": 3
+    },
+    {
+     "name": "5V_PRI",
+     "n": 2
+    },
+    {
+     "name": "3V3",
+     "n": 2
+    },
+    {
+     "name": "5V_SEC",
+     "n": 10
+    },
+    {
+     "name": "SEC_B",
+     "n": 3
+    },
+    {
+     "name": "LO_A",
+     "n": 2
+    },
+    {
+     "name": "LO_B",
+     "n": 2
+    },
+    {
+     "name": "PWM_A",
+     "n": 2
+    },
+    {
+     "name": "PWM_B",
+     "n": 2
+    },
+    {
+     "name": "PWM_A_MCU",
+     "n": 2
+    },
+    {
+     "name": "PWM_B_MCU",
+     "n": 2
+    }
+   ]
+  }
+ ]
+}
