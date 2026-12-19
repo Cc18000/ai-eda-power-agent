@@ -1,0 +1,38 @@
+{
+ "version": "v1.9-ECO-011",
+ "n_items": 140,
+ "placed": 140,
+ "n_top": 19,
+ "n_bottom": 121,
+ "holes_mm": [
+  [
+   6.0,
+   5.0
+  ],
+  [
+   94.0,
+   6.0
+  ],
+  [
+   32.5,
+   84.0
+  ],
+  [
+   32.5,
+   15.0
+  ]
+ ],
+ "band_x_mm": [
+  37.5,
+  43.5
+ ],
+ "stats": {
+  "PRI_top_pct": 37.6,
+  "PRI_bottom_pct": 27.3,
+  "SEC_top_pct": 72.5,
+  "SEC_bottom_pct": 58.1
+ },
+ "pack_fails": {},
+ "problems": [],
+ "pass": true
+}
