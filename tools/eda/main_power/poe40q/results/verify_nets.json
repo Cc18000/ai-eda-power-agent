@@ -1,0 +1,231 @@
+{
+ "openPage": "a18a8c16841f5f7f@6034538f0e718d9b54e3a2348be387653c075f898a4fc5367cfd6eb370d5030b",
+ "ready": true,
+ "add": {
+  "ok": true,
+  "value": {
+   "primitiveId": "6695b525f5803331",
+   "designator": "T1"
+  }
+ },
+ "wires": [
+  {
+   "pin": "1",
+   "net": "PRI_DC",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "3",
+   "net": "PRI_SW",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "4",
+   "net": "AUX_A",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "5",
+   "net": "PRI_GND",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "10",
+   "net": "SEC_A",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "9",
+   "net": "SEC_A",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "6",
+   "net": "SEC_RT",
+   "wire": true,
+   "label": true
+  },
+  {
+   "pin": "7",
+   "net": "SEC_RT",
+   "wire": true,
+   "label": true
+  }
+ ],
+ "wire_1": {
+  "ok": true,
+  "value": {
+   "primitiveId": "306401ed97398147",
+   "net": ""
+  }
+ },
+ "label_1": {
+  "ok": true,
+  "value": {
+   "primitiveId": "0d96895f0f4a34bc",
+   "net": "PRI_DC"
+  }
+ },
+ "wire_3": {
+  "ok": true,
+  "value": {
+   "primitiveId": "c24937a97143ce89",
+   "net": ""
+  }
+ },
+ "label_3": {
+  "ok": true,
+  "value": {
+   "primitiveId": "ee132242ac14a891",
+   "net": "PRI_SW"
+  }
+ },
+ "wire_4": {
+  "ok": true,
+  "value": {
+   "primitiveId": "2bfc768fca8d8bd2",
+   "net": ""
+  }
+ },
+ "label_4": {
+  "ok": true,
+  "value": {
+   "primitiveId": "10e68b6084bcaaf5",
+   "net": "AUX_A"
+  }
+ },
+ "wire_5": {
+  "ok": true,
+  "value": {
+   "primitiveId": "b5eaa52b0a0c8db0",
+   "net": ""
+  }
+ },
+ "label_5": {
+  "ok": true,
+  "value": {
+   "primitiveId": "1e5fed0804c48f17",
+   "net": "PRI_GND"
+  }
+ },
+ "wire_10": {
+  "ok": true,
+  "value": {
+   "primitiveId": "6c152a4441babe77",
+   "net": ""
+  }
+ },
+ "label_10": {
+  "ok": true,
+  "value": {
+   "primitiveId": "19f04fe0521c8704",
+   "net": "SEC_A"
+  }
+ },
+ "wire_9": {
+  "ok": true,
+  "value": {
+   "primitiveId": "5144293bcdb19c9b",
+   "net": ""
+  }
+ },
+ "label_9": {
+  "ok": true,
+  "value": {
+   "primitiveId": "d6df38ce93d6e743",
+   "net": "SEC_A"
+  }
+ },
+ "wire_6": {
+  "ok": true,
+  "value": {
+   "primitiveId": "8f74f7368317316b",
+   "net": ""
+  }
+ },
+ "label_6": {
+  "ok": true,
+  "value": {
+   "primitiveId": "a3a9a4f6152157c2",
+   "net": "SEC_RT"
+  }
+ },
+ "wire_7": {
+  "ok": true,
+  "value": {
+   "primitiveId": "3fa7389fff759d44",
+   "net": ""
+  }
+ },
+ "label_7": {
+  "ok": true,
+  "value": {
+   "primitiveId": "f9bf77ee053979fb",
+   "net": "SEC_RT"
+  }
+ },
+ "save": true,
+ "drc": {
+  "n": 5,
+  "t1": [
+   "CHECKFLOATPIN"
+  ]
+ },
+ "netlist": {},
+ "netlistNets": [],
+ "netlistT1": " ID\r\ngge35\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nL2\r\nFOOTPRINT\r\nIND-TH_L33.0-W15.6-P15.00-D1.5\r\nPARTTYPE\r\nXR106125T102MV1L\r\nDESCRIPTION\r\n电感值:1mH;精度:±10%;精度:±10%;额定电流:7.8A;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nXR106125T102MV1L\r\nPCB Layer\r\nDefault\r\nSymbol\r\nXR106125T102MV1L\r\nDesignator\r\nL2\r\nSpec_Note\r\n1.0mH ±10% 7.8A 插件环形电感（XR106125T102MV1L，祥如；ECO-012 立创现货锁型，替代 EE30 自绕）\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电感值:1mH;精度:±10%;精度:±10%;额定电流:7.8A;\r\nName\r\n1mH\r\nAppl",
+ "createBoard": "Board_main_power",
+ "board": "Board_main_power",
+ "openPcb": "cdb5067bb645ec64@6034538f0e718d9b54e3a2348be387653c075f898a4fc5367cfd6eb370d5030b",
+ "import": true,
+ "importOk": true,
+ "t1Pads": [
+  {
+   "n": "1",
+   "net": "PRI_DC"
+  },
+  {
+   "n": "2",
+   "net": ""
+  },
+  {
+   "n": "3",
+   "net": "PRI_SW"
+  },
+  {
+   "n": "4",
+   "net": "AUX_A"
+  },
+  {
+   "n": "5",
+   "net": "PRI_GND"
+  },
+  {
+   "n": "6",
+   "net": "SEC_RT"
+  },
+  {
+   "n": "7",
+   "net": "SEC_RT"
+  },
+  {
+   "n": "8",
+   "net": ""
+  },
+  {
+   "n": "9",
+   "net": "SEC_A"
+  },
+  {
+   "n": "10",
+   "net": "SEC_A"
+  }
+ ],
+ "savePcb": true
+}
