@@ -1,0 +1,1 @@
+[{"name": "t_seq12", "vset": 12, "ilim": 1.0, "i0": 0.9, "i1": 0.9, "seq": true, "maxstep": "100n", "tstop": 0.25}, {"name": "t_st12", "vset": 12, "ilim": 1.0, "i0": 1.0, "i1": 1.0, "prebias": true, "maxstep": "80n", "tstop": 0.04}, {"name": "t_step24b", "vset": 24, "ilim": 0.66667, "i0": 0.2, "prebias": true, "tstep": 0.02, "maxstep": "80n", "tstop": 0.04, "i1": 0.65}]

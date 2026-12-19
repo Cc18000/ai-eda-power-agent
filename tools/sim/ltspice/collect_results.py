@@ -154,6 +154,11 @@ def main():
          "evidence": "P_RCD from V(clamp)-VIN squared / 1175"},
     ]
     json.dump(R, open(os.path.join(HERE, "results_v40.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        import collect_eco016
+        collect_eco016.merge()
+    except Exception as e:  # ECO-016 section is optional when its raw results are absent
+        print("eco016 merge skipped:", e)
     print("written results_v40.json")
     for k, v in R["verdicts"].items():
         print(("PASS " if v.get("pass") else "FAIL ") + k + ": " + str(v.get("why", ""))[:160])

@@ -1,0 +1,4 @@
+[
+ {"name":"t_seq12_h0","vset":12,"ilim":1.0,"i0":0.9,"i1":0.9,"seq":true,"maxstep":"100n","tstop":0.25,"hand_dt":0.0,"timeout":150},
+ {"name":"t_seq12_hm1","vset":12,"ilim":1.0,"i0":0.9,"i1":0.9,"seq":true,"maxstep":"100n","tstop":0.25,"hand_dt":-0.0015,"timeout":150}
+]

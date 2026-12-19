@@ -1,0 +1,5 @@
+[
+ {"name":"c1_24_0p892","vin":24,"iload":0.892,"tstop":"40m","cfg":"eco016","r_tl":47000,"c_tl":100e-9,"c_hf":4.7e-9,"r_comp":1000,"c_comp":4.7e-6},
+ {"name":"c1_24_0A","vin":24,"iload":0,"tstop":"35m","cfg":"eco016","r_tl":47000,"c_tl":100e-9,"c_hf":4.7e-9,"r_comp":1000,"c_comp":4.7e-6},
+ {"name":"c1_24_0p3","vin":24,"iload":0.3,"tstop":"35m","cfg":"eco016","r_tl":47000,"c_tl":100e-9,"c_hf":4.7e-9,"r_comp":1000,"c_comp":4.7e-6}
+]

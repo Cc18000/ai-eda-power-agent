@@ -1,0 +1,41 @@
+[
+ {
+  "name": "s_55v_r3",
+  "vset": 55,
+  "ilim": 0.2909090909090909,
+  "i0": 0.29,
+  "i1": 0.29,
+  "seq": true,
+  "maxstep": "100n",
+  "hand_dt": 0.0,
+  "tstop": 0.31,
+  "timeout": 330
+ },
+ {
+  "name": "vboost_ovp2",
+  "vset": 24,
+  "ilim": 0.6666666666666666,
+  "i0": 0.65,
+  "i1": 0.65,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "inj": [
+   8.0,
+   0.02,
+   0.0003
+  ],
+  "timeout": 150
+ },
+ {
+  "name": "st24_chk",
+  "vset": 24,
+  "ilim": 0.6666666666666666,
+  "i0": 0.65,
+  "i1": 0.65,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "timeout": 90
+ }
+]
