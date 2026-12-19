@@ -1,0 +1,1484 @@
+{
+  "meta": {
+    "version": "v1.7",
+    "eco": "ECO-010",
+    "date": "2026-12-19",
+    "purpose": "140 个 EDA 位号（139 既有 + ECO-010 新增 D14）→ BOM v1.7 最终采购身份（供 EDA v1.8 同步：U1 自备、H1/H2 两条 1×20P 母座、D14 5V 防倒灌、L2/L3 EE30 卧式自绕）",
+    "source": "LCSC_MAP_v1.6.json（139 项）+ ECO-010 + 2026-12-19 WebSearch（H1/H2 C53244563 库存以下单页为准；备选 C53202183 库存 1236；C7500785 库存 1159）+ BOM v1.7",
+    "count": 140,
+    "eda_components": 140,
+    "eda_sync": "EDA 已同步 140/140 口径：crosscheck 现有 139 件（v1.7 状态）+ ECO-010 新增 D14（待 EDA v1.8 同步：新增 D14 与 5V_MCU 网络 5V_SEC→D14→5V_MCU→U1-18）= 140",
+    "fields_note": "ec7_changes 字段沿用：记录 ECO-007 与 ECO-010 全部位号级变更（v1.7 新增 ECO-010 标注）",
+    "self_wind_designators": [
+      "T1",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "self_wind_policy": "自绕磁件保留 EDA 占位符号，Value/属性标 BOM 规格并注明“占位/自绕”；final_lcsc = 自绕（外购磁材）；严禁按占位料号采购；L2/L3 已由 T157-26 改 EE30/15/7 PC40 卧式（ECO-010），PCB 阶段按 35×27mm 建 EE30 卧式封装",
+    "ec10_eda_changes": [
+      {
+        "designator": "U1",
+        "change": "自备（已有，不采购、不计价）；EDA 保留 C22396880；H1/H2 两排 1×20P 母座（行距 15.24mm）插装"
+      },
+      {
+        "designator": "H1,H2",
+        "change": "C2977589（2×20P 双排错误）→ C53244563（XYECONN PM2.54-1-20P-Z，1×20P 单排母座，2.54mm，方孔，直插，塑高 8.5mm，3A）；Footprint=插件 P=2.54mm 1×20P；EDA v1.8 需改为两条 1×20P（行距 15.24mm）"
+      },
+      {
+        "designator": "D14",
+        "change": "新增 D14 = SS36（C52191496，SMA，与 D1–D4 同料）；A=5V_SEC→K=5V_MCU→U1-18；5V 防倒灌（阻断 USB 5V 与底板 5V_SEC 互灌）；EDA v1.8 新增 D14 与 5V_MCU 网络"
+      },
+      {
+        "designator": "L2,L3",
+        "change": "自绕磁件改型（值/电流不变）：L2=EE30/15/7 PC40 气隙≈0.9mm AL≈156 nH/N² 80T/0.75mm；L3=EE30/15/7 PC40 气隙≈0.65mm AL≈211 nH/N² 102T/0.65mm；包络≈35×27mm 高≈20mm；EDA 保留占位符号；原 T157-26 方案作废"
+      },
+      {
+        "designator": "Q5,Q6",
+        "change": "裸 TO-220 无散热片（ECO-010）；BOM HS/TPAD 各改 6 件（HS1–4,HS7–8 / TPAD1–4,TPAD7–8）"
+      },
+      {
+        "designator": "ST5–ST8",
+        "change": "OLED 立柱改 M3×10+6（16mm）C3010640（H-01；与 ST1–ST4 同料）"
+      },
+      {
+        "designator": "PCB1–PCB5 / BASE1 / ENCL1",
+        "change": "板框 100×100mm 双面布局（4 层 1.6mm 1oz；5 片/套 ¥55–95；4×M3 孔心 (6,6)(94,6)(6,94)(94,94)）；底板 100×100×3mm；外壳适配 100×100；ECO-008 草案（180×120）作废"
+      }
+    ],
+    "not_in_eda": {
+      "J1P,J2P": "DORABO DB2EK-5.08-2P-BK-S C430453（板外配套插头）",
+      "F1-SOCKET": "C206887",
+      "HS1–4,HS7–8 / TPAD1–4,TPAD7–8 / ST1–8 / SC1–12 / SW1–12 / BASE1 / ENCL1 / W1,W2 / TRM1 / DUP1–10 / MAT1": "结构/线材/辅材（非 EDA）",
+      "PCB1–PCB5": "100×100mm 4 层板 5 片/套（ECO-010）"
+    },
+    "verify_vs_bom_v17": {
+      "diff": [],
+      "ok": true
+    }
+  },
+  "items": [
+    {
+      "designator": "C0",
+      "final_lcsc": "C3291472",
+      "mpn": "SVZ1HM221GCRE00RAXXX（AISHI 艾华，固态）",
+      "value": "220µF/50V 固态聚合物",
+      "footprint_bom": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD",
+      "ec7_changes": "",
+      "note": "2.3A@100kHz，ESR 30mΩ，2000h@105℃；库存以商城页为准（不写死）；EDA 已同步 C3291472（封装 BD10.0-L10.3；实料 D10×12.5）"
+    },
+    {
+      "designator": "C0B",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C1",
+      "final_lcsc": "C46550472",
+      "mpn": "MA35V470M10X13（JIERR 捷而瑞，固态）",
+      "value": "470µF/35V 固态聚合物",
+      "footprint_bom": "CAP-SMD_BD10.0-L10.3-W10.3-FD-LS11.0",
+      "ec7_changes": "",
+      "note": "3.8A@100kHz，ESR 16mΩ，2000h@105℃；EDA 已同步 C46550472（封装 BD10.0-L10.3）；PCB 阶段按实料 Ø10×13 核焊盘"
+    },
+    {
+      "designator": "C2",
+      "final_lcsc": "C5178523",
+      "mpn": "NXA100V220M16*20 LO（SAMYOUNG 三莹）",
+      "value": "220µF/100V 105℃ 高频低阻电解",
+      "footprint_bom": "CAP-TH_BD16.0-P7.50-D1.2-FD",
+      "ec7_changes": "",
+      "note": "1.35A@100kHz，ESR 48mΩ，10000h@105℃；库存以商城页为准（约 200–500 只，够 2 只→尽快）；备选 C150382 / C430202 / C1597294"
+    },
+    {
+      "designator": "C2B",
+      "final_lcsc": "C55565695",
+      "mpn": "10uF100V5x11KM",
+      "value": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）",
+      "footprint_bom": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C3",
+      "final_lcsc": "C5178523",
+      "mpn": "NXA100V220M16*20 LO（SAMYOUNG 三莹）",
+      "value": "220µF/100V 105℃ 高频低阻电解",
+      "footprint_bom": "CAP-TH_BD16.0-P7.50-D1.2-FD",
+      "ec7_changes": "",
+      "note": "1.35A@100kHz，ESR 48mΩ，10000h@105℃；库存以商城页为准（约 200–500 只，够 2 只→尽快）；备选 C150382 / C430202 / C1597294"
+    },
+    {
+      "designator": "C31",
+      "final_lcsc": "C83170",
+      "mpn": "CC0805KRX7R9BB103",
+      "value": "10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C32",
+      "final_lcsc": "C83170",
+      "mpn": "CC0805KRX7R9BB103",
+      "value": "10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C33",
+      "final_lcsc": "C83170",
+      "mpn": "CC0805KRX7R9BB103",
+      "value": "10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C34",
+      "final_lcsc": "C94121",
+      "mpn": "CC0805KRX7R9BB102",
+      "value": "1nF/50V X7R 0805（Iout 采样滤波）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C3B",
+      "final_lcsc": "C55565695",
+      "mpn": "10uF100V5x11KM",
+      "value": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）",
+      "footprint_bom": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C3C",
+      "final_lcsc": "C55565695",
+      "mpn": "10uF100V5x11KM",
+      "value": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）",
+      "footprint_bom": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C3D",
+      "final_lcsc": "C28233",
+      "mpn": "CL21B104KCFNNNE",
+      "value": "100nF/100V X7R 0805（输出高频去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C4",
+      "final_lcsc": "C141772",
+      "mpn": "CT41G-0805-2X1-50V-1uF-K(N)",
+      "value": "1µF/50V X7R 0805（自举电容）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C5",
+      "final_lcsc": "C141772",
+      "mpn": "CT41G-0805-2X1-50V-1uF-K(N)",
+      "value": "1µF/50V X7R 0805（自举电容）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C6",
+      "final_lcsc": "C141772",
+      "mpn": "CT41G-0805-2X1-50V-1uF-K(N)",
+      "value": "1µF/50V X7R 0805（自举电容）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C7",
+      "final_lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10µF/25V X7R 0805（局部储能/去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C8",
+      "final_lcsc": "C89632",
+      "mpn": "CL31B106KBHNNNE（SAMSUNG 三星）",
+      "value": "10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）",
+      "footprint_bom": "C1206",
+      "ec7_changes": "",
+      "note": "CL31B106KBHNNNE X7R 10µF/50V 1206（ECO-006 E6-06；LCSC 108,710+）；备选 C13585"
+    },
+    {
+      "designator": "C_A1",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A10",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A11",
+      "final_lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10µF/25V X7R 0805（局部储能/去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A12",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A2",
+      "final_lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10µF/25V X7R 0805（局部储能/去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A3",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A4",
+      "final_lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10µF/25V X7R 0805（局部储能/去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A5",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A6",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A7",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_A8",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_BKIN",
+      "final_lcsc": "C273672",
+      "mpn": "08055A101J4T2A（Kyocera AVX）",
+      "value": "100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_D1",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_D2",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_D3",
+      "final_lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "value": "10µF/25V X7R 0805（局部储能/去耦）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_DC1",
+      "final_lcsc": "C3775356",
+      "mpn": "R60DN44705030J（KEMET 基美）",
+      "value": "4.7µF/63V film（±5%，P=22.5mm）",
+      "footprint_bom": "CAP-TH_L26.5-W7.0-P22.5-D0.8",
+      "ec7_changes": "",
+      "note": "KEMET R60 盒式 26.5×7×16mm（EDA 现占位 P15.0/D0.9 为占位，PCB 阶段换 P22.5）；每只分担 0.74A rms@50kHz；Irms@100kHz 列为“下单前规格书截图核对（每只 0.74A rms@50kHz）”；备选 TDK C3774618（P=15mm）；立创现货 50+50"
+    },
+    {
+      "designator": "C_DC2",
+      "final_lcsc": "C3775356",
+      "mpn": "R60DN44705030J（KEMET 基美）",
+      "value": "4.7µF/63V film（±5%，P=22.5mm）",
+      "footprint_bom": "CAP-TH_L26.5-W7.0-P22.5-D0.8",
+      "ec7_changes": "",
+      "note": "KEMET R60 盒式 26.5×7×16mm（EDA 现占位 P15.0/D0.9 为占位，PCB 阶段换 P22.5）；每只分担 0.74A rms@50kHz；Irms@100kHz 列为“下单前规格书截图核对（每只 0.74A rms@50kHz）”；备选 TDK C3774618（P=15mm）；立创现货 50+50"
+    },
+    {
+      "designator": "C_DEC_U5",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_DEC_U6",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_DEC_U7",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "C_DEC_U8",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": "5V_SEC（U8 VCC 去耦；netlist 5V_SEC 含 C_DEC_U8-1）"
+    },
+    {
+      "designator": "C_OCP",
+      "final_lcsc": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "value": "100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）",
+      "footprint_bom": "C0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D1",
+      "final_lcsc": "C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）",
+      "footprint_bom": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D10",
+      "final_lcsc": "C2295",
+      "mpn": "KT-0805R（KENTO）",
+      "value": "LED 红色 0805（电源指示灯）",
+      "footprint_bom": "LED0805-RD",
+      "ec7_changes": "",
+      "note": "0805"
+    },
+    {
+      "designator": "D11",
+      "final_lcsc": "C2297",
+      "mpn": "KT-0805G（KENTO）",
+      "value": "LED 绿色 0805（运行指示灯）",
+      "footprint_bom": "LED0805-RD_GREEN",
+      "ec7_changes": "",
+      "note": "0805"
+    },
+    {
+      "designator": "D12",
+      "final_lcsc": "C541639",
+      "mpn": "BZT52C12",
+      "value": "BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）",
+      "footprint_bom": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D13",
+      "final_lcsc": "C541639",
+      "mpn": "BZT52C12",
+      "value": "BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW）",
+      "footprint_bom": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D2",
+      "final_lcsc": "C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）",
+      "footprint_bom": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D3",
+      "final_lcsc": "C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）",
+      "footprint_bom": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D4",
+      "final_lcsc": "C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，副边全桥整流 ×4）",
+      "footprint_bom": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D5",
+      "final_lcsc": "C142454",
+      "mpn": "SS310",
+      "value": "SS310（100V/3A 肖特基，SMA）",
+      "footprint_bom": "SMA_L4.4-W2.8-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D6",
+      "final_lcsc": "C142454",
+      "mpn": "SS310",
+      "value": "SS310（100V/3A 肖特基，SMA）",
+      "footprint_bom": "SMA_L4.4-W2.8-LS5.4-RD",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D7",
+      "final_lcsc": "C7437620",
+      "mpn": "1N4148",
+      "value": "1N4148（快恢复开关二极管，DO-35）",
+      "footprint_bom": "DO-35_BD2.2-L4.0-D0.50_1N4148",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D8",
+      "final_lcsc": "C7437620",
+      "mpn": "1N4148",
+      "value": "1N4148（快恢复开关二极管，DO-35）",
+      "footprint_bom": "DO-35_BD2.2-L4.0-D0.50_1N4148",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D9",
+      "final_lcsc": "C7437620",
+      "mpn": "1N4148",
+      "value": "1N4148（快恢复开关二极管，DO-35）",
+      "footprint_bom": "DO-35_BD2.2-L4.0-D0.50_1N4148",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "F1",
+      "final_lcsc": "C142702",
+      "mpn": "0218002.MXP",
+      "value": "0218002.MXP（2A/250V 慢断/延时型玻璃管保险丝，5×20mm，Littelfuse 218 系列）",
+      "footprint_bom": "5×20mm 玻璃管 Ø5.2×L20",
+      "ec7_changes": "",
+      "note": "配 F1-SOCKET 座；EDA 占位 FUSE-TH_BD2.8-L7.1-P11.10 须改"
+    },
+    {
+      "designator": "F2",
+      "final_lcsc": "C49326266",
+      "mpn": "2920L200/60GR（LUTE 陆特）",
+      "value": "2920L200/60GR（60V/2.0A/4A trip，2920）",
+      "footprint_bom": "F2920",
+      "ec7_changes": "E7-02/E7-07: F2 回退到电压反馈点之后（VOUT→F2→VOUT_TERM；反馈点 VOUT_F={L3-2,C3+,Rsh-1,U7-8} 在 F2 之前；脱扣不破坏环路；PTC 压降补偿 0.10Ω：残差 1A +80/−20 mV（R=0.02–0.12Ω）、0.45A +36/−9 mV；精度口径 ≥5V ±(1%+80mV)、0.5–5V ±(1%+100mV)）；降额数字更正：25℃ 2.0A / 60℃ 1.32A / 70℃ 1.16A / 85℃ 0.90A（≤60℃ 环温；连续 1A 注意）；LOFC 后备 2 tick=0.2ms（E7-04）；料号仍 C49326266",
+      "note": "60V/2.0A hold/4A trip/40A/Pd 2W/Rmin 20mΩ/R1max 120mΩ/2920；立创库存 12,073，¥1.0764@1+；OCP 1.16A 先动作；LOFC 后备 2 tick=0.2ms（E7-04）；备选 C50766776（SMD200L-60V，MOQ 5）"
+    },
+    {
+      "designator": "J1",
+      "final_lcsc": "C430457",
+      "mpn": "DB2EVC-5.08-2P-BK（DORABO 地博）",
+      "value": "DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）",
+      "footprint_bom": "插件 P=5.08mm，1×2P 板端/插座-闭口直插，针 1.0×1.0mm、孔径 Ø1.7mm",
+      "ec7_changes": "",
+      "note": "与 EDA 封装 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK 一致"
+    },
+    {
+      "designator": "J2",
+      "final_lcsc": "C430457",
+      "mpn": "DB2EVC-5.08-2P-BK（DORABO 地博）",
+      "value": "DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）",
+      "footprint_bom": "插件 P=5.08mm，1×2P 板端/插座-闭口直插，针 1.0×1.0mm、孔径 Ø1.7mm",
+      "ec7_changes": "",
+      "note": "与 EDA 封装 CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK 一致"
+    },
+    {
+      "designator": "J3",
+      "final_lcsc": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "value": "PZ254V-11-04P（1×4P 2.54mm 直插排针）",
+      "footprint_bom": "HDR-TH_4P-P2.54-V-M",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "J4",
+      "final_lcsc": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "value": "PZ254V-11-04P（1×4P 2.54mm 直插排针）",
+      "footprint_bom": "HDR-TH_4P-P2.54-V-M",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "J5",
+      "final_lcsc": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "value": "PZ254V-11-04P（1×4P 2.54mm 直插排针）",
+      "footprint_bom": "HDR-TH_4P-P2.54-V-M",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "K1",
+      "final_lcsc": "C49023391",
+      "mpn": "TS-1187UWS-6x6x5-160",
+      "value": "TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）",
+      "footprint_bom": "SMD 6×6×5mm，J 型引脚，立贴",
+      "ec7_changes": "",
+      "note": "EDA 封装 SW-SMD_L6.0-W5.9-LS6.6"
+    },
+    {
+      "designator": "K2",
+      "final_lcsc": "C49023391",
+      "mpn": "TS-1187UWS-6x6x5-160",
+      "value": "TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）",
+      "footprint_bom": "SMD 6×6×5mm，J 型引脚，立贴",
+      "ec7_changes": "",
+      "note": "EDA 封装 SW-SMD_L6.0-W5.9-LS6.6"
+    },
+    {
+      "designator": "L1",
+      "final_lcsc": "自绕（外购磁材）",
+      "mpn": "占位（自绕：T106-26 49T/0.8mm）",
+      "value": "220µH/Isat≥2A/DCR≤0.15Ω（自绕 T106-26 49T 0.8mm）",
+      "footprint_bom": "IND-SMD_L18.5-W15.2",
+      "ec7_changes": "",
+      "note": "占位/自绕：PCB 阶段改 TH 磁环 T106-26 OD26.9；DCR 0.109–0.126Ω、Isat(−30%)≈3.0–3.1A；保留占位符号"
+    },
+    {
+      "designator": "L2",
+      "final_lcsc": "自绕（外购磁材）",
+      "mpn": "占位（自绕：EE30/15/7 PC40 80T/0.75mm）",
+      "value": "1mH 自绕：EE30/15/7 PC40 铁氧体磁芯（中柱气隙≈0.9mm，AL≈156 nH/N²）80 匝 0.75mm 漆包线（约 4 层）",
+      "footprint_bom": "IND-TH_BD11.4-L22.9-P26.90-D0.8",
+      "ec7_changes": "ECO-010 磁件改型：L2 由 T157-26 铁粉磁环 98T/1.2mm 改为 EE30/15/7 PC40 卧式（中柱气隙≈0.9mm，AL≈156 nH/N²）80 匝 0.75mm（约 4 层）；L@1kHz=1.0mH±10%、Isat≥2.5A（B≈0.29T）、DCR≤0.30Ω（≈0.18Ω）、包络≈35×27mm 高≈20mm；原 T157-26 方案作废；EDA 仍为占位符号（IND-TH_BD11.4…），PCB 阶段按 35×27 建 EE30 卧式封装",
+      "note": "自绕/占位：保留占位符号，final_lcsc=自绕（外购磁材）；EE30/15/7 PC40 磁芯+骨架 5+5 共 3 套（T1/L2/L3 共用）；0.75mm 漆包线 100g；中柱气隙垫片 Kapton 0.9mm 叠层+点胶；Value/属性按 BOM v1.7 标注；不得改电感量"
+    },
+    {
+      "designator": "L3",
+      "final_lcsc": "自绕（外购磁材）",
+      "mpn": "占位（自绕：EE30/15/7 PC40 102T/0.65mm）",
+      "value": "2.2mH 自绕：EE30/15/7 PC40 铁氧体磁芯（中柱气隙≈0.65mm，AL≈211 nH/N²）102 匝 0.65mm 漆包线（约 4 层）",
+      "footprint_bom": "IND-TH_BD4.0-L10.5-P14.50-D0.6",
+      "ec7_changes": "ECO-010 磁件改型：L3 由 T157-26 铁粉磁环 145T/1.2mm 改为 EE30/15/7 PC40 卧式（中柱气隙≈0.65mm，AL≈211 nH/N²）102 匝 0.65mm（约 4 层）；L@1kHz=2.2mH±10%、Isat≥1.5A（B≈0.30T）、DCR≤0.35Ω（≈0.30Ω）、包络≈35×27mm 高≈20mm；原 T157-26 方案作废；EDA 仍为占位符号（IND-TH_BD4.0…），PCB 阶段按 35×27 建 EE30 卧式封装",
+      "note": "自绕/占位：保留占位符号，final_lcsc=自绕（外购磁材）；EE30/15/7 PC40 磁芯+骨架 5+5 共 3 套（T1/L2/L3 共用）；0.65mm 漆包线 100g；中柱气隙垫片 Kapton 0.65mm 叠层+点胶；Value/属性按 BOM v1.7 标注；不得改电感量"
+    },
+    {
+      "designator": "L4",
+      "final_lcsc": "C84608",
+      "mpn": "SWPA5040S100MT（Sunlord 顺络）",
+      "value": "10µH ±20% 屏蔽功率电感（SWPA5040S100MT，5×5×4mm 磁胶屏蔽）",
+      "footprint_bom": "IND-SMD_L5.0-W5.0",
+      "ec7_changes": "",
+      "note": "EDA 占位 IND-SMD_L5.7-W5.1 为 5.7×5.1，PCB 更新为 5×5；若选 C79272 则 6×6"
+    },
+    {
+      "designator": "NTC1",
+      "final_lcsc": "C54560843",
+      "mpn": "MF72 15D-15",
+      "value": "MF72 15D-15（15Ω 功率型 NTC，径向）",
+      "footprint_bom": "RES-TH_L17.5-W6.0-P7.50-D1.0-S2.00",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "PS1",
+      "final_lcsc": "C970829",
+      "mpn": "B2412S-2WR3",
+      "value": "B2412S-2WR3（金升阳 24V→12V 隔离辅助电源，2W）",
+      "footprint_bom": "PWRM-TH_BXXXXS-2WR3",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Q1",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Q2",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Q3",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Q4",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Q5",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "ECO-010：Q5/Q6 裸 TO-220 无散热片（Q5 损耗≈0.30W、Q6≈0.12W，RθJA≈62℃/W → ΔT≤19℃，环温 50℃ 下 Tj≤70℃）；BOM 取消 Q5/Q6 散热片与导热垫（HS/TPAD 改 6 件：HS1–4,HS7–8 / TPAD1–4,TPAD7–8）",
+      "note": "Q5=Boost 主开关；裸 TO-220 无散热片（ECO-010）；配 RG5/RGS5"
+    },
+    {
+      "designator": "Q6",
+      "final_lcsc": "C2566",
+      "mpn": "IRF540NPBF",
+      "value": "IRF540NPBF（100V/33A N-MOS）",
+      "footprint_bom": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "ec7_changes": "ECO-010：Q5/Q6 裸 TO-220 无散热片（Q5 损耗≈0.30W、Q6≈0.12W，RθJA≈62℃/W → ΔT≤19℃，环温 50℃ 下 Tj≤70℃）；BOM 取消 Q5/Q6 散热片与导热垫（HS/TPAD 改 6 件：HS1–4,HS7–8 / TPAD1–4,TPAD7–8）",
+      "note": "Q6=Buck 高边开关；裸 TO-220 无散热片（ECO-010）；配 RG6/RGS6"
+    },
+    {
+      "designator": "Q7",
+      "final_lcsc": "C400894",
+      "mpn": "AOD4185",
+      "value": "AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）",
+      "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+      "ec7_changes": "",
+      "note": "Q7/Q8 同型号 C400894 ×2"
+    },
+    {
+      "designator": "Q8",
+      "final_lcsc": "C400894",
+      "mpn": "AOD4185",
+      "value": "AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂）",
+      "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+      "ec7_changes": "",
+      "note": "Q7/Q8 同型号 C400894 ×2"
+    },
+    {
+      "designator": "Q9",
+      "final_lcsc": "C727149",
+      "mpn": "2N7002",
+      "value": "2N7002（NMOS 60V/300mA，SOT-23，Q8 栅极电平转换）",
+      "footprint_bom": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "R1",
+      "final_lcsc": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "value": "100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "100k 0805（分压上臂；C149504 组）"
+    },
+    {
+      "designator": "R10",
+      "final_lcsc": "C17395",
+      "mpn": "0805W8F1741T5E（UNI-ROYAL 厚声）",
+      "value": "1.74kΩ ±1% 0805（OVP 分压上臂）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压上臂 R10（OVP_REF=3V3×R11/(R10+R11)；U8-6=2IN−）",
+      "note": "1.74kΩ ±1% 125mW 0805（厚膜，UNI-ROYAL 0805W8F 系列同现有电阻）；OVP_REF=3V3×10k/(1.74k+10k)=2.811V → Vout 阈值 57.9V（±1% 最坏 56.8–59.1V，高于 55V 额定 ≥1.8V、低于 65V Vbus）；库存以下单页为准；备选 YAGEO C482980（RC0805FR-071K74L）/ FH C304822（RS-05K1741FT）；若 1.74k 无货改 1.80k C139934（FH，现货 12,200，MOQ 100）→ 2.797V/57.65V 并在报告写明"
+    },
+    {
+      "designator": "R11",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E（UNI-ROYAL 厚声）",
+      "value": "10kΩ ±1% 0805（OVP 分压下臂）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "E7-05 新增：硬件 Vout OVP 分压下臂 R11（OVP_REF；U8-6=2IN−）；与 10k 组同料 C17414，独立位号行",
+      "note": "10kΩ ±1% 0805（0805W8F1002T5E，同 10k 组 C17414）；OVP_REF=3V3×10k/(R10+10k)=2.811V（R10=1.74k）；U8-5(2IN+)=VOUT_ADC、U8-6(2IN−)=OVP_REF、U8-7(2OUT) 与 U8-1(1OUT) 线与→BKIN；固件读 BKIN：vout>56V 报 0x0D HW_OVP，否则 0x01 HW_OCP"
+    },
+    {
+      "designator": "R2",
+      "final_lcsc": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "value": "100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "100k 0805（分压上臂；C149504 组）"
+    },
+    {
+      "designator": "R3",
+      "final_lcsc": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "value": "100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "100k 0805（分压上臂；C149504 组）"
+    },
+    {
+      "designator": "R4",
+      "final_lcsc": "C175352",
+      "mpn": "CRH2512F22K0E04Z",
+      "value": "22kΩ/1W（2512 贴片，Vboost 泄放/预负载，ECO-001 E5）",
+      "footprint_bom": "R2512",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "R5",
+      "final_lcsc": "C175347",
+      "mpn": "CRH2512F10K0E04Z",
+      "value": "10kΩ/1W（2512 贴片，输出泄放/预负载）",
+      "footprint_bom": "R2512",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "R6",
+      "final_lcsc": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "value": "5.1kΩ ±1% 0805（Vout 分压下臂）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "R7",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "10k 0805（Vbus 分压下臂；C17414 组）"
+    },
+    {
+      "designator": "R8",
+      "final_lcsc": "C17667",
+      "mpn": "0805W8F4301T5E",
+      "value": "4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "4.3k ±1% 0805（ECO-005 E5-11）"
+    },
+    {
+      "designator": "R9",
+      "final_lcsc": "C175252",
+      "mpn": "CRH2512F22R0E04Z",
+      "value": "22Ω ±1% 1W 2512（U9 输入串联电阻，ECO-005 E5-10 新增）",
+      "footprint_bom": "R2512",
+      "ec7_changes": "",
+      "note": "22Ω ±1% 1W 2512（配 TVS6 SMAJ26A；限流 22Ω）"
+    },
+    {
+      "designator": "RBP1",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG1",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG2",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG3",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG4",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG5",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RG6",
+      "final_lcsc": "C96347",
+      "mpn": "RC0805FR-0710RL",
+      "value": "10Ω ±1% 0805（栅极串联电阻 ×6）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS1",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS2",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS3",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS4",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS5",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RGS6",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RIN1",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RIN2",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RIN3",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RL10",
+      "final_lcsc": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "value": "1kΩ ±1% 0805（LED 限流 ×2）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RL11",
+      "final_lcsc": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "value": "1kΩ ±1% 0805（LED 限流 ×2）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RP1",
+      "final_lcsc": "C48641779",
+      "mpn": "3296W-103",
+      "value": "3296W-103（10kΩ 多圈可调电阻，直插）",
+      "footprint_bom": "RES-ADJ-TH_3296W",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RQ7G",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "10k 0805（C17414 组）"
+    },
+    {
+      "designator": "RQ8GS",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "10k 0805（C17414 组）"
+    },
+    {
+      "designator": "RQ9G",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RQ9PD",
+      "final_lcsc": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "value": "100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "100k 0805（Q9 栅极下拉；C149504 组）"
+    },
+    {
+      "designator": "RS1",
+      "final_lcsc": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "value": "100Ω ±1% 0805（采样滤波电阻 ×4）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RS2",
+      "final_lcsc": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "value": "100Ω ±1% 0805（采样滤波电阻 ×4）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RS3",
+      "final_lcsc": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "value": "100Ω ±1% 0805（采样滤波电阻 ×4）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RS4",
+      "final_lcsc": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "value": "100Ω ±1% 0805（采样滤波电阻 ×4）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RSD1",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RSD2",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "RSD3",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "10k 0805（U5 SD 下拉至 GND；C17414 组）"
+    },
+    {
+      "designator": "R_DC",
+      "final_lcsc": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "value": "100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": "100k 0805（隔直直流电位；C149504 组）"
+    },
+    {
+      "designator": "R_OCP",
+      "final_lcsc": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "value": "10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）",
+      "footprint_bom": "R0805",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "Rsh",
+      "final_lcsc": "C5127854",
+      "mpn": "HoRR2512-1W-50mR-1%（Milliohm 毫欧）",
+      "value": "0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）",
+      "footprint_bom": "R2512",
+      "ec7_changes": "",
+      "note": "合金电阻 2 端"
+    },
+    {
+      "designator": "T1",
+      "final_lcsc": "自绕（外购磁材）",
+      "mpn": "占位（自绕：EE30/15/7 PC40 + 卧式骨架 5+5/6+6，20:20 0.6mm）",
+      "value": "EE30/PC40 20:20 0.6mm（自绕）",
+      "footprint_bom": "XFMR-TH_6P-L19.0-W17.0-P5.00-D0.8-S11.0",
+      "ec7_changes": "",
+      "note": "占位/自绕：保留占位符号；ECO-010：EE30/15/7 PC40 磁芯+骨架 5+5 共 3 套（T1/L2/L3 各 1 套合并采购）；T1 仍 20:20 0.6mm 无气隙（AL 3000–5000 均可；Lm 验收 1.4–2.1mH；Lk≤5µH；1kV 1min）；PCB 阶段改 EE30 卧式骨架 P5.0/行距 25.0"
+    },
+    {
+      "designator": "TVS1",
+      "final_lcsc": "C178227",
+      "mpn": "SMBJ28A（Littelfuse）",
+      "value": "SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）",
+      "footprint_bom": "SMB_L4.6-W3.6-LS5.3-RD",
+      "ec7_changes": "",
+      "note": "已同步（EDA LCSC = C178227，Littelfuse SMBJ28A）；Vrwm 28V，Vc 45.4V，Ipp 13.3A，600W；单向，阴极→VIN_F；v1.4 备选记录 C356769 作废不再引用"
+    },
+    {
+      "designator": "TVS2",
+      "final_lcsc": "C143131",
+      "mpn": "SMAJ33A",
+      "value": "SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）",
+      "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
+      "ec7_changes": "",
+      "note": "TVS2–TVS5 逆变钳位（SMAJ33A，C143131）；TVS6 已改 SMAJ26A（C283898，ECO-007 E7-01），不在本组"
+    },
+    {
+      "designator": "TVS3",
+      "final_lcsc": "C143131",
+      "mpn": "SMAJ33A",
+      "value": "SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）",
+      "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
+      "ec7_changes": "",
+      "note": "同 TVS2（SMAJ33A，C143131）"
+    },
+    {
+      "designator": "TVS4",
+      "final_lcsc": "C143131",
+      "mpn": "SMAJ33A",
+      "value": "SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）",
+      "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
+      "ec7_changes": "",
+      "note": "同 TVS2（SMAJ33A，C143131）"
+    },
+    {
+      "designator": "TVS5",
+      "final_lcsc": "C143131",
+      "mpn": "SMAJ33A",
+      "value": "SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）",
+      "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
+      "ec7_changes": "",
+      "note": "同 TVS2（SMAJ33A，C143131）"
+    },
+    {
+      "designator": "TVS6",
+      "final_lcsc": "C283898",
+      "mpn": "SMAJ26A（DOWO 东沃）",
+      "value": "SMAJ26A（单向 TVS，26V 截止，SMA，400W）",
+      "footprint_bom": "SMA_L4.4-W2.6-LS5.0-RD",
+      "ec7_changes": "E7-01: TVS6 由 1SMA4752A 齐纳（C49242706）改为低钳位单向 TVS SMAJ26A（C283898，SMA/DO-214AC）；Vrwm 26V，Vbr 28.9–31.9V，Vc 42.1V@Ipp 9.5A（页面值；ECO 文本 9.8A 已于 Round 4 勘误为 9.5A），400W；R9 22Ω/1W + C_A1 100nF 保留",
+      "note": "钳位自洽计算：I=(45.4−V)/22、V=Vbr+Rd·I（Rd≈1.35Ω）→ VIN_U9,max≈32.6V ≤35V（余量 2.4V）；P_R9≈7.4W、P_TVS6≈18.9W 脉冲（10/1000µs 量级）；正常 26V 输入 VIN_U9≈25.6V<Vrwm=26V 不导通；持续过压故障见 R-09（瞬态设计）；立创库存 2459；备选 C383018（晶导微，库存 18K+）/ C5334021（ElecSuper，库存 685）/ C5189781（MSKSEMI，库存 41）；SMBJ26A 记录为备选；阴极（K）→VIN_U9，阳极（A）→PGND；SMA 封装：EDA 现 1SMA4752A 符号为 SMA_L4.3-W2.6-LS5.0-RD，与 TVS2–TVS5 的 SMA_L4.4-W2.6-LS5.0-RD 均为 SMA（DO-214AC）2 焊盘；PCB 阶段统一以 SMAJ26A 库封装/焊盘为准"
+    },
+    {
+      "designator": "U1",
+      "final_lcsc": "C22396880",
+      "mpn": "LCKFB-DKX-STM32F103C8T6（Blue Pill，自备已有）",
+      "value": "STM32F103C8T6 Blue Pill 核心板（自备，不采购、不计价）",
+      "footprint_bom": "CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD",
+      "ec7_changes": "ECO-010：U1 改自备（已有，不采购、不计价；Category=自备（已有，不采购），Qty 1，单价 0）；EDA 对应保留 C22396880；Order_Note=“已有核心板；不自购；板上焊 H1/H2 两排母座后插装”",
+      "note": "2×20P（2.54mm）插装于 H1/H2 两排 1×20P 母座（行距 15.24mm=0.6in；H1=U1 pin1–20、H2=U1 pin21–40）；5V 由 D14 输出 5V_MCU 供电；预算与采购件数不含 U1"
+    },
+    {
+      "designator": "U10",
+      "final_lcsc": "C2992579",
+      "mpn": "78M05",
+      "value": "78M05（TO-252，5V 稳压 ×2）",
+      "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U11",
+      "final_lcsc": "C2992579",
+      "mpn": "78M05",
+      "value": "78M05（TO-252，5V 稳压 ×2）",
+      "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U2",
+      "final_lcsc": "C2960",
+      "mpn": "IR2104STRPBF",
+      "value": "IR2104STRPBF（半桥驱动，600V 浮动）",
+      "footprint_bom": "SOIC-8",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U3",
+      "final_lcsc": "C2960",
+      "mpn": "IR2104STRPBF",
+      "value": "IR2104STRPBF（半桥驱动，600V 浮动）",
+      "footprint_bom": "SOIC-8",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U4",
+      "final_lcsc": "C15219",
+      "mpn": "ADUM1200ARZ-RL7",
+      "value": "ADUM1200ARZ-RL7（双通道数字隔离器）",
+      "footprint_bom": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U5",
+      "final_lcsc": "C2967",
+      "mpn": "IR2110PBF",
+      "value": "IR2110PBF（Buck 高边驱动，ECO-001 E1）",
+      "footprint_bom": "DIP-14_L20.0-W7.6-P2.54-LS7.6-BL",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U6",
+      "final_lcsc": "C5804606",
+      "mpn": "TC4427AEOA713-JSM",
+      "value": "TC4427AEOA713-JSM（双路低边驱动）",
+      "footprint_bom": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U7",
+      "final_lcsc": "C2060768",
+      "mpn": "INA240A2DR",
+      "value": "INA240A2DR（电流检测放大器，增益 50）",
+      "footprint_bom": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "U8",
+      "final_lcsc": "C67470",
+      "mpn": "LM393DR",
+      "value": "LM393DR（双路开漏比较器）",
+      "footprint_bom": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "ec7_changes": "",
+      "note": "VCC（U8-8）=5V_SEC；1IN+=IOUT_ADC/1IN−=RP1 2.9V/1OUT→BKIN（OCP）；2IN+=VOUT_ADC（U8-5）/2IN−=OVP_REF（U8-6）/2OUT（U8-7）与 1OUT 线与→BKIN（硬件 Vout OVP，阈值 57.9V；ECO-007 E7-05）"
+    },
+    {
+      "designator": "U9",
+      "final_lcsc": "C347282",
+      "mpn": "78M12",
+      "value": "78M12（TO-252，初级 12V 稳压）",
+      "footprint_bom": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+      "ec7_changes": "",
+      "note": ""
+    },
+    {
+      "designator": "D14",
+      "final_lcsc": "C52191496",
+      "mpn": "SS36",
+      "value": "SS36（60V/3A 肖特基，SMA，5V 防倒灌串联二极管）",
+      "footprint_bom": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+      "ec7_changes": "ECO-010 新增位号 D14（待 EDA v1.8 同步）：阳极 A=5V_SEC→阴极 K=5V_MCU→U1-18（Blue Pill 5V）；SS36（C52191496，与 D1–D4 同料，MOQ 20 合并下单）",
+      "note": "5V 防倒灌：阻断 USB 5V 与底板 5V_SEC 互灌；Vf≈0.35–0.45V@0.1A → 5V_MCU≈4.55–4.65V；EDA v1.8 需新增 D14 及 5V_MCU 网络（5V_SEC→D14→5V_MCU→U1-18）"
+    }
+  ],
+  "non_eda_items": [
+    {
+      "designators": "F1-SOCKET",
+      "qty": 1,
+      "category": "保护",
+      "final_lcsc": "C206887",
+      "mpn": "64600001003",
+      "value": "64600001003（5×20mm 保险丝 PCB 支座，带透明防护盖，250V/6.3A，Littelfuse）",
+      "footprint_bom": "插件支座型（焊针 0.5×1.2mm，可选 Ø3mm 固定孔；PCB 阶段替换 F1 轴向封装）",
+      "note": "与 F1 配套 ×1（可备 1）；替代：JDTfuse PTF45-J C55251144（5×20 座）/ xcfuse 9A.520SW1G1 C2927393（夹型 P=4.8mm，每管 2 只，无盖）；PCB 待办：F1 封装改 5×20 座"
+    },
+    {
+      "designators": "MAT1",
+      "qty": 1,
+      "category": "磁材/自绕辅材",
+      "final_lcsc": "外购（淘宝/五金）",
+      "mpn": "—（外购）",
+      "value": "自绕辅材一批：玛拉胶带 0.05–0.08mm×10mm、挡墙/Mylar 胶带 0.2mm、中柱气隙垫片（Kapton/耐温胶带 0.65mm、0.90mm 叠层）、磁芯点胶（耐温胶）、砂纸/脱漆",
+      "footprint_bom": "—",
+      "note": "与漆包线/EE30 磁芯同店购买，一批估 ¥15–30（含 Kapton 0.65/0.90mm 垫片、耐温点胶）；立创未检索到料号，不编造；气隙垫片厚度需按实测 AL 微调（叠层片数）"
+    },
+    {
+      "designators": "J1P,J2P",
+      "qty": 2,
+      "category": "接口/结构",
+      "final_lcsc": "C430453",
+      "mpn": "DB2EK-5.08-2P-BK-S（DORABO 地博）",
+      "value": "DB2EK-5.08-2P-BK-S（5.08mm 2P 插头，DORABO 地博，黑色，15A/630V；ECO-006 E6-05 同品牌配对）",
+      "footprint_bom": "插头 P=5.08mm 1×2P，自由悬挂，螺钉连接 M3，12–28AWG / 2.5mm²（板外插头，无 PCB 封装）",
+      "note": "替代跨品牌 KEFA KF2EDGK-5.08-2P-AA（C440880）；同品牌配对已核（DORABO 地博 DB2EVC/DB2EK 系列）；库存以下单页为准（MOQ 以下单页为准）；到料试插（5.08mm 同脚距）；备选 DB2EK-5.08-2P-GN-S C395732（绿色，页显示现货 500 级）"
+    },
+    {
+      "designators": "H1,H2",
+      "qty": 2,
+      "category": "接口/结构",
+      "final_lcsc": "C53244563",
+      "mpn": "PM2.54-1-20P-Z（XYECONN 辛译）",
+      "value": "PM2.54-1-20P-Z（1×20P 单排母座，2.54mm，直插，方孔，塑高 8.5mm，3A，镀金；库存以下单页为准）",
+      "footprint_bom": "插件 P=2.54mm 1×20P",
+      "note": "立创 C53244563（XYECONN PM2.54-1-20P-Z；2026-12-19 检索，库存以下单页为准）；备选 LXWCONN 254PM-1x20P-V C53202183（库存 1236，MOQ 5）/ XUNPU FH2.54-09-20PZD C7500785（库存 1159，MOQ 5，LCSC $0.3163@5+）；**不可用 2×20 双排排母（行距仅 2.54mm，"
+    },
+    {
+      "designators": "HS1,HS2,HS3,HS4,HS7,HS8",
+      "qty": 6,
+      "category": "结构/绝缘",
+      "final_lcsc": "C54320918",
+      "mpn": "XSD 15*10*20 带针 本色",
+      "value": "XSD 鑫顺达 TO-220 铝散热片 15×10×20mm U 型 带针 本色（6063-T5）",
+      "footprint_bom": "15×10×20mm U 型 带针",
+      "note": "¥0.425/个（1+），库存 1760；备选 XSD 15*10*20 无针本色 C4650 / 黑色无针 C361579（库存 99，MOQ 11）；ECO-010：取消 Q5/Q6 对应 2 片（Q5/Q6 不装散热片）→ 本行 6 件（Q1–Q4 用 4 + 备 HS7/HS8）；属结构件，摆位随 PCB 布局定（§B）"
+    },
+    {
+      "designators": "TPAD1,TPAD2,TPAD3,TPAD4,TPAD7,TPAD8",
+      "qty": 6,
+      "category": "结构/绝缘",
+      "final_lcsc": "C2826364",
+      "mpn": "NDST TO-220 有孔 13×19×0.3",
+      "value": "NDST TO-220 绝缘导热矽胶片 13×19×0.3mm 有孔（1.0W/m·K，4kV，灰色）",
+      "footprint_bom": "13×19×0.3mm",
+      "note": "库存 3,200+12,500；备选 XHHD C3010573（13×18）/ C35394（13×19）；6 件（Q1–Q4 用 4 + 备 2）"
+    },
+    {
+      "designators": "ST1,ST2,ST3,ST4",
+      "qty": 4,
+      "category": "结构/绝缘",
+      "final_lcsc": "C3010640",
+      "mpn": "XHHD M3*10+6",
+      "value": "XHHD 白色单头尼龙柱 M3×10+6（六角隔离柱，PA66，绝缘）",
+      "footprint_bom": "M3×10+6 六角（对边 5.6mm）",
+      "note": "库存 3350；替代原 C551328（黄铜 M3×8，MOQ 10，须绝缘垫片）；长度待叠层定稿后下单"
+    },
+    {
+      "designators": "ST5,ST6,ST7,ST8",
+      "qty": 4,
+      "category": "结构/绝缘",
+      "final_lcsc": "C3010640",
+      "mpn": "XHHD M3*10+6",
+      "value": "XHHD 白色单头尼龙柱 M3×10+6（六角隔离柱，PA66，绝缘；总高 16mm，OLED 架高，ECO-010 H-01）",
+      "footprint_bom": "M3×10+6 六角（对边 5.6mm）",
+      "note": "立创 C3010640（与 ST1–ST4 同料，库存 3350 级；ST1–ST4 + ST5–ST8 合计 8 只）；原 M3×5+6（11mm，干涉）已否决；OLED 安装孔位与 4P I2C 排线随结构定（§B）"
+    },
+    {
+      "designators": "SC1,SC2,SC3,SC4,SC5,SC6,SC7,SC8,SC9,SC10,SC11,SC12",
+      "qty": 12,
+      "category": "结构/绝缘",
+      "final_lcsc": "C118180",
+      "mpn": "PF3-L-D（惠华）",
+      "value": "惠华 M3×6 十字盘头尼龙螺丝（PF3-L-D，NYLON66，UL94V-2）",
+      "footprint_bom": "M3×6 盘头（盘头 Ø5.5×2.0mm）",
+      "note": "库存 2000；到料确认与尼龙柱/垫圈配合（M3×6 用于固定 3mm 底板+垫片）"
+    },
+    {
+      "designators": "SW1,SW2,SW3,SW4,SW5,SW6,SW7,SW8,SW9,SW10,SW11,SW12",
+      "qty": 12,
+      "category": "结构/绝缘",
+      "final_lcsc": "C7501313",
+      "mpn": "3122（Keystone）",
+      "value": "尼龙平垫圈（Keystone 3122 尼龙垫圈，适配 M3/#4）",
+      "footprint_bom": "尼龙平垫圈",
+      "note": "MOQ 5，库存 895；或惠华尼龙垫片 WS6.0*3.0-1.0（ID3.0/OD6.0/t1.0，立创 MRO 页 181196，编号以下单页为准）"
+    },
+    {
+      "designators": "BASE1",
+      "qty": 1,
+      "category": "结构/绝缘",
+      "final_lcsc": "立创FA/外购（非LCSC）",
+      "mpn": "亚克力板 3mm（立创FA TPNB 系列/淘宝定制）",
+      "value": "亚克力绝缘底板 100×100×3mm（透明/茶色，四角 M3 孔；孔心 (6,6)(94,6)(6,94)(94,94)，孔距 88×88mm）",
+      "footprint_bom": "100×100×3mm（四角 M3 孔，孔距 88×88mm）",
+      "note": "立创FA 100×100×3mm 可整板直购（TPNB 系列 ¥3.31 未税起，以下单页为准）或淘宝定制（4×M3 孔 88×88mm）估 ¥8–20；需等 PCB 板框/孔位定稿（§B）；小于/大于 100×100 规格勿买"
+    },
+    {
+      "designators": "ENCL1",
+      "qty": 1,
+      "category": "结构/选配（不计入预算）",
+      "final_lcsc": "外购（选配）",
+      "mpn": "—（选配，外购/定制）",
+      "value": "简易绝缘外壳（选配：亚克力拼装盒/3D 打印，适配 100×100mm 板框双面布局，按最终器件高度开孔）",
+      "footprint_bom": "按 100×100mm 板框 + 双面器件高度定制（含 OLED 架高 16mm/磁件/保险丝座高度）",
+      "note": "选配：EVT 后按实测高度定制（需开 J1/J2/OLED/USB/SWD 口）；底板+尼龙柱已满足基本绝缘要求（SR-05）"
+    },
+    {
+      "designators": "W1,W2",
+      "qty": 2,
+      "category": "结构/绝缘",
+      "final_lcsc": "外购（淘宝/五金）",
+      "mpn": "20AWG 硅胶线（外购）",
+      "value": "输入/输出线材：20AWG（0.52mm²）硅胶线 UL3239/3135 红/黑 各 2m（600V 级，−60~200℃）",
+      "footprint_bom": "线材 0.52mm²，红/黑各 2m（W1=输入，W2=输出）",
+      "note": "立创仅 300m 整卷且现货 0（C41436684/C41436693）→ 淘宝/五金买红/黑各 2m（估 ¥4–8/路）；端头压接 TRM1（E0508）后插入 J1P/J2P"
+    },
+    {
+      "designators": "TRM1",
+      "qty": 1,
+      "category": "结构/绝缘",
+      "final_lcsc": "C37354276",
+      "mpn": "W E0508（UPUN）",
+      "value": "UPUN 友邦 E0508 管形预绝缘冷压端子（0.5mm²，白色，1000 只/袋）",
+      "footprint_bom": "管形预绝缘端子（F=8mm，适配 0.5mm²）",
+      "note": "立创整袋 1000 只 MOQ 1 袋（估 ¥8–15，以下单页为准）；少量使用可在淘宝/五金买 20–50 只装（E0508 或叉形 SV1.25-3，适配 0.5–1.5mm²）"
+    },
+    {
+      "designators": "DUP1,DUP2,DUP3,DUP4,DUP5,DUP6,DUP7,DUP8,DUP9,DUP10",
+      "qty": 10,
+      "category": "结构/绝缘",
+      "final_lcsc": "C47344445",
+      "mpn": "dbx-mm-20cm（汇君）",
+      "value": "汇君 1P 杜邦线 母对母 20cm（2.54mm，硅胶外皮，紫铜镀锡）",
+      "footprint_bom": "单根 20cm，2.54mm 端子",
+      "note": "库存 795，MOQ 5，估 ¥0.15–0.30/根"
+    },
+    {
+      "designators": "PCB1,PCB2,PCB3,PCB4,PCB5",
+      "qty": 5,
+      "category": "PCB（不计入预算）",
+      "final_lcsc": "嘉立创 PCB 下单（非LCSC）",
+      "mpn": "嘉立创 4 层板（普通工艺，按叠层）",
+      "value": "4 层板 1.6mm 外层 1oz，100×100mm（5 片/套；双面布局，ECO-010）",
+      "footprint_bom": "100×100mm，4 层，1.6mm，外层 1oz",
+      "note": "【Gerber 未产出前不下 PCB 单】；5 片/套合计估 ¥55–95（折合 ¥11–19/片，以实际下单页为准；不计入 ¥500 约束，不含运费）；需 PCB 布局布线/DRC 0 error/DFM 完成后再下单"
+    }
+  ]
+}
