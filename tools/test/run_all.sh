@@ -79,6 +79,11 @@ if [ -f tools/test/test_pcb_probe.py ]; then
   run "$PY" -m unittest discover -s tools/test -p "test_pcb_probe.py"
 fi
 
+if [ -f tools/test/test_pcb_autoroute.py ]; then
+  echo "=== pcb 探针 Step 2.8（官方极速自动布线器 ULTRA_FAST 作业模型产物校验） ==="
+  run "$PY" -m unittest discover -s tools/test -p "test_pcb_autoroute.py"
+fi
+
 run "$PY" tools/sim/sim_loops.py
 run "$PY" tools/sim/sim_system.py
 echo "================ RESULT: $([ $FAIL -eq 0 ] && echo ALL_PASS || echo FAILED) ================"

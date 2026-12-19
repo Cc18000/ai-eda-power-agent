@@ -1,0 +1,245 @@
+{
+ "schema": "ai_eda.pcb_auto_probe_summary.v1",
+ "version": "v1.6",
+ "status": "PASS",
+ "problems": [],
+ "board": {
+  "w_mm": 180.0,
+  "h_mm": 120.0,
+  "copper_layers": 4,
+  "outline_layer": 11
+ },
+ "source_project": "hardware/eda/main_power_pcb/MainPower_PCB_probe",
+ "project_copy_in_repo": false,
+ "project_copy_note": "自动布线后的工程副本不复制回仓库（~5 MB，可由本脚本约 1 分钟复现）；证据为 02e_auto_route_report.json",
+ "engine": {
+  "api": "eda.pcb_Document.startAutoRouting(props) / getAutoJobStatus / getAutoJobLog / cancelAutoJob（作业模型，v4.1.79+）",
+  "optimization": "EPCB_AutoRoutingOptimization.ULTRA_FAST = 2",
+  "existing_primitive_mode": "keep",
+  "engine_config": {
+   "grid": {
+    "pitch": 5.0
+   },
+   "skipNets": [
+    "BST_B",
+    "BST_A",
+    "LO_A",
+    "LO_B",
+    "SW_B",
+    "SEC_B",
+    "VOUT_F",
+    "5V_SEC"
+   ]
+  },
+  "skip_nets_reason": "全板 74 网直接跑极速引擎（探索记录，docs/21 §11 踩坑 19）：pitch=5mil 首轮 ~11 s 布完 66 网，首轮未通 8 网 = 本 skipNets；主协商 pass 到 pass 22 仍 best 8 open（pf early stop），623 s 未进终态、取消后不提交几何 → 用 skipNets 让「作业完成路径」可验证；skipNets 不代表这 8 网不可布",
+  "signal_layers": [
+   {
+    "id": 1,
+    "name": "Top Layer"
+   },
+   {
+    "id": 2,
+    "name": "Bottom Layer"
+   },
+   {
+    "id": 15,
+    "name": "Inner1"
+   },
+   {
+    "id": 16,
+    "name": "Inner2"
+   }
+  ]
+ },
+ "job": {
+  "state": "completed",
+  "progress": 100,
+  "partial": false,
+  "duration_ms": 10711,
+  "start_ms": 1,
+  "job_id": "fe-auto-mxtvwg5b-bvjyb3",
+  "log_n": 54,
+  "log_has_done": true,
+  "writeback_log": [
+   "info:已写回：过孔 186、导线 1231、新建铺铜 0、重建铺铜 1"
+  ],
+  "first_pass_open": []
+ },
+ "counts": {
+  "before": {
+   "lines": 6,
+   "vias": 2,
+   "pours": 1
+  },
+  "after": {
+   "lines": 1261,
+   "vias": 188,
+   "pours": 1
+  },
+  "lines_added": 1255,
+  "vias_added": 186,
+  "nets_with_copper": 64,
+  "nets_total": 74,
+  "components": 139
+ },
+ "readback": {
+  "layer_hist": {
+   "L1": 814,
+   "L2": 160,
+   "L16": 142,
+   "L15": 145
+  },
+  "width_hist": {
+   "10": 1255,
+   "12": 6
+  },
+  "via_hist": {
+   "12/24": 188
+  },
+  "top_nets": [
+   [
+    "GND",
+    {
+     "lines": 283,
+     "vias": 32
+    }
+   ],
+   [
+    "PGND",
+    {
+     "lines": 85,
+     "vias": 9
+    }
+   ],
+   [
+    "3V3",
+    {
+     "lines": 61,
+     "vias": 9
+    }
+   ],
+   [
+    "VIN_PROT",
+    {
+     "lines": 51,
+     "vias": 11
+    }
+   ],
+   [
+    "12V_PRI",
+    {
+     "lines": 39,
+     "vias": 2
+    }
+   ],
+   [
+    "VBOOST",
+    {
+     "lines": 37,
+     "vias": 5
+    }
+   ],
+   [
+    "12V_SEC",
+    {
+     "lines": 36,
+     "vias": 5
+    }
+   ],
+   [
+    "SW_A",
+    {
+     "lines": 34,
+     "vias": 4
+    }
+   ]
+  ]
+ },
+ "drc": {
+  "connection_nets_before": 72,
+  "connection_nets_after": 16,
+  "connection_leafs_before": 358,
+  "connection_leafs_after": 56,
+  "clearance_leafs_before": 5,
+  "clearance_leafs_after": 5,
+  "clearance_subs_after": [
+   {
+    "name": "Device to Prohibited Region",
+    "n": 3
+   },
+   {
+    "name": "Board Outline to SMD Pad",
+    "n": 2
+   }
+  ],
+  "open_nets_after": [
+   {
+    "net": "GND",
+    "leaves": 2
+   },
+   {
+    "net": "PGND",
+    "leaves": 4
+   },
+   {
+    "net": "VOUT_F",
+    "leaves": 7
+   },
+   {
+    "net": "BST_A",
+    "leaves": 3
+   },
+   {
+    "net": "SW_B",
+    "leaves": 8
+   },
+   {
+    "net": "BST_B",
+    "leaves": 3
+   },
+   {
+    "net": "5V_PRI",
+    "leaves": 2
+   },
+   {
+    "net": "3V3",
+    "leaves": 2
+   },
+   {
+    "net": "5V_SEC",
+    "leaves": 10
+   },
+   {
+    "net": "SEC_B",
+    "leaves": 3
+   },
+   {
+    "net": "LO_A",
+    "leaves": 2
+   },
+   {
+    "net": "LO_B",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_A",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_B",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_A_MCU",
+    "leaves": 2
+   },
+   {
+    "net": "PWM_B_MCU",
+    "leaves": 2
+   }
+  ]
+ },
+ "gerber_generated": false,
+ "conclusion": "官方极速自动布线器（ULTRA_FAST 作业模型，pitch=5mil，keep 已有铜，skipNets 8 个难网）在 180×120 粗摆基线上约 10.7 s 完成并写回几何：铜走线 6→1261、过孔 2→188（覆铜 1 块重建保留）；DRC Connection Error 72 网/358 叶 → 16 网/56 叶，Clearance Error 5→5 不新增（仍仅 Device to Prohibited Region×3 + Board Outline to SMD Pad×2）→ 官方引擎可在粗摆基线上完成大部分网络的自动布线，但残余 16 网需人工/迭代处理；且 4 层中 Inner1(15)/Inner2(16) 被当作普通布线层使用。仅能力探针，非正式布线，不产 Gerber。",
+ "executed_at": "2026-12-19 11:55:42"
+}

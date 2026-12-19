@@ -15,6 +15,8 @@
 | `02d_via_route_report.json` | Step 2.7 回读（2 层跨层整网络布通探针）：NRST（Top SMD `(6696.1,3934.5)` ↔ THT `(4932.1,4540)` mil）顶层 1 段 `(6696.1,3934.5)→(6760,3860)` + 过孔 `NRST` Ø12/24 mil VIA=0 @(6760,3860) + 底层 3 段 `(6760,3860)→(6550,3990)→(4990,4500)→(4932.1,4540)`（宽 12 mil）；`drcBefore/drcAfter`：Connection Error **73→72 网、360→358 叶，NRST 清零**；Clearance Error 5→5 不新增；`drcAfterReopenCheck` 与 `drcAfter` 一致；回读 `nrstLines`=4、`nrstVias`=1 |
 | `03_check_report.json` | Step 3 回读：`stackup`（总厚 1.6 mm）、139 器件坐标/旋转/层/焊盘数、板框折线、`mechPolylines`（层 14 槽线）、`mechPads`（层 12 且 `number==''` 的 4 个安装孔；另 `nPadsLayer12` 含 129 个 THT 器件焊盘）、`regions`（5 个禁止区域）、`copperLines`（6 = LED10_A 2 + NRST 4）/`copperVias`（2 = GND + NRST）/`copperPours`（1）、`nets`（74）、`pcbNetlistComponents/Nets`（139/74）、PCB 级 DRC（`drcPass:false`，未布线预期；`drcObjTypes` / `drcProhibitedDevices`：禁止区域只标记骑跨件 U4/T1/PS1） |
 | `probe_summary.json` | 汇总（`status: PASS`、`gerber_generated: false`、计数、`mech` 摘要、`copper` 摘要、`via_route` 摘要、DRC 摘要与说明） |
+| `02e_auto_route_report.json` | **Step 2.8 回读（官方极速自动布线器探针，独立于 `pcb_probe.py` 的副本工程）**：在 Step 2.7 之后的探针副本上 `pcb_Document.startAutoRouting({optimization:2(ULTRA_FAST), existingPrimitiveMode:'keep', engineConfig:{grid:{pitch:5}, skipNets:[8 个首轮未通网]}})` 作业模型；`finalStatus.state=completed`，日志 54 行（含「极速引擎布线完成」「已写回：过孔 186、导线 1231、新建铺铜 0、重建铺铜 1」）；回读铜图元 `lines 6→1261`、`vias 2→188`、`pours 1`，`layerHist {L1:814,L2:160,L15:145,L16:142}`、`widthHist {10:1255,12:6}`、`viaHist {12/24:188}`、`byNet` 64 个网络 |
+| `auto_route_summary.json` | Step 2.8 汇总（`status: PASS`、引擎/配置、作业终态与耗时、铜计数、DRC 前后：Connection Error **72 网/358 叶 → 16 网/56 叶**，Clearance Error **5→5 不新增**；`gerber_generated:false`、`project_copy_in_repo:false`） |
 
 ## 2. 可复现命令
 
@@ -23,9 +25,13 @@
 D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/eda/main_power/pcb_probe.py
 # 只读校验（入 run_all.sh）：
 D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p "test_pcb_probe.py"
+# Step 2.8 官方极速自动布线器探针（从上面的探针副本再复制一份到 MainPower_PCB_auto，~1 分钟；不改本目录副本）
+D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/eda/main_power/pcb_auto_probe.py
+D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p "test_pcb_autoroute.py"
 ```
 
 脚本：`tools/eda/main_power/pcb_probe.py`（编排）+ `tools/eda/main_power/pcb_10_link_import.js` / `pcb_20_place.tmpl.js`（`__CFG__` 注入）/ `pcb_25_mech.tmpl.js`（`__CFG__` 注入）/ `pcb_26_copper.tmpl.js`（`__CFG__` 注入）/ `pcb_27_via_route.tmpl.js`（`__CFG__` 注入）/ `pcb_30_check.js`；测试：`tools/test/test_pcb_probe.py`（**29 项**：A–E 14 项 + F 机械要素 6 项 + G 铜层能力 6 项 + H 跨层能力 3 项）。
+Step 2.8：`tools/eda/main_power/pcb_auto_probe.py`（编排）+ `pcb_28_autoroute.tmpl.js`（`__CFG__` 注入）；测试 `tools/test/test_pcb_autoroute.py`（**8 项**：A 汇总 + B 引擎配置 + C 作业终态/日志 + D 铜几何回读 + E DRC + F 一致性/边界）。**自动布线后的工程副本不复制回仓库**（~5 MB，可由脚本 ~1 分钟复现；证据即两份 JSON）。
 
 ## 3. EDA CLI 4.1.128 PCB API 实测要点（踩坑记录）
 
@@ -48,9 +54,13 @@ D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unitt
 17. **跨层走线**：`pcb_PrimitiveVia.create(net, x, y, 12, 24)`（VIA=0）落点须距全部焊盘 ≥40 mil；同网顶层线段终点=过孔坐标、底层线段起点=过孔坐标、终点=同网 THT 焊盘中心即判连通；12 mil 线宽 + 18 mil 净空设计时 Clearance 不新增（NRST 5→5）。
 18. **离线 A* 路由**：读全板 393 焊盘（net/layer/坐标/形状）→ 10 mil 栅格「到焊盘边缘距离」场（RECT 用半对角线；顶层障碍=全部异网焊盘，底层=仅层 12 THT 焊盘）→ 可行格净空 ≥18 mil 且避隔离带/孔禁布/板边 → 过孔格另需距全部焊盘（含同网）≥40 mil → 顶层 A* 到过孔格、底层 A* 到 THT 焊盘 + string-pulling → NRST 4 段 + 1 过孔；近似模型（distance 场）不足以正式布线净空签核（LED11_A 探索中曾因模型差 2 条 Clearance Error，正式阶段须真实净空检查）。
 
+19. **官方极速自动布线器（Step 2.8 实测）**：`pcb_Document.startAutoRouting({optimization:2, existingPrimitiveMode:'keep', engineConfig})` 返回 `{jobId:'fe-auto-…'}` 立即返回（实测 0–1 ms），用 `getAutoJobStatus(jobId)` 轮询到 `running→completed`、`getAutoJobLog(jobId)` 读 `{logs:[{level,message}], progress, result:null}`（极速引擎 `result` 恒 `null`）。**全板 74 网直接跑**（探索，未入探针）：默认网格 pitch 1.9685 mil → `grid 3606×2407`，单 pass 就要数分钟；改 `engineConfig.grid.pitch=5` → `grid 1423×951`，首轮 ~11 s 布完 66 网、8 网 open（BST_B/BST_A/LO_A/LO_B/SW_B/SEC_B/VOUT_F/5V_SEC），随后主协商 pass 到 pass 22 仍 `best 8 open`（`pf early stop`），**623 s 未进终态**（job 停在 running/20%），`cancelAutoJob` 后几何不提交（`countsBefore==countsAfter`，符合文档「只在 completed 提交」）。→ **不能把极速引擎当整板一键布线**；`pfPasses/rounds` 字段未改变该行为。
+20. **skipNets 后作业 ~13 s 完成并写回**：`skipNets` 填上面 8 个首轮未通网 → 首轮 0 open，无主协商，~10.7 s `completed`，写回 186 过孔 / 1231 导线（几何清洗「合并共线段 264」；最终回读 1261 段 = 既有 6 + 新增 1255，log 的「导线 1231」是清洗前计数），`重建铺铜 1`（Step 2.6 的 55×43mm GND 覆铜保留并重建）。引擎日志 `segs 1559 vias 186 len 285589 violations 0 open 3V3(2) 5V_PRI(2) GND(2) PGND(3) PWM_A(2) PWM_A_MCU(2) PWM_B(2) PWM_B_MCU(2)`：**自报净空违规 0** 与 DRC Clearance 5→5 一致；但 DRC Connection Error 仍余 **16 网/56 叶**（除 8 个 skip 网外，还有 3V3/5V_PRI/GND/PGND/PWM_A/PWM_B/PWM_A_MCU/PWM_B_MCU 各 2–4 叶——这些网在引擎"sealed precheck"里是被成组保护的半密封网，`sealed .1(3V3) .8(5V_PRI) .4(GND) .2(PGND) .7(PWM_A) …`，引擎判 open 的口径与 DRC 叶子数不完全一致）。**极速引擎把 Inner1(15)/Inner2(16) 当普通布线层用**（L15 145 段 / L16 142 段）→ 正式阶段若内层要做 GND/PGND 平面，必须用 `engineConfig.layers[].use='plane'` 或在 `skipNets` 排除平面网络。默认线宽 10 mil（`auto-cal clr 5.9843/5.9843 neck 10 via 24.0158/12.0078`；本探针未写 classes 宽度档 → 全部新铜 10 mil、过孔 Ø12/24）。`invoke --timeout` 单位是 **毫秒**（传 270 会被当成 270 ms 预算，实测 270 ms 即 `REQUEST_TIMEOUT`）。
+
 ## 4. 未做（下一步，不属本探针）
 
 - 隔离带 3 件例外规则（DRC 已证实全规则 `[2,5,6,7,8]` 会把骑跨件 **T1/U4/PS1** 标为 `Device to Prohibited Region` ×3，正是 ECO-008 E8-04 需“仅这 3 件例外”的依据；探针未加例外/未拆区域）；
 - 按 `docs/19` 就近/热回路/Kelvin/栅极布局规则精摆（含封装原点偏移与实际 courtyard 对齐、跨带件 T1/U4/PS1 固定位；当前粗摆为封装原点=占位框中心）；
-- 整板走线/过孔/覆铜/内层平面分割、PCB DRC 清零（现 2 组：禁止区域 3 件 + 板框–焊盘 2 脚 + 72 网未布线；Step 2.6/2.7 只验证了单网络走线/过孔/覆铜与 2 层跨层整网络布通 API 可用）、DFM、Gerber（严格等 ECO-008 签核 + Round 5 复评之后，严禁虚假 Gerber）；过孔↔覆铜连通性/部分连通 DRC 计数属已知未决，正式阶段以「整网络布通清零」为判据；
+- 整板走线/过孔/覆铜/内层平面分割、PCB DRC 清零（Step 2.7 后 2 组：禁止区域 3 件 + 板框–焊盘 2 脚 + 72 网未布线；Step 2.8 官方极速引擎在粗摆基线上可把未布网从 72 压到 16 网/56 叶且不新增净空违规，但残余 16 网、3 件禁止区域例外、板框–焊盘 2 脚未解，且未做内层平面）、DFM、Gerber（严格等 ECO-008 签核 + Round 5 复评之后，严禁虚假 Gerber）；过孔↔覆铜连通性/部分连通 DRC 计数属已知未决，正式阶段以「整网络布通清零」为判据；Step 2.8 仅粗摆基线（封装原点=占位框中心）上的能力量测，**不是正式布线**；
+- 官方自动布线器的正式用法待定：① `engineConfig.layers[].use='plane'` 内电层（GND/PGND 平面）+ `nets` 是下一步要试的；② 网络类宽度档（`classes[].width/widths/neck`）保证功率网线宽而非全板 10 mil；③ 隔离带 3 件例外（拆区域/白名单）与 `Device to Prohibited Region×3` 的消除；④ 8 个首轮未通网 + 8 个 sealed/open 半通网的人工或分批迭代布线；
 - 附注：本目录约 5.5 MB（含 `PCB1.epcb2`），可随时由 `pcb_probe.py` 重建。
