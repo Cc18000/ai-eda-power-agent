@@ -20,20 +20,22 @@
 
 ---
 
-## 最新变更：v1.8 / ECO-010（2026-12-19，100×100 单板适配）
+## 最新变更：v1.8 / ECO-010 + ECO-011（2026-12-19，100×100 单板适配 + 布局 v1.9 同步）
 
-> 甲方确定 **100×100mm 4 层板框 + 双面布局**；核心板改为 **两排 1×20P 2.54mm 排母（H1/H2）插装**；5V 加 **D14 SS36 防倒灌**；并因面积核算做了磁件/散热迭代（**不改电路拓扑/L 值/环路/固件**）。
+> 甲方确定 **100×100mm 4 层板框 + 双面布局**；核心板改为 **两排 1×20P 2.54mm 排母（H1/H2）插装**；5V 加 **D14 SS36 防倒灌**；并因面积核算做了磁件/散热迭代（**不改电路拓扑/L 值/环路/固件**）。**ECO-011** 按甲方反馈修订禁布区/铣槽并出 **布局 v1.9**（顶 19 高大件 / 底 121；真实 EDA DRC Clearance 0、Prohibited Region 0；75 网待布线）。
 
-| 项 | v1.8 / ECO-010 内容 |
+| 项 | v1.8 / ECO-010 + ECO-011 内容 |
 |---|---|
-| 变更权威 | [docs/ECO/ECO-010.md](docs/ECO/ECO-010.md) |
-| 布局方案（PCB 输入） | [docs/23-100x100双面布局方案.md](docs/23-100x100双面布局方案.md)（U1 引脚表、隔离带/槽、双面分配、布局门禁） |
+| 变更权威 | [docs/ECO/ECO-010.md](docs/ECO/ECO-010.md) · [docs/ECO/ECO-011.md](docs/ECO/ECO-011.md) |
+| 布局方案（PCB 输入） | [docs/23-100x100双面布局方案.md](docs/23-100x100双面布局方案.md) · [docs/24-布局v19与禁布区答复.md](docs/24-布局v19与禁布区答复.md) |
 | 原理图 v1.8 | `hardware/eda/main_power_v18/`（**另存**，不覆盖甲方 GUI 打开的旧 v1.7 工程）：**140 器件 / 75 网络 / 363 引脚 / 28 NC**；verify **65/65**；DRC **0 error / 5 warn**（ATTRMATCHCODE 4 组 97 件 + CHECKFLOATPIN 28 脚）；vs v1.7 仅 D14+5V_MCU+5V_SEC 变化（`netlist_diff_v17_v18.json` pass） |
-| BOM v1.7 | `hardware/bom/BOM_v1.7.csv`（**82 行 / 210 件**，U1 自备不计价，采购 209 件）+ `ORDER_CHECKLIST_v1.7.md` + `LCSC_MAP_v1.7.json`；自检 **49/49**；预算 **¥225.27–368.20**（≤¥500）；v1.2–v1.6 冻结字节不变 |
-| 关键 BOM 变化 | U1 → 自备；**H1,H2 = 2×1×20P 2.54mm 排母 8.5mm（C53244563）**（修正 v1.6 的 2×20P 错误）；**D14 SS36（C52191496）**；**L2/L3 → EE30/15/7 PC40 带气隙自绕**（1mH 80T/0.75mm、2.2mH 102T/0.65mm；包络 35×27，替代 T157-26）；**Q5/Q6 去散热片**（裸 TO-220，ΔT≤19℃）；HS/TPAD 各 6 件；**PCB 100×100mm / BASE1 100×100 / ST5–8 16mm（C3010640）** |
-| 面积证明 | 100×100 次级区双面可用 8,347 mm²，需求 **6,117 mm² → 73.3%**（未改前 9,636 = 115% 放不下）；布局需底面放 1 组插件（如 L3+L1+C2/C3） |
-| 状态/下一步 | 旧 v1.7 工程与 PCB2 保持原样未动；**PCB 布局从 v1.8 重新开始**（布局门禁 → 布线 → DRC → DFM/Gerber → 复评才下 PCB 单）；文档全量回写（计数/旧 BOM 引用）待下一批；残余 R-15…R-21 见 ECO-010 §4 |
-| 全量回归 | `bash tools/test/run_all.sh` → **ALL_PASS**（15:40 复跑，日志 `.workbuddy/overnight/last_test.log`）；4 个 PCB 探针的签核守卫已对齐 v1.8 基线占位（`hardware/eda/main_power_v18/.../pcb/PCB1.epcb2`），旧 `hardware/eda/main_power/`（v1.7+甲方 GUI 的 PCB2）不再作占位断言 |
+| PCB 布局 v1.9 | `hardware/eda/main_power_pcb_v19/MainPower_PCB_v19c/` + `hardware/pcb/placement_v19.json` / `footprint_lock_v19.json` / `layout_v19_{top,bottom}.png`：**140/140** 摆位（顶 19 / 底 121）；安装孔 **(6,5)(94,6)(32.5,84)(32.5,15)**；隔离带 X=37.5–43.5mm 多层禁铜（不禁元件；跨带 T1/PS1/ADuM1200）；**取消 2mm 铣槽**；DRC Clearance 0 / Prohibited 0 / Connection 75 网未布线（待布线，不下 PCB 单） |
+| BOM v1.7 | `hardware/bom/BOM_v1.7.csv`（82 行 / 210 件，U1 自备不计价，采购 209 件）+ `ORDER_CHECKLIST_v1.7.md` + `LCSC_MAP_v1.7.json`；自检 49/49；预算 ¥225.27–368.20（≤¥500） |
+| **BOM v1.8（当前）** | `hardware/bom/BOM_v1.8.csv`（**80 行 / 198 件**，U1 自备不计价，采购 **197** 件）+ `BOM_v1.8_summary.md` + `bom_v1.8_check.json`（自检 **53/53 PASS**）+ `LCSC_MAP_v1.8.json`（140 项与 EDA v1.8 crosscheck 0 差异）；预算 **¥222.27–363.70**（≤¥500）；ECO-011 仅结构行变化：**HS/TPAD 两行取消**（Q1–Q6 全裸 TO-220）、Q1–Q4 散热注、PCB/BASE1 新孔位与无槽/隔离带口径；**电子料不变**；v1.2–v1.7 冻结字节不变 |
+| 关键 BOM 变化 | U1 → 自备；**H1,H2 = 2×1×20P 2.54mm 排母 8.5mm（C53244563）**（修正 v1.6 的 2×20P 错误）；**D14 SS36（C52191496）**；**L2/L3 → EE30/15/7 PC40 带气隙自绕**（1mH 80T/0.75mm、2.2mH 102T/0.65mm；包络 35×27，替代 T157-26）；**Q1–Q6 全裸 TO-220 无散热片**（ΔT≤19℃）；**PCB 100×100mm / BASE1 100×100（新 4 孔） / ST5–8 16mm（C3010640）** |
+| 面积证明 | 100×100 次级区双面可用 8,347 mm²，需求 **6,117 mm² → 73.3%**（未改前 9,636 = 115% 放不下）；布局 v1.9 实际占比：PRI 顶 37.6% / 底 27.3%，SEC 顶 72.5% / 底 58.1%（全部 ≤85%） |
+| 状态/下一步 | 旧 v1.7 工程与 PCB2 保持原样未动；**PCB 布线下一次**（4 层布线 → 布线后 DRC 0 → 丝印/极性/防反插 → DFM/Gerber → 复评才下 PCB 单）；残余 R-15…R-17 见 ECO-011 §6（R-17 BOM v1.8 已闭环） |
+| 全量回归 | `bash tools/test/run_all.sh` → **ALL_PASS**（17:42 复跑，日志 `.workbuddy/overnight/last_test.log`）；4 个 PCB 探针的签核守卫已对齐 v1.8 基线占位（`hardware/eda/main_power_v18/.../pcb/PCB1.epcb2`），旧 `hardware/eda/main_power/`（v1.7+甲方 GUI 的 PCB2）不再作占位断言 |
 
 ---
 
