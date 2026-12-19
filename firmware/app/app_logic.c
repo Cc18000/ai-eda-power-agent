@@ -6,8 +6,8 @@
  *            d_ff=clamp(Vref/Vboost,0,0.85) + bumpless 偏置；输出饱和时条件冻结（抗饱和）。
  *          - CC 电流环：增量式 PI（Q8 系数，移植 tools/sim kp_i/ki_i）；d_i 超限输出小于
  *            电压环时接管（CC），电压环冻结；恢复 CV 时用偏置+d_ff 从当前占空比无扰起步。
- *          - 限流包络：ps_ilimit_ma(Vref, Iset)=min(Iset,1A,16W/Vref)（RUN；POUT_MAX_MW=16W，ECO-014）；
- *            BUCK_SOFT 再与 BUCK_SOFT_ILIM_MA（默认 0.8A）取小。
+ *          - 限流包络：ps_ilimit_ma(Vref, Iset)=min(Iset,1A,14W/Vref)（RUN；POUT_MAX_MW=14W，ECO-017）；
+ *            BUCK_SOFT 再与 BUCK_SOFT_ILIM_MA（默认 1.0A，ECO-017）取小。
  *          - Boost 电压环：Type III + 前馈 1−Vbus/Vbref（与 tools/sim 一致）；BOOST_SOFT
  *            期间 K_eff = ps_boost_k_q16(Vbus_meas, 65V 冻结参考) × APP_BOOST_SOFT_K_MULT(18)；
  *            |Vboost−Vset|<300mV 连续 10ms 后切回调度 K（状态仍 BOOST_SOFT），
@@ -766,7 +766,7 @@ static void boost_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logi
         uint64_t p_out_mw = ((uint64_t)in->vout_mv * (uint64_t)in->iout_ma) / 1000u;
         uint64_t p_sum = p_bleed_mw + p_out_mw;
         int32_t p_inst_q8;
-        if (p_sum > 60000ULL) p_sum = 60000ULL;      /* 限幅防溢出（远大于 16W 量程） */
+        if (p_sum > 60000ULL) p_sum = 60000ULL;      /* 限幅防溢出（远大于 14W 量程） */
         p_inst_q8 = (int32_t)(p_sum << 8);
         c->boost_p_est_q8 = ema_q8(c->boost_p_est_q8, p_inst_q8, APP_BOOST_LOAD_EMA_ALPHA_Q16);
     }
@@ -1088,7 +1088,7 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
     }
 
     case APP_ST_BUCK_SOFT:
-        /* CH3 软启：参考按 BUCK_SOFT_RAMP 升到 Vset；限流 min(Iset, 0.8A, 16W/Vref)；
+        /* CH3 软启：参考按 BUCK_SOFT_RAMP 升到 Vset；限流 min(Iset, 1.0A, 14W/Vref)（ECO-017）；
          * |Vout−Vset|≤0.15V 连续 20ms；超时 500ms */
         o->inv_en = 1;
         o->moe = 1;

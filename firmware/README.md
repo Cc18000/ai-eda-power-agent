@@ -1,12 +1,12 @@
 # 固件工程（v1.6：ECO-007 PTC 补偿 / LOFC 加速 / 硬件 Vout OVP / 过冲封波）
 
-> 基线：v1.3 + ECO-004 + ECO-005（v1.4）+ ECO-006（v1.5）+ **ECO-007（v1.6 生效）**；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`docs/ECO/ECO-005.md`、`docs/ECO/ECO-006.md`、`docs/ECO/ECO-007.md`。
+> 基线：v1.3 + ECO-004 + ECO-005（v1.4）+ ECO-006（v1.5）+ **ECO-007（v1.6 生效）**；**ECO-017（2026-12-20）固件参数更新：`POUT_MAX_MW=14000`（14W 连续/15W 短时）、`BUCK_SOFT_ILIM_MA=1000`（1.0A 软启限流，R-03 关闭）；环路系数/保护阈值不变**；对应设计：`docs/15-控制与固件详细设计.md`、`docs/14-硬件详细设计计算书.md`、`docs/ECO/ECO-005.md`、`docs/ECO/ECO-006.md`、`docs/ECO/ECO-007.md`、`docs/ECO/ECO-017.md`。
 > 本文件按 v1.6 现状维护（旧版中 ±40 mV / 40–80 mA / K×16 / 0.3 A / 1 V/ms / 4.7 k / 恒开 Boost slew / LOFC 5 ms/0.5× / F2 在反馈环内 等口径均已作废）。
 
 ## 1. 当前状态（如实）
 
 - **主机测试（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 警告 0 失败）**
-  - `tools/test/test_ps_ctrl_core.c`：**27 checks**（Biquad Q31 vs 双精度、功率包络 16W/ECO-014、增益调度、保护掩码）。
+  - `tools/test/test_ps_ctrl_core.c`：**27 checks**（Biquad Q31 vs 双精度、功率包络 14W/ECO-017（原 16W/ECO-014）、增益调度、保护掩码）。
   - `tools/test/test_app_logic.c`：**318 checks**（状态机/软启/保护/CC/D1–D4/E5-28..31 + ECO-006 E6-02/03 + ECO-007 E7-03/04/05/10 新断言）。
   - `tools/test/test_bsp_logic.c`：**88 checks**（`app_cmd.c` 串口命令执行 ≥30 例、`bsp_uart_parse` 33 例边界/非法值、`app_control_set_*` 步进校验、`bsp_adc` 换算/新分压 K、ADC-DMA 链接主机桩验证、PB13 故障输入与异步故障请求）。
   - 合计 **433 checks**（27+318+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
@@ -74,7 +74,7 @@ bash tools/test/syntax_check.sh
 > `test_bsp_logic.c` 链接 `tools/test/hal_stub/hal_stub.c`（**非真实 HAL**）：只提供寄存器后备与调用跟踪，
 > 不能替代真实 STM32CubeF1 HAL 编译与上板验证；`syntax_check.sh` 只用桩头文件做 `-fsyntax-only`。
 
-## 4. 策略/宏口径（v1.6）
+## 4. 策略/宏口径（v1.6 + ECO-017）
 
 宏由 `tools/sim/gen_fw_params.py` 生成到 `app_ctrl_params.h`（**禁止手改**），`app_logic.h` 仅提供 `#ifndef` 回落默认值：
 
@@ -89,12 +89,12 @@ bash tools/test/syntax_check.sh
 | Boost burst 功率估计 | `p_inst ≈ Vboost²/22 kΩ（R4 泄放）+ Vout×Iout`（mW，Buck 效率≈1 近似）；`p_est` EMA τ=2 ms；`p_tgt=clamp(2·p_est, 0.35, 2.0) W`；`dp=min(dff, sqrt(p_tgt/kp))`，`kp=0.5·vv/(vv−Vbus)·Vbus²·TSW/L` | E5-29（与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径的可测量近似） |
 | **PTC 压降补偿（E7-03）** | `vref_comp = vref + min(Iout_mA×BUCK_PTC_COMP_MOHM/1000, BUCK_PTC_COMP_MAX_MV)`；`BUCK_PTC_COMP_MOHM=100`（0.10 Ω）、`BUCK_PTC_COMP_MAX_MV=150`；仅 CV 电压环（前馈/误差/burst 中心）使用；保护/OVP/CC/状态判据仍用原 `vref/vset`。残差（实阻 0.02–0.12 Ω − 0.10 Ω）：**1 A 时 +80/−20 mV**（0.45 A +36/−9 mV），精度口径 J2 端 ≥5 V 档 ±(1%+80 mV)、0.5–5 V 档 ±(1%+100 mV) | E7-03 / R3-1-02 / R-14 |
 | **CV 过冲封波（E7-10）** | `buck_control`（RUN 与 BUCK_SOFT，CV 路径）：`Vout > vref_comp + BUCK_OVERSHOOT_GUARD_MV(300 mV)` → 立即 `duty=0`（不经 slew、抑制 burst 小脉冲）并锁存 `buck_ovs_suspend=1`；`Vout < vref_comp + BUCK_OVERSHOOT_RELEASE_MV(100 mV)` → 解除恢复 Type III（回差 200 mV，冻结 biquad 后继续）；CC 模式不生效。用于限制 F2 开路=负载断开（1A 突卸到 9.1 kΩ 分压）时 C3/L3 过冲（sim 原 14.07 V > OVP 14 V） | E7-10 / sim_eco007 |
-| **功率包络（ECO-014 R-23）** | `ps_ilimit_ma(Vref,Iset)=min(Iset, 1 A, POUT_MAX_MW/Vref)`，`POUT_MAX_MW=16000`（16W 连续 / 17W 短时）；**≤16 V 由 1A 封顶**；24V→666 mA、30V→533、36V→444、48V→333、55V→290 mA。来源：方案A 单管反激 PER1405-20W，后级 0.846 → 16W 连续 | ECO-014 §1.2 / R-23 |
-| Buck 软启 | 0.5 V/ms，限流 `min(Iset, 0.8 A, 16 W/Vref, BUCK_SOFT_ILIM_MA=800 mA)`，超时 500 ms | ECO-003 D2 + ECO-014 |
+| **功率包络（ECO-017，原 ECO-014 R-23）** | `ps_ilimit_ma(Vref,Iset)=min(Iset, 1 A, POUT_MAX_MW/Vref)`，`POUT_MAX_MW=14000`（**14W 连续 / 15W 短时**；ECO-017 §2 / P5：22 V/Lm_min 峰流 2.86 A=77% Isat，原 16W→3.68A=99%）；**≤14 V 由 1A 封顶**；24V→583 mA、30V→466、36V→388、48V→291、55V→254 mA。来源：方案A 单管反激 PER1405-20W/POE40Q-24ED，后级 0.846 → 14W 连续 | ECO-017 §2.2 / P5 |
+| Buck 软启 | 0.5 V/ms，限流 `min(Iset, 1.0 A, 14 W/Vref, BUCK_SOFT_ILIM_MA=1000 mA)`，超时 500 ms；12 V/1 A、5 V/1 A 冷启可达设定（ECO-017 关闭 R-03，原 0.8 A 停在 ≈9.6 V） | ECO-003 D2 + ECO-017 |
 | Boost 软启斜坡/超时 | 0.4 V/ms，超时 400 ms；BUCK_SOFT abs(Vout−Vset)≤0.15 V 稳定 20 ms，超时 500 ms | ECO-003 D2/D4 |
 | 预充/旁路 | Vbus 18–25.5 V 稳定 20 ms → BYPASS；PB14=1 后 20 ms 复核；超时 300 ms | ECO-001 E11 |
 | 保护 | Vout OVP 2 次（相对阈值走 τ≈3.2 s 衰减包络 + 绝对 58 V）；Vboost OVP 3 次（基准 `max(Vbref,Vbset)` + τ≈3.2 s 包络 + 绝对 72 V）；Vbus UVLO/OVP 10 次；软件 OCP >1.25 A 持续 5 ms；**LOFC（E7-04）**；**硬件 Vout OVP 识别（E7-05）**；BKIN 立即锁存 | ECO-001/003/006/007 + E5-31 |
-| **LOFC（E6-02/E7-04）** | `BUCK_SOFT`（且 `Vref≥90%×Vset`）与 `RUN` 中：Buck 占空比命令 ≥0.90（`APP_LOOP_OPEN_DUTY_Q16=58982`）**或处于轻载 burst**，且 `Vout < 0.25×Vref`（1/4），连续 **2 tick（0.2 ms）** → `FAULT(0x0C LOOP_OPEN)`；条件解除即清零；`BUCK_SOFT` 优先于 500 ms `BUCK_FAIL`。12 V/1 A 冷启卡在 ≈9.58 V（>3 V）不误触发（走 500 ms `BUCK_FAIL`）；正常软启/RUN 加载/下调设定/CC 限流不误触发。**语义：反馈开路（Rsh/分压断线，Vout≈0）后备保护；F2 已回退至电压反馈点之后，脱扣只断开 J2、反馈环仍闭合，不触发 LOFC。** | E6-02/E7-04 / R3-1-02 |
+| **LOFC（E6-02/E7-04）** | `BUCK_SOFT`（且 `Vref≥90%×Vset`）与 `RUN` 中：Buck 占空比命令 ≥0.90（`APP_LOOP_OPEN_DUTY_Q16=58982`）**或处于轻载 burst**，且 `Vout < 0.25×Vref`（1/4），连续 **2 tick（0.2 ms）** → `FAULT(0x0C LOOP_OPEN)`；条件解除即清零；`BUCK_SOFT` 优先于 500 ms `BUCK_FAIL`。软启重载 CC 平台停在 9.58 V（>0.25×Vref=3 V）不误触发（走 500 ms `BUCK_FAIL`）；ECO-017 起软启限流 1.0 A，12 V/1 A / 5 V/1 A 冷启可达设定（R-03 关闭）；正常软启/RUN 加载/下调设定/CC 限流不误触发。**语义：反馈开路（Rsh/分压断线，Vout≈0）后备保护；F2 已回退至电压反馈点之后，脱扣只断开 J2、反馈环仍闭合，不触发 LOFC。** | E6-02/E7-04 / R3-1-02 |
 | **硬件 Vout OVP 识别（E7-05）** | `BKIN`（U8-1 OCP 与 U8-7 硬件 Vout OVP 开漏线与）时按最近 `Vout` 采样分类：`Vout > APP_HW_OVP_VOUT_MV(56000 mV)` → `FAULT(0x0D HW_OVP)`，否则 `0x01 HW_OCP`；锁存/全关/RESET 规则同其它 FAULT | E7-05 / R3-1-01 / R1-13 |
 | 设定 API 步进 | `set_vset`：0.1 V（100 mV 整数倍，500..55000）；`set_iset`：10 mA（50..1000）；`set_vbset`：0.5 V（500 mV 整数倍，30000..65000）；联锁 Vboost≥Vout+3 V | E5-32 / R2-15 |
 | 外部故障请求 | `app_control_fault()` 只写 `volatile req_fault_code`，下一 10 kHz tick 在 ISR 内调用 `app_logic_fault()`；`bsp_gpio_fault_in()`（PB13 低有效）OR 进 `bkin_flag` | E5-32 / R2-15 |
@@ -180,7 +180,7 @@ PB0/PB1 = 按键（上拉，低=按下）。
   1. 增益调度 `ps_buck_k_q16`/`ps_boost_k_q16` 改为 32 位定点（Q16 乘法 + 常数倒数或分段查表），
      或移到 1 kHz 慢路径缓存（Vbus/Vboost 在 1 ms 内变化很小，前馈/增益用缓存值）；
   2. 前馈除法的 Vboost/Vbref 除法改 32 位或 1 kHz 更新；
-  3. `ps_ilimit_ma` 的 `16 W/Vref` 改查表/倒数近似（Vref 0.5 V/ms 斜坡下变化慢）；
+  3. `ps_ilimit_ma` 的 `14 W/Vref` 改查表/倒数近似（Vref 0.5 V/ms 斜坡下变化慢）；
   4. 保留条件冻结的 biquad 不动（环路系数/零极点不改）；必要时把 Boost/Buck 的 `i_load_est`、
      `p_est` EMA 已在 ISR 内只有乘法移位，无除法。
 - 上述优化均需重跑 `test_ps_ctrl_core`/`test_app_logic` 与 EVT 实测，不在 ECO-005 实施。
@@ -210,7 +210,7 @@ PB0/PB1 = 按键（上拉，低=按下）。
 4. 上板调试顺序：安全态上电（PB14=0/MOE=0）→ TIM1 50 kHz/CH2 反相/最小脉宽 → ADC 触发点/5 组平均 →
    BKIN 注入（拉低 PB12/PB13，确认 MOE 清零、`FAULT 01`、RESET 需放电）→ 预充旁路时序 →
    BOOST_SOFT（冻结 65V×18、|Vboost−Vset|<0.3V×10ms 交接、Vboost≥Vset−1.5V×10ms 进 BUCK_SOFT）→
-   BUCK_SOFT（0.5 V/ms、0.8 A 限流）→ CC/CV 阶跃 → D1/D4 burst 纹波 → 串口命令/CSV → OLED → IWDG。
+   BUCK_SOFT（0.5 V/ms、1.0 A 限流，ECO-017）→ CC/CV 阶跃 → D1/D4 burst 纹波 → 串口命令/CSV → OLED → IWDG。
 
 **上板待办清单**：
 - [ ] 安装 `arm-none-eabi-gcc` + CubeF1 HAL 包，合并 CubeMX 工程并完成真实编译（当前不得声称已编译）
@@ -219,10 +219,10 @@ PB0/PB1 = 按键（上拉，低=按下）。
 - [ ] BKIN / PB13 注入测试：硬件封波时间、MOE 清零、逻辑锁存 `FAULT 01`、RESET 放电门槛
 - [ ] 预充/旁路时序（Vbus 20 ms 稳定、PB14 吸合）实测
 - [ ] D1/D4：Buck burst 纹波（目标 ≤100 mVpp）、Boost 软启峰值（≤Vset+1.5 V）与轻载 DCM burst（p_est、±300 mV）
-- [ ] D2：12 V/1.0 A 冷启动受限（软启 0.8 A 停在 ≈9.6 V，ECO-005 R-03 维持：先空载/轻载启动再接满载）；
-      55 V/0.45 A 满载启动验证
-- [ ] LOFC（E6-02/E7-04）：12 V/1 A、55 V/0.45 A 稳态后模拟 Rsh/反馈分压开路（拉低 VOUT 采样）→ 2 tick（0.2 ms）内 `FAULT 0C`、PB14=0；空载 burst 同样触发；12 V/1 A 冷启卡 9.58 V 走 `BUCK_FAIL` 不误报；F2 脱扣（反馈环外）不触发 LOFC、输出保持
-- [ ] PTC 补偿（E7-03）：12 V/1 A、55 V/0.45 A、5 V/1 A 实测 J2 端电压；残差目标 1 A +80/−20 mV，按需校准 `BUCK_PTC_COMP_MOHM`
+- [ ] D2：12 V/1.0 A、5 V/1.0 A 满载冷启验证（ECO-017 软启限流 1.0 A，R-03 固件侧已关闭；12 V 峰流 EVT 实测）；
+      55 V/0.25 A 满载启动验证（14 W 连续包络内）
+- [ ] LOFC（E6-02/E7-04）：12 V/1 A、55 V/0.25 A 稳态后模拟 Rsh/反馈分压开路（拉低 VOUT 采样）→ 2 tick（0.2 ms）内 `FAULT 0C`、PB14=0；空载 burst 同样触发；BUCK_SOFT 重载 CC 卡 9.58 V 走 `BUCK_FAIL` 不误报；F2 脱扣（反馈环外）不触发 LOFC、输出保持
+- [ ] PTC 补偿（E7-03）：12 V/1 A、55 V/0.25 A、5 V/1 A 实测 J2 端电压；残差目标 1 A +80/−20 mV，按需校准 `BUCK_PTC_COMP_MOHM`
 - [ ] 硬件 Vout OVP（E7-05）：注入 Vout 58 V 经 U8-7 拉低 BKIN → `FAULT 0D HW_OVP`、PB14=0；Vout<56 V BKIN 仍报 0x01 HW_OCP
 - [ ] 过冲封波（E7-10）：12 V/1 A 稳态断开 F2/突卸负载（仅 9.1 kΩ 预负载）录 Vout 峰、L3 电流、duty=0 封波，确认 Vout 峰 <14 V 不触 OVP/FAULT
 - [ ] slew（E6-03）：录 RUN 轻载→6.5 W/25 W 阶跃 Vboost 谷值与 iL 峰（目标与 sim 一致：25 W iLpk<2.5 A、无 guard/OVP 误越），确认 BOOST_SOFT 软启斜率仍受 0.005/tick 限制

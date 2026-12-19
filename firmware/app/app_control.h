@@ -93,7 +93,7 @@ uint8_t app_control_set_vset(app_ctx_t *ctx, uint32_t vset_mv);
 /**
  * @brief 设置输出限流设定
  * @param ctx     应用上下文
- * @param iset_ma 目标电流（mA，10mA 步进，50..1000；实际限流再受 16W/Vout 包络约束；非 10mA 整数倍拒绝）
+ * @param iset_ma 目标电流（mA，10mA 步进，50..1000；实际限流再受 14W/Vout 包络约束；非 10mA 整数倍拒绝）
  * @return APP_SET_OK / APP_SET_ERR_RANGE
  */
 uint8_t app_control_set_iset(app_ctx_t *ctx, uint16_t iset_ma);

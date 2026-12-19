@@ -16,7 +16,7 @@
  *              -> BOOST_SOFT(CH4，参考 0.4V/ms；增益 ps_boost_k_q16(vbus, 65V) 冻结参考 ×18；
  *                            |Vboost−Vset|<300mV 连续 10ms 切回调度 K 仍在 BOOST_SOFT；
  *                            Vboost≥Vset−1.5V 稳定 10ms 后进 BUCK_SOFT；超时 400ms)
- *              -> BUCK_SOFT(CH3，参考 0.5V/ms，限流 min(Iset,0.8A,16W/V)，|Vout-Vset|<=0.15V 20ms；超时 500ms)
+ *              -> BUCK_SOFT(CH3，参考 0.5V/ms，限流 min(Iset,1.0A,14W/V)/≤BUCK_SOFT_ILIM_MA，|Vout-Vset|<=0.15V 20ms；超时 500ms)
  *              -> RUN <-> STANDBY（OUT OFF 进 STANDBY；OUT ON 由 STANDBY 回 INV_START 重走全流程）
  *            任意状态：BKIN/保护/超时 -> FAULT（锁存，输出全关、PB14=0；RESET 且 Vbus<3V、Vout<0.2V 才回 INIT）
  *
@@ -46,7 +46,7 @@ typedef enum {
     APP_ST_INV_START,    /**< 逆变 50% 固定方波，NTC 预充；Vbus 18..25.5V 连续 20ms（超时 300ms） */
     APP_ST_BYPASS,       /**< PB14=1 旁路 NTC，延时 20ms 后复核 Vbus */
     APP_ST_BOOST_SOFT,   /**< CH4 使能，Vboost 参考 0.4V/ms 升至 VBset；软启增益 K(65V 冻结)×18，交接后回调度 K；超时 400ms */
-    APP_ST_BUCK_SOFT,    /**< CH3 使能，Vout 参考 0.5V/ms 升至 Vset，限流 min(Iset,0.8A,16W/V)；超时 500ms */
+    APP_ST_BUCK_SOFT,    /**< CH3 使能，Vout 参考 0.5V/ms 升至 Vset，限流 min(Iset,1A,14W/V, BUCK_SOFT_ILIM_MA)；超时 500ms */
     APP_ST_RUN,          /**< CV/CC 运行；设定斜坡 Vset 0.5V/ms、VBset 0.1V/ms；轻载 burst */
     APP_ST_STANDBY,      /**< 关 Buck/Boost/逆变，PB14=0；保留采样/OLED；OUT ON 回 INV_START */
     APP_ST_FAULT         /**< 锁存故障，封全部 PWM，PB14=0；需 RESET（且已放电）回 INIT */
@@ -107,7 +107,7 @@ typedef enum {
 #define VBOOST_SET_RAMP_MV_PER_MS 100u       /**< RUN 内 VBset 斜坡 0.1V/ms */
 #endif
 #ifndef BUCK_SOFT_ILIM_MA
-#define BUCK_SOFT_ILIM_MA 800u               /**< D2：软启限流上限 0.8A（app_ctrl_params.h 生成值 800u） */
+#define BUCK_SOFT_ILIM_MA 1000u              /**< D2 + ECO-017：软启限流上限 1.0A（app_ctrl_params.h 生成值 1000u；原 0.8A） */
 #endif
 #ifndef BUCK_SOFT_TIMEOUT_MS
 #define BUCK_SOFT_TIMEOUT_MS 500u            /**< Buck 软启超时（ms） */
@@ -367,7 +367,7 @@ typedef struct {
     app_fault_t fault;        /**< 锁存故障码 */
     uint32_t vref_mv;         /**< 斜坡后的 Vout 参考（mV） */
     uint32_t vbref_mv;        /**< 斜坡后的 Vboost 参考（mV） */
-    uint16_t ilim_ma;         /**< 当前生效的 Buck 限流（mA）：min(Iset,1A,16W/Vref)，软启再 ≤BUCK_SOFT_ILIM_MA */
+    uint16_t ilim_ma;         /**< 当前生效的 Buck 限流（mA）：min(Iset,1A,14W/Vref)，软启再 ≤BUCK_SOFT_ILIM_MA */
     uint8_t mode_cv;          /**< 1=CV（电压环），0=CC（电流环接管、电压环冻结） */
     uint8_t buck_burst;       /**< 1=Buck 轻载 burst 模式激活 */
     uint8_t buck_suspend;     /**< 1=burst 内暂停 Buck 脉冲（Vout≥Vref+33mV，duty=0） */

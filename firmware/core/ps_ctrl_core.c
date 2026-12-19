@@ -50,7 +50,7 @@ uint16_t ps_ilimit_ma(uint32_t vout_set_mv, uint16_t iset_ma)
 {
     uint32_t v = vout_set_mv;
     if (v < VOUT_MIN_MV) v = VOUT_MIN_MV;
-    uint32_t p_lim = (uint32_t)POUT_MAX_MW * 1000u / v; /* POUT_MAX_MW[mW]*1000 / Vout[mV] → mA；ECO-014: 16W→16V 以上按 16W/V 限流 */
+    uint32_t p_lim = (uint32_t)POUT_MAX_MW * 1000u / v; /* POUT_MAX_MW[mW]*1000 / Vout[mV] → mA；ECO-017: 14W→14V 以上按 14W/V 限流 */
     uint32_t lim = iset_ma;
     if (lim > ISET_MAX_MA) lim = ISET_MAX_MA;
     if (lim > p_lim) lim = p_lim;

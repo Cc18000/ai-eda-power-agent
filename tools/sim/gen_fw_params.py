@@ -6,6 +6,8 @@
       tools/sim/out/eco003_params.json（由 sim_system.py 生成，ECO-003 D1–D4 阈值）
 输出：firmware/app/app_ctrl_params.h
 特性：确定性输出（无时间戳）、Q31 系数 + K_nom(Q16) + 全部阈值常量。
+      ECO-017（docs/ECO/ECO-017.md §2.2）：POUT_MAX_MW=14000（14W 连续/15W 短时）、
+      BUCK_SOFT_ILIM_MA=1000（1.0A，仍受 Iset 与 14W/Vout 约束）。
 用法：python tools/sim/gen_fw_params.py
 """
 from __future__ import annotations
@@ -19,6 +21,14 @@ DISC = OUTDIR / "loop_params_discrete.json"
 ECO_PATH = OUTDIR / "eco003_params.json"
 OUT = REPO / "firmware" / "app" / "app_ctrl_params.h"
 Q31 = 1 << 31
+
+# ECO-017（docs/ECO/ECO-017.md §2.2）冻结的固件常量：
+#   - 连续功率包络 16W -> 14W（15W 短时；P5：22V/Lm_min 峰流 2.86A=77% Isat）
+#   - Buck 软启限流上限 0.8A -> 1.0A（12V/1A、5V/1A 冷启，R-03 关闭）
+# 注：tools/sim/out/eco003_params.json 仍按 ECO-003 语义记录 "soft_ilim_ma": 800
+#     （由 sim_system.py 写出）；ECO-017 已冻结提高至 1.0A，故这里用常量，不随其回退。
+POUT_MAX_MW = 14000        # mW，14W 连续（ECO-017 覆盖 ECO-014 的 16000）
+BUCK_SOFT_ILIM_MA = 1000   # mA，1.0A 软启限流上限（ECO-017 覆盖 ECO-003 的 800）
 
 
 def q31(x: float) -> int:
@@ -42,10 +52,10 @@ def main() -> int:
     L.append(" * @file app_ctrl_params.h")
     L.append(" * @brief 电源控制参数（由 tools/sim/gen_fw_params.py 自动生成，请勿手改）")
     L.append(" * @details ECO-015 基线 v1.6 + ECO-012：Vbus 参考 21.5V（VBUS_K_SCHED_REF_MV=21500，实际 Vbus 21.2V）、L3 2.0mH；其余环路系数/阈值沿用 ECO-003/005/006/007。")
-    L.append(" *          - ECO-014（方案A 单管反激，R-23）：功率包络 POUT_MAX_MW=16000（16W 连续/17W 短时），I_limit=min(Iset,1A,16W/Vout)。")
+    L.append(" *          - ECO-014/ECO-017（方案A 单管反激，R-23/P5）：功率包络 POUT_MAX_MW=14000（14W 连续/15W 短时），I_limit=min(Iset,1A,14W/Vout)。")
     L.append(" *          - 电压环：10kHz 数字 Type III（双线性离散，Ts=100us，含 1 拍延迟整定）。")
     L.append(" *          - 系数 b/a 为单位增益离散系数（Q31）；实际增益 = K_eff × 误差，先乘再入环。")
-    L.append(" *          - ECO-003：Buck 轻载 burst/滞回、0.8A 软启限流上限、Boost 增益×18 软启+OVP 守卫+轻载 burst。")
+    L.append(" *          - ECO-003/ECO-017：Buck 轻载 burst/滞回、软启限流上限 1.0A（ECO-017 由 0.8A 提高）、Boost 增益×18 软启+OVP 守卫+轻载 burst。")
     L.append(" */")
     L.append("#ifndef APP_CTRL_PARAMS_H")
     L.append("#define APP_CTRL_PARAMS_H")
@@ -62,7 +72,7 @@ def main() -> int:
     L.append("#define VOUT_MAX_MV             55000u    /**< 55.0V */")
     L.append("#define VOUT_SET_STEP_MV        100u      /**< 设定步进 0.1V */")
     L.append("#define ISET_MAX_MA             1000u     /**< 1.00A */")
-    L.append("#define POUT_MAX_MW             16000u    /**< 16W 连续包络（ECO-014：0.5–55V/1A/16W，17W 短时） */")
+    L.append(f"#define POUT_MAX_MW             {POUT_MAX_MW}u    /**< 14W 连续包络（ECO-017：0.5–55V/1A/14W，15W 短时；P5 22V/Lm_min 峰流 2.86A=77% Isat） */")
     L.append("#define VBOOST_SET_MIN_MV       30000u    /**< 30V */")
     L.append("#define VBOOST_SET_MAX_MV       65000u    /**< 65V */")
     L.append("#define VBOOST_DEFAULT_MV       65000u")
@@ -86,7 +96,7 @@ def main() -> int:
     L.append("#define BUCK_SOFT_RAMP_MV_PER_MS    500u  /**< ECO-003 D2：0.5V/ms（原 1V/ms） */")
     L.append("#define BUCK_SET_RAMP_MV_PER_MS     500u  /**< RUN 内设定斜坡 0.5V/ms */")
     L.append("#define VBOOST_SET_RAMP_MV_PER_MS   100u  /**< RUN 内 VB 斜坡 0.1V/ms */")
-    L.append(f"#define BUCK_SOFT_ILIM_MA       {int(eb.get('soft_ilim_ma', 800))}u      /**< ECO-003 D2：软启限流上限 0.8A；总限流 min(Iset, 0.8A, 16W/Vout) */")
+    L.append(f"#define BUCK_SOFT_ILIM_MA       {BUCK_SOFT_ILIM_MA}u      /**< ECO-003 D2 + ECO-017：软启限流上限 1.0A（12V/5V 1A 冷启，R-03 关闭）；总限流 min(Iset, 1A, 14W/Vout) */")
     L.append(f"#define BUCK_SOFT_TIMEOUT_MS    {int(eb.get('soft_timeout_ms', 500))}u")
     L.append("#define BOOST_SOFT_TIMEOUT_MS   400u")
     L.append("")
@@ -128,7 +138,7 @@ def main() -> int:
     L.append("/* D2 Buck 满载启动 / CC 抗饱和 */")
     L.append(f"#define BUCK_CC_KP_Q16          {int(eb.get('cc_kp_q16', 9830))}     /**< CC PI Kp=0.15 */")
     L.append(f"#define BUCK_CC_KI_TS_Q16       {int(eb.get('cc_ki_ts_q16', 1966))}     /**< CC PI Ki·Ts=0.03（增量式：d += Kp·Δe + KiTs·e） */")
-    L.append("/* 软启：Vref 0.5V/ms、超时 500ms；Ilim=min(Iset,800mA,16W/Vout)。CC 期间冻结电压环；退出时 ctrl 清零并置 u_off=d_i-d_ff 无扰交接 */")
+    L.append("/* 软启：Vref 0.5V/ms、超时 500ms；Ilim=min(Iset,1.0A,14W/Vout)（ECO-017）。CC 期间冻结电压环；退出时 ctrl 清零并置 u_off=d_i-d_ff 无扰交接 */")
     L.append("/* ---- D4 Boost 软启/守卫/轻载 burst ---- */")
     L.append(f"#define BOOST_SOFT_KSCALE_X     {int(ebo.get('soft_kscale_x', 18))}u       /**< 软启期间增益 ×18（参考冻结 65V），|Vboost−Vset|<0.3V 连续10ms 切回 */")
     L.append(f"#define BOOST_SOFT_KSCALE_Q16   ({int(ebo.get('soft_kscale_x', 18))}*65536)  /**< 同值 Q16（如需定点乘法） */")

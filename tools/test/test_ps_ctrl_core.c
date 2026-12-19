@@ -1,7 +1,7 @@
 /**
  * @file test_ps_ctrl_core.c
  * @brief 主机端单元测试：ps_ctrl_core（Biquad Q31 对照双精度、包络、增益调度、保护）
- * 覆盖：25 项（ECO-005 E5-33 清理 ref_init/ref_biquad 死代码，断言数不变）
+ * 覆盖：27 项（ECO-005 E5-33 清理 ref_init/ref_biquad 死代码，断言数不变；ECO-017 包络 14W）
  * 编译运行：
  *   gcc -std=c99 -Wall -Wextra -I firmware/app -I firmware/core \
  *       tools/test/test_ps_ctrl_core.c firmware/core/ps_ctrl_core.c -o build/test_ps_ctrl_core
@@ -68,16 +68,17 @@ int main(void)
     CHECK(fb.e1 == 0 && fb.y3 == 0, "ps_biquad_reset clears history");
     printf("       max_err_boost=%.6f\n", max_err_b);
 
-    /* 3) 功率包络（ECO-014：I_limit = min(Iset, 1A, 16W/Vout)；16V 及以下由 1A 封顶） */
-    CHECK(POUT_MAX_MW == 16000u, "POUT_MAX_MW == 16000u (ECO-014 16W envelope)");
-    CHECK(ps_ilimit_ma(12000, 1000) == 1000, "Ilimit 12V, Iset=1A -> 1000mA (capped by 1A)");
-    CHECK(ps_ilimit_ma(16000, 1000) == 1000, "Ilimit 16V (knee) -> 1000mA");
-    CHECK(ps_ilimit_ma(24000, 1000) == 666, "Ilimit 24V -> 666mA (16W/24V)");
-    CHECK(ps_ilimit_ma(30000, 1000) == 533, "Ilimit 30V -> 533mA");
-    CHECK(ps_ilimit_ma(36000, 1000) == 444, "Ilimit 36V -> 444mA");
-    CHECK(ps_ilimit_ma(48000, 1000) == 333, "Ilimit 48V -> 333mA");
-    CHECK(ps_ilimit_ma(55000, 1000) == 290, "Ilimit 55V -> 290mA");
-    CHECK(ps_ilimit_ma(12000, 500) == 500, "Ilimit 12V, Iset=0.5A -> 500mA");
+    /* 3) 功率包络（ECO-014/ECO-017：I_limit = min(Iset, 1A, 14W/Vout)；14V 及以下由 1A 封顶） */
+    CHECK(POUT_MAX_MW == 14000u, "POUT_MAX_MW == 14000u (ECO-017 14W envelope; was 16000)");
+    CHECK(ps_ilimit_ma(12000, 1000) == 1000, "Ilimit 12V, Iset=1A -> 1000mA (capped by 1A; 14W/12V=1166)");
+    CHECK(ps_ilimit_ma(14000, 1000) == 1000, "Ilimit 14V (knee) -> 1000mA");
+    CHECK(ps_ilimit_ma(24000, 1000) == 583, "Ilimit 24V -> 583mA (14W/24V)");
+    CHECK(ps_ilimit_ma(30000, 1000) == 466, "Ilimit 30V -> 466mA (14W/30V)");
+    CHECK(ps_ilimit_ma(36000, 1000) == 388, "Ilimit 36V -> 388mA (14W/36V)");
+    CHECK(ps_ilimit_ma(48000, 1000) == 291, "Ilimit 48V -> 291mA (14W/48V)");
+    CHECK(ps_ilimit_ma(55000, 1000) == 254, "Ilimit 55V -> 254mA (14W/55V)");
+    CHECK(ps_ilimit_ma(12000, 500) == 500 && ps_ilimit_ma(24000, 500) == 500,
+          "Ilimit Iset=0.5A -> 500mA (12V 由 Iset 封顶；24V 由 Iset 封顶且低于 14W 包络 583)");
     CHECK(ps_ilimit_ma(500, 1000) == 1000, "Ilimit 0.5V -> 1000mA (capped by 1A)");
 
     /* 4) 增益调度 */
