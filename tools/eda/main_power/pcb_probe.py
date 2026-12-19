@@ -14,6 +14,9 @@ hardware/eda/main_power/MainPower_24V_Isolated）：
      隔离铣槽 52..54mm×全高引导线（机械层 14 闭合折线）
   2.6) pcb_26_copper.tmpl.js：走线/过孔/覆铜 能力探针——2 脚顶层网络 2 段狗腿走线（14mil 走廊）+
      GND 通孔 Ø12/24mil + 底层 GND 实心覆铜 55×43mm（rebuildAllCopperRegions），记录 DRC 前后摘要
+  2.7) pcb_27_via_route.tmpl.js：2 层跨层连通探针——混层 2 脚网络 NRST：顶层(1) 1 段（SMD 焊盘→过孔）→
+     NRST 通孔 Ø12/24mil @(6760,3860)mil → 底层(2) 3 段 → THT 焊盘；整网络布通后 DRC Connection Error
+     应清零该网（74→73→72 网），Clearance 不新增（离线 A* 路径见 docs/21 §11）
   3) pcb_30_check.js：回读叠层/器件/板框/机械要素/铜层探针/网络/PCB 网表/PCB 级 DRC（未布线预期不通过）
 最后把副本工程复制回 hardware/eda/main_power_pcb/MainPower_PCB_probe/ 并落 *_report.json 与 probe_summary.json
 
@@ -43,6 +46,7 @@ JS_LINK = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_10_link_import.j
 JS_PLACE_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_20_place.tmpl.js')
 JS_MECH_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_25_mech.tmpl.js')
 JS_COPPER_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_26_copper.tmpl.js')
+JS_VIA_TPL = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_27_via_route.tmpl.js')
 JS_CHECK = os.path.join(ROOT, 'tools', 'eda', 'main_power', 'pcb_30_check.js')
 MECH = {
     'hole_d_mm': 3.2,              # 4×M3 安装孔（非金属化；docs/21 §3.2）
@@ -67,6 +71,14 @@ COPPER = {
     'pour_net': 'GND', 'pour_layer': 2, 'pour_name': 'PROBE_GND_POUR',
     'pour_fill': 'solid', 'pour_preserve_silos': False, 'pour_priority': 0, 'pour_line_mil': 10,
     'pour_rect_mm': [123.0, 63.0, 166.0, 118.0],   # SEC 区 55×43 mm（避开隔离带 50..56 与孔禁布）
+}
+# Step 2.7 跨层（top→via→bottom）整网络布通探针参数：混层 2 脚网络 NRST（Top SMD ↔ THT）
+# 路径：离线 A*（10mil 栅格 / 18mil 净空 / 避隔离带·孔禁布·板边 / 过孔距全部焊盘≥40mil）只读 pad 表求得
+VIA_ROUTE = {
+    'net': 'NRST', 'width_mil': 12,
+    'via': {'x_mil': 6760.0, 'y_mil': 3860.0, 'hole_mil': 12, 'dia_mil': 24},
+    'top': [[6696.1, 3934.5], [6760.0, 3860.0]],
+    'bottom': [[6760.0, 3860.0], [6550.0, 3990.0], [4990.0, 4500.0], [4932.1, 4540.0]],
 }
 
 
@@ -341,6 +353,19 @@ def main():
             (rep26.get('viaCreated') or {}).get('id'), (rep26.get('pourCreated') or {}).get('name'),
             rep26.get('pouredCount'), rep26.get('saved')))
 
+        tpl_v = io.open(JS_VIA_TPL, encoding='utf-8').read()
+        if '/*__CFG__*/null' not in tpl_v:
+            raise RuntimeError('via route template placeholder missing')
+        js27 = tpl_v.replace('/*__CFG__*/null', json.dumps(VIA_ROUTE, ensure_ascii=False))
+        js27_path = os.path.join(TMP, 'pcb_27_via_route_run.js')
+        with io.open(js27_path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(js27)
+        rep27 = invoke_js(sid, js27_path, 240000)
+        write_json(os.path.join(OUT_DIR, '02d_via_route_report.json'), rep27)
+        print('[pcb_probe] step2.7 via_route: net=%s via=%s top=%s bottom=%s saved=%s' % (
+            (rep27.get('via') or {}).get('net'), (rep27.get('via') or {}).get('id'),
+            len(rep27.get('topLines') or []), len(rep27.get('bottomLines') or []), rep27.get('saved')))
+
         rep3 = invoke_js(sid, JS_CHECK, 300000)
         write_json(os.path.join(OUT_DIR, '03_check_report.json'), rep3)
         print('[pcb_probe] step3 check: comps=%s nNets=%s pcbNetComponents=%s pcbNetNets=%s drcPass=%s' % (
@@ -434,12 +459,61 @@ def main():
         problems.append('copper track did not clear Connection Error for %s' % pick.get('net'))
     if cl0.get('leafCount') != cl1.get('leafCount'):
         problems.append('copper introduced clearance errors: %s -> %s' % (cl0.get('leafCount'), cl1.get('leafCount')))
-    if len(rep3.get('copperLines') or []) != 2:
-        problems.append('check copperLines %s != 2' % len(rep3.get('copperLines') or []))
-    if len(rep3.get('copperVias') or []) != 1:
-        problems.append('check copperVias %s != 1' % len(rep3.get('copperVias') or []))
+    if len(rep3.get('copperLines') or []) != 2 + (len(VIA_ROUTE['top']) - 1) + (len(VIA_ROUTE['bottom']) - 1):
+        problems.append('check copperLines %s != %s' % (len(rep3.get('copperLines') or []),
+                                                       2 + (len(VIA_ROUTE['top']) - 1) + (len(VIA_ROUTE['bottom']) - 1)))
+    if len(rep3.get('copperVias') or []) != 2:
+        problems.append('check copperVias %s != 2' % len(rep3.get('copperVias') or []))
     if len(rep3.get('copperPours') or []) != 1:
         problems.append('check copperPours %s != 1' % len(rep3.get('copperPours') or []))
+
+    # Step 2.7 跨层（顶层→过孔→底层）整网络布通断言：NRST 消除 Connection Error，Clearance 不新增
+    d27_0 = _drc_summary(rep27.get('drcBefore'))
+    d27_1 = _drc_summary(rep27.get('drcAfter'))
+    ce27_0, ce27_1 = d27_0.get('Connection Error') or {}, d27_1.get('Connection Error') or {}
+    cl27_0, cl27_1 = d27_0.get('Clearance Error') or {}, d27_1.get('Clearance Error') or {}
+    vr = VIA_ROUTE
+    via27 = rep27.get('via') or {}
+    top27 = rep27.get('topLines') or []
+    bot27 = rep27.get('bottomLines') or []
+    if rep27.get('saved') is not True:
+        problems.append('via_route saved != true')
+    if via27.get('error') or via27.get('net') != vr['net'] \
+            or abs((via27.get('x') or 0) - vr['via']['x_mil']) > 1e-6 \
+            or abs((via27.get('y') or 0) - vr['via']['y_mil']) > 1e-6 \
+            or abs((via27.get('hole') or 0) - vr['via']['hole_mil']) > 1e-6 \
+            or abs((via27.get('dia') or 0) - vr['via']['dia_mil']) > 1e-6 \
+            or via27.get('type') != 0:
+        problems.append('via_route via invalid: %s' % json.dumps(via27, ensure_ascii=False)[:300])
+    if len(top27) != len(vr['top']) - 1 or any(
+            l.get('error') or l.get('net') != vr['net'] or l.get('layer') != 1
+            or abs(l.get('w', 0) - vr['width_mil']) > 1e-6 for l in top27):
+        problems.append('via_route top lines invalid: %s' % json.dumps(top27, ensure_ascii=False)[:300])
+    if len(bot27) != len(vr['bottom']) - 1 or any(
+            l.get('error') or l.get('net') != vr['net'] or l.get('layer') != 2
+            or abs(l.get('w', 0) - vr['width_mil']) > 1e-6 for l in bot27):
+        problems.append('via_route bottom lines invalid: %s' % json.dumps(bot27, ensure_ascii=False)[:300])
+    nrst_before = next((s.get('n') for s in (ce27_0.get('subs') or []) if s.get('name') == vr['net']), None)
+    nrst_after = next((s.get('n') for s in (ce27_1.get('subs') or []) if s.get('name') == vr['net']), None)
+    if ce27_0.get('subCount') != exp_nets - 1 or ce27_1.get('subCount') != exp_nets - 2:
+        problems.append('via_route connection nets %s -> %s (expect %s -> %s)' % (
+            ce27_0.get('subCount'), ce27_1.get('subCount'), exp_nets - 1, exp_nets - 2))
+    if nrst_before != 2 or nrst_after is not None:
+        problems.append('via_route NRST leaves %s -> %s (expect 2 -> cleared)' % (nrst_before, nrst_after))
+    if ce27_0.get('leafCount') != ce1.get('leafCount') or ce27_1.get('leafCount') != ce1.get('leafCount', 0) - 2:
+        problems.append('via_route connection leafs %s -> %s (expect %s -> %s)' % (
+            ce27_0.get('leafCount'), ce27_1.get('leafCount'), ce1.get('leafCount'), (ce1.get('leafCount') or 0) - 2))
+    if cl27_0.get('leafCount') != cl1.get('leafCount') or cl27_1.get('leafCount') != cl1.get('leafCount'):
+        problems.append('via_route introduced clearance errors: %s -> %s (step2.6 end %s)' % (
+            cl27_0.get('leafCount'), cl27_1.get('leafCount'), cl1.get('leafCount')))
+    if len(rep27.get('nrstLines') or []) != len(top27) + len(bot27):
+        problems.append('via_route readback nrstLines %s != %s' % (len(rep27.get('nrstLines') or []), len(top27) + len(bot27)))
+    if len(rep27.get('nrstVias') or []) != 1:
+        problems.append('via_route readback nrstVias %s != 1' % len(rep27.get('nrstVias') or []))
+    d27_2 = _drc_summary(rep27.get('drcAfterReopenCheck'))
+    if (d27_2.get('Connection Error') or {}).get('subCount') != ce27_1.get('subCount'):
+        problems.append('via_route DRC after save changed: %s -> %s' % (
+            ce27_1.get('subCount'), (d27_2.get('Connection Error') or {}).get('subCount')))
 
     summary = {
         'schema': 'ai_eda.pcb_probe_summary.v1',
@@ -484,6 +558,10 @@ def main():
             'copper_lines': len(lines26),
             'copper_vias': len(vias26),
             'copper_pours': len(pours26),
+            'via_route_top_lines': len(top27),
+            'via_route_bottom_lines': len(bot27),
+            'check_copper_lines_total': len(rep3.get('copperLines') or []),
+            'check_copper_vias_total': len(rep3.get('copperVias') or []),
         },
         'copper': {
             'track': {
@@ -519,8 +597,29 @@ def main():
                 'gnd_connection_after': next((s.get('n') for s in (ce1.get('subs') or []) if s.get('name') == 'GND'), None),
             },
             'via_pour_connectivity': ('EDA 4.1.128 无头实测：覆铜填充持久化且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接'
-                                      '（rebuild 后再重开复测一致）→ 过孔经覆铜连地未获 DRC 认可，正式布线阶段需另验'),
+                                      '（rebuild 后再重开复测一致）；Step 2.7 已证过孔跨层走线被 DRC 认可（NRST 整网络布通清零）→ '
+                                      '该现象不能归因为“过孔不导通”，而属部分连通/覆铜在 DRC 叶子计数上的已知未决行为，'
+                                      '正式阶段连通性以「整网络布通清零」为准'),
             'note': '仅能力探针：单 2 脚网络 2 段狗腿走线 + 1 过孔 + 底层 55x43mm GND 覆铜；不是正式布线/铺铜，不产 Gerber',
+        },
+        'via_route': {
+            'net': vr['net'], 'net_pins': 2, 'mixed_layer_pads': {'top_smd_mil': vr['top'][0], 'tht_mil': vr['bottom'][-1]},
+            'width_mil': vr['width_mil'],
+            'via': {'x_mil': via27.get('x'), 'y_mil': via27.get('y'), 'hole_mil': via27.get('hole'),
+                    'dia_mil': via27.get('dia'), 'type': via27.get('type')},
+            'top_segments': len(top27), 'bottom_segments': len(bot27),
+            'top_waypoints_mil': vr['top'], 'bottom_waypoints_mil': vr['bottom'],
+            'method': '离线 A*（10mil 栅格，18mil 净空，避隔离带/孔禁布/板边，过孔距全部焊盘≥40mil）给出路径，模板只按坐标落线',
+            'drc': {
+                'connection_nets_before': ce27_0.get('subCount'), 'connection_nets_after': ce27_1.get('subCount'),
+                'connection_leafs_before': ce27_0.get('leafCount'), 'connection_leafs_after': ce27_1.get('leafCount'),
+                'nrst_leaves_before': nrst_before, 'nrst_leaves_after': nrst_after,
+                'clearance_leafs_before': cl27_0.get('leafCount'), 'clearance_leafs_after': cl27_1.get('leafCount'),
+            },
+            'conclusion': ('DRC 认可过孔跨层连通：同板 NRST（Top SMD 焊盘↔THT 焊盘）顶层 1 段 → 过孔 → 底层 3 段 整网络布通后'
+                           ' Connection Error 73→72 网、360→358 叶，NRST 清零，Clearance 5→5 不新增。'
+                           '对照观察（探索会话，不入探针）：部分连通（只连网络里 2 个焊盘）的 DRC 叶子响应不稳定——'
+                           '同类相邻焊盘对直连有的 −1 有的不变、重开后一致；故连通性判定只认「整网络布通清零」'),
         },
         'drc': {
             'pcb_drc_pass': rep3.get('drcPass'),
@@ -534,7 +633,7 @@ def main():
         'gerber_generated': False,
         'notes': [
             '仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线）'
-            ' + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜），非最终电气布局',
+            ' + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜）+ 跨层能力（NRST 顶层→过孔→底层 整网络布通，DRC 连接错误清零），非最终电气布局',
             '板框 180x120 与安装孔/隔离带/槽坐标取 docs/ECO/ECO-008-草案.md 方案 A2 与 docs/21 §3，签核前不代表 v1.6 已生效数值',
             '未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、整板布线/铺铜、PCB DRC 清零、DFM、Gerber',
         ],

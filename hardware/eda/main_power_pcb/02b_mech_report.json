@@ -9,7 +9,7 @@
    "y_mm": 6,
    "x_mil": 236.2204724409449,
    "y_mil": 4488.188976377953,
-   "padId": "4bdb25d2ba88f2ee",
+   "padId": "d94c337f6d95eee5",
    "layer": 12,
    "padNumber": "",
    "metallization": false,
@@ -30,7 +30,7 @@
    "y_mm": 6,
    "x_mil": 6850.393700787402,
    "y_mil": 4488.188976377953,
-   "padId": "5773cac73da7c945",
+   "padId": "f754614d91b1d7f3",
    "layer": 12,
    "padNumber": "",
    "metallization": false,
@@ -51,7 +51,7 @@
    "y_mm": 114,
    "x_mil": 236.2204724409449,
    "y_mil": 236.2204724409449,
-   "padId": "e7d25089094d2b2e",
+   "padId": "9255be77be1c0ce9",
    "layer": 12,
    "padNumber": "",
    "metallization": false,
@@ -72,7 +72,7 @@
    "y_mm": 114,
    "x_mil": 6850.393700787402,
    "y_mil": 236.2204724409449,
-   "padId": "33a7a4b0fd16dd71",
+   "padId": "7275def4e11528b7",
    "layer": 12,
    "padNumber": "",
    "metallization": false,
@@ -94,7 +94,7 @@
    "x_mm": 6,
    "y_mm": 6,
    "r_mm": 4.6,
-   "id": "dd3cb01d6a3ea9e4",
+   "id": "1f6300d26095619d",
    "name": "MH_KEEPOUT_1",
    "layer": 12,
    "ruleType": [
@@ -117,7 +117,7 @@
    "x_mm": 174,
    "y_mm": 6,
    "r_mm": 4.6,
-   "id": "58f7de4c3c0a673d",
+   "id": "51a24f303343d71f",
    "name": "MH_KEEPOUT_2",
    "layer": 12,
    "ruleType": [
@@ -140,7 +140,7 @@
    "x_mm": 6,
    "y_mm": 114,
    "r_mm": 4.6,
-   "id": "d52f2a8a64acb570",
+   "id": "7929474077f7a1fd",
    "name": "MH_KEEPOUT_3",
    "layer": 12,
    "ruleType": [
@@ -163,7 +163,7 @@
    "x_mm": 174,
    "y_mm": 114,
    "r_mm": 4.6,
-   "id": "377002d528d13457",
+   "id": "35e4ee3163c8a6bd",
    "name": "MH_KEEPOUT_4",
    "layer": 12,
    "ruleType": [
@@ -183,7 +183,7 @@
   }
  ],
  "bandRegion": {
-  "id": "a7c9a0a6d73dd82d",
+  "id": "955342f222bcca46",
   "name": "ISO_BAND_KEEPOUT",
   "layer": 12,
   "ruleType": [
@@ -209,7 +209,7 @@
   ]
  },
  "slot": {
-  "id": "dc33d18a8a86fdfd",
+  "id": "f1f8bc553fe88210",
   "layer": 14,
   "lineWidth": 10,
   "points": [

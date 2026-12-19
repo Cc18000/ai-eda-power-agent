@@ -19,8 +19,8 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "302282a0df71383e": {
-        "uuid": "302282a0df71383e",
+      "467a5b91425926e0": {
+        "uuid": "467a5b91425926e0",
         "title": "Board_main_power",
         "zIndex": 2
       }
@@ -29,10 +29,10 @@
       "bf6cddf3b9405f73": {
         "uuid": "bf6cddf3b9405f73",
         "name": "Schematic_main_power",
-        "board": "302282a0df71383e",
+        "board": "467a5b91425926e0",
         "source": "",
-        "version": "1797640123376",
-        "updateTime": 1797640123376
+        "version": "1797642891300",
+        "updateTime": 1797642891300
       }
     },
     "sheets": {
@@ -77,11 +77,11 @@
       "5f9fa05ba7301231": {
         "uuid": "5f9fa05ba7301231",
         "title": "PCB1",
-        "board": "302282a0df71383e",
+        "board": "467a5b91425926e0",
         "parent_uuid": "",
         "source": "",
-        "version": "1797640148782",
-        "updateTime": 1797640148782
+        "version": "1797642920958",
+        "updateTime": 1797642920958
       }
     },
     "panels": {

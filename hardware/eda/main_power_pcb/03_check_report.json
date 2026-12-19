@@ -77,16 +77,16 @@
   },
   {
    "des": "C1",
-   "x": 2994.1929,
-   "y": 283.4646,
+   "x": 2994.1929133858266,
+   "y": 283.4645669291339,
    "rotation": 90,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "C2",
-   "x": 6033.070900000001,
-   "y": 3440.5512,
+   "x": 6033.070866141733,
+   "y": 3440.5511811023625,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -101,8 +101,8 @@
   },
   {
    "des": "C3",
-   "x": 6702.3622,
-   "y": 3440.5512,
+   "x": 6702.36220472441,
+   "y": 3440.5511811023625,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -493,8 +493,8 @@
   },
   {
    "des": "F2",
-   "x": 2641.8898,
-   "y": 296.1811,
+   "x": 2641.889763779527,
+   "y": 296.18110236220446,
    "rotation": 90,
    "layer": 1,
    "pads": 2
@@ -509,8 +509,8 @@
   },
   {
    "des": "J2",
-   "x": 2386.8898,
-   "y": 4462.3228,
+   "x": 2386.889763779527,
+   "y": 4462.32283464567,
    "rotation": 90,
    "layer": 1,
    "pads": 2
@@ -541,40 +541,40 @@
   },
   {
    "des": "K1",
-   "x": 2409.0551,
-   "y": 2531.0827,
+   "x": 2409.055118110236,
+   "y": 2531.0826771653547,
    "rotation": 0,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "K2",
-   "x": 6814.1732,
-   "y": 3934.4685,
+   "x": 6814.173228346457,
+   "y": 3934.468503937009,
    "rotation": 0,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "L1",
-   "x": 5107.874,
-   "y": 3184.6457,
+   "x": 5107.8740157480315,
+   "y": 3184.645669291339,
    "rotation": 0,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "L2",
-   "x": 3690.9449,
-   "y": 1462.5983999999999,
+   "x": 3690.9448818897636,
+   "y": 1462.5984251968503,
    "rotation": 0,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "L3",
-   "x": 3552.7559,
-   "y": 3342.5197,
+   "x": 3552.7559055118104,
+   "y": 3342.5196850393704,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -589,8 +589,8 @@
   },
   {
    "des": "NTC1",
-   "x": 2374.685,
-   "y": 3023.3465,
+   "x": 2374.685039370079,
+   "y": 3023.3464566929133,
    "rotation": 90,
    "layer": 1,
    "pads": 2
@@ -637,16 +637,16 @@
   },
   {
    "des": "Q5",
-   "x": 6042.9133999999995,
-   "y": 2800.7874,
+   "x": 6042.913385826772,
+   "y": 2800.7874015748034,
    "rotation": 90,
    "layer": 1,
    "pads": 3
   },
   {
    "des": "Q6",
-   "x": 6692.519700000001,
-   "y": 2761.4173,
+   "x": 6692.51968503937,
+   "y": 2761.417322834646,
    "rotation": 0,
    "layer": 1,
    "pads": 3
@@ -661,8 +661,8 @@
   },
   {
    "des": "Q8",
-   "x": 2358.7992,
-   "y": 256.8898,
+   "x": 2358.799212598426,
+   "y": 256.8897637795277,
    "rotation": 90,
    "layer": 1,
    "pads": 3
@@ -909,16 +909,16 @@
   },
   {
    "des": "RP1",
-   "x": 6851.6929,
-   "y": 4187.2441,
+   "x": 6851.692913385827,
+   "y": 4187.244094488189,
    "rotation": 90,
    "layer": 1,
    "pads": 3
   },
   {
    "des": "RQ7G",
-   "x": 1036.9094,
-   "y": 2249.9803,
+   "x": 1036.9094488188978,
+   "y": 2249.98031496063,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -981,16 +981,16 @@
   },
   {
    "des": "RSD1",
-   "x": 1168.0512,
-   "y": 2216.752,
+   "x": 1168.051181102362,
+   "y": 2216.751968503937,
    "rotation": 90,
    "layer": 1,
    "pads": 2
   },
   {
    "des": "RSD2",
-   "x": 708.1693,
-   "y": 2159.311,
+   "x": 708.1692913385825,
+   "y": 2159.311023622048,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -1013,8 +1013,8 @@
   },
   {
    "des": "R_DC",
-   "x": 872.5394,
-   "y": 2159.311,
+   "x": 872.5393700787401,
+   "y": 2159.311023622048,
    "rotation": 0,
    "layer": 1,
    "pads": 2
@@ -1085,8 +1085,8 @@
   },
   {
    "des": "U1",
-   "x": 5582.0866000000005,
-   "y": 4239.9606,
+   "x": 5582.0866141732295,
+   "y": 4239.96062992126,
    "rotation": 0,
    "layer": 1,
    "pads": 40
@@ -1117,8 +1117,8 @@
   },
   {
    "des": "U5",
-   "x": 2452.5394,
-   "y": 1969.8228,
+   "x": 2452.5393700787413,
+   "y": 1969.8228346456694,
    "rotation": 90,
    "layer": 1,
    "pads": 14
@@ -1141,8 +1141,8 @@
   },
   {
    "des": "U8",
-   "x": 2359.8425,
-   "y": 4106.6535,
+   "x": 2359.8425196850394,
+   "y": 4106.653543307086,
    "rotation": 90,
    "layer": 1,
    "pads": 8
@@ -1165,8 +1165,8 @@
   },
   {
    "des": "U11",
-   "x": 3357.3819,
-   "y": 299.6654,
+   "x": 3357.3818897637793,
+   "y": 299.66535433070885,
    "rotation": 90,
    "layer": 1,
    "pads": 3
@@ -1174,7 +1174,7 @@
  ],
  "outlines": [
   {
-   "primitiveId": "5e5ecb8eda899d20",
+   "primitiveId": "069f94f1d9bc0576",
    "layer": 11,
    "lineWidth": 10,
    "points": [
@@ -1194,7 +1194,7 @@
  ],
  "mechPolylines": [
   {
-   "primitiveId": "dc33d18a8a86fdfd",
+   "primitiveId": "f1f8bc553fe88210",
    "layer": 14,
    "lineWidth": 10,
    "points": [
@@ -1214,7 +1214,7 @@
  ],
  "mechPads": [
   {
-   "id": "4bdb25d2ba88f2ee",
+   "id": "d94c337f6d95eee5",
    "layer": 12,
    "number": "",
    "x": 236.2,
@@ -1226,14 +1226,14 @@
    ],
    "hole": [
     "ROUND",
-    125.98425196850394
+    125.9843
    ],
    "metallization": false,
    "net": "",
    "padType": 0
   },
   {
-   "id": "5773cac73da7c945",
+   "id": "f754614d91b1d7f3",
    "layer": 12,
    "number": "",
    "x": 6850.4,
@@ -1245,14 +1245,14 @@
    ],
    "hole": [
     "ROUND",
-    125.98425196850394
+    125.9843
    ],
    "metallization": false,
    "net": "",
    "padType": 0
   },
   {
-   "id": "e7d25089094d2b2e",
+   "id": "9255be77be1c0ce9",
    "layer": 12,
    "number": "",
    "x": 236.2,
@@ -1264,14 +1264,14 @@
    ],
    "hole": [
     "ROUND",
-    125.98425196850394
+    125.9843
    ],
    "metallization": false,
    "net": "",
    "padType": 0
   },
   {
-   "id": "33a7a4b0fd16dd71",
+   "id": "7275def4e11528b7",
    "layer": 12,
    "number": "",
    "x": 6850.4,
@@ -1283,7 +1283,7 @@
    ],
    "hole": [
     "ROUND",
-    125.98425196850394
+    125.9843
    ],
    "metallization": false,
    "net": "",
@@ -1294,7 +1294,7 @@
  "nAllPads": 393,
  "regions": [
   {
-   "id": "a7c9a0a6d73dd82d",
+   "id": "955342f222bcca46",
    "layer": 12,
    "ruleType": [
     2,
@@ -1315,7 +1315,7 @@
    ]
   },
   {
-   "id": "dd3cb01d6a3ea9e4",
+   "id": "1f6300d26095619d",
    "layer": 12,
    "ruleType": [
     2,
@@ -1333,7 +1333,7 @@
    ]
   },
   {
-   "id": "58f7de4c3c0a673d",
+   "id": "51a24f303343d71f",
    "layer": 12,
    "ruleType": [
     2,
@@ -1351,7 +1351,7 @@
    ]
   },
   {
-   "id": "d52f2a8a64acb570",
+   "id": "7929474077f7a1fd",
    "layer": 12,
    "ruleType": [
     2,
@@ -1369,7 +1369,7 @@
    ]
   },
   {
-   "id": "377002d528d13457",
+   "id": "35e4ee3163c8a6bd",
    "layer": 12,
    "ruleType": [
     2,
@@ -1467,10 +1467,10 @@
  "pcbNetlistComponents": 139,
  "pcbNetlistNets": 74,
  "drcPass": false,
- "drcMs": 542,
+ "drcMs": 546,
  "copperLines": [
   {
-   "id": "b6446b9971963fd8",
+   "id": "bba12b633e214261",
    "net": "LED10_A",
    "layer": 1,
    "sx": 2718.7,
@@ -1480,7 +1480,7 @@
    "w": 12
   },
   {
-   "id": "049dfc310d7ce970",
+   "id": "a1b816feea8591ef",
    "net": "LED10_A",
    "layer": 1,
    "sx": 3973.9251126177996,
@@ -1488,14 +1488,63 @@
    "ex": 5138.9,
    "ey": 2447.2,
    "w": 12
+  },
+  {
+   "id": "60fb364bc3cc69f7",
+   "net": "NRST",
+   "layer": 1,
+   "sx": 6696.1,
+   "sy": 3934.5,
+   "ex": 6760,
+   "ey": 3860,
+   "w": 12
+  },
+  {
+   "id": "c1f09b7f1f95f80a",
+   "net": "NRST",
+   "layer": 2,
+   "sx": 6760,
+   "sy": 3860,
+   "ex": 6550,
+   "ey": 3990,
+   "w": 12
+  },
+  {
+   "id": "fe21d8b968fa720b",
+   "net": "NRST",
+   "layer": 2,
+   "sx": 6550,
+   "sy": 3990,
+   "ex": 4990,
+   "ey": 4500,
+   "w": 12
+  },
+  {
+   "id": "8c8b097a7515c663",
+   "net": "NRST",
+   "layer": 2,
+   "sx": 4990,
+   "sy": 4500,
+   "ex": 4932.1,
+   "ey": 4540,
+   "w": 12
   }
  ],
  "copperVias": [
   {
-   "id": "eef57d6017ce9756",
+   "id": "e3cf5da70c5894ba",
    "net": "GND",
    "x": 5826.771653543308,
    "y": 1102.3622047244094,
+   "hole": 12,
+   "dia": 24,
+   "type": 0
+  },
+  {
+   "id": "ab09d459523cd933",
+   "net": "NRST",
+   "x": 6760,
+   "y": 3860,
    "hole": 12,
    "dia": 24,
    "type": 0
@@ -1503,7 +1552,7 @@
  ],
  "copperPours": [
   {
-   "id": "0ddfe629cb5757ac",
+   "id": "6a22a06322a05c45",
    "net": "GND",
    "layer": 2,
    "name": "PROBE_GND_POUR",
@@ -1520,17 +1569,17 @@
    ]
   }
  ],
- "drcMs2": 541,
+ "drcMs2": 697,
  "drcViolationGroups": 2,
  "drcSample": [
   "{\"name\":\"Clearance Error\",\"list\":[{\"name\":\"Device to Prohibited Region\",\"list\":[{\"visible\":true,\"errorType\":\"Clearance Error\",\"errorObjType\":\"Device to Prohibited Region\",\"ruleName\":\"otherClearance\",\"ruleTypeName\":\"Other Spacing\",\"obj1\":{\"typeName\":\"Prohibited",
-  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"SMD Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(PGND): C_A1_2\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj"
+  "{\"name\":\"Connection Error\",\"list\":[{\"name\":\"PGND\",\"list\":[{\"visible\":true,\"errorType\":\"Connection Error\",\"errorObjType\":\"SMD Pad\",\"ruleName\":\"Common\",\"obj1\":{\"typeName\":\"SMD Pad\",\"suffix\":\"(PGND): C_A6_2\"},\"isFree\":false,\"net\":\"PGND\",\"explanation\":{\"str\":\"{obj"
  ],
  "drcObjTypes": {
   "Device to Prohibited Region": 3,
   "Board Outline to SMD Pad": 2,
-  "SMD Pad": 254,
-  "TH Pad": 105,
+  "SMD Pad": 253,
+  "TH Pad": 104,
   "Via": 1
  },
  "drcProhibitedDevices": [

@@ -18,6 +18,9 @@ tools/test/test_pcb_probe.py — v1.6 PCB 前置探针产物校验（真实 EDA 
   G. 铜层能力（Step 2.6）：2 脚顶层网络（LED10_A）2 段狗腿走线（顶层 12mil）、GND 通孔 Ø12/24mil、
      底层 GND 实心覆铜 55×43mm（rebuild 1 个 poured / 1 fill）；DRC 前后：Connection Error 74→73 网络
      （LED10_A 消除）、Clearance Error 5→5 叶（不新增）；过孔经覆铜连地未被 DRC 认可（已记 summary）
+  H. 跨层能力（Step 2.7）：混层 2 脚网络 NRST：顶层 1 段（SMD 焊盘→过孔）+ NRST 通孔 Ø12/24mil @(6760,3860)mil
+     + 底层 3 段（过孔→THT 焊盘）；整网络布通后 Connection Error 73→72 网 / 360→358 叶，NRST 清零，
+     Clearance 5→5 不新增（DRC 认可过孔跨层连通）
 """
 import glob
 import io
@@ -51,6 +54,7 @@ class TestPcbProbe(unittest.TestCase):
         cls.rep2 = load(os.path.join(OUT, '02_place_report.json'))
         cls.rep25 = load(os.path.join(OUT, '02b_mech_report.json'))
         cls.rep26 = load(os.path.join(OUT, '02c_copper_report.json'))
+        cls.rep27 = load(os.path.join(OUT, '02d_via_route_report.json'))
         cls.rep3 = load(os.path.join(OUT, '03_check_report.json'))
         cls.place = load(os.path.join(ROOT, 'hardware', 'pcb', 'placement_v16.json'))
         cls.verify = load(os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'verify_main.json'))
@@ -380,10 +384,11 @@ class TestPcbProbe(unittest.TestCase):
         lines = self.rep3.get('copperLines') or []
         vias = self.rep3.get('copperVias') or []
         pours = self.rep3.get('copperPours') or []
-        self.assertEqual(len(lines), 2)
-        self.assertEqual({l['net'] for l in lines}, {'LED10_A'})
-        self.assertEqual(len(vias), 1)
-        self.assertEqual((vias[0]['net'], vias[0]['hole'], vias[0]['dia']), ('GND', 12, 24))
+        # Step 2.6 2 段 (LED10_A) + Step 2.7 4 段 (NRST 顶层 1 + 底层 3)
+        self.assertEqual(len(lines), 6)
+        self.assertEqual({l['net'] for l in lines}, {'LED10_A', 'NRST'})
+        self.assertEqual(len(vias), 2)
+        self.assertEqual({(v['net'], v['hole'], v['dia']) for v in vias}, {('GND', 12, 24), ('NRST', 12, 24)})
         self.assertEqual(len(pours), 1)
         self.assertEqual((pours[0]['net'], pours[0]['layer'], pours[0]['name']), ('GND', 2, 'PROBE_GND_POUR'))
         sc = self.summary['copper']
@@ -397,6 +402,8 @@ class TestPcbProbe(unittest.TestCase):
         self.assertEqual(sc['drc']['clearance_leafs_after'], 5)
         c = self.summary['counts']
         self.assertEqual((c['copper_lines'], c['copper_vias'], c['copper_pours']), (2, 1, 1))
+        self.assertEqual((c['via_route_top_lines'], c['via_route_bottom_lines']), (1, 3))
+        self.assertEqual((c['check_copper_lines_total'], c['check_copper_vias_total']), (6, 2))
         self.assertIs(self.summary['gerber_generated'], False)
 
     def test_g6_via_pour_connectivity_known_behavior_documented(self):
@@ -407,6 +414,75 @@ class TestPcbProbe(unittest.TestCase):
         self.assertIn('copper', self.summary)
         self.assertTrue(any('铜层能力' in n for n in self.summary.get('notes', [])))
         self.assertTrue(any('未做' in n and '整板布线' in n for n in self.summary.get('notes', [])))
+
+    # ---------------- H. 跨层能力探针（Step 2.7） ----------------
+    def test_h1_nrst_mixed_layer_via_route_created(self):
+        rep = self.rep27
+        self.assertTrue(rep.get('pcbReady'))
+        self.assertTrue(rep.get('saved'))
+        via = rep.get('via') or {}
+        self.assertNotIn('error', via)
+        self.assertEqual(via.get('net'), 'NRST')
+        self.assertAlmostEqual(via['x'], 6760.0, delta=1e-6)
+        self.assertAlmostEqual(via['y'], 3860.0, delta=1e-6)
+        self.assertEqual((via['hole'], via['dia'], via['type']), (12, 24, 0), 'NRST 通孔 Ø12/24mil VIA=0')
+        top = rep.get('topLines') or []
+        bot = rep.get('bottomLines') or []
+        self.assertEqual(len(top), 1, '顶层 1 段：SMD 焊盘 → 过孔')
+        self.assertEqual(len(bot), 3, '底层 3 段：过孔 → (6550,3990) → (4990,4500) → THT 焊盘')
+        for l in top:
+            self.assertNotIn('error', l)
+            self.assertEqual((l['net'], l['layer'], l['w']), ('NRST', 1, 12))
+        for l in bot:
+            self.assertNotIn('error', l)
+            self.assertEqual((l['net'], l['layer'], l['w']), ('NRST', 2, 12))
+        # 端点链：SMD 焊盘 (6696.1,3934.5) → 过孔 → ... → THT 焊盘 (4932.1,4540)
+        self.assertAlmostEqual(top[0]['sx'], 6696.1, delta=1e-3)
+        self.assertAlmostEqual(top[0]['sy'], 3934.5, delta=1e-3)
+        self.assertAlmostEqual(top[0]['ex'], 6760.0, delta=1e-3)
+        self.assertAlmostEqual(top[0]['ey'], 3860.0, delta=1e-3)
+        self.assertAlmostEqual(bot[0]['sx'], 6760.0, delta=1e-3)
+        self.assertAlmostEqual(bot[0]['sy'], 3860.0, delta=1e-3)
+        self.assertAlmostEqual(bot[-1]['ex'], 4932.1, delta=1e-3)
+        self.assertAlmostEqual(bot[-1]['ey'], 4540.0, delta=1e-3)
+        # 回读：NRST 4 段 + 1 过孔
+        self.assertEqual(len(rep.get('nrstLines') or []), 4)
+        self.assertEqual(len(rep.get('nrstVias') or []), 1)
+        self.assertEqual((rep['nrstVias'][0]['net'], rep['nrstVias'][0]['hole'], rep['nrstVias'][0]['dia']), ('NRST', 12, 24))
+
+    def test_h2_drc_accepts_via_cross_layer_full_net(self):
+        b = {g['name']: g for g in self.rep27['drcBefore']}
+        a = {g['name']: g for g in self.rep27['drcAfter']}
+        ce0, ce1 = b['Connection Error'], a['Connection Error']
+        self.assertEqual(ce0['subCount'], 73, 'Step 2.6 之后应为 73 网未连通')
+        self.assertEqual(ce1['subCount'], 72, 'NRST 整网络布通后应 73→72')
+        self.assertEqual((ce0['leafCount'], ce1['leafCount']), (360, 358), 'NRST 2 个叶子应清零')
+        subs0 = {s['name']: s['n'] for s in ce0['subs']}
+        subs1 = {s['name']: s['n'] for s in ce1['subs']}
+        self.assertEqual(subs0.get('NRST'), 2)
+        self.assertNotIn('NRST', subs1, 'NRST 应已从 Connection Error 消失（含 顶层→过孔→底层 换层）')
+        # 不新增净空违规
+        cl0, cl1 = b['Clearance Error'], a['Clearance Error']
+        self.assertEqual((cl0['leafCount'], cl1['leafCount']), (5, 5), '跨层走线/过孔不得引入净空违规')
+        self.assertEqual({s['name'] for s in cl0['subs']}, {s['name'] for s in cl1['subs']})
+        # 保存后 DRC 复检一致（非瞬时刷新）
+        d2 = {g['name']: g for g in self.rep27['drcAfterReopenCheck']}
+        self.assertEqual(d2['Connection Error']['subCount'], 72)
+
+    def test_h3_summary_via_route(self):
+        vr = self.summary.get('via_route') or {}
+        self.assertEqual(vr.get('net'), 'NRST')
+        self.assertEqual(vr.get('net_pins'), 2)
+        self.assertEqual((vr.get('top_segments'), vr.get('bottom_segments')), (1, 3))
+        self.assertEqual((vr['via']['x_mil'], vr['via']['y_mil'], vr['via']['hole_mil'], vr['via']['dia_mil'], vr['via']['type']),
+                         (6760.0, 3860.0, 12, 24, 0))
+        self.assertEqual((vr['drc']['connection_nets_before'], vr['drc']['connection_nets_after']), (73, 72))
+        self.assertEqual((vr['drc']['connection_leafs_before'], vr['drc']['connection_leafs_after']), (360, 358))
+        self.assertEqual((vr['drc']['nrst_leaves_before'], vr['drc']['nrst_leaves_after']), (2, None))
+        self.assertEqual((vr['drc']['clearance_leafs_before'], vr['drc']['clearance_leafs_after']), (5, 5))
+        self.assertIn('整网络布通', vr.get('conclusion', ''))
+        self.assertIn('跨层', vr.get('conclusion', ''))
+        self.assertIs(self.summary['gerber_generated'], False)
 
 
 if __name__ == '__main__':

@@ -79,7 +79,11 @@
   "outline_polylines_layer11": 1,
   "copper_lines": 2,
   "copper_vias": 1,
-  "copper_pours": 1
+  "copper_pours": 1,
+  "via_route_top_lines": 1,
+  "via_route_bottom_lines": 3,
+  "check_copper_lines_total": 6,
+  "check_copper_vias_total": 2
  },
  "copper": {
   "track": {
@@ -127,7 +131,7 @@
    ],
    "poured_count": 1,
    "fill_count": 1,
-   "rebuild_ms": 366
+   "rebuild_ms": 355
   },
   "drc": {
    "connection_nets_before": 74,
@@ -138,8 +142,72 @@
    "clearance_leafs_after": 5,
    "gnd_connection_after": 67
   },
-  "via_pour_connectivity": "EDA 4.1.128 无头实测：覆铜填充持久化且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接（rebuild 后再重开复测一致）→ 过孔经覆铜连地未获 DRC 认可，正式布线阶段需另验",
+  "via_pour_connectivity": "EDA 4.1.128 无头实测：覆铜填充持久化且几何覆盖过孔，但 DRC 仍报 Via(GND) e0 未连接（rebuild 后再重开复测一致）；Step 2.7 已证过孔跨层走线被 DRC 认可（NRST 整网络布通清零）→ 该现象不能归因为“过孔不导通”，而属部分连通/覆铜在 DRC 叶子计数上的已知未决行为，正式阶段连通性以「整网络布通清零」为准",
   "note": "仅能力探针：单 2 脚网络 2 段狗腿走线 + 1 过孔 + 底层 55x43mm GND 覆铜；不是正式布线/铺铜，不产 Gerber"
+ },
+ "via_route": {
+  "net": "NRST",
+  "net_pins": 2,
+  "mixed_layer_pads": {
+   "top_smd_mil": [
+    6696.1,
+    3934.5
+   ],
+   "tht_mil": [
+    4932.1,
+    4540.0
+   ]
+  },
+  "width_mil": 12,
+  "via": {
+   "x_mil": 6760,
+   "y_mil": 3860,
+   "hole_mil": 12,
+   "dia_mil": 24,
+   "type": 0
+  },
+  "top_segments": 1,
+  "bottom_segments": 3,
+  "top_waypoints_mil": [
+   [
+    6696.1,
+    3934.5
+   ],
+   [
+    6760.0,
+    3860.0
+   ]
+  ],
+  "bottom_waypoints_mil": [
+   [
+    6760.0,
+    3860.0
+   ],
+   [
+    6550.0,
+    3990.0
+   ],
+   [
+    4990.0,
+    4500.0
+   ],
+   [
+    4932.1,
+    4540.0
+   ]
+  ],
+  "method": "离线 A*（10mil 栅格，18mil 净空，避隔离带/孔禁布/板边，过孔距全部焊盘≥40mil）给出路径，模板只按坐标落线",
+  "drc": {
+   "connection_nets_before": 73,
+   "connection_nets_after": 72,
+   "connection_leafs_before": 360,
+   "connection_leafs_after": 358,
+   "nrst_leaves_before": 2,
+   "nrst_leaves_after": null,
+   "clearance_leafs_before": 5,
+   "clearance_leafs_after": 5
+  },
+  "conclusion": "DRC 认可过孔跨层连通：同板 NRST（Top SMD 焊盘↔THT 焊盘）顶层 1 段 → 过孔 → 底层 3 段 整网络布通后 Connection Error 73→72 网、360→358 叶，NRST 清零，Clearance 5→5 不新增。对照观察（探索会话，不入探针）：部分连通（只连网络里 2 个焊盘）的 DRC 叶子响应不稳定——同类相邻焊盘对直连有的 −1 有的不变、重开后一致；故连通性判定只认「整网络布通清零」"
  },
  "drc": {
   "pcb_drc_pass": false,
@@ -147,8 +215,8 @@
   "obj_types": {
    "Device to Prohibited Region": 3,
    "Board Outline to SMD Pad": 2,
-   "SMD Pad": 254,
-   "TH Pad": 105,
+   "SMD Pad": 253,
+   "TH Pad": 104,
    "Via": 1
   },
   "prohibited_devices": [
@@ -169,9 +237,9 @@
  },
  "gerber_generated": false,
  "notes": [
-  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线） + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜），非最终电气布局",
+  "仅可行性探针：建 PCB/板框/网络导入/1:1 包络粗摆（封装原点=占位框中心）+ 机械要素（安装孔/孔禁布/隔离带禁布/铣槽引导线） + 铜层能力（单网络 2 段走线/1 过孔/底层 GND 覆铜）+ 跨层能力（NRST 顶层→过孔→底层 整网络布通，DRC 连接错误清零），非最终电气布局",
   "板框 180x120 与安装孔/隔离带/槽坐标取 docs/ECO/ECO-008-草案.md 方案 A2 与 docs/21 §3，签核前不代表 v1.6 已生效数值",
   "未做：精布局（原点偏移/热回路/Kelvin）、隔离带 3 件例外规则、整板布线/铺铜、PCB DRC 清零、DFM、Gerber"
  ],
- "executed_at": "2026-12-19 08:29:14"
+ "executed_at": "2026-12-19 09:15:26"
 }
