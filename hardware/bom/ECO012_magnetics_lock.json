@@ -1,0 +1,75 @@
+{
+  "eco": "ECO-012",
+  "status": "locked-pending-purchase-verification",
+  "date": "2026-12-19",
+  "doc": "docs/25-ECO-012磁件锁型-L2L3.md",
+  "note": "ECO-012 §7.1 L2/L3 立创现货锁型；不改变 v1.6-v1.8 已签核 BOM/电路；不构成采购指令",
+  "parts": {
+    "L2": {
+      "lcsc": "C51484194",
+      "mpn": "XR106125T102MV1L",
+      "brand": "XR(祥如)",
+      "category": "功率电感/磁环电感 单绕组插件",
+      "inductance": "1.0mH ±10% @1kHz/0.3V",
+      "rated_current": "7.8A ±5%",
+      "peak_current": "7.8A-10A (瞬间)",
+      "saturation_note": "厂家额定 7.8A 远高于 Ipk=1.50A；未公开 L-I 曲线，到货需 1.5A 直流偏置下 L>=0.90mH 实测",
+      "dcr": "未标注；同绕组 2mH 型 145mΩ max，按 81 匝 Ø1.0mm 线估算 0.13-0.15Ω；到货 LCR 实测 <=0.30Ω",
+      "turns_wire": "81±2 匝 2UEW Ø1.0mm，磁环 106-125",
+      "body_mm": [33.0, 15.6, 10.0],
+      "footprint_eda": "IND-TH_L33.0-W15.6-P15.00-D1.5",
+      "pin_pitch_mm": 15.0,
+      "pin_dia_mm": 1.0,
+      "stock_lcsc": 9,
+      "price_cny_1plus": 15.419,
+      "price_note": "立创商城含税 1+ ¥15.419 / 10+ ¥13.129 / 50+ ¥11.704",
+      "eda_lib_resolvable": true,
+      "sources": [
+        "https://www.lcsc.com/product-detail/C51484194.html",
+        "https://item.szlcsc.com/54138616.html",
+        "https://www.xiangrudz.com/m/products.asp?Page=1&pid1=20&px=c8sx&pxby=desc"
+      ]
+    },
+    "L3": {
+      "lcsc": "C52128410",
+      "mpn": "XR106125T202MV1L-2S",
+      "brand": "XR(祥如)",
+      "category": "功率电感/磁环电感 单绕组插件",
+      "inductance": "2.0mH ±20% @1kHz/0.25V (样品 2.04-2.30mH)",
+      "rated_current": "5A",
+      "isat": "8A",
+      "dcr": "145mΩ max (样品 144.2-145.8mΩ)",
+      "turns_wire": "81 匝 2UEW Ø1.0mm，磁芯 TC106125-2mH",
+      "body_mm": [32.0, 28.0, 12.0],
+      "footprint_eda": "IND-TH_L32.0-W28.0-P28.00-D1.1",
+      "pin_pitch_mm": 28.0,
+      "pin_dia_mm": 1.05,
+      "stock_lcsc": 20,
+      "price_usd_1plus": 6.2579,
+      "stock_note": "库存偏紧且无合格第二货源；下单前必须复核库存",
+      "eda_lib_resolvable": true,
+      "sources": [
+        "https://www.lcsc.com/product-detail/C52128410.html",
+        "https://item.szlcsc.com/54919217.html",
+        "https://www.xiangrudz.com/m/products.asp?Page=1&pid1=20&px=c8sx&pxby=desc"
+      ]
+    }
+  },
+  "impact_vs_ee30_self_wound": {
+    "area_mm2": {"old_L2": 945, "old_L3": 945, "new_L2": 514.8, "new_L3": 896, "delta": -479.2},
+    "height_mm": {"old_ee30": 20, "new_L2": 10, "new_L3": 12},
+    "L3_delta_L_percent": -9.1,
+    "L3_ripple_pp_A": {"old": 0.148, "new_nominal": 0.163, "new_worst_tol_1.6mH": 0.204},
+    "eco012_top_side_area_percent_after": 68.9,
+    "followup": "step 3 仿真/环路必须按 L3=2.0mH、Vbus=24V 重跑 (sim_loops/sim_system)"
+  },
+  "rejected": [
+    {"lcsc": "C53190548", "mpn": "PDMTAT3321-102MLG", "reason": "规格书 L-I 曲线 1.5A 时 L≈680µH(-32%)、Isat(-30%)≈1.4A<2.5A；库存440可作应急备选但需重算"},
+    {"lcsc": "C5475637", "mpn": "1422514C", "reason": "DCR 622mΩ>0.35Ω，IR 1.4A<1.5A，Out of Stock"},
+    {"lcsc": "C1336406", "mpn": "2100LL-102-H-RC", "reason": "IR 1.5A 无余量，Isat 未标注，无现货迹象"},
+    {"lcsc": "C17511446", "mpn": "PTHF1000-894H", "reason": "Isat 2.3A<2.5A，参考价 $46.8 无现货"},
+    {"lcsc": "C51484214", "mpn": "XR251513BV102-15A", "reason": "4 脚 XFMR-TH 双绕组滤波电感，非单绕组储能电感"},
+    {"lcsc": "C5273925", "mpn": "PDMTAT5728F-102MLG", "reason": "55×28mm 面积过大"},
+    {"lcsc": "C3011545", "mpn": "PDMTAT068125-221MLU", "reason": "220µH 感量差 10×"}
+  ]
+}
