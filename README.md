@@ -6,6 +6,20 @@
 
 **一句话**：做一个面向硬件开发者的「电源设计 AI 助手」——用户用自然语言给出电源规格，Agent 按“需求冻结 → 参数计算脚本 → 选型/BOM → 真实调用嘉立创 EDA CLI 生成可编辑 `.eprj3` 工程 → ERC/DRC 与规则校验 → 固件骨架 → 需求变更增量改版”的闭环给出可验证的硬件设计；并用一块真实打样、手工焊接、实测数据回流的 **24V 隔离宽输出数控电源** 作为端到端主案例。
 
+## 最新进展：布局 v1（2026-12-19 下午，ECO-010 布局阶段）
+
+> 100×100 双面布局第一版已完成并写入真实 EDA 工程副本（140/140 器件、89 顶/51 底，75 网）。**仅布局，未布线**；DRC 仍有 37 条焊盘投影净空冲突待下一轮修正。
+
+- 布局方案/结果/已知问题/下一轮：**[docs/23-100x100双面布局方案.md](docs/23-100x100双面布局方案.md)**；决策追加：`docs/ECO/ECO-010.md` §5
+- 图：`hardware/pcb/layout_v18_top.png` / `layout_v18_bottom.png`（+ SVG）
+- 数据：`hardware/pcb/placement_v18.json`、`footprint_lock_v18.json`、`layout_v18_report.json`
+- 脚本：`tools/pcb/build_layout_v18.py`、`tools/pcb/render_layout_v18.py`、`tools/eda/main_power/layout_v18_apply.py`
+- EDA 布局工程（副本）：`hardware/eda/main_power_pcb_v18/MainPower_PCB_v18_l2/MainPower_PCB_v18_l2.eprj3`（**不覆盖** `hardware/eda/main_power_v18` 原理图工程）
+- 关键调整：隔离带 X 37.5–43.5（槽 39.5–41.5）；安装孔 (7,94)(32.8,84)(6,6)(94,6)；U1 横置 180° USB→右板边；Q1–Q6 全裸 TO-220（无散热片）；C_DC 顶左，U9/U10/C0 等底面初级；L1/L3/C2/C3 底面次级纵列。
+- 待办：修 37 条 Clearance（`docs/23` §6）→ 布线/DRC 清零 → BOM v1.8（去 HS/TPAD、孔位）→ Gerber。
+
+---
+
 ## 最新变更：v1.8 / ECO-010（2026-12-19，100×100 单板适配）
 
 > 甲方确定 **100×100mm 4 层板框 + 双面布局**；核心板改为 **两排 1×20P 2.54mm 排母（H1/H2）插装**；5V 加 **D14 SS36 防倒灌**；并因面积核算做了磁件/散热迭代（**不改电路拓扑/L 值/环路/固件**）。

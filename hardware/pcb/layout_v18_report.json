@@ -1,0 +1,42 @@
+{
+ "version": "v1.8-ECO-010",
+ "n_items": 140,
+ "n_placed": 140,
+ "missing": [],
+ "extra": [],
+ "failures_packing": {},
+ "holes_mm": [
+  [
+   7.0,
+   94.0
+  ],
+  [
+   32.8,
+   84.0
+  ],
+  [
+   6.0,
+   6.0
+  ],
+  [
+   94.0,
+   6.0
+  ]
+ ],
+ "area": {
+  "sec_cap_per_side": 5477.5,
+  "pri_cap_per_side": 3463.6,
+  "sec_top_eff_mm2": 2826.5,
+  "sec_top_pct": 51.6,
+  "sec_bottom_mm2": 3327.2,
+  "sec_bottom_pct": 60.7,
+  "pri_top_mm2": 1730.8,
+  "pri_top_pct": 50.0,
+  "pri_bottom_mm2": 461.4,
+  "pri_bottom_pct": 13.3
+ },
+ "n_top": 89,
+ "n_bottom": 51,
+ "problems": [],
+ "pass": true
+}
