@@ -1,0 +1,483 @@
+{
+ "version": "v5.1 (schematic v4.2, 129 parts / 65 nets; isolation-domain corrected)",
+ "parts": 129,
+ "placed": 129,
+ "top": 43,
+ "bottom": 86,
+ "board": {
+  "w_mm": 100.0,
+  "h_mm": 100.0
+ },
+ "isolation_band_x_mm": [
+  37.5,
+  43.5
+ ],
+ "holes_mm": [
+  [
+   6.0,
+   5.0
+  ],
+  [
+   94.0,
+   6.0
+  ],
+  [
+   32.5,
+   84.0
+  ],
+  [
+   32.5,
+   15.0
+  ]
+ ],
+ "hole_keepout_r_mm_layout": 4.9,
+ "eda_hole_region_r_mm": 4.6,
+ "crossers": {
+  "T1": {
+   "x_mm": 37.6,
+   "y_mm": 65.0,
+   "rot": 0,
+   "rect": [
+    29.13,
+    58.3,
+    46.07,
+    71.7
+   ]
+  },
+  "PS1": {
+   "x_mm": 38.3,
+   "y_mm": 47.0,
+   "rot": 0,
+   "rect": [
+    28.35,
+    42.05,
+    48.25,
+    51.95
+   ]
+  },
+  "U4": {
+   "x_mm": 40.5,
+   "y_mm": 38.0,
+   "rot": 90,
+   "rect": [
+    34.151,
+    34.55,
+    46.85,
+    41.45
+   ]
+  }
+ },
+ "exceptions": {
+  "mode": "E1-small-SMD-to-bottom",
+  "moved_to_bottom": [
+   "C1",
+   "C3D",
+   "C_RECP",
+   "D1",
+   "D10",
+   "D11",
+   "D14",
+   "D2",
+   "D5",
+   "D6",
+   "F2",
+   "L1",
+   "L4",
+   "R4",
+   "R5",
+   "R_BIAS",
+   "Rsh",
+   "U11",
+   "U3",
+   "U6",
+   "U7",
+   "U8"
+  ]
+ },
+ "overflow_strict": [],
+ "overflow_area_mm2": 0.0,
+ "band_pad_notes": [
+  {
+   "des": "PS1",
+   "pad": "4",
+   "rect": [
+    38.67,
+    40.47
+   ],
+   "note": "THT pad Ø1.8 at pin4 (39.57mm) inside band: 5.08mm pin pitch < 6mm band, unavoidable; region rules 5/6/7/8 do not block pads"
+  }
+ ],
+ "stats": {
+  "top": {
+   "PRI": {
+    "n": 20,
+    "area_mm2": 1009.5,
+    "pct": 27.8
+   },
+   "SEC": {
+    "n": 20,
+    "area_mm2": 4623.3,
+    "pct": 84.0
+   },
+   "CROSS": {
+    "n": 3,
+    "area_mm2": 511.63599999999997
+   }
+  },
+  "bottom": {
+   "PRI": {
+    "n": 17,
+    "area_mm2": 57.7,
+    "pct": 1.6
+   },
+   "SEC": {
+    "n": 69,
+    "area_mm2": 1177.9,
+    "pct": 21.4
+   },
+   "CROSS": {
+    "n": 0,
+    "area_mm2": 0.0
+   }
+  }
+ },
+ "problems": [],
+ "min_bottom_to_top_pad_clearance_mm": 0.599,
+ "min_clearance_pair": [
+  "U3.2",
+  "R_BLEED.2"
+ ],
+ "bottom_clearance_required_mm": 0.4,
+ "drc": {
+  "engine": "JLCEDA Pro real DRC (eda.pcb_Drc.check)",
+  "drcPass": false,
+  "objTypes": {
+   "SMD Pad": 246,
+   "TH Pad": 79
+  },
+  "byRule": {
+   "Connection Error/PGND | SMD Pad": 21,
+   "Connection Error/PGND | TH Pad": 2,
+   "Connection Error/VIN_PROT | SMD Pad": 13,
+   "Connection Error/VIN_PROT | TH Pad": 1,
+   "Connection Error/GND | SMD Pad": 48,
+   "Connection Error/GND | TH Pad": 18,
+   "Connection Error/VBUS | SMD Pad": 7,
+   "Connection Error/VBUS | TH Pad": 1,
+   "Connection Error/VBOOST | SMD Pad": 3,
+   "Connection Error/VBOOST | TH Pad": 3,
+   "Connection Error/VOUT_F | SMD Pad": 3,
+   "Connection Error/VOUT_F | TH Pad": 4,
+   "Connection Error/SW_BUCK | TH Pad": 3,
+   "Connection Error/SW_BUCK | SMD Pad": 3,
+   "Connection Error/BST_BUCK | SMD Pad": 1,
+   "Connection Error/BST_BUCK | TH Pad": 2,
+   "Connection Error/12V_SEC | SMD Pad": 8,
+   "Connection Error/12V_SEC | TH Pad": 2,
+   "Connection Error/VOUT_ADC | SMD Pad": 3,
+   "Connection Error/VOUT_ADC | TH Pad": 1,
+   "Connection Error/VBUS_ADC | SMD Pad": 2,
+   "Connection Error/VBUS_ADC | TH Pad": 1,
+   "Connection Error/VBOOST_ADC | SMD Pad": 2,
+   "Connection Error/VBOOST_ADC | TH Pad": 1,
+   "Connection Error/IOUT_ADC | SMD Pad": 3,
+   "Connection Error/IOUT_ADC | TH Pad": 1,
+   "Connection Error/VIN_U9 | SMD Pad": 5,
+   "Connection Error/12V_PRI | SMD Pad": 5,
+   "Connection Error/5V_SEC | SMD Pad": 8,
+   "Connection Error/5V_SEC | TH Pad": 1,
+   "Connection Error/BKIN | SMD Pad": 4,
+   "Connection Error/BKIN | TH Pad": 2,
+   "Connection Error/COMP_MID | SMD Pad": 2,
+   "Connection Error/CS_PIN | SMD Pad": 3,
+   "Connection Error/UC_RTCT | SMD Pad": 3,
+   "Connection Error/5V_MCU | SMD Pad": 2,
+   "Connection Error/5V_MCU | TH Pad": 1,
+   "Connection Error/3V3 | SMD Pad": 5,
+   "Connection Error/3V3 | TH Pad": 6,
+   "Connection Error/FB_REF | SMD Pad": 5,
+   "Connection Error/OPTO_K | SMD Pad": 5,
+   "Connection Error/OCP_TH | SMD Pad": 2,
+   "Connection Error/OCP_TH | TH Pad": 1,
+   "Connection Error/CLAMP | SMD Pad": 6,
+   "Connection Error/REC_P | SMD Pad": 4,
+   "Connection Error/TL_MID | SMD Pad": 2,
+   "Connection Error/UC_VREF | SMD Pad": 3,
+   "Connection Error/SEC_A | SMD Pad": 4,
+   "Connection Error/SW_BOOST | SMD Pad": 1,
+   "Connection Error/SW_BOOST | TH Pad": 2,
+   "Connection Error/LED10_A | SMD Pad": 2,
+   "Connection Error/LED11_A | SMD Pad": 2,
+   "Connection Error/Q7_G | SMD Pad": 3,
+   "Connection Error/SW_FLY | SMD Pad": 2,
+   "Connection Error/SW_FLY | TH Pad": 1,
+   "Connection Error/VIN_F | SMD Pad": 2,
+   "Connection Error/VIN_F | TH Pad": 1,
+   "Connection Error/VIN | TH Pad": 2,
+   "Connection Error/VOUT | SMD Pad": 5,
+   "Connection Error/VOUT_TERM | TH Pad": 1,
+   "Connection Error/VOUT_TERM | SMD Pad": 1,
+   "Connection Error/USART2_TX | TH Pad": 2,
+   "Connection Error/USART2_RX | TH Pad": 2,
+   "Connection Error/OLED_SCL | TH Pad": 2,
+   "Connection Error/OLED_SDA | TH Pad": 2,
+   "Connection Error/KEY_SET | TH Pad": 1,
+   "Connection Error/KEY_SET | SMD Pad": 1,
+   "Connection Error/NRST | TH Pad": 1,
+   "Connection Error/NRST | SMD Pad": 1,
+   "Connection Error/12V_RAW | TH Pad": 1,
+   "Connection Error/12V_RAW | SMD Pad": 1,
+   "Connection Error/CS_FLY | SMD Pad": 3,
+   "Connection Error/CS_FLY | TH Pad": 1,
+   "Connection Error/GATE_FLY | SMD Pad": 2,
+   "Connection Error/GATE_FLY | TH Pad": 1,
+   "Connection Error/G5 | SMD Pad": 2,
+   "Connection Error/G5 | TH Pad": 1,
+   "Connection Error/G6 | SMD Pad": 2,
+   "Connection Error/G6 | TH Pad": 1,
+   "Connection Error/VOUT_DIV | SMD Pad": 3,
+   "Connection Error/VBUS_DIV | SMD Pad": 3,
+   "Connection Error/VBOOST_DIV | SMD Pad": 3,
+   "Connection Error/OVP_REF | SMD Pad": 3,
+   "Connection Error/PWM_BOOST | SMD Pad": 2,
+   "Connection Error/PWM_BOOST | TH Pad": 1,
+   "Connection Error/DRV_BOOST | SMD Pad": 2,
+   "Connection Error/DRV_BUCK | TH Pad": 1,
+   "Connection Error/DRV_BUCK | SMD Pad": 1,
+   "Connection Error/PWM_BUCK | SMD Pad": 1,
+   "Connection Error/PWM_BUCK | TH Pad": 2,
+   "Connection Error/PC13 | TH Pad": 1,
+   "Connection Error/PC13 | SMD Pad": 1,
+   "Connection Error/I_SENSE | SMD Pad": 2,
+   "Connection Error/SD_BUCK | TH Pad": 1,
+   "Connection Error/SD_BUCK | SMD Pad": 1,
+   "Connection Error/UC_COMP | SMD Pad": 3,
+   "Connection Error/CS_MID | SMD Pad": 2,
+   "Connection Error/DRV_FLY | SMD Pad": 2,
+   "Connection Error/OPTO_A | SMD Pad": 2
+  },
+  "prohibitedDevices": [],
+  "clearanceDetails": [],
+  "clearanceCount": 0,
+  "connectionErrorCount": 0,
+  "note": "unrouted: Connection Error expected (65 nets); Clearance/Prohibited must be 0"
+ },
+ "eda_readback": {
+  "project_copy": "hardware/eda/main_power_pcb_v42/MainPower_PCB_v51_placed/",
+  "work_copy": "D:/work/YJ/Lceda_Pro/projects/PVL5_025124",
+  "comps_readback": 129,
+  "placed_mismatch": 0,
+  "mismatch_samples": [],
+  "copper": {
+   "lines": 0,
+   "vias": 0,
+   "pours": 0
+  },
+  "nets": 65,
+  "pcbNetlistComponents": 129,
+  "pcbNetlistNets": 65,
+  "outlines": [
+   [
+    11,
+    10,
+    "[0, 0, 'L', 0, 3937.0079, 3937.0079, 3937.0079, 3937.0079, 0, 0, 0]"
+   ],
+   [
+    11,
+    10,
+    "[0, 0, 'L', 0, 3937.0079, 3937.0079, 3937.0079, 3937.0079, 0, 0, 0]"
+   ],
+   [
+    11,
+    10,
+    "[0, 0, 'L', 0, 3937.0079, 3937.0079, 3937.0079, 3937.0079, 0, 0, 0]"
+   ]
+  ],
+  "mechPolylines": 0,
+  "regions": [
+   {
+    "layer": 12,
+    "ruleType": [
+     6,
+     5,
+     7,
+     8
+    ],
+    "src": "['R', 1476.378, 3937.0079, 236.2205, 3937.0079, 0, 0]"
+   },
+   {
+    "layer": 12,
+    "ruleType": [
+     2,
+     6,
+     5,
+     7,
+     8
+    ],
+    "src": "['CIRCLE', 236.2205, 3740.1575, 181.1024]"
+   },
+   {
+    "layer": 12,
+    "ruleType": [
+     2,
+     6,
+     5,
+     7,
+     8
+    ],
+    "src": "['CIRCLE', 3700.7874, 3700.7874, 181.1024]"
+   },
+   {
+    "layer": 12,
+    "ruleType": [
+     2,
+     6,
+     5,
+     7,
+     8
+    ],
+    "src": "['CIRCLE', 1279.5276, 629.9213, 181.1024]"
+   },
+   {
+    "layer": 12,
+    "ruleType": [
+     2,
+     6,
+     5,
+     7,
+     8
+    ],
+    "src": "['CIRCLE', 1279.5276, 3346.4567, 181.1024]"
+   }
+  ],
+  "mechHoles": [
+   {
+    "x_mil": 236.2,
+    "y_mil": 3740.2,
+    "hole": [
+     "ROUND",
+     125.9843
+    ],
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "metal": false,
+    "layer": 12
+   },
+   {
+    "x_mil": 3700.8,
+    "y_mil": 3700.8,
+    "hole": [
+     "ROUND",
+     125.9843
+    ],
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "metal": false,
+    "layer": 12
+   },
+   {
+    "x_mil": 1279.5,
+    "y_mil": 629.9,
+    "hole": [
+     "ROUND",
+     125.9843
+    ],
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "metal": false,
+    "layer": 12
+   },
+   {
+    "x_mil": 1279.5,
+    "y_mil": 3346.5,
+    "hole": [
+     "ROUND",
+     125.9843
+    ],
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "metal": false,
+    "layer": 12
+   }
+  ],
+  "stackupLayers": [
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null
+   ]
+  ]
+ }
+}

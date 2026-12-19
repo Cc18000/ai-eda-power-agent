@@ -1,0 +1,655 @@
+{
+ "version": "v5.0 (v4.2 schematic: 129 parts / 65 nets)",
+ "band_x_mm": [
+  37.5,
+  43.5
+ ],
+ "isolators_assumed": [
+  "T1",
+  "PS1",
+  "U4"
+ ],
+ "domains": {
+  "pri_nets": [
+   "12V_PRI",
+   "CLAMP",
+   "COMP_MID",
+   "CS_FLY",
+   "CS_MID",
+   "CS_PIN",
+   "DRV_FLY",
+   "GATE_FLY",
+   "PGND",
+   "Q7_G",
+   "SW_FLY",
+   "UC_COMP",
+   "UC_RTCT",
+   "UC_VREF",
+   "VIN",
+   "VIN_F",
+   "VIN_PROT",
+   "VIN_U9"
+  ],
+  "sec_nets": [
+   "12V_RAW",
+   "12V_SEC",
+   "3V3",
+   "5V_MCU",
+   "5V_SEC",
+   "BKIN",
+   "BST_BUCK",
+   "DRV_BOOST",
+   "DRV_BUCK",
+   "FB_REF",
+   "G5",
+   "G6",
+   "GND",
+   "IOUT_ADC",
+   "I_SENSE",
+   "KEY_SET",
+   "LED10_A",
+   "LED11_A",
+   "NRST",
+   "OCP_TH",
+   "OLED_SCL",
+   "OLED_SDA",
+   "OPTO_A",
+   "OPTO_K",
+   "OVP_REF",
+   "PC13",
+   "PWM_BOOST",
+   "PWM_BUCK",
+   "REC_P",
+   "SD_BUCK",
+   "SEC_A",
+   "SW_BOOST",
+   "SW_BUCK",
+   "TL_MID",
+   "USART2_RX",
+   "USART2_TX",
+   "VBOOST",
+   "VBOOST_ADC",
+   "VBOOST_DIV",
+   "VBUS",
+   "VBUS_ADC",
+   "VBUS_DIV",
+   "VOUT",
+   "VOUT_ADC",
+   "VOUT_DIV",
+   "VOUT_F",
+   "VOUT_TERM"
+  ],
+  "overlap_nets": [],
+  "unclassified_nets": [],
+  "pri_parts": 37,
+  "sec_parts": 89
+ },
+ "crossers_detected": [
+  "PS1",
+  "T1",
+  "U4"
+ ],
+ "crosser_pins": {
+  "PS1": [
+   {
+    "des": "PS1",
+    "pin": "6",
+    "net": "12V_RAW",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 43.7495,
+    "x1": 45.5505,
+    "rect": [
+     43.7495,
+     46.0985,
+     45.5505,
+     47.8995
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "PS1",
+    "pin": "4",
+    "net": "GND",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 38.6695,
+    "x1": 40.4705,
+    "rect": [
+     38.6695,
+     46.0985,
+     40.4705,
+     47.8995
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "PS1",
+    "pin": "2",
+    "net": "PGND",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 33.5895,
+    "x1": 35.3905,
+    "rect": [
+     33.5895,
+     46.0985,
+     35.3905,
+     47.8995
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "PS1",
+    "pin": "1",
+    "net": "VIN_PROT",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 31.0495,
+    "x1": 32.8505,
+    "rect": [
+     31.0495,
+     46.0985,
+     32.8505,
+     47.8995
+    ],
+    "side_ok": true
+   }
+  ],
+  "T1": [
+   {
+    "des": "T1",
+    "pin": "1",
+    "net": "SW_FLY",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 29.3305,
+    "x1": 30.8795,
+    "rect": [
+     29.3305,
+     59.3855,
+     30.8795,
+     60.6145
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "T1",
+    "pin": "3",
+    "net": "VIN_PROT",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 29.3305,
+    "x1": 30.8795,
+    "rect": [
+     29.3305,
+     64.3845,
+     30.8795,
+     65.6135
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "T1",
+    "pin": "6",
+    "net": "GND",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.3215,
+    "x1": 45.8705,
+    "rect": [
+     44.3215,
+     69.3855,
+     45.8705,
+     70.6145
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "T1",
+    "pin": "7",
+    "net": "GND",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.3215,
+    "x1": 45.8705,
+    "rect": [
+     44.3215,
+     66.8865,
+     45.8705,
+     68.1155
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "T1",
+    "pin": "9",
+    "net": "SEC_A",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.3215,
+    "x1": 45.8705,
+    "rect": [
+     44.3215,
+     61.8855,
+     45.8705,
+     63.1145
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "T1",
+    "pin": "10",
+    "net": "SEC_A",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.3215,
+    "x1": 45.8705,
+    "rect": [
+     44.3215,
+     59.3855,
+     45.8705,
+     60.6145
+    ],
+    "side_ok": true
+   }
+  ],
+  "U4": [
+   {
+    "des": "U4",
+    "pin": "4",
+    "net": "UC_COMP",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 34.3515,
+    "x1": 36.8505,
+    "rect": [
+     34.3515,
+     38.3705,
+     36.8505,
+     40.1715
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "U4",
+    "pin": "3",
+    "net": "PGND",
+    "domain": "PRI",
+    "side": "top",
+    "x0": 34.3515,
+    "x1": 36.8505,
+    "rect": [
+     34.3515,
+     35.8305,
+     36.8505,
+     37.6315
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "U4",
+    "pin": "2",
+    "net": "OPTO_K",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.1505,
+    "x1": 46.6495,
+    "rect": [
+     44.1505,
+     35.8305,
+     46.6495,
+     37.6315
+    ],
+    "side_ok": true
+   },
+   {
+    "des": "U4",
+    "pin": "1",
+    "net": "OPTO_A",
+    "domain": "SEC",
+    "side": "top",
+    "x0": 44.1505,
+    "x1": 46.6495,
+    "rect": [
+     44.1505,
+     38.3705,
+     46.6495,
+     40.1715
+    ],
+    "side_ok": true
+   }
+  ]
+ },
+ "role_mismatch": [
+  {
+   "des": "R_BLEED",
+   "role": "primary",
+   "placement_domain": "SEC"
+  }
+ ],
+ "pad_violations": [
+  {
+   "des": "C_HF",
+   "pin": "2",
+   "net": "FB_REF",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 36.2005,
+   "x1": 37.0995,
+   "reason": "SEC pad x0 36.20 < band right 43.5"
+  },
+  {
+   "des": "C_HF",
+   "pin": "1",
+   "net": "OPTO_K",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 36.2005,
+   "x1": 37.0995,
+   "reason": "SEC pad x0 36.20 < band right 43.5"
+  },
+  {
+   "des": "D1",
+   "pin": "2",
+   "net": "SEC_A",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 34.7995,
+   "x1": 36.7985,
+   "reason": "SEC pad x0 34.80 < band right 43.5"
+  },
+  {
+   "des": "D1",
+   "pin": "1",
+   "net": "REC_P",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 34.7995,
+   "x1": 36.7985,
+   "reason": "SEC pad x0 34.80 < band right 43.5"
+  },
+  {
+   "des": "D2",
+   "pin": "2",
+   "net": "SEC_A",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 30.5265,
+   "x1": 32.5255,
+   "reason": "SEC pad x0 30.53 < band right 43.5"
+  },
+  {
+   "des": "D2",
+   "pin": "1",
+   "net": "REC_P",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 30.5265,
+   "x1": 32.5255,
+   "reason": "SEC pad x0 30.53 < band right 43.5"
+  },
+  {
+   "des": "L4",
+   "pin": "1",
+   "net": "12V_RAW",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 32.5005,
+   "x1": 36.7015,
+   "reason": "SEC pad x0 32.50 < band right 43.5"
+  },
+  {
+   "des": "L4",
+   "pin": "2",
+   "net": "12V_SEC",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 32.5005,
+   "x1": 36.7015,
+   "reason": "SEC pad x0 32.50 < band right 43.5"
+  },
+  {
+   "des": "PS1",
+   "pin": "4",
+   "net": "GND",
+   "domain": "SEC",
+   "side": "top",
+   "x0": 38.6695,
+   "x1": 40.4705,
+   "reason": "SEC pad x0 38.67 < band right 43.5"
+  },
+  {
+   "des": "R2",
+   "pin": "2",
+   "net": "VBUS_DIV",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 36.236,
+   "x1": 37.1,
+   "reason": "SEC pad x0 36.24 < band right 43.5"
+  },
+  {
+   "des": "R2",
+   "pin": "1",
+   "net": "VBUS",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 36.236,
+   "x1": 37.1,
+   "reason": "SEC pad x0 36.24 < band right 43.5"
+  },
+  {
+   "des": "R_BLEED",
+   "pin": "2",
+   "net": "GND",
+   "domain": "SEC",
+   "side": "top",
+   "x0": 24.4255,
+   "x1": 25.7085,
+   "reason": "SEC pad x0 24.43 < band right 43.5"
+  },
+  {
+   "des": "R_BLEED",
+   "pin": "1",
+   "net": "VBUS",
+   "domain": "SEC",
+   "side": "top",
+   "x0": 18.2915,
+   "x1": 19.5745,
+   "reason": "SEC pad x0 18.29 < band right 43.5"
+  },
+  {
+   "des": "R_LED",
+   "pin": "2",
+   "net": "OPTO_A",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 36.292,
+   "x1": 37.1,
+   "reason": "SEC pad x0 36.29 < band right 43.5"
+  },
+  {
+   "des": "R_LED",
+   "pin": "1",
+   "net": "VBUS",
+   "domain": "SEC",
+   "side": "bottom",
+   "x0": 34.786,
+   "x1": 35.594,
+   "reason": "SEC pad x0 34.79 < band right 43.5"
+  }
+ ],
+ "stranded_nets": [
+  {
+   "net": "12V_RAW",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "L4",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 32.5005,
+     "x1": 36.7015
+    }
+   ]
+  },
+  {
+   "net": "12V_SEC",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "L4",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 32.5005,
+     "x1": 36.7015
+    }
+   ]
+  },
+  {
+   "net": "FB_REF",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "C_HF",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 36.2005,
+     "x1": 37.0995
+    }
+   ]
+  },
+  {
+   "net": "GND",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "R_BLEED",
+     "pin": "2",
+     "side": "top",
+     "x0": 24.4255,
+     "x1": 25.7085
+    },
+    {
+     "des": "PS1",
+     "pin": "4",
+     "side": "top",
+     "x0": 38.6695,
+     "x1": 40.4705
+    }
+   ]
+  },
+  {
+   "net": "OPTO_A",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "R_LED",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 36.292,
+     "x1": 37.1
+    }
+   ]
+  },
+  {
+   "net": "OPTO_K",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "C_HF",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 36.2005,
+     "x1": 37.0995
+    }
+   ]
+  },
+  {
+   "net": "REC_P",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "D2",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 30.5265,
+     "x1": 32.5255
+    },
+    {
+     "des": "D1",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 34.7995,
+     "x1": 36.7985
+    }
+   ]
+  },
+  {
+   "net": "SEC_A",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "D2",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 30.5265,
+     "x1": 32.5255
+    },
+    {
+     "des": "D1",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 34.7995,
+     "x1": 36.7985
+    }
+   ]
+  },
+  {
+   "net": "VBUS",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "R_LED",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 34.786,
+     "x1": 35.594
+    },
+    {
+     "des": "R2",
+     "pin": "1",
+     "side": "bottom",
+     "x0": 36.236,
+     "x1": 37.1
+    },
+    {
+     "des": "R_BLEED",
+     "pin": "1",
+     "side": "top",
+     "x0": 18.2915,
+     "x1": 19.5745
+    }
+   ]
+  },
+  {
+   "net": "VBUS_DIV",
+   "domain": "SEC",
+   "pads_wrong_side": [
+    {
+     "des": "R2",
+     "pin": "2",
+     "side": "bottom",
+     "x0": 36.236,
+     "x1": 37.1
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "pad_violations": 15,
+  "components_with_wrong_side_pads": 8,
+  "stranded_nets": 10
+ }
+}
