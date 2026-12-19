@@ -46,7 +46,7 @@ TMPL = r"""* v4.0 downstream full chain (Boost -> Buck) - {name}  mode={mode}
 .options plotwinsize=0
 .options reltol={reltol} abstol=1e-8 vntol=1e-4 method=gear
 
-.param VSET={vset} VBSET=65 ILIM={ilim} I0={i0} I1={i1} TSTEP={tstep} RL0={RL0} RL1={RL1} VBUS={vbus}
+.param VSET={vset} VBSET=65 ILIM={ilim} ILIM_SOFT={ilim_soft} I0={i0} I1={i1} TSTEP={tstep} RL0={RL0} RL1={RL1} VBUS={vbus}
 
 * ---------------- bus (flyback verified separately: 21.2V nominal) ----------------
 Vbus vbus 0 {{VBUS}}
@@ -95,10 +95,15 @@ B_ovs 0 ovs I={ovs_gain}*(0.5*(1+tanh((V(vout)-V(refb)-0.30)/0.01))*(1-V(ovs))-0
 Covs ovs 0 1n
 Rovs ovs 0 1G
 
+* ---------------- Boost OVP guard (firmware D4): set Vboost > vbbase+1.5V, release < vbbase+1.3V (0.2V hysteresis) ----------------
+B_gd 0 gd I=20m*(0.5*(1+tanh((V(vboost)-{gd_hi})/0.01))*(1-V(gd))-0.5*(1+tanh(({gd_lo}-V(vboost))/0.01))*V(gd))
+Cgd gd 0 1n
+Rgd gd 0 1G
+
 * ---------------- Boost controller (Type III equivalent, K_eff=K*(Vbus/21.5)*(65/Vref)^2, x18 soft) ----------------
 {ref5_line}
 {kf_line}
-Be5 e5 0 V=V(ref5)-V(vboost)
+Be5 e5 0 V=(1-V(gd))*(V(ref5)-V(vboost))
 Bint5 0 x5 I=V(e5)
 Cx5 x5 0 1
 Rx5 x5 0 1G
@@ -135,14 +140,14 @@ Bq6 q6 0 V={r2_6}*V(y6)-{r2m_6}*V(w6)
 Bd6 duty6 0 V=if(V(ovs)>0.5,0,limit(V(refb)/V(vboost)+{KT6}*(65/V(vboost))*V(q6),0,0.95))*V(ben)
 
 * ---------------- PWM + gate drives ----------------
-Bpwm5 pwm5 0 V=if((V(saw)<V(duty5))&(V(flt)<2.5)&(V(vboost)<66.5),1,0)
+Bpwm5 pwm5 0 V=if((V(saw)<V(duty5))&(V(flt)<2.5)&(V(gd)<0.5),1,0)
 Bpwm6 pwm6 0 V=if((V(saw)<V(duty6))&(V(flt)<2.5)&(V(ben)>0.5),1,0)
 Bg5 g5d 0 V=12*V(pwm5)
 Rg5 g5d g5b 10
 Bg6 g6d sw_k V=12*V(pwm6)
 Rg6 g6d g6b 10
 
-.save V(vbus) V(vboost) V(vout) V(vout_f) V(sw_b) V(sw_k) V(g5b) V(g6b) V(duty5) V(duty6) V(ref5) V(refb) V(flt) V(opto_k) V(ovs) V(swo) V(ben) I(L2) I(L3) I(Rsh) I(Vbus)
+.save V(vbus) V(vboost) V(vout) V(vout_f) V(sw_b) V(sw_k) V(g5b) V(g6b) V(duty5) V(duty6) V(ref5) V(refb) V(flt) V(opto_k) V(ovs) V(swo) V(ben) V(gd) I(L2) I(L3) I(Rsh) I(Vbus)
 {ic_line}
 .tran 0 {tstop} 0 {maxstep} uic
 {meas}
@@ -185,6 +190,10 @@ def _meas(vset, tstop, i0, i1, tstep, win=0.010, seq=False, t_buck=None):
     m.append(".meas tran duty5_avg AVG V(duty5) FROM %.4g TO %.4g" % (a, t1))
     m.append(".meas tran duty6_avg AVG V(duty6) FROM %.4g TO %.4g" % (a, t1))
     m.append(".meas tran duty6_max MAX V(duty6) FROM 0 TO %.4g" % t1)
+    m.append(".meas tran gd_max MAX V(gd) FROM 0 TO %.4g" % t1)
+    m.append(".meas tran gd_end FIND V(gd) AT=%.6g" % (t1 * (1 - 1e-6)))
+    m.append(".meas tran flt_end2 FIND V(flt) AT=%.6g" % (t1 * (1 - 1e-6)))
+    m.append(".meas tran vout_end2 FIND V(vout) AT=%.6g" % (t1 * (1 - 1e-6)))
     # 90% / 99% rise time of vout
     m.append(".meas tran t_vout_90 WHEN V(vout)=%.5g RISE=1" % (0.9 * vset) if vset > 0.2 else ".meas tran t_vout_90 FIND time AT=0")
     m.append(".meas tran t_vout_99 WHEN V(vout)=%.5g RISE=1" % (0.99 * vset) if vset > 0.2 else ".meas tran t_vout_99 FIND time AT=0")
@@ -213,7 +222,8 @@ def seq_times(vset, vbus=21.2, hand_dt=0.010, vbref=65.0):
 
 
 def build(name, vset=12.0, ilim=1.0, i0=1.0, i1=None, tstep=None, tstop=0.25, lib=None, extra_meas="", prebias=False,
-          maxstep="50n", vbus=21.2, seq=False, ovs=True, sw_ovp=True, inj=None, rstep="50u", hand_dt=0.010, reltol="3e-3", vbref=65.0, cc_load=False):
+          maxstep="50n", vbus=21.2, seq=False, ovs=True, sw_ovp=True, inj=None, rstep="50u", hand_dt=0.010, reltol="3e-3", vbref=65.0, cc_load=False,
+          ilim_soft=0.8, buckseq=False, t0=0.002, guard=True):
     lib = lib or os.path.join(HERE, "models_v40.lib")
     if i1 is None:
         i1 = i0
@@ -236,8 +246,22 @@ def build(name, vset=12.0, ilim=1.0, i0=1.0, i1=None, tstep=None, tstop=0.25, li
         if tstop is None or tstop < t_buck_end + 0.04:
             tstop = t_buck_end + 0.06
         # ILIM during BUCK_SOFT: min(Iset, 0.8A, 16W/Vref_effective); model uses min(ilim, 0.8, 16/max(vref,0.5))
-        ilim_expr = "min(%.4f,min(0.8,16/max(V(refb),0.5)))" % ilim
-        mode = "seq(BOOST_SOFT->handoff->BUCK_SOFT, ovs=%s, sw_ovp=%s)" % (ovs, sw_ovp)
+        ilim_expr = "min(%.4f,min(%.4f,16/max(V(refb),0.5)))" % (ilim, ilim_soft)
+        mode = "seq(BOOST_SOFT->handoff->BUCK_SOFT, ovs=%s, sw_ovp=%s, ilim_soft=%.3g)" % (ovs, sw_ovp, ilim_soft)
+    elif buckseq:
+        # Boost pre-charged at vbref=65 V in steady state (boost loop at its operating point), Buck from 0 V:
+        # BUCK_SOFT vref 0 -> vset at 0.5 V/ms starting at t0; Ilim=min(Iset, ilim_soft, 16W/Vref); guard/SW-OVP/HW-OVP active
+        t_buck = t0
+        t_buck_end = t0 + vset / 0.5e3
+        ref5_line = "Vref5 ref5 0 %g" % vbref
+        refb_line = "Vrefb refb 0 PWL(0 0 %.6g 0 %.6g %.4f)" % (t_buck, t_buck_end, vset)
+        ben_line = "Vben ben 0 1"
+        ic_line = (".ic V(vbus)=%g V(vboost)=%g V(vout)=0 V(vout_f)=0 V(vout_j)=0 V(flt)=0 V(ovs)=0 V(swo)=0 V(gd)=0"
+                   % (vbus, vbref))
+        if tstop is None or tstop < t_buck_end + 0.04:
+            tstop = t_buck_end + 0.06
+        ilim_expr = "min(%.4f,min(%.4f,16/max(V(refb),0.5)))" % (ilim, ilim_soft)
+        mode = "buckseq(Boost prebias %gV -> BUCK_SOFT 0.5V/ms, ovs=%s, ilim_soft=%.3g)" % (vbref, ovs, ilim_soft)
     else:
         ilim_expr = "%.4f" % ilim
         ben_line = "Vben ben 0 1"
@@ -273,6 +297,7 @@ def build(name, vset=12.0, ilim=1.0, i0=1.0, i1=None, tstep=None, tstop=0.25, li
         wp1_5=W5P1, wp2_5=W5P2, r1_5=W5P1 / W5Z1, r1m_5=W5P1 / W5Z1 - 1, r2_5=W5P2 / W5Z2, r2m_5=W5P2 / W5Z2 - 1,
         wp1_6=W6P1, wp2_6=W6P2, r1_6=W6P1 / W6Z1, r1m_6=W6P1 / W6Z1 - 1, r2_6=W6P2 / W6Z2, r2m_6=W6P2 / W6Z2 - 1,
         meas=_meas(vset, tstop, i0, i1, tstep, seq=seq, t_buck=t_buck) + ("\n" + extra_meas if extra_meas else ""),
+        gd_hi=(vbref + 1.5) if guard else 999.0, gd_lo=(vbref + 1.3) if guard else 999.0, ilim_soft=ilim_soft,
     )
     txt = TMPL.format(**kw)
     txt = txt.replace("ILIM_eff", ilim_expr)

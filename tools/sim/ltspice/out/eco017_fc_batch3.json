@@ -1,0 +1,56 @@
+[
+ {
+  "name": "h_ovp24b",
+  "vset": 24,
+  "ilim": 0.66667,
+  "i0": 0.65,
+  "i1": 0.65,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.03,
+  "vbus": 21.2,
+  "inj": [
+   6.0,
+   0.02,
+   0.0006
+  ],
+  "timeout": 250,
+  "extra_meas": ".meas tran il3_late MAX I(L3) FROM 0.028 TO 0.03\n.meas tran flt_late MIN V(flt) FROM 0.028 TO 0.03\n.meas tran t_flt WHEN V(flt)=2.5 RISE=1\n.meas tran t_gd WHEN V(gd)=0.5 RISE=1\n.meas tran vout_fin FIND V(vout) AT=0.0299\n.meas tran vboost_end FIND V(vboost) AT=0.0299"
+ },
+ {
+  "name": "h_ovp55b",
+  "vset": 55,
+  "ilim": 0.29091,
+  "i0": 0.29,
+  "i1": 0.29,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.03,
+  "vbus": 21.2,
+  "inj": [
+   10.0,
+   0.02,
+   0.0004
+  ],
+  "timeout": 250,
+  "extra_meas": ".meas tran il3_late MAX I(L3) FROM 0.028 TO 0.03\n.meas tran flt_late MIN V(flt) FROM 0.028 TO 0.03\n.meas tran t_flt WHEN V(flt)=2.5 RISE=1\n.meas tran t_gd WHEN V(gd)=0.5 RISE=1\n.meas tran vout_fin FIND V(vout) AT=0.0299\n.meas tran vboost_end FIND V(vboost) AT=0.0299\n.meas tran ovs_late MAX V(ovs) FROM 0.028 TO 0.03"
+ },
+ {
+  "name": "h_ovp55c",
+  "vset": 55,
+  "ilim": 0.29091,
+  "i0": 0.29,
+  "i1": 0.29,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.03,
+  "vbus": 21.2,
+  "inj": [
+   8.0,
+   0.02,
+   0.0005
+  ],
+  "timeout": 250,
+  "extra_meas": ".meas tran il3_late MAX I(L3) FROM 0.028 TO 0.03\n.meas tran flt_late MIN V(flt) FROM 0.028 TO 0.03\n.meas tran t_flt WHEN V(flt)=2.5 RISE=1\n.meas tran t_gd WHEN V(gd)=0.5 RISE=1\n.meas tran vout_fin FIND V(vout) AT=0.0299\n.meas tran vboost_end FIND V(vboost) AT=0.0299\n.meas tran ovs_late MAX V(ovs) FROM 0.028 TO 0.03"
+ }
+]

@@ -159,6 +159,11 @@ def main():
         collect_eco016.merge()
     except Exception as e:  # ECO-016 section is optional when its raw results are absent
         print("eco016 merge skipped:", e)
+    try:
+        import collect_eco017
+        collect_eco017.merge()
+    except Exception as e:  # ECO-017 section is optional when its raw results are absent
+        print("eco017 merge skipped:", e)
     print("written results_v40.json")
     for k, v in R["verdicts"].items():
         print(("PASS " if v.get("pass") else "FAIL ") + k + ": " + str(v.get("why", ""))[:160])

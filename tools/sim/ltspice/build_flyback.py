@@ -71,8 +71,13 @@ Ck opto_k 0 47p
 R_LED vbus opto_a {r_led}
 D_LED opto_a opto_ks PC817_LED
 Vsen_LED opto_ks opto_k 0
-* TL431 behavioural shunt regulator: smooth softplus turn-on at 2.495V, gm={gm} A/V, Ik<=50mA
-B_TL opto_k 0 I=0.05*tanh(5*(V(fb_ref)-2.495+sqrt((V(fb_ref)-2.495)*(V(fb_ref)-2.495)+1e-10)))*{gm}/0.05
+* optional TL431 bias resistor VBUS -> K (sources TL431 Ik independent of opto LED current)
+{r_bias_line}
+* TL431 behavioural shunt regulator: softplus turn-on at 2.495V, gm={gm} A/V; {tl_model_note}
+Vsen_TL opto_k tl_k 0
+* TL431 large-signal: demanded cathode current Idem={gm}*tanh(5*(Vfb-2.495+sqrt(...))) [A]; conducts only while Vk>~2.5V (knee);
+*   with Ik_min={ik_min} A: below ~Ik_min the device is out of regulation (cut off: Vk floats up, LED starves)
+B_TL tl_k 0 I={tl_expr}
 * PC817 phototransistor: CTR {ctr_pct}%, collector=COMP, emitter=0, Vce saturation ~0.15V
 B_PT comp 0 I={ctr}*I(Vsen_LED)*tanh(V(comp)/0.15)
 
@@ -90,14 +95,17 @@ Bth th 0 V=if(V(comp)>4.4,1,if(V(comp)<1.4,0,(V(comp)-1.4)/3))
 Dset clk on DSET
 Con on 0 200p
 Rleak on 0 10Meg
-B_rst on 0 I=40m*0.5*(1+tanh((V(cs)-V(th))/0.02))*0.5*(1-tanh((V(blk)-0.5)/0.05))
-Bgate gout 0 V=6*(1+tanh((V(on)-2.5)/0.3))
+B_rst on 0 I=40m*0.5*(1+tanh((V(cs)-V(th))/0.004))*0.5*(1-tanh((V(blk)-0.5)/0.02))
+* gate drive propagation delay (UC3843 CS comparator + latch + driver): {td_note}
+Rdel on ond 1k
+Cdel ond 0 {td_pf}p
+Bgate gout 0 V=6*(1+tanh((V(ond)-2.5)/0.06))
 * CS filter
 Rcsf ncs cs 1k
 Ccs cs 0 100p
 
-.save V(vbus) V(sw) V(g1) V(cs) V(comp) V(clamp) V(sec) V(recp) V(fb_ref) V(opto_k) V(th) V(on) I(Lp) I(Ls) I(Vin) I(Vvcc) I(Vref) I(Vsen_LED) I(L1) I(C1) I(C_RECP) V(opto_a)
-.ic V(vbus)=0
+{save_line}
+.ic V(vbus)=0 {ic_extra}
 .tran 0 {tstop} 0 20n
 .end
 """
@@ -131,13 +139,40 @@ def _out_block(cfg, crecp):
 
 
 def _fmt(v):
+    if v is None:
+        return "0"
     return ("%.6g" % v)
 
 
 def build(vin=24.0, iload=0.0, tstop="20m", lm=27.8, name=None, cfg="eco016", crecp=None,
           r_tl=47e3, c_tl=100e-9, c_hf=4.7e-9, r_comp=1e3, c_comp=4.7e-6, r_led=4.7e3,
-          rcs=0.30, ctr=2.5, r_fbu=16.5e3, r_fbl=2.2e3, gm=0.5, i1=None, tstep=0.02, lib=None):
+          rcs=0.30, ctr=2.5, r_fbu=16.5e3, r_fbl=2.2e3, gm=0.5, i1=None, tstep=0.02, lib=None,
+          r_bias=10e3, ik_min=1e-3, td_pf=150.0, comp_ic=None, save_all=True):
     lib = lib or os.path.join(HERE, "models_v40.lib")
+    if r_bias and r_bias > 0:
+        r_bias_line = "* ECO-017: R_BIAS %.4g ohm VBUS->OPTO_K (TL431 cathode bias, Ik >= (Vbus-2.5V)/R_BIAS)\nR_BIAS vbus opto_k %s" % (r_bias, _fmt(r_bias))
+        rbias_n = "opto_k"
+    else:
+        r_bias_line = "* no R_BIAS (TL431 cathode current = opto LED current only)"
+        rbias_n = "tl_k"
+    idem = "%s*tanh(5*(V(fb_ref)-2.495+sqrt((V(fb_ref)-2.495)*(V(fb_ref)-2.495)+1e-10)))" % _fmt(gm)
+    onfac = "0.5*(1+tanh((V(opto_k)-2.5)/0.05))"
+    if ik_min and ik_min > 0:
+        tl_expr = "%s*(%s)*0.5*(1+tanh(((%s)-%s)/(0.2*%s)))" % (onfac, idem, idem, _fmt(ik_min), _fmt(ik_min))
+        tl_model_note = ("Ik_min=%.4g A enforced: TL431 conducts only if demanded current > Ik_min (soft cutoff), Vk>2.5 V knee; "
+                         "below Ik_min the TL431 is off/unregulated (Vk floats up, LED starves)" % ik_min)
+    else:
+        tl_expr = "%s*(%s)" % (onfac, idem)
+        tl_model_note = "no Ik_min floor (legacy model)"
+    td_note = ("RC 1k x %.0fpF (tau=%.0f ns) on latch->gate = CS comparator/latch propagation" % (td_pf, td_pf)) if td_pf and td_pf > 0 else "none (legacy model)"
+    ic_extra = " V(comp)=0 V(ncz)=0" if comp_ic is not None else ""
+    if save_all:
+        save_line = (".save V(vbus) V(sw) V(g1) V(cs) V(comp) V(clamp) V(sec) V(recp) V(fb_ref) V(opto_k) V(tl_k) V(th) V(on) V(ond) "
+                     "I(Lp) I(Ls) I(Vin) I(Vvcc) I(Vref) I(Vsen_LED) I(Vsen_TL) I(L1) I(C1) I(C_RECP) V(opto_a)")
+    else:
+        # lean save set for large startup batches (raw size ~ nvars x points): all signals used by metrics
+        save_line = (".save V(vbus) V(sw) V(g1) V(cs) V(comp) V(clamp) V(fb_ref) V(opto_k) V(th) V(ond) "
+                     "I(Lp) I(Ls) I(Vin) I(Vvcc) I(Vsen_LED) I(Vsen_TL) I(L1)")
     out_block, cfg_note = _out_block(cfg, crecp)
     # ---- TL431 side ----
     tl = []
@@ -190,7 +225,9 @@ def build(vin=24.0, iload=0.0, tstop="20m", lm=27.8, name=None, cfg="eco016", cr
                           note="ECO-016 study", lib=lib.replace("\\", "/"), ild_expr=ild_expr,
                           rcs=_fmt(rcs), cfg_note=cfg_note, out_block=out_block, r_fbu=_fmt(r_fbu), r_fbl=_fmt(r_fbl),
                           tl_note=tl_note, tl_block=tl_block, r_led=_fmt(r_led), gm=_fmt(gm), ctr=_fmt(ctr),
-                          ctr_pct=int(round(ctr * 100)), comp_note=comp_note, ccomp_block=ccomp_block)
+                          ctr_pct=int(round(ctr * 100)), comp_note=comp_note, ccomp_block=ccomp_block,
+                          r_bias_line=r_bias_line, tl_model_note=tl_model_note, ik_min=_fmt(ik_min if ik_min else 0.0), tl_expr=tl_expr, save_line=save_line,
+                          td_pf=_fmt(td_pf if td_pf else 0.0), td_note=td_note, ic_extra=ic_extra, rbias_n=rbias_n)
     if name is None:
         name = "fly_v%g_i%g" % (vin, iload)
     p = os.path.join(CIR, name + ".cir")
@@ -219,6 +256,11 @@ if __name__ == "__main__":
     ap.add_argument("--r-led", type=float, default=4.7e3)
     ap.add_argument("--rcs", type=float, default=0.30)
     ap.add_argument("--ctr", type=float, default=2.5)
+    ap.add_argument("--r-bias", type=float, default=10e3)
+    ap.add_argument("--ik-min", type=float, default=1e-3)
+    ap.add_argument("--td-pf", type=float, default=150.0)
+    ap.add_argument("--comp-ic", type=float, default=None)
     a = ap.parse_args()
     print(build(a.vin, a.iload, a.tstop, a.lm, a.name, cfg=a.cfg, crecp=a.crecp, r_tl=a.r_tl, c_tl=a.c_tl, c_hf=a.c_hf,
-                r_comp=a.r_comp, c_comp=a.c_comp, r_led=a.r_led, rcs=a.rcs, ctr=a.ctr, i1=a.i1, tstep=a.tstep))
+                r_comp=a.r_comp, c_comp=a.c_comp, r_led=a.r_led, rcs=a.rcs, ctr=a.ctr, i1=a.i1, tstep=a.tstep,
+                r_bias=a.r_bias, ik_min=a.ik_min, td_pf=a.td_pf, comp_ic=a.comp_ic))

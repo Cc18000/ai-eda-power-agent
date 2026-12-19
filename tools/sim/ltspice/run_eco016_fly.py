@@ -20,7 +20,7 @@ import build_flyback as FB  # noqa: E402
 LSP = r"D:/tool/soft/LTspice/LTspice/LTspice.exe"
 CIR = os.path.join(HERE, "cir")
 OUT = os.path.join(HERE, "out")
-RES = os.path.join(OUT, "eco016_fly.json")
+RES = os.path.join(OUT, os.environ.get("ECO_FLY_RES", "eco016_fly.json"))
 VBUS_TGT = 21.21
 
 
@@ -131,6 +131,45 @@ def metrics(name, vin, iload, win=0.005, i1=None, tstep=None, lm=27.8, kw=None):
     f.update(comp_mean=_tm(cp, tw), comp_min=float(cp.min()), comp_max=float(cp.max()))
     led = d["I(Vsen_LED)"][m]
     f.update(iLED_mA_mean=float(np.trapezoid(led, tw) / T * 1e3), iLED_mA_max=float(led.max() * 1e3), iLED_mA_min=float(led.min() * 1e3))
+    # ---- ECO-017: TL431 cathode current (through Vsen_TL), Vk, Ik_min compliance ----
+    if "I(Vsen_TL)" in d:
+        ik = d["I(Vsen_TL)"][m]
+        ikm = float(np.trapezoid(ik, tw) / T * 1e3)
+        ikmin = (kw or {}).get("ik_min", 1e-3)
+        if ikmin is None:
+            ikmin = 0.0
+        f.update(ikTL_mA_mean=ikm, ikTL_mA_min=float(ik.min() * 1e3), ikTL_mA_max=float(ik.max() * 1e3))
+        vk = d["V(opto_k)"][m]
+        f.update(vk_mean=_tm(vk, tw), vk_min=float(vk.min()), vk_max=float(vk.max()))
+        if ikmin and ikmin > 0:
+            below = (ik < 0.95 * ikmin).astype(float)
+            f["ik_below_ikmin_pct"] = float(np.trapezoid(below, tw) / T * 100.0)
+        rb = (kw or {}).get("r_bias", 10e3)
+        if rb and rb > 0:
+            f["iRBIAS_mA_mean"] = float(np.trapezoid(vb[m] - vk, tw) / T / rb * 1e3)
+    # ---- CS comparator -> gate propagation delay (measured: cs crosses Vth -> gate falls) ----
+    if "V(th)" in d:
+        cs_all = d["V(cs)"]; th_all = d["V(th)"]; g_all = d["V(g1)"]
+        if "V(ond)" in d:
+            tg = d["V(ond)"]
+        else:
+            tg = g_all
+        w = t >= max(0.0, t1 - win)
+        tt = t[w]; cc = cs_all[w] - th_all[w]; gg = g_all[w]; oo = tg[w]
+        # gate on/off transitions from g1 (threshold 6 V); gate-off event = g falls through 6 V
+        gi = np.where((gg[1:] < 6.0) & (gg[:-1] >= 6.0))[0]
+        dly = []
+        for i in gi:
+            # only if a real on-pulse: look back for cs-th crossing from below within 1 us
+            j0 = max(0, i - 400)
+            seg = cc[j0:i + 1]
+            k = np.where((seg[1:] >= 0) & (seg[:-1] < 0))[0]
+            if len(k) and not (cc[i] < -0.01 and seg[-1] < cc[k[-1]] - 0.05):
+                jx = j0 + k[-1]
+                dly.append((tt[i] - tt[jx]) * 1e9)
+        if dly:
+            f["cs_gate_delay_ns_median"] = float(np.median(dly))
+            f["cs_gate_delay_ns_p10"] = float(np.percentile(dly, 10))
     fb = d["V(fb_ref)"][m]
     f.update(fb_mean=_tm(fb, tw), fb_min=float(fb.min()), fb_max=float(fb.max()))
     # start-up behaviour: first time >= 90% target, overshoot, post-90% dip

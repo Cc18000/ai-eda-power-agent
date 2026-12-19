@@ -74,6 +74,20 @@ def _r(x, mul=1.0, nd=4):
         return x
 
 
+def t_at(name, meas):
+    """true AT-time of an LTspice .meas line (parse_log's numeric regex captures the threshold, not the time)."""
+    p = os.path.join(HERE, "cir", name + ".log")
+    if not os.path.exists(p):
+        return None
+    for ln in open(p, encoding="utf-8", errors="ignore"):
+        if ln.startswith(meas + ":") and " AT " in ln:
+            try:
+                return float(ln.split(" AT ")[1].split()[0])
+            except Exception:
+                return None
+    return None
+
+
 def fc_table(fc):
     rows = {}
     for k, r in fc.items():
@@ -87,7 +101,7 @@ def fc_table(fc):
             irsh_avg=_r(r.get("irsh_avg")), il3_max=_r(r.get("il3_max")), il2_max=_r(r.get("il2_max")),
             swk_max=_r(r.get("swk_max")), swb_max=_r(r.get("swb_max")), flt_max=_r(r.get("flt_max")),
             swo_max=_r(r.get("swo_max")), ovs_max=_r(r.get("ovs_max")),
-            t_vout_90_ms=_r(r.get("t_vout_90"), 1e3, 1), vout_max_run=_r(r.get("vout_max_run")),
+            t_vout_90_ms=_r(t_at(k, "t_vout_90"), 1e3, 1), vout_max_run=_r(r.get("vout_max_run")),
             vout_pre=_r(r.get("vout_pre")), step_vmin=_r(r.get("step_vmin")), step_vmax=_r(r.get("step_vmax")),
             step_il3min=_r(r.get("step_il3min")), step_il3max=_r(r.get("step_il3max")),
             eff=_r(r.get("eff"), 1, 4), wall_s=r.get("_wall_s"), timeout=r.get("_timeout"))

@@ -21,7 +21,7 @@ import build_fullchain as FC  # noqa: E402
 LSP = r"D:/tool/soft/LTspice/LTspice/LTspice.exe"
 CIR = os.path.join(HERE, "cir")
 OUT = os.path.join(HERE, "out")
-RES = os.path.join(OUT, "eco016_fc.json")
+RES = os.path.join(OUT, os.environ.get("ECO_FC_RES", "eco016_fc.json"))
 
 
 def parse_log(path):

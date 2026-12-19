@@ -1,0 +1,132 @@
+[
+ {
+  "name": "h_55v_buckseq_cc",
+  "vset": 55,
+  "ilim": 1.0,
+  "i0": 0.29,
+  "i1": 0.29,
+  "buckseq": true,
+  "cc_load": true,
+  "maxstep": "100n",
+  "vbus": 21.14,
+  "timeout": 800
+ },
+ {
+  "name": "h_55v_ovp_inj",
+  "vset": 55,
+  "ilim": 0.29091,
+  "i0": 0.29,
+  "i1": 0.29,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.03,
+  "vbus": 21.2,
+  "inj": [
+   10.0,
+   0.02,
+   0.0012
+  ],
+  "timeout": 250,
+  "extra_meas": ".meas tran il3_late MAX I(L3) FROM 0.028 TO 0.03\n.meas tran flt_late MIN V(flt) FROM 0.028 TO 0.03\n.meas tran vboost_end FIND V(vboost) AT=0.0299\n.meas tran t_flt WHEN V(flt)=2.5 RISE=1\n.meas tran t_gd WHEN V(gd)=0.5 RISE=1\n.meas tran duty6_late MAX V(duty6) FROM 0.028 TO 0.03"
+ },
+ {
+  "name": "h_12v_1A_seq_soft08",
+  "vset": 12,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "seq": true,
+  "hand_dt": 0.0,
+  "ilim_soft": 0.8,
+  "maxstep": "100n",
+  "tstop": 0.25,
+  "timeout": 500
+ },
+ {
+  "name": "h_5v_1A_seq_soft08",
+  "vset": 5,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "seq": true,
+  "hand_dt": 0.0,
+  "ilim_soft": 0.8,
+  "maxstep": "80n",
+  "tstop": 0.25,
+  "timeout": 500
+ },
+ {
+  "name": "h_12v_1A_seq_soft10",
+  "vset": 12,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "seq": true,
+  "hand_dt": 0.0,
+  "ilim_soft": 1.0,
+  "maxstep": "100n",
+  "tstop": 0.25,
+  "timeout": 600
+ },
+ {
+  "name": "h_5v_1A_seq_soft10",
+  "vset": 5,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "seq": true,
+  "hand_dt": 0.0,
+  "ilim_soft": 1.0,
+  "maxstep": "80n",
+  "tstop": 0.25,
+  "timeout": 600
+ },
+ {
+  "name": "h_st_12v_0p9A",
+  "vset": 12,
+  "ilim": 1.0,
+  "i0": 0.9,
+  "i1": 0.9,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "vbus": 21.14,
+  "timeout": 150
+ },
+ {
+  "name": "h_st_5v_1A",
+  "vset": 5,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "vbus": 21.14,
+  "timeout": 150
+ },
+ {
+  "name": "h_st_12v_1A",
+  "vset": 12,
+  "ilim": 1.0,
+  "i0": 1.0,
+  "i1": 1.0,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "vbus": 21.14,
+  "timeout": 150
+ },
+ {
+  "name": "h_st_55v_0p29A",
+  "vset": 55,
+  "ilim": 0.29091,
+  "i0": 0.29,
+  "i1": 0.29,
+  "prebias": true,
+  "maxstep": "80n",
+  "tstop": 0.04,
+  "vbus": 21.14,
+  "timeout": 150
+ }
+]

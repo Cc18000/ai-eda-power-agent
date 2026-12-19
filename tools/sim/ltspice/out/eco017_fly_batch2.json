@@ -1,0 +1,54 @@
+[
+ {
+  "name": "B_3k3_22lm236_15p45W",
+  "vin": 22,
+  "iload": 0.73,
+  "lm": 23.6,
+  "tstop": "50m",
+  "cfg": "eco016",
+  "comp_ic": 0,
+  "ik_min": 0.001,
+  "td_pf": 150.0,
+  "save_all": false,
+  "r_bias": 3300.0
+ },
+ {
+  "name": "B_3k3_22lm236_15p8W",
+  "vin": 22,
+  "iload": 0.745,
+  "lm": 23.6,
+  "tstop": "50m",
+  "cfg": "eco016",
+  "comp_ic": 0,
+  "ik_min": 0.001,
+  "td_pf": 150.0,
+  "save_all": false,
+  "r_bias": 3300.0
+ },
+ {
+  "name": "B_3k3_22lm236_16p5W",
+  "vin": 22,
+  "iload": 0.78,
+  "lm": 23.6,
+  "tstop": "50m",
+  "cfg": "eco016",
+  "comp_ic": 0,
+  "ik_min": 0.001,
+  "td_pf": 150.0,
+  "save_all": false,
+  "r_bias": 3300.0
+ },
+ {
+  "name": "B_3k3_22lm236_17p1W",
+  "vin": 22,
+  "iload": 0.808,
+  "lm": 23.6,
+  "tstop": "50m",
+  "cfg": "eco016",
+  "comp_ic": 0,
+  "ik_min": 0.001,
+  "td_pf": 150.0,
+  "save_all": false,
+  "r_bias": 3300.0
+ }
+]
