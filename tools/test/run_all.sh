@@ -29,6 +29,7 @@ run "$PY" -m unittest discover -s tools/calc -p "test_*.py"
 run "$PY" tools/skill/power-design-skill/scripts/rule_check.py
 run "$PY" -m unittest discover -s tools/skill/power-design-skill/tests -p "test_*.py"
 run "$PY" tools/bom/gen_bom.py
+run "$PY" tools/bom/gen_bom_v20.py
 run "$PY" tools/sim/gen_fw_params.py
 mkdir -p build
 
@@ -92,6 +93,11 @@ fi
 if [ -f tools/test/test_pcb_dir_pref.py ]; then
   echo "=== pcb 探针 Step 2.10（极速引擎层方向偏好 layers[].dir/bias 取向量化产物校验） ==="
   run "$PY" -m unittest discover -s tools/test -p "test_pcb_dir_pref.py"
+fi
+
+if [ -f tools/test/test_bom_v20.py ]; then
+  echo "=== BOM v2.0 产物校验（ECO-012 全立创现货化：88 器件/0603 化/L2L3 锁型/F1·C2C3 库可解析替换/E12-01） ==="
+  run "$PY" -m unittest discover -s tools/test -p "test_bom_v20.py"
 fi
 
 run "$PY" tools/sim/sim_loops.py
