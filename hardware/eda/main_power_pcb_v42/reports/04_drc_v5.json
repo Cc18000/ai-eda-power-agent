@@ -1,0 +1,3032 @@
+{
+ "detail": [
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_COMP_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_VREF_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): RQ7G_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C0B_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_CT_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): U2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_A2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_VCC2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_A1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_A7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): R_CS2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_VCC_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_A3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C_CS_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): U2_5"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): TVS6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C8_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): U9_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): C0_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PGND): PS1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): U4_3"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PGND): TVS1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PGND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PGND): J1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): R_RCD1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): R_RCD2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): C_A7_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): R_RCD3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): C8_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): Q7_3"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): C_RCD_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): T1_3"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): R_RCD4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): C0B_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): D12_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VIN_PROT): PS1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): C0_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_PROT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_PROT): R9_1"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U7_7"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U7_6"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U6_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U6_4"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C32_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): RIN3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_DEC_U5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_A8_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_D2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_D3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_BKIN_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C33_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_OCP_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_A12_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_A11_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): D11_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): RSD3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C3D_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U7_4"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): RP1_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C34_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R11_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U8_4"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): RGS5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): D10_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C31_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_DEC_U7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): D6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): C2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_DEC_U8_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): T1_6"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): T1_7"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_A10_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U5_13"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U1_39"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U1_40"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U5_12"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): K1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R8_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R_FBL_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_DEC_U6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_D1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): J4_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): J3_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): RBP1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): J5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): K2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U11_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): U3_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C_RECP_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): C1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): C3C_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): C3B_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U1_19"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): U5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): C3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): Q5_3"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): J2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): PS1_4"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GND): C2B_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GND",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GND): R_BLEED_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): R_FBU_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): R_BIAS_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): R_LED_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): R2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): L1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBUS): L2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): C1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS): R_BLEED_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST): D5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST): R3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBOOST): C2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST): R4_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBOOST): Q6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBOOST): C2B_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_F): C3D_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_F): U7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_F): C3C_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_F): C3B_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_F): L3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_F): Rsh_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_F",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_F): C3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_BUCK): C6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_BUCK): L3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_BUCK): D6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_BUCK): RGS6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_BUCK): U5_5"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_BUCK): Q6_3"
+   }
+  },
+  {
+   "group": "/Connection Error/BST_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(BST_BUCK): C6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/BST_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(BST_BUCK): D9_2"
+   }
+  },
+  {
+   "group": "/Connection Error/BST_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(BST_BUCK): U5_6"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): C_DEC_U5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): C_A8_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): C_DEC_U6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(12V_SEC): D9_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): C_A10_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(12V_SEC): U5_3"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): U6_6"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): U11_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): C7_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_SEC): L4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_ADC): C31_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_ADC): U8_5"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_ADC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_ADC): U1_25"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_ADC): RS1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_ADC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBUS_ADC): U1_29"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS_ADC): RS2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS_ADC): C32_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_ADC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VBOOST_ADC): U1_30"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST_ADC): RS3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST_ADC): C33_1"
+   }
+  },
+  {
+   "group": "/Connection Error/IOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(IOUT_ADC): U8_3"
+   }
+  },
+  {
+   "group": "/Connection Error/IOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(IOUT_ADC): C34_1"
+   }
+  },
+  {
+   "group": "/Connection Error/IOUT_ADC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(IOUT_ADC): U1_26"
+   }
+  },
+  {
+   "group": "/Connection Error/IOUT_ADC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(IOUT_ADC): RS4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_U9",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_U9): C_A1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_U9",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_U9): C_A3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_U9",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_U9): TVS6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_U9",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_U9): U9_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_U9",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_U9): R9_2"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_PRI",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_PRI): C_A2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_PRI",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_PRI): C_VCC2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_PRI",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_PRI): C_VCC_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_PRI",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_PRI): U2_7"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_PRI",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_PRI): U9_3"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): U7_5"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): C_A11_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): C_DEC_U7_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): U11_3"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(5V_SEC): J4_4"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): D14_2"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): U8_8"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): C_DEC_U8_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_SEC",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_SEC): C_A12_1"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(BKIN): U1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(BKIN): U1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(BKIN): R_OCP_2"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(BKIN): C_BKIN_1"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(BKIN): U8_1"
+   }
+  },
+  {
+   "group": "/Connection Error/BKIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(BKIN): U8_7"
+   }
+  },
+  {
+   "group": "/Connection Error/COMP_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(COMP_MID): C_COMP_1"
+   }
+  },
+  {
+   "group": "/Connection Error/COMP_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(COMP_MID): R_COMP_2"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_PIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_PIN): U2_3"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_PIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_PIN): R_CSF_2"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_PIN",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_PIN): C_CS_1"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_RTCT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_RTCT): R_RT_2"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_RTCT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_RTCT): U2_4"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_RTCT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_RTCT): C_CT_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_MCU",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_MCU): D14_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_MCU",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(5V_MCU): C_D1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/5V_MCU",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(5V_MCU): U1_18"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(3V3): C_D2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(3V3): C_D3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(3V3): RL10_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(3V3): R10_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): U5_9"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): RP1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): J5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(3V3): R_OCP_1"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): J3_4"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): U1_20"
+   }
+  },
+  {
+   "group": "/Connection Error/3V3",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(3V3): U1_38"
+   }
+  },
+  {
+   "group": "/Connection Error/FB_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(FB_REF): C_TL_2"
+   }
+  },
+  {
+   "group": "/Connection Error/FB_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(FB_REF): R_FBL_1"
+   }
+  },
+  {
+   "group": "/Connection Error/FB_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(FB_REF): R_FBU_2"
+   }
+  },
+  {
+   "group": "/Connection Error/FB_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(FB_REF): U3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/FB_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(FB_REF): C_HF_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_K",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_K): R_TL_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_K",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_K): U4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_K",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_K): R_BIAS_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_K",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_K): C_HF_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_K",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_K): U3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OCP_TH",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OCP_TH): C_OCP_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OCP_TH",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(OCP_TH): RP1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OCP_TH",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OCP_TH): U8_2"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): R_RCD1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): R_RCD2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): R_RCD3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): R_RCD4_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): D_RCD_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CLAMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CLAMP): C_RCD_1"
+   }
+  },
+  {
+   "group": "/Connection Error/REC_P",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(REC_P): D2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/REC_P",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(REC_P): D1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/REC_P",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(REC_P): L1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/REC_P",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(REC_P): C_RECP_1"
+   }
+  },
+  {
+   "group": "/Connection Error/TL_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(TL_MID): R_TL_2"
+   }
+  },
+  {
+   "group": "/Connection Error/TL_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(TL_MID): C_TL_1"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_VREF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_VREF): U2_8"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_VREF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_VREF): R_RT_1"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_VREF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_VREF): C_VREF_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SEC_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SEC_A): T1_9"
+   }
+  },
+  {
+   "group": "/Connection Error/SEC_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SEC_A): T1_10"
+   }
+  },
+  {
+   "group": "/Connection Error/SEC_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SEC_A): D1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SEC_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SEC_A): D2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_BOOST): D5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_BOOST): Q5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_BOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_BOOST): L2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/LED10_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(LED10_A): RL10_2"
+   }
+  },
+  {
+   "group": "/Connection Error/LED10_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(LED10_A): D10_1"
+   }
+  },
+  {
+   "group": "/Connection Error/LED11_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(LED11_A): D11_1"
+   }
+  },
+  {
+   "group": "/Connection Error/LED11_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(LED11_A): RL11_2"
+   }
+  },
+  {
+   "group": "/Connection Error/Q7_G",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(Q7_G): Q7_1"
+   }
+  },
+  {
+   "group": "/Connection Error/Q7_G",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(Q7_G): D12_2"
+   }
+  },
+  {
+   "group": "/Connection Error/Q7_G",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(Q7_G): RQ7G_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_FLY): D_RCD_2"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SW_FLY): T1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/SW_FLY",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SW_FLY): Q1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_F",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_F): TVS1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_F",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VIN_F): Q7_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN_F",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VIN_F): F1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VIN): J1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VIN",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VIN): F1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT): R1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT): R5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT): U7_3"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT): Rsh_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT): F2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_TERM",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(VOUT_TERM): J2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_TERM",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_TERM): F2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/USART2_TX",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(USART2_TX): J4_1"
+   }
+  },
+  {
+   "group": "/Connection Error/USART2_TX",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(USART2_TX): U1_27"
+   }
+  },
+  {
+   "group": "/Connection Error/USART2_RX",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(USART2_RX): J4_2"
+   }
+  },
+  {
+   "group": "/Connection Error/USART2_RX",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(USART2_RX): U1_28"
+   }
+  },
+  {
+   "group": "/Connection Error/OLED_SCL",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(OLED_SCL): J5_3"
+   }
+  },
+  {
+   "group": "/Connection Error/OLED_SCL",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(OLED_SCL): U1_14"
+   }
+  },
+  {
+   "group": "/Connection Error/OLED_SDA",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(OLED_SDA): U1_15"
+   }
+  },
+  {
+   "group": "/Connection Error/OLED_SDA",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(OLED_SDA): J5_4"
+   }
+  },
+  {
+   "group": "/Connection Error/KEY_SET",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(KEY_SET): K1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/KEY_SET",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(KEY_SET): U1_33"
+   }
+  },
+  {
+   "group": "/Connection Error/NRST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(NRST): K2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/NRST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(NRST): U1_37"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_RAW",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(12V_RAW): L4_1"
+   }
+  },
+  {
+   "group": "/Connection Error/12V_RAW",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(12V_RAW): PS1_6"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_FLY): R_CSF_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_FLY): RGS_F_2"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_FLY",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(CS_FLY): Q1_3"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_FLY): R_CS1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/GATE_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GATE_FLY): R_G_2"
+   }
+  },
+  {
+   "group": "/Connection Error/GATE_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(GATE_FLY): RGS_F_1"
+   }
+  },
+  {
+   "group": "/Connection Error/GATE_FLY",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(GATE_FLY): Q1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/G5",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(G5): Q5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/G5",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(G5): RG5_2"
+   }
+  },
+  {
+   "group": "/Connection Error/G5",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(G5): RGS5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/G6",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(G6): RG6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/G6",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(G6): RGS6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/G6",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(G6): Q6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_DIV): R1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_DIV): R6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VOUT_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VOUT_DIV): RS1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS_DIV): R2_2"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS_DIV): R7_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBUS_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBUS_DIV): RS2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST_DIV): R8_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST_DIV): RS3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/VBOOST_DIV",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(VBOOST_DIV): R3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OVP_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OVP_REF): R10_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OVP_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OVP_REF): R11_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OVP_REF",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OVP_REF): U8_6"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PWM_BOOST): U6_2"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PWM_BOOST): RBP1_1"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BOOST",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PWM_BOOST): U1_8"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_BOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(DRV_BOOST): U6_7"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_BOOST",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(DRV_BOOST): RG5_1"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(DRV_BUCK): U5_7"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(DRV_BUCK): RG6_1"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PWM_BUCK): U5_10"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PWM_BUCK): RIN3_1"
+   }
+  },
+  {
+   "group": "/Connection Error/PWM_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PWM_BUCK): U1_7"
+   }
+  },
+  {
+   "group": "/Connection Error/PC13",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(PC13): U1_22"
+   }
+  },
+  {
+   "group": "/Connection Error/PC13",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(PC13): RL11_1"
+   }
+  },
+  {
+   "group": "/Connection Error/I_SENSE",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(I_SENSE): RS4_1"
+   }
+  },
+  {
+   "group": "/Connection Error/I_SENSE",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(I_SENSE): U7_8"
+   }
+  },
+  {
+   "group": "/Connection Error/SD_BUCK",
+   "type": "TH Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "TH Pad",
+    "suffix": "(SD_BUCK): U5_11"
+   }
+  },
+  {
+   "group": "/Connection Error/SD_BUCK",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(SD_BUCK): RSD3_2"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_COMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_COMP): R_COMP_1"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_COMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_COMP): U4_4"
+   }
+  },
+  {
+   "group": "/Connection Error/UC_COMP",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(UC_COMP): U2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_MID): R_CS2_1"
+   }
+  },
+  {
+   "group": "/Connection Error/CS_MID",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(CS_MID): R_CS1_2"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(DRV_FLY): U2_6"
+   }
+  },
+  {
+   "group": "/Connection Error/DRV_FLY",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(DRV_FLY): R_G_1"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_A): R_LED_2"
+   }
+  },
+  {
+   "group": "/Connection Error/OPTO_A",
+   "type": "SMD Pad",
+   "rule": "Common",
+   "obj1": {
+    "typeName": "SMD Pad",
+    "suffix": "(OPTO_A): U4_1"
+   }
+  }
+ ],
+ "counts": {
+  "Connection Error/PGND | SMD Pad": 21,
+  "Connection Error/PGND | TH Pad": 2,
+  "Connection Error/VIN_PROT | SMD Pad": 13,
+  "Connection Error/VIN_PROT | TH Pad": 1,
+  "Connection Error/GND | SMD Pad": 48,
+  "Connection Error/GND | TH Pad": 18,
+  "Connection Error/VBUS | SMD Pad": 7,
+  "Connection Error/VBUS | TH Pad": 1,
+  "Connection Error/VBOOST | SMD Pad": 3,
+  "Connection Error/VBOOST | TH Pad": 3,
+  "Connection Error/VOUT_F | SMD Pad": 3,
+  "Connection Error/VOUT_F | TH Pad": 4,
+  "Connection Error/SW_BUCK | SMD Pad": 3,
+  "Connection Error/SW_BUCK | TH Pad": 3,
+  "Connection Error/BST_BUCK | SMD Pad": 1,
+  "Connection Error/BST_BUCK | TH Pad": 2,
+  "Connection Error/12V_SEC | SMD Pad": 8,
+  "Connection Error/12V_SEC | TH Pad": 2,
+  "Connection Error/VOUT_ADC | SMD Pad": 3,
+  "Connection Error/VOUT_ADC | TH Pad": 1,
+  "Connection Error/VBUS_ADC | TH Pad": 1,
+  "Connection Error/VBUS_ADC | SMD Pad": 2,
+  "Connection Error/VBOOST_ADC | TH Pad": 1,
+  "Connection Error/VBOOST_ADC | SMD Pad": 2,
+  "Connection Error/IOUT_ADC | SMD Pad": 3,
+  "Connection Error/IOUT_ADC | TH Pad": 1,
+  "Connection Error/VIN_U9 | SMD Pad": 5,
+  "Connection Error/12V_PRI | SMD Pad": 5,
+  "Connection Error/5V_SEC | SMD Pad": 8,
+  "Connection Error/5V_SEC | TH Pad": 1,
+  "Connection Error/BKIN | TH Pad": 2,
+  "Connection Error/BKIN | SMD Pad": 4,
+  "Connection Error/COMP_MID | SMD Pad": 2,
+  "Connection Error/CS_PIN | SMD Pad": 3,
+  "Connection Error/UC_RTCT | SMD Pad": 3,
+  "Connection Error/5V_MCU | SMD Pad": 2,
+  "Connection Error/5V_MCU | TH Pad": 1,
+  "Connection Error/3V3 | SMD Pad": 5,
+  "Connection Error/3V3 | TH Pad": 6,
+  "Connection Error/FB_REF | SMD Pad": 5,
+  "Connection Error/OPTO_K | SMD Pad": 5,
+  "Connection Error/OCP_TH | SMD Pad": 2,
+  "Connection Error/OCP_TH | TH Pad": 1,
+  "Connection Error/CLAMP | SMD Pad": 6,
+  "Connection Error/REC_P | SMD Pad": 4,
+  "Connection Error/TL_MID | SMD Pad": 2,
+  "Connection Error/UC_VREF | SMD Pad": 3,
+  "Connection Error/SEC_A | SMD Pad": 4,
+  "Connection Error/SW_BOOST | SMD Pad": 1,
+  "Connection Error/SW_BOOST | TH Pad": 2,
+  "Connection Error/LED10_A | SMD Pad": 2,
+  "Connection Error/LED11_A | SMD Pad": 2,
+  "Connection Error/Q7_G | SMD Pad": 3,
+  "Connection Error/SW_FLY | SMD Pad": 2,
+  "Connection Error/SW_FLY | TH Pad": 1,
+  "Connection Error/VIN_F | SMD Pad": 2,
+  "Connection Error/VIN_F | TH Pad": 1,
+  "Connection Error/VIN | TH Pad": 2,
+  "Connection Error/VOUT | SMD Pad": 5,
+  "Connection Error/VOUT_TERM | TH Pad": 1,
+  "Connection Error/VOUT_TERM | SMD Pad": 1,
+  "Connection Error/USART2_TX | TH Pad": 2,
+  "Connection Error/USART2_RX | TH Pad": 2,
+  "Connection Error/OLED_SCL | TH Pad": 2,
+  "Connection Error/OLED_SDA | TH Pad": 2,
+  "Connection Error/KEY_SET | SMD Pad": 1,
+  "Connection Error/KEY_SET | TH Pad": 1,
+  "Connection Error/NRST | SMD Pad": 1,
+  "Connection Error/NRST | TH Pad": 1,
+  "Connection Error/12V_RAW | SMD Pad": 1,
+  "Connection Error/12V_RAW | TH Pad": 1,
+  "Connection Error/CS_FLY | SMD Pad": 3,
+  "Connection Error/CS_FLY | TH Pad": 1,
+  "Connection Error/GATE_FLY | SMD Pad": 2,
+  "Connection Error/GATE_FLY | TH Pad": 1,
+  "Connection Error/G5 | TH Pad": 1,
+  "Connection Error/G5 | SMD Pad": 2,
+  "Connection Error/G6 | SMD Pad": 2,
+  "Connection Error/G6 | TH Pad": 1,
+  "Connection Error/VOUT_DIV | SMD Pad": 3,
+  "Connection Error/VBUS_DIV | SMD Pad": 3,
+  "Connection Error/VBOOST_DIV | SMD Pad": 3,
+  "Connection Error/OVP_REF | SMD Pad": 3,
+  "Connection Error/PWM_BOOST | SMD Pad": 2,
+  "Connection Error/PWM_BOOST | TH Pad": 1,
+  "Connection Error/DRV_BOOST | SMD Pad": 2,
+  "Connection Error/DRV_BUCK | TH Pad": 1,
+  "Connection Error/DRV_BUCK | SMD Pad": 1,
+  "Connection Error/PWM_BUCK | TH Pad": 2,
+  "Connection Error/PWM_BUCK | SMD Pad": 1,
+  "Connection Error/PC13 | TH Pad": 1,
+  "Connection Error/PC13 | SMD Pad": 1,
+  "Connection Error/I_SENSE | SMD Pad": 2,
+  "Connection Error/SD_BUCK | TH Pad": 1,
+  "Connection Error/SD_BUCK | SMD Pad": 1,
+  "Connection Error/UC_COMP | SMD Pad": 3,
+  "Connection Error/CS_MID | SMD Pad": 2,
+  "Connection Error/DRV_FLY | SMD Pad": 2,
+  "Connection Error/OPTO_A | SMD Pad": 2
+ },
+ "n": 325,
+ "clearance": []
+}

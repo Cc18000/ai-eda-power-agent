@@ -1,0 +1,64 @@
+{
+ "step": "fix_l2",
+ "cfg": {
+  "drill_mm": 2,
+  "pad_mm": 3.2
+ },
+ "pads": [
+  {
+   "id": "385e794bc3e65bf6e9",
+   "num": "1",
+   "before": {
+    "pad": [
+     "ELLIPSE",
+     78.7,
+     78.7
+    ],
+    "hole": [
+     "ROUND",
+     47.244
+    ]
+   },
+   "after": {
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "hole": [
+     "ROUND",
+     78.74015748031496
+    ]
+   },
+   "ok": true
+  },
+  {
+   "id": "385e794bc3e65bf6e10",
+   "num": "2",
+   "before": {
+    "pad": [
+     "ELLIPSE",
+     78.7,
+     78.7
+    ],
+    "hole": [
+     "ROUND",
+     47.244
+    ]
+   },
+   "after": {
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "hole": [
+     "ROUND",
+     78.74015748031496
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "saved": true
+}

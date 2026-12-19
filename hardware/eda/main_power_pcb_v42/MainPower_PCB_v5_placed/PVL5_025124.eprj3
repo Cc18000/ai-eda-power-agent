@@ -1,0 +1,159 @@
+{
+  "name": "PVL5_025124",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-19 19:44:16",
+  "updated_at": "2026-12-19 19:44:16",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI_EDA main power schematic v4.2 (ECO-018: in-stock LCSC swaps on the v4.1 circuit - C15874 SS310, C23212, C1589, C167967, C2992384, C544529 INA240 TSSOP-8 pin remap, C53190548; 8 pages, 129 parts)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "badbeaaddab5bd78",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "52e6b99ffd1504e1": {
+        "uuid": "52e6b99ffd1504e1",
+        "title": "Board_main_power",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "2302834a17154345": {
+        "uuid": "2302834a17154345",
+        "name": "Schematic_main_power",
+        "board": "52e6b99ffd1504e1",
+        "source": "",
+        "version": "1797706292031",
+        "updateTime": 1797706292031
+      }
+    },
+    "sheets": {
+      "826b11327f3e8a29": {
+        "uuid": "826b11327f3e8a29",
+        "title": "00_Block_Diagram",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797705749325",
+        "updateTime": 1797705749325
+      },
+      "23f4cc548e3034ee": {
+        "uuid": "23f4cc548e3034ee",
+        "title": "01_Input_Protection",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797705786963",
+        "updateTime": 1797705786963
+      },
+      "714fa0fedc9ab109": {
+        "uuid": "714fa0fedc9ab109",
+        "title": "02_Flyback_Primary",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797705788154",
+        "updateTime": 1797705788154
+      },
+      "bf41e4b472bd2445": {
+        "uuid": "bf41e4b472bd2445",
+        "title": "03_Flyback_Secondary",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797705787455",
+        "updateTime": 1797705787455
+      },
+      "74f3e0435890b7ba": {
+        "uuid": "74f3e0435890b7ba",
+        "title": "04_Boost_Stage",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797705787727",
+        "updateTime": 1797705787727
+      },
+      "0726fcccda72e53f": {
+        "uuid": "0726fcccda72e53f",
+        "title": "05_Buck_Output",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797705787592",
+        "updateTime": 1797705787592
+      },
+      "f2e06047ea0e37dc": {
+        "uuid": "f2e06047ea0e37dc",
+        "title": "06_Sense_Protection",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797705788102",
+        "updateTime": 1797705788102
+      },
+      "935e45ffd4965cd2": {
+        "uuid": "935e45ffd4965cd2",
+        "title": "07_Aux_MCU_HMI",
+        "schematic_uuid": "2302834a17154345",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797705787225",
+        "updateTime": 1797705787225
+      }
+    },
+    "pcbs": {
+      "cdb5067bb645ec64": {
+        "uuid": "cdb5067bb645ec64",
+        "title": "PCB1",
+        "board": "52e6b99ffd1504e1",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797707523179",
+        "updateTime": 1797707523179
+      }
+    },
+    "panels": {
+      "62bab76f6ec474da": {
+        "uuid": "62bab76f6ec474da",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "badbeaaddab5bd78",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

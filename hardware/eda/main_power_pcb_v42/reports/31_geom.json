@@ -1,0 +1,1683 @@
+{
+ "step": "v5_dump",
+ "comps": [
+  {
+   "des": "C0",
+   "x": 3249.3814,
+   "y": -879.8064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "723c6aa3161b9b65"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C0B",
+   "x": 4352.3139,
+   "y": -879.8064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C1",
+   "x": 11441.0897,
+   "y": -445.9464,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "d0df8cc023151077"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C2",
+   "x": 8137.6863,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "06ae0a8652639a7a"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C2B",
+   "x": 8580.7663,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "20e2bd55451d3b93"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C3",
+   "x": 319.955,
+   "y": -2956.2187,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "06ae0a8652639a7a"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C3B",
+   "x": 1602.273,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "20e2bd55451d3b93"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C3C",
+   "x": 1967.949,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "20e2bd55451d3b93"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C3D",
+   "x": 3107.549,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "dd4b2c0de1295a24"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C6",
+   "x": 3793.898,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C7",
+   "x": 12921.174599999998,
+   "y": -755.1174000000001,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C8",
+   "x": 4979.6029,
+   "y": -879.8064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "0409d096bc0e0811"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C31",
+   "x": 985.919,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C32",
+   "x": 2560.247,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C33",
+   "x": 985.919,
+   "y": -311.4574,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C34",
+   "x": 1085.919,
+   "y": -554.0124,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A1",
+   "x": 8887.0734,
+   "y": -3622.5337,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A2",
+   "x": 8887.0734,
+   "y": -4204.9387,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A3",
+   "x": 9815.8994,
+   "y": -3622.5337,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A7",
+   "x": 5567.9799,
+   "y": -879.8064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A8",
+   "x": 13060.3056,
+   "y": -755.1174000000001,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A10",
+   "x": 13615.8116,
+   "y": -755.1174000000001,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A11",
+   "x": 12921.174599999998,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_A12",
+   "x": 13060.3056,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_BKIN",
+   "x": 2421.116,
+   "y": -875.4064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_COMP",
+   "x": 7846.5054,
+   "y": -3322.6177,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_CS",
+   "x": 8531.6874,
+   "y": -2961.7887,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_CT",
+   "x": 10475.394400000001,
+   "y": -3043.4387000000006,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_D1",
+   "x": 14058.0916,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_D2",
+   "x": 14197.222600000001,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_D3",
+   "x": 14336.3536,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_DEC_U5",
+   "x": 1785.109,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_DEC_U6",
+   "x": 8763.6023,
+   "y": -1478.8934,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_DEC_U7",
+   "x": 1464.7350000000001,
+   "y": -554.0124,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_DEC_U8",
+   "x": 1877.744,
+   "y": -554.0124,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_HF",
+   "x": 11774.4332,
+   "y": -1041.5704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_OCP",
+   "x": 1738.613,
+   "y": -875.4064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_RCD",
+   "x": 9632.5644,
+   "y": -1994.6358,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "0409d096bc0e0811"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_RECP",
+   "x": 10184.0747,
+   "y": -733.6494,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "d0df8cc023151077"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_TL",
+   "x": 11109.9362,
+   "y": -1041.5704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_VCC",
+   "x": 10950.1424,
+   "y": -3125.0887000000002,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_VCC2",
+   "x": 10950.1424,
+   "y": -3489.8637,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "C_VREF",
+   "x": 10425.394400000001,
+   "y": -3404.2677,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6742c5c8c1e2bbb5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "D1",
+   "x": 9646.1317,
+   "y": -445.9464,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "8d6d835f54058510"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D2",
+   "x": 9646.1317,
+   "y": -733.6494,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "8d6d835f54058510"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D5",
+   "x": 7589.611299999999,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "8d6d835f54058510"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D6",
+   "x": 4618.838,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "8d6d835f54058510"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D9",
+   "x": 5357.651,
+   "y": -3210.9458,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "4a2d76365c5b7847"
+   },
+   "name": "1N4148",
+   "pads": []
+  },
+  {
+   "des": "D10",
+   "x": 16920.2106,
+   "y": -1491.8184,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "023b1c8664e4eff8"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D11",
+   "x": 16920.2106,
+   "y": -1625.4613999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "023b1c8664e4eff8"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D12",
+   "x": 5737.9419,
+   "y": -235.4154,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "7055327161949305"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "D14",
+   "x": 13836.9546,
+   "y": -1394.2293999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "4da80ea0d9df451e"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "D_RCD",
+   "x": 8681.6874,
+   "y": -1994.6358,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "8d6d835f54058510"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "F1",
+   "x": 4052.3139,
+   "y": -496.3044,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "1337e57c436a71ad"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "F2",
+   "x": 3393.643,
+   "y": -2501.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "bddca7046672e72f"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "J1",
+   "x": 3049.3814,
+   "y": -446.3044,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "cd3196ce9fc817f9"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "J2",
+   "x": 4105.867,
+   "y": -2451.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "cd3196ce9fc817f9"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "J3",
+   "x": 16750.4446,
+   "y": -269.9504,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "53317bcfbc3e5f6f"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "J4",
+   "x": 16750.4446,
+   "y": -647.4754,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "53317bcfbc3e5f6f"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "J5",
+   "x": 16750.4446,
+   "y": -1262.7554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "53317bcfbc3e5f6f"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "K1",
+   "x": 17132.6096,
+   "y": -319.9504,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "b0cf5f3758916409"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "K2",
+   "x": 17132.6096,
+   "y": -697.4754,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "b0cf5f3758916409"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "L1",
+   "x": 10744.1137,
+   "y": -445.9464,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6340f57517261872"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "L2",
+   "x": 6443.7263,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "7a0358315799bcb9"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "L3",
+   "x": 1902.273,
+   "y": -2501.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "44cddfbb07657eaf"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "L4",
+   "x": 12921.174599999998,
+   "y": -319.9504,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "34086744f93d6ac5"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "PS1",
+   "x": 7262.481399999999,
+   "y": -4004.9387,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "0a00bd790158f16a"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "Q1",
+   "x": 7553.403399999999,
+   "y": -2436.3428,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ce19ecd29120298e"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "Q5",
+   "x": 7095.5033,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ce19ecd29120298e"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "Q6",
+   "x": 269.955,
+   "y": -2501.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ce19ecd29120298e"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "Q7",
+   "x": 5367.9799,
+   "y": -496.3044,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "d7a88ae7bf79faca"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "R1",
+   "x": 57.531,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R2",
+   "x": 1601.676,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R3",
+   "x": 57.531,
+   "y": -311.4574,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R4",
+   "x": 9000.9783,
+   "y": -851.4554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R5",
+   "x": 4922.469,
+   "y": -2501.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R6",
+   "x": 479.488,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R7",
+   "x": 2014.685,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R8",
+   "x": 479.488,
+   "y": -311.4574,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R9",
+   "x": 6862.481399999999,
+   "y": -3622.5337,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R10",
+   "x": 848.982,
+   "y": -631.7134,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R11",
+   "x": 848.982,
+   "y": -957.0534,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RBP1",
+   "x": 7386.4153,
+   "y": -1554.7524,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RG5",
+   "x": 6443.7263,
+   "y": -1554.7524,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RG6",
+   "x": 4415.642,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RGS5",
+   "x": 6578.4733,
+   "y": -1554.7524,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RGS6",
+   "x": 5157.651,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RGS_F",
+   "x": 6627.2994,
+   "y": -2880.1387,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RIN3",
+   "x": 3656.9610000000002,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RL10",
+   "x": 16750.4446,
+   "y": -1531.8184,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RL11",
+   "x": 16750.4446,
+   "y": -1625.4613999999997,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RP1",
+   "x": 1277.967,
+   "y": -875.4064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "a110e05274e7036c"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RQ7G",
+   "x": 5737.9419,
+   "y": -622.3574,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RS1",
+   "x": 614.235,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RS2",
+   "x": 2284.179,
+   "y": -229.8074,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RS3",
+   "x": 614.235,
+   "y": -311.4574,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RS4",
+   "x": 714.235,
+   "y": -554.0124,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "RSD3",
+   "x": 2950.026,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "Rsh",
+   "x": 2714.844,
+   "y": -2501.2178,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_BIAS",
+   "x": 9428.1307,
+   "y": -1041.5704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6e173f1996721e77"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_BLEED",
+   "x": 12174.0642,
+   "y": -445.9464,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_COMP",
+   "x": 6527.2994,
+   "y": -3322.6177,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_CS1",
+   "x": 8246.5054,
+   "y": -2880.1387,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_CS2",
+   "x": 9350.9844,
+   "y": -2880.1387,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_CSF",
+   "x": 7262.481399999999,
+   "y": -2961.7887,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_FBL",
+   "x": 11109.9362,
+   "y": -876.0704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_FBU",
+   "x": 9849.3277,
+   "y": -876.0704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_G",
+   "x": 8481.6874,
+   "y": -2751.4147,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_LED",
+   "x": 12409.2462,
+   "y": -953.7714,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_OCP",
+   "x": 2149.432,
+   "y": -631.7134,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_RCD1",
+   "x": 10188.0224,
+   "y": -1994.6358,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_RCD2",
+   "x": 10712.7704,
+   "y": -1994.6358,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_RCD3",
+   "x": 10188.0224,
+   "y": -2651.4147,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_RCD4",
+   "x": 10712.7704,
+   "y": -2651.4147,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "ad01a4607d33bc79"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_RT",
+   "x": 9952.8404,
+   "y": -3043.4387000000006,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "R_TL",
+   "x": 9984.0747,
+   "y": -1041.5704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "81387c1d72769616"
+   },
+   "name": "={Value}",
+   "pads": []
+  },
+  {
+   "des": "T1",
+   "x": 6096.3924,
+   "y": -2336.3428,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "7ce1847b84051ddf"
+   },
+   "name": "POE40Q-24ED",
+   "pads": []
+  },
+  {
+   "des": "TVS1",
+   "x": 4722.7439,
+   "y": -496.3044,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "7568ccbe15c43813"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "TVS6",
+   "x": 8046.5054,
+   "y": -3622.5337,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "2c4a6b48287eaa2e"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U1",
+   "x": 15470.761600000002,
+   "y": -1262.7554,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "899f4485ae9397d4"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U2",
+   "x": 9069.9084,
+   "y": -3322.6177,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "837e2ab5357569b2"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U3",
+   "x": 11923.5312,
+   "y": -876.0704,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "c6550ed42c8eacc1"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U4",
+   "x": 12509.2462,
+   "y": -1332.3829,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "680c24ecfada42d6"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U5",
+   "x": 902.273,
+   "y": -3485.2336999999998,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "2bb413a941d6564f"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U6",
+   "x": 7837.6863,
+   "y": -1328.8934,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "de9d2fa0cde11502"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U7",
+   "x": 198.84700000000004,
+   "y": -504.0124,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "5d102cbfce1c0641"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U8",
+   "x": 298.847,
+   "y": -825.4064,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "837e2ab5357569b2"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U9",
+   "x": 5996.3924,
+   "y": -3809.9127,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6e65523c539f3333"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  },
+  {
+   "des": "U11",
+   "x": 13317.7896,
+   "y": -419.95040000000006,
+   "rot": 0,
+   "layer": 1,
+   "footprint": {
+    "libraryUuid": "0bffa74d390f7d4ed5fbe16dd99ba446ff0ec566dde22a3926bef6c8e3bfe587",
+    "uuid": "6e65523c539f3333"
+   },
+   "name": "={Manufacturer Part}",
+   "pads": []
+  }
+ ],
+ "unassignedPads": 358
+}

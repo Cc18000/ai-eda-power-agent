@@ -1,0 +1,60 @@
+{
+ "step": "rottest",
+ "orig": {
+  "id": "65d03bde2ba988cc",
+  "x": 16750.4446,
+  "y": -269.9504,
+  "rot": 0,
+  "layer": 1
+ },
+ "rot90pads": [
+  {
+   "num": "1",
+   "dx_mm": 0,
+   "dy_design_mm": 3.81,
+   "pad": [
+    "RECT",
+    66.9,
+    66.9,
+    0
+   ]
+  },
+  {
+   "num": "2",
+   "dx_mm": 0,
+   "dy_design_mm": 1.27,
+   "pad": [
+    "ELLIPSE",
+    66.9,
+    66.9
+   ]
+  },
+  {
+   "num": "3",
+   "dx_mm": 0,
+   "dy_design_mm": -1.27,
+   "pad": [
+    "ELLIPSE",
+    66.9,
+    66.9
+   ]
+  },
+  {
+   "num": "4",
+   "dx_mm": 0,
+   "dy_design_mm": -3.81,
+   "pad": [
+    "ELLIPSE",
+    66.9,
+    66.9
+   ]
+  }
+ ],
+ "rotAfter": 90,
+ "restored": {
+  "x": 16750.4446,
+  "y": -269.9503999999999,
+  "rot": 0,
+  "layer": 1
+ }
+}

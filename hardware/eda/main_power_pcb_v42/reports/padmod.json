@@ -1,0 +1,63 @@
+{
+ "tries": [
+  {
+   "v": "{\"hole\":[\"ROUND\",78.74015748031496],\"pad\":[\"ELLIPSE\",125.98425196850394,125.98425196850394]}",
+   "retKeys": [
+    "async",
+    "primitiveType",
+    "layer",
+    "padNumber",
+    "x",
+    "y",
+    "rotation",
+    "pad",
+    "net",
+    "hole",
+    "holeOffsetX",
+    "holeOffsetY",
+    "holeRotation",
+    "metallization",
+    "padType",
+    "specialPad",
+    "solderMaskAndPasteMaskExpansion",
+    "heatWelding",
+    "primitiveLock",
+    "primitiveId"
+   ],
+   "retHole": [
+    "ROUND",
+    78.74015748031496
+   ],
+   "retPad": [
+    "ELLIPSE",
+    125.98425196850394,
+    125.98425196850394
+   ],
+   "after": {
+    "pad": [
+     "ELLIPSE",
+     126,
+     126
+    ],
+    "hole": [
+     "ROUND",
+     78.74015748031496
+    ]
+   }
+  }
+ ],
+ "before": {
+  "pad": [
+   "ELLIPSE",
+   78.7,
+   78.7
+  ],
+  "hole": [
+   "ROUND",
+   47.244
+  ],
+  "padType": 0,
+  "metal": true
+ },
+ "saved": true
+}
