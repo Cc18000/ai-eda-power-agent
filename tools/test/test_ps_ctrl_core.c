@@ -68,13 +68,15 @@ int main(void)
     CHECK(fb.e1 == 0 && fb.y3 == 0, "ps_biquad_reset clears history");
     printf("       max_err_boost=%.6f\n", max_err_b);
 
-    /* 3) 功率包络 */
-    CHECK(ps_ilimit_ma(12000, 1000) == 1000, "Ilimit 12V, Iset=1A -> 1000mA");
-    CHECK(ps_ilimit_ma(24000, 1000) == 1000, "Ilimit 24V -> 1000mA");
-    CHECK(ps_ilimit_ma(30000, 1000) == 833, "Ilimit 30V -> 833mA");
-    CHECK(ps_ilimit_ma(36000, 1000) == 694, "Ilimit 36V -> 694mA");
-    CHECK(ps_ilimit_ma(48000, 1000) == 520, "Ilimit 48V -> 520mA");
-    CHECK(ps_ilimit_ma(55000, 1000) == 454, "Ilimit 55V -> 454mA");
+    /* 3) 功率包络（ECO-014：I_limit = min(Iset, 1A, 16W/Vout)；16V 及以下由 1A 封顶） */
+    CHECK(POUT_MAX_MW == 16000u, "POUT_MAX_MW == 16000u (ECO-014 16W envelope)");
+    CHECK(ps_ilimit_ma(12000, 1000) == 1000, "Ilimit 12V, Iset=1A -> 1000mA (capped by 1A)");
+    CHECK(ps_ilimit_ma(16000, 1000) == 1000, "Ilimit 16V (knee) -> 1000mA");
+    CHECK(ps_ilimit_ma(24000, 1000) == 666, "Ilimit 24V -> 666mA (16W/24V)");
+    CHECK(ps_ilimit_ma(30000, 1000) == 533, "Ilimit 30V -> 533mA");
+    CHECK(ps_ilimit_ma(36000, 1000) == 444, "Ilimit 36V -> 444mA");
+    CHECK(ps_ilimit_ma(48000, 1000) == 333, "Ilimit 48V -> 333mA");
+    CHECK(ps_ilimit_ma(55000, 1000) == 290, "Ilimit 55V -> 290mA");
     CHECK(ps_ilimit_ma(12000, 500) == 500, "Ilimit 12V, Iset=0.5A -> 500mA");
     CHECK(ps_ilimit_ma(500, 1000) == 1000, "Ilimit 0.5V -> 1000mA (capped by 1A)");
 

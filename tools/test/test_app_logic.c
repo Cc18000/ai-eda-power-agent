@@ -582,7 +582,7 @@ static void test_soft_timeouts(void)
           r.out.bypass == 0, "BUCK_FAIL: 输出全关/PB14=0");
 }
 
-/* 12) D2：Buck 软启斜坡 0.5V/ms（宏）与限流 min(Iset, 0.8A, 25W/V) */
+/* 12) D2：Buck 软启斜坡 0.5V/ms（宏）与限流 min(Iset, 0.8A, 16W/V)（ECO-014） */
 static void test_buck_soft_ramp_ilim(void)
 {
     rig_t r;
@@ -598,16 +598,16 @@ static void test_buck_soft_ramp_ilim(void)
     CHECK(r.out.buck_en == 1 && r.out.boost_en == 1 && r.out.inv_en == 1 && r.out.moe == 1 && r.out.bypass == 1,
           "BUCK_SOFT: 逆变/Boost/Buck/MOE/PB14 均在位");
 
-    /* Vref 升到 55V 时，限流 = min(Iset, 1A, 25W/55V = 454mA, BUCK_SOFT_ILIM_MA=800mA) */
+    /* Vref 升到 55V 时，限流 = min(Iset, 1A, 16W/55V = 290mA, BUCK_SOFT_ILIM_MA=800mA) */
     r.in.vset_mv = 55000u;
     rig_steps(&r, 3000);  /* 300ms：Vref 到 55V（0.5V/ms 需 110ms） */
     CHECK(r.out.state == APP_ST_BUCK_SOFT && r.out.vref_mv == 55000u, "D2: BUCK_SOFT 斜坡可达 55V 设定");
     {
         uint32_t exp = (uint32_t)ps_ilimit_ma(55000u, 1000u);
         if (exp > BUCK_SOFT_ILIM_MA) exp = BUCK_SOFT_ILIM_MA;
-        CHECK(exp == 454u, "D2 宏检查: 25W/55V=454mA 包络（软启上限 800mA >=454mA）");
+        CHECK(exp == 290u, "D2 宏检查: 16W/55V=290mA 包络（软启上限 800mA >=290mA）");
         CHECK(r.out.ilim_ma == exp,
-              "D2: Vref=55V 时限流 = min(Iset, 1A, 25W/55V=454mA, BUCK_SOFT_ILIM_MA)");
+              "D2: Vref=55V 时限流 = min(Iset, 1A, 16W/55V=290mA, BUCK_SOFT_ILIM_MA)");
     }
 
     /* 低 Iset 时由 Iset 决定 */
@@ -971,11 +971,11 @@ static void test_cc_and_envelope(void)
     ps_biquad_t sv;
     int i;
 
-    /* --- 功率包络：RUN 中 Ilim = min(Iset, 1A, 25W/Vref) --- */
+    /* --- 功率包络：RUN 中 Ilim = min(Iset, 1A, 16W/Vref)（ECO-014） --- */
     CHECK(rig_to_run(&r, 30000u, 65000u, 1000u), "包络用例: 30V 到达 RUN");
     rig_step(&r);
-    CHECK(r.out.ilim_ma == 833u && r.out.ilim_ma == ps_ilimit_ma(30000u, 1000u),
-          "包络: Vref=30V, Iset=1A -> Ilim=833mA（25W/30V）");
+    CHECK(r.out.ilim_ma == 533u && r.out.ilim_ma == ps_ilimit_ma(30000u, 1000u),
+          "包络: Vref=30V, Iset=1A -> Ilim=533mA（16W/30V）");
 
     /* --- CC 接管 --- */
     CHECK(rig_to_run(&r, 12000u, 65000u, 300u), "CC 用例: 12V/0.3A 到达 RUN");
@@ -1250,21 +1250,22 @@ static void test_lofc_other_cases(void)
 {
     rig_t r;
 
-    /* ② 55V/0.45A 稳态后 Rsh/反馈开路（Vout=0）-> 2 tick LOOP_OPEN */
-    CHECK(rig_enter_run_loaded(&r, 55000u, 65000u, 450u, 450u),
-          "E7-04 LOFC 55V/0.45A: 到达 RUN");
-    r.in.vout_mv = 55000u; r.in.iout_ma = 450u;
+    /* ② 55V/0.29A 稳态后 Rsh/反馈开路（Vout=0）-> 2 tick LOOP_OPEN
+       注：ECO-014 16W 包络下 55V 上限 290mA，原 55V/0.45A（24.75W）进入 CC，不再构成 CV 稳态用例 */
+    CHECK(rig_enter_run_loaded(&r, 55000u, 65000u, 290u, 290u),
+          "E7-04 LOFC 55V/0.29A: 到达 RUN");
+    r.in.vout_mv = 55000u; r.in.iout_ma = 290u;
     rig_steps(&r, 10);
-    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
-          "E7-04: 55V/0.45A 稳态正常（无 LOFC/OVP）");
+    CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE && r.out.mode_cv == 1,
+          "E7-04: 55V/0.29A 稳态正常（CV，无 LOFC/OVP）");
     r.in.vout_mv = 0u; r.in.iout_ma = 0u;
     rig_step(&r);
     CHECK(r.out.state == APP_ST_RUN && r.out.fault == APP_FLT_NONE,
-          "E7-04: 55V/0.45A 反馈开路 Vout=0 第 1 tick 不触发");
+          "E7-04: 55V/0.29A 反馈开路 Vout=0 第 1 tick 不触发");
     rig_step(&r);
     CHECK(r.out.state == APP_ST_FAULT && r.out.fault == APP_FLT_LOOP_OPEN &&
           r.out.bypass == 0 && r.out.moe == 0,
-          "E7-04: 55V/0.45A 反馈开路 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)");
+          "E7-04: 55V/0.29A 反馈开路 Vout=0 第 2 tick -> FAULT(LOOP_OPEN)");
 
     /* ③ BUCK_SOFT 末段 Vout=0 -> LOOP_OPEN（优先于 500ms BUCK_FAIL） */
     {

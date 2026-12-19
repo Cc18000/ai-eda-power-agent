@@ -46,7 +46,7 @@ void ps_biquad_reset(ps_biquad_t *f);
 int32_t ps_biquad_step_q31(ps_biquad_t *f, int32_t e_q16);
 
 /**
- * @brief 功率包络限流：I_limit = min(Iset, 1A, 25W/Vout)
+ * @brief 功率包络限流：I_limit = min(Iset, 1A, POUT_MAX_MW/Vout)；ECO-014 起 POUT_MAX_MW=16W（≤16V 时由 1A 封顶）
  * @param vout_set_mv 目标输出电压（mV）
  * @param iset_ma 用户设定电流（mA，5..1000）
  * @return 允许的最大输出电流（mA）

@@ -6,10 +6,10 @@
 ## 1. 当前状态（如实）
 
 - **主机测试（PC gcc `-std=c99 -Wall -Wextra -Werror`，0 警告 0 失败）**
-  - `tools/test/test_ps_ctrl_core.c`：**25 checks**（Biquad Q31 vs 双精度、功率包络、增益调度、保护掩码）。
+  - `tools/test/test_ps_ctrl_core.c`：**27 checks**（Biquad Q31 vs 双精度、功率包络 16W/ECO-014、增益调度、保护掩码）。
   - `tools/test/test_app_logic.c`：**318 checks**（状态机/软启/保护/CC/D1–D4/E5-28..31 + ECO-006 E6-02/03 + ECO-007 E7-03/04/05/10 新断言）。
   - `tools/test/test_bsp_logic.c`：**88 checks**（`app_cmd.c` 串口命令执行 ≥30 例、`bsp_uart_parse` 33 例边界/非法值、`app_control_set_*` 步进校验、`bsp_adc` 换算/新分压 K、ADC-DMA 链接主机桩验证、PB13 故障输入与异步故障请求）。
-  - 合计 **431 checks**（25+318+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
+  - 合计 **433 checks**（27+318+88）；覆盖 `firmware/core`、`firmware/app`（`app_logic.c` / `app_control.c` / `app_cmd.c`）与 `firmware/bsp`（`bsp_adc.c` / `bsp_uart.c` / `bsp_gpio.c` / `bsp_pwm.c`，经 HAL 桩）。
 - **语法检查**：`bash tools/test/syntax_check.sh` 通过（`tools/test/hal_stub/stm32f1xx_hal.h` 为**非真实 HAL 桩**，仅语法/类型检查，不等价于 ARM/STM32CubeF1 编译与上板验证）。
 - **未在 ARM 工具链下编译**：本机无 `arm-none-eabi-gcc`、Keil 缺 license，且仓库无 STM32CubeF1 HAL 包/CMSIS/启动文件/链接脚本；因此 `bsp/*.c`、`app_control.c`、`main.c` 的“可编译运行”仍须在真实 HAL 下复核（见 §7/§8）。
 - **全量回归**：`bash tools/test/run_all.sh` → `RESULT: ALL_PASS`（含计算/规则/Skill/BOM/固件/语法检查/仿真；脚本相对仓库根定位，`AI_EDA_PY`/`AI_EDA_GCC` 可覆盖路径）。
@@ -38,7 +38,7 @@ tools/test/
 ├── syntax_check.sh           非真实 HAL 语法检查（失败返回非 0，不伪装通过）
 ├── hal_stub/stm32f1xx_hal.h  最小 HAL 桩头文件（非真实 HAL）
 ├── hal_stub/hal_stub.c       主机链接用桩实现（寄存器后备 + 调用跟踪，非真实 HAL）
-├── test_ps_ctrl_core.c       25 checks
+├── test_ps_ctrl_core.c       27 checks
 ├── test_app_logic.c          318 checks
 └── test_bsp_logic.c          88 checks
 ```
@@ -89,7 +89,8 @@ bash tools/test/syntax_check.sh
 | Boost burst 功率估计 | `p_inst ≈ Vboost²/22 kΩ（R4 泄放）+ Vout×Iout`（mW，Buck 效率≈1 近似）；`p_est` EMA τ=2 ms；`p_tgt=clamp(2·p_est, 0.35, 2.0) W`；`dp=min(dff, sqrt(p_tgt/kp))`，`kp=0.5·vv/(vv−Vbus)·Vbus²·TSW/L` | E5-29（与 sim `vo²/rtot=vo²/rpre+vo²/rload` 同口径的可测量近似） |
 | **PTC 压降补偿（E7-03）** | `vref_comp = vref + min(Iout_mA×BUCK_PTC_COMP_MOHM/1000, BUCK_PTC_COMP_MAX_MV)`；`BUCK_PTC_COMP_MOHM=100`（0.10 Ω）、`BUCK_PTC_COMP_MAX_MV=150`；仅 CV 电压环（前馈/误差/burst 中心）使用；保护/OVP/CC/状态判据仍用原 `vref/vset`。残差（实阻 0.02–0.12 Ω − 0.10 Ω）：**1 A 时 +80/−20 mV**（0.45 A +36/−9 mV），精度口径 J2 端 ≥5 V 档 ±(1%+80 mV)、0.5–5 V 档 ±(1%+100 mV) | E7-03 / R3-1-02 / R-14 |
 | **CV 过冲封波（E7-10）** | `buck_control`（RUN 与 BUCK_SOFT，CV 路径）：`Vout > vref_comp + BUCK_OVERSHOOT_GUARD_MV(300 mV)` → 立即 `duty=0`（不经 slew、抑制 burst 小脉冲）并锁存 `buck_ovs_suspend=1`；`Vout < vref_comp + BUCK_OVERSHOOT_RELEASE_MV(100 mV)` → 解除恢复 Type III（回差 200 mV，冻结 biquad 后继续）；CC 模式不生效。用于限制 F2 开路=负载断开（1A 突卸到 9.1 kΩ 分压）时 C3/L3 过冲（sim 原 14.07 V > OVP 14 V） | E7-10 / sim_eco007 |
-| Buck 软启 | 0.5 V/ms，限流 `min(Iset, 0.8 A, 25 W/Vref, BUCK_SOFT_ILIM_MA=800 mA)`，超时 500 ms | ECO-003 D2 |
+| **功率包络（ECO-014 R-23）** | `ps_ilimit_ma(Vref,Iset)=min(Iset, 1 A, POUT_MAX_MW/Vref)`，`POUT_MAX_MW=16000`（16W 连续 / 17W 短时）；**≤16 V 由 1A 封顶**；24V→666 mA、30V→533、36V→444、48V→333、55V→290 mA。来源：方案A 单管反激 PER1405-20W，后级 0.846 → 16W 连续 | ECO-014 §1.2 / R-23 |
+| Buck 软启 | 0.5 V/ms，限流 `min(Iset, 0.8 A, 16 W/Vref, BUCK_SOFT_ILIM_MA=800 mA)`，超时 500 ms | ECO-003 D2 + ECO-014 |
 | Boost 软启斜坡/超时 | 0.4 V/ms，超时 400 ms；BUCK_SOFT abs(Vout−Vset)≤0.15 V 稳定 20 ms，超时 500 ms | ECO-003 D2/D4 |
 | 预充/旁路 | Vbus 18–25.5 V 稳定 20 ms → BYPASS；PB14=1 后 20 ms 复核；超时 300 ms | ECO-001 E11 |
 | 保护 | Vout OVP 2 次（相对阈值走 τ≈3.2 s 衰减包络 + 绝对 58 V）；Vboost OVP 3 次（基准 `max(Vbref,Vbset)` + τ≈3.2 s 包络 + 绝对 72 V）；Vbus UVLO/OVP 10 次；软件 OCP >1.25 A 持续 5 ms；**LOFC（E7-04）**；**硬件 Vout OVP 识别（E7-05）**；BKIN 立即锁存 | ECO-001/003/006/007 + E5-31 |
@@ -179,7 +180,7 @@ PB0/PB1 = 按键（上拉，低=按下）。
   1. 增益调度 `ps_buck_k_q16`/`ps_boost_k_q16` 改为 32 位定点（Q16 乘法 + 常数倒数或分段查表），
      或移到 1 kHz 慢路径缓存（Vbus/Vboost 在 1 ms 内变化很小，前馈/增益用缓存值）；
   2. 前馈除法的 Vboost/Vbref 除法改 32 位或 1 kHz 更新；
-  3. `ps_ilimit_ma` 的 `25 W/Vref` 改查表/倒数近似（Vref 0.5 V/ms 斜坡下变化慢）；
+  3. `ps_ilimit_ma` 的 `16 W/Vref` 改查表/倒数近似（Vref 0.5 V/ms 斜坡下变化慢）；
   4. 保留条件冻结的 biquad 不动（环路系数/零极点不改）；必要时把 Boost/Buck 的 `i_load_est`、
      `p_est` EMA 已在 ISR 内只有乘法移位，无除法。
 - 上述优化均需重跑 `test_ps_ctrl_core`/`test_app_logic` 与 EVT 实测，不在 ECO-005 实施。

@@ -6,6 +6,20 @@
 
 **一句话**：做一个面向硬件开发者的「电源设计 AI 助手」——用户用自然语言给出电源规格，Agent 按“需求冻结 → 参数计算脚本 → 选型/BOM → 真实调用嘉立创 EDA CLI 生成可编辑 `.eprj3` 工程 → ERC/DRC 与规则校验 → 固件骨架 → 需求变更增量改版”的闭环给出可验证的硬件设计；并用一块真实打样、手工焊接、实测数据回流的 **24V 隔离宽输出数控电源** 作为端到端主案例。
 
+## 最新进展：ECO-013 原理图 v3.0 → ECO-014 方案 A 单管反激定稿（2026-12-19 夜）
+
+> 甲方两轮决策：先「保留自建逆变/变压器学习链路，该 0805 的用 0805、可 0603 的用 0603」→ **ECO-013 原理图 v3.0**（10 页 / 140 器件 / 75 网 / 363 脚，DRC 0 error 0 warning，T1 EE30 为唯一自绕件，`hardware/eda/main_power_v30/`）；随后「不允许任何自绕/定制、全部立创现货」→ **ECO-014 方案 A：单管反激 PER1405-20W**（T1=C54443287，Q1=IRF540N，UC3843 C75526 253kHz，TL431+PC817 隔离反馈，RCD 钳位，副边 SS310×2 + L1 220µH + C1 470µF，Vbus 24.16V；全料立创现货、EDA 库可解析）。规格调整为 **0.5–55V / 0–1A / 16W 连续（17W 短时）**，`I_limit=min(1A,16W/Vout)`。
+
+| 项 | 内容 |
+|---|---|
+| 变更权威 | [docs/ECO/ECO-013.md](docs/ECO/ECO-013.md)、[docs/ECO/ECO-014.md](docs/ECO/ECO-014.md)、[docs/31-方案A反激隔离级设计与v4.0改动清单.md](docs/31-方案A反激隔离级设计与v4.0改动清单.md)、核算脚本 `tools/calc/flyback_v40.py` |
+| **固件 16W 包络（ECO-014 R-23 ✅）** | `POUT_MAX_MW 16000u`（`gen_fw_params.py` → `app_ctrl_params.h`）、`ps_ilimit_ma()=min(Iset,1A,16W/Vout)`：≤16V 1A 封顶、24V→666、30V→533、36V→444、48V→333、55V→290 mA；主机测试 core **27** + app_logic 318 + bsp 88 = **433 项全过**；sim_loops Bode 65/65 + Step 13/13、sim_system D1/D2/D4 + Buck 48/48 + Boost 192/192（Vbus=24.0V、L3=2.0mH） |
+| 保留与备选 | v2.0（M1 30W 模块版，88 件/7 页，`hardware/eda/main_power_v20/`）作备选；v3.0（自建逆变+EE30，`hardware/eda/main_power_v30/`）作学习对照；历史 v1.2–v1.8 文件不改 |
+| 风险（未闭环） | **R-18**：PER1405 规格书 Lm 7.5µH 与 Lk 25µH 矛盾 → **投板前先买 2–3 只样品实测 Lm/Lk**（Lk≤0.5µH 可直上，>1.5µH 退回 v2.0 模块）；R-19 16W 包络温升 EVT；R-20 TL431/PC817 补偿 EVT 调；R-21 反激环路未入小信号仿真、sim 仍按 25W 包络建模 |
+| 下一步 | **原理图 v4.0**（8 页：00 Block / 01 Input / 02 Flyback_Primary / 03 Flyback_Secondary / 04 Boost / 05 Buck / 06 Sense / 07 Aux_MCU_HMI）→ BOM v4.0 → 布局 v4（100×100 4 层、隔离带 X 37.5–43.5、4 孔、无铣槽）→ 布线/DRC → DFM/Gerber。未采购/未付款/未产 Gerber |
+
+---
+
 ## 最新进展：布局 v1（2026-12-19 下午，ECO-010 布局阶段）
 
 > 100×100 双面布局第一版已完成并写入真实 EDA 工程副本（140/140 器件、89 顶/51 底，75 网）。**仅布局，未布线**；DRC 仍有 37 条焊盘投影净空冲突待下一轮修正。
