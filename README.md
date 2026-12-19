@@ -19,6 +19,7 @@
 | 关键 BOM 变化 | U1 → 自备；**H1,H2 = 2×1×20P 2.54mm 排母 8.5mm（C53244563）**（修正 v1.6 的 2×20P 错误）；**D14 SS36（C52191496）**；**L2/L3 → EE30/15/7 PC40 带气隙自绕**（1mH 80T/0.75mm、2.2mH 102T/0.65mm；包络 35×27，替代 T157-26）；**Q5/Q6 去散热片**（裸 TO-220，ΔT≤19℃）；HS/TPAD 各 6 件；**PCB 100×100mm / BASE1 100×100 / ST5–8 16mm（C3010640）** |
 | 面积证明 | 100×100 次级区双面可用 8,347 mm²，需求 **6,117 mm² → 73.3%**（未改前 9,636 = 115% 放不下）；布局需底面放 1 组插件（如 L3+L1+C2/C3） |
 | 状态/下一步 | 旧 v1.7 工程与 PCB2 保持原样未动；**PCB 布局从 v1.8 重新开始**（布局门禁 → 布线 → DRC → DFM/Gerber → 复评才下 PCB 单）；文档全量回写（计数/旧 BOM 引用）待下一批；残余 R-15…R-21 见 ECO-010 §4 |
+| 全量回归 | `bash tools/test/run_all.sh` → **ALL_PASS**（15:40 复跑，日志 `.workbuddy/overnight/last_test.log`）；4 个 PCB 探针的签核守卫已对齐 v1.8 基线占位（`hardware/eda/main_power_v18/.../pcb/PCB1.epcb2`），旧 `hardware/eda/main_power/`（v1.7+甲方 GUI 的 PCB2）不再作占位断言 |
 
 ---
 

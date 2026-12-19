@@ -22,7 +22,9 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'hardware', 'eda', 'main_power_pcb')
-SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
+# ECO-010 后基线 = v1.8（hardware/eda/main_power_v18，仅原理图，PCB1.epcb2 为 313B 空占位）；
+# 旧 hardware/eda/main_power/ = v1.7 图纸 + 甲方 GUI 建的 PCB2（工作区副本，不再作签核占位断言）
+SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power_v18', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
 SKIP_NETS = ['BST_B', 'BST_A', 'LO_A', 'LO_B', 'SW_B', 'SEC_B', 'VOUT_F', '5V_SEC']
 PWR_WIDE_NETS = ['VIN', 'VIN_F', 'SW_A', 'SEC_A', 'SEC_B', 'VOUT', 'VOUT_F', 'VOUT_TERM',
                  '12V_PRI', '12V_RAW', '5V_PRI', '5V_SEC']

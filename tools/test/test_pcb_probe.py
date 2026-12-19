@@ -11,7 +11,7 @@ tools/test/test_pcb_probe.py — v1.6 PCB 前置探针产物校验（真实 EDA 
   B. 叠层：4 层铜（1:Top / 2:Bottom / 15:Inner1 / 16:Inner2），总厚 1.6 mm（stackup）
   C. 板框：板框层(11) 仅 1 条闭合折线，宽 10 mil，包围盒 180×120 mm
   D. 粗摆：139 件全部按 placement_v16.json 占位框中心落位（X=cx·K，Y=(H−cy)·K，误差 <0.01 mil），旋转一致，全在板框内
-  E. 边界：未产 Gerber；已签核 v1.6 工程副本未被本探针改动（主工程 PCB1.epcb2 仍为空占位）；PCB 级 DRC 未通过（未布线，预期）
+  E. 边界：未产 Gerber；已签核基线 v1.8 工程（ECO-010）未被本探针改动（PCB1.epcb2 仍为空占位）；PCB 级 DRC 未通过（未布线，预期）
   F. 机械要素（Step 2.5）：4×M3 非金属化孔（MULTI Ø3.2mm，孔心 (6,6)(174,6)(6,114)(174,114)）、
      4 个孔禁布圆 r=4.6mm、隔离带禁布 50..56×全高（MULTI 规则 [2,5,6,7,8]）、铣槽引导线 52..54×全高（机械层 14）；
      回读一致；DRC 仅把骑跨件 T1/U4/PS1 标为禁止区域器件（ECO-008 E8-04 例外未加）
@@ -31,7 +31,9 @@ import unittest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'hardware', 'eda', 'main_power_pcb')
 PROJ_DIR = os.path.join(OUT, 'MainPower_PCB_probe')
-SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
+# ECO-010 后基线 = v1.8（hardware/eda/main_power_v18，仅原理图，PCB1.epcb2 为 313B 空占位）；
+# 旧 hardware/eda/main_power/ = v1.7 图纸 + 甲方 GUI 建的 PCB2（工作区副本，不再作签核占位断言）
+SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power_v18', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
 K = 39.37007874015748  # mil per mm
 
 
@@ -166,7 +168,7 @@ class TestPcbProbe(unittest.TestCase):
         self.assertEqual(hits, [], '探针目录不得出现 Gerber/钻孔等生产文件: %r' % hits)
 
     def test_e4_signed_off_project_untouched(self):
-        # 探针只动副本：已签核 v1.6 工程里的 PCB1.epcb2 仍是模板空占位（312 字节）
+        # 探针只动副本：已签核基线 v1.8 工程（ECO-010）里的 PCB1.epcb2 仍是模板空占位（313 字节）
         self.assertTrue(os.path.isfile(SIGNED_PCB))
         self.assertLess(os.path.getsize(SIGNED_PCB), 1000, '主工程 PCB 文件不应被探针写入')
         # 工程副本自身存在且 PCB 已落盘（明显大于空占位）

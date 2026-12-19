@@ -21,7 +21,9 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'hardware', 'eda', 'main_power_pcb')
-SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
+# ECO-010 后基线 = v1.8（hardware/eda/main_power_v18，仅原理图，PCB1.epcb2 为 313B 空占位）；
+# 旧 hardware/eda/main_power/ = v1.7 图纸 + 甲方 GUI 建的 PCB2（工作区副本，不再作签核占位断言）
+SIGNED_PCB = os.path.join(ROOT, 'hardware', 'eda', 'main_power_v18', 'MainPower_24V_Isolated', 'pcb', 'PCB1.epcb2')
 SKIP_NETS = ['BST_B', 'BST_A', 'LO_A', 'LO_B', 'SW_B', 'SEC_B', 'VOUT_F', '5V_SEC']
 OPEN_AFTER = {'GND': 2, 'PGND': 4, 'VOUT_F': 7, 'BST_A': 3, 'SW_B': 8, 'BST_B': 3, '5V_PRI': 2, '3V3': 2,
               '5V_SEC': 10, 'SEC_B': 3, 'LO_A': 2, 'LO_B': 2, 'PWM_A': 2, 'PWM_B': 2, 'PWM_A_MCU': 2, 'PWM_B_MCU': 2}
@@ -126,7 +128,7 @@ class TestPcbAutoRoute(unittest.TestCase):
         self.assertEqual(after['Clearance Error']['leafCount'], 5)
         before = {g['name']: g for g in self.rep['drcBefore']}
         self.assertEqual(before['Connection Error']['subCount'], 72)
-        # 已签核 v1.6 工程 PCB 仍为空占位；探针目录无 Gerber/钻孔文件
+        # 已签核基线 v1.8 工程（ECO-010）PCB 仍为空占位；探针目录无 Gerber/钻孔文件
         self.assertTrue(os.path.isfile(SIGNED_PCB))
         self.assertLess(os.path.getsize(SIGNED_PCB), 1000)
         exts = ('.gbr', '.gtl', '.gbl', '.gts', '.gbs', '.gto', '.gbo', '.gko', '.gm1', '.drl', '.zip')

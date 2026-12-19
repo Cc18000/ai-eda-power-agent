@@ -1,7 +1,7 @@
 # main_power_pcb — v1.6 PCB 前置探针（嘉立创 EDA CLI 真实建板副本）
 
 > 性质：**可行性探针 / 建板脚手架**，不是最终 PCB 布局，**不产 Gerber、不打板**。基线 v1.6（ECO-007，tag `order-ready-v1.6`），板框 180×120 取 `docs/ECO/ECO-008-草案.md` 推荐方案 A2（**草案未签核**，签核前不改 v1.6 任何已签核数值）。
-> 已签核的 `hardware/eda/main_power/MainPower_24V_Isolated/` **未被改动**（其中 `pcb/PCB1.epcb2` 仍是 312 字节空占位）。
+> 已签核基线 **v1.8（ECO-010，`hardware/eda/main_power_v18/`）** 未被探针改动（`pcb/PCB1.epcb2` 仍是 313 B 空占位；4 个测试守卫自 15:40 起断言此文件）。本目录全部探针产物是 **v1.6/v1.7 时点（139 件 / 74 网 / 180×120 粗摆草案）** 的能力量测，`SRC_PROJECT` 仍指 `hardware/eda/main_power/`（v1.7 图纸 + 甲方 GUI 的 PCB2，工作区未提交、保持原样）；**v1.8 / 100×100 / 140 件（含 D14、H1/H2 排母）的正式 PCB 阶段尚未开始**，切到 v1.8 时须重指 `SRC_PROJECT` 并重做封装锁实/摆位。
 
 ## 1. 内容
 
