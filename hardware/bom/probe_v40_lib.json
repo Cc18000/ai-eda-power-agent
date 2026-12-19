@@ -1,0 +1,640 @@
+{
+ "devices": {
+  "C2941075": {
+   "name": "LR122WF150LT4E",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "150mΩ ±1% 2W",
+    "Supplier Part": "C2941075",
+    "Manufacturer": "UNI-ROYAL(厚声)",
+    "Manufacturer Part": "LR122WF150LT4E",
+    "Supplier Footprint": "2512",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/LR122WF150LT4E/3311315.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "61c639353d534648bd928d88f1ea48ba",
+    "Designator": "R?",
+    "Footprint": "7ab38fe3a2e64d01a1bea3ef8ce9e7f3",
+    "3D Model": "954b67263d9e4f3582d8de3f8c846421",
+    "3D Model Title": "R2512_L6.3-W3.2-H0.6",
+    "3D Model Transform": "248.031,125.984,0,0,0,0,-0.0005,0,0",
+    "Type": "采样电阻",
+    "Value": "150mΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "2W",
+    "Temperature Coefficient": "±50ppm/℃",
+    "Mounting Type": "贴片",
+    "Name": "={Value}"
+   },
+   "uuid": "0e2e70b3416940898e947d366c1eab3b"
+  },
+  "C2082823": null,
+  "C333626": {
+   "name": "RTT254701FTE",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+    "Supplier Part": "C333626",
+    "Manufacturer": "RALEC(旺诠)",
+    "Manufacturer Part": "RTT254701FTE",
+    "Supplier Footprint": "2512",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20191219/C158410_884373A5B7E1BC76BF57BC45A946C093.pdf",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "c90eb667d3ba498691285cff2a29ec16",
+    "Designator": "R?",
+    "Footprint": "7ab38fe3a2e64d01a1bea3ef8ce9e7f3",
+    "3D Model": "954b67263d9e4f3582d8de3f8c846421",
+    "3D Model Title": "R2512_L6.3-W3.2-H0.6",
+    "3D Model Transform": "248.031,125.984,0,0,0,0,-0.0005,0,0",
+    "Type": "厚膜电阻",
+    "Value": "4.7kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "1W",
+    "Overload Voltage (Max)": "200V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature Range": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "b38f9dd4475346658b6f3c96876b4d17"
+  },
+  "C48996": {
+   "name": "1206B223K101NT",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "22nF ±10% 100V",
+    "Supplier Part": "C48996",
+    "Manufacturer": "FH(风华)",
+    "Manufacturer Part": "1206B223K101NT",
+    "Supplier Footprint": "1206",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/1206B223K101NT/50004.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "ed58381aa5614f4ea713d7bc1caf62f6",
+    "Designator": "C?",
+    "Footprint": "f9883b5edc654f83a19cf28e812ef37d",
+    "3D Model": "e4be705b945545a48e666415e3682bd8",
+    "3D Model Title": "C1206_L3.2-W1.6-H1.3",
+    "3D Model Transform": "125.984,62.992,0,0,0,0,0,0,0",
+    "Value": "22nF",
+    "Tolerance": "±10%",
+    "Voltage Rating": "100V",
+    "Temperature Coefficient": "X7R",
+    "Name": "={Value}"
+   },
+   "uuid": "88f291bbb9dc4fe08644a63d4950b818"
+  },
+  "C75526": {
+   "name": "UC3843BP-SO8-R",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "7.6V~8.4V",
+    "Supplier Part": "C75526",
+    "Manufacturer": "UTC(友顺)",
+    "Manufacturer Part": "UC3843BP-SO8-R",
+    "Supplier Footprint": "SOIC-8",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/UC3843BP-SO8-R/76651.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "50fabdca122e4c72b766213c4a968c8b",
+    "Designator": "U?",
+    "Footprint": "f7d15c2fdb6442c7924d73bb1cadcb47",
+    "3D Model": "a0552642c23948a584f046f4d7c959d4",
+    "3D Model Title": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+    "3D Model Transform": "192.913,236.22,0,0,0,0,0,0,0",
+    "Isolation": "-",
+    "Voltage - Supply": "7.6V~8.4V",
+    "Frequency - Switching": "225kHz~275kHz",
+    "Output Current": "1A",
+    "Pd - Power Dissipation": "300mW",
+    "Duty Cycle(Max)": "96%",
+    "Voltage - Breakdown": "-",
+    "Topology": "-",
+    "Features": "欠压锁定；斜坡补偿；欠压保护(UVP)；过流保护(OCP)",
+    "Operating Temperature": "0℃~+70℃",
+    "Working Mode": "PWM 调制",
+    "Output Voltage": "-",
+    "Feedback System": "-",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "d0c73c1b725645428079cae68b433c9d"
+  },
+  "C23892": {
+   "name": "TL431AIDBZR",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "并联",
+    "Supplier Part": "C23892",
+    "Manufacturer": "TI(德州仪器)",
+    "Manufacturer Part": "TL431AIDBZR",
+    "Supplier Footprint": "SOT-23-3",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/tl431.pdf",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "57af9b055fd5485eb11143c56460524f",
+    "Designator": "U?",
+    "Footprint": "078e43bc93394f49815211c4fd533d19",
+    "3D Model": "89cb27a44ab2466697082bb9fd73a7d0",
+    "3D Model Title": "SOT-23-3L_L2.9-W1.6-H1.1-LS2.8-P0.95",
+    "3D Model Transform": "114.173,110.236,0,90,0,0,0,0,0",
+    "Output Type": "可调",
+    "Voltage - Supply": "-",
+    "Output Voltage": "2.495V~36V",
+    "Output Current": "100mA",
+    "Tolerance": "±1%",
+    "Temperature Coefficient": "-",
+    "Reference Type": "并联",
+    "Quiescent Current": "-",
+    "Minimum Cathode Current for Regulation": "700uA",
+    "Noise - 1/10Hz to 10Hz": "-",
+    "Noise - 10Hz to 10kHz": "-",
+    "Operating Temperature": "-40℃~+85℃",
+    "Features": "-",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "aadb193316b8480ca93bbe0b32181bd6"
+  },
+  "C7472816": {
+   "name": "PC817C-MS",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "DC 5kV",
+    "Supplier Part": "C7472816",
+    "Manufacturer": "MSKSEMI(美森科)",
+    "Manufacturer Part": "PC817C-MS",
+    "Supplier Footprint": "SOP-4",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/PC817C-MS/8533741.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "bc0a9a1a3be2466bb8231faaa5d55106",
+    "Designator": "U?",
+    "Footprint": "6429894936194a01881df4cbbf32667e",
+    "3D Model": "a5ec8caf93144a4c92f2c5136a1896d3",
+    "3D Model Title": "SOP-4_L6.5-W4.6-P2.54-LS10.0",
+    "3D Model Transform": "181.102,393.7,0,0,0,0,0,0,0",
+    "Input type": "DC",
+    "Output Type": "光电三极管",
+    "Voltage - Forward(Vf)": "1.2V",
+    "Output Current": "150nA",
+    "Isolation Voltage(Vrms)": "5kV",
+    "Reverse Voltage": "6V",
+    "Load Voltage": "35V",
+    "Number of Outputs": "1",
+    "Vce Saturation(VCE(sat))": "200mV@20mA,1mA",
+    "Rise time": "6us",
+    "Fall time": "5us",
+    "Operating Temperature": "-55℃~+110℃",
+    "Current Transfer Ratio (CTR) Minimum": "200%",
+    "Current Transfer Ratio (CTR) Maximum/Saturation Value": "400%",
+    "Total Power Dissipation(Pd)": "200mW",
+    "Forward Current(If)": "50mA",
+    "Features": "-",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "fc5c137457f34c46bd886f751fa34e0c"
+  },
+  "C2103766": {
+   "name": "ESR03EZPF6801",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 6.8kΩ ±1% 250mW",
+    "Supplier Part": "C2103766",
+    "Manufacturer": "ROHM(罗姆)",
+    "Manufacturer Part": "ESR03EZPF6801",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/ESR03EZPF6801/2195360.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "99a24ca6f8ba467da03a2440278473be",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "6.8kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "250mW",
+    "Voltage-Supply(Max)": "150V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "d9ade7c621ef4e2ea5ba5a7fb92affd9"
+  },
+  "C103370": {
+   "name": "RTT031912FTP",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 19.1kΩ ±1% 100mW",
+    "Supplier Part": "C103370",
+    "Manufacturer": "RALEC(旺诠)",
+    "Manufacturer Part": "RTT031912FTP",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/RTT031912FTP/104585.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "8c8271b9678448e7828ffd77caf1349c",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "19.1kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "100mW",
+    "Voltage-Supply(Max)": "75V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "efcf128f45a64410904cfaa522b21ccb"
+  },
+  "C4190": {
+   "name": "0603WAF2201T5E",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 2.2kΩ ±1%",
+    "Supplier Part": "C4190",
+    "Manufacturer": "UNI-ROYAL(厚声)",
+    "Manufacturer Part": "0603WAF2201T5E",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Basic Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF2201T5E/4597.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "47f5fbfdeb1b47d1892134fc19994816",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "2.2kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "100mW",
+    "Voltage-Supply(Max)": "75V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "98df714a70bd4b05a6b4009c95d1c8aa"
+  },
+  "C23162": {
+   "name": "0603WAF4701T5E",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 4.7kΩ ±1%",
+    "Supplier Part": "C23162",
+    "Manufacturer": "UNI-ROYAL(厚声)",
+    "Manufacturer Part": "0603WAF4701T5E",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Basic Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "f0d0fbaf53fd47efac1bc2b7375ab3ea",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "4.7kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "100mW",
+    "Voltage-Supply(Max)": "75V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "0f0661658cdd4f45888ea39caf7e9650"
+  },
+  "C54443288": null,
+  "C206887": {
+   "name": "64600001003",
+   "fp": "",
+   "other": {
+    "LCSC Part Name": "6.3A 250V 支座型",
+    "Supplier Part": "C206887",
+    "Manufacturer": "Littelfuse(美国力特)",
+    "Manufacturer Part": "64600001003",
+    "Supplier Footprint": "插件",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/64600001003/208006.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "c591b4d999244f65b14dd858564c4636",
+    "Designator": "FH?",
+    "Footprint": "04714f29cd6c4c57b7f0222b82b1c9fe",
+    "3D Model": "307558b975d241cdb32ec733f7dd064d",
+    "3D Model Title": "FUSE-TH_L22.6-W9.0-H13.5",
+    "3D Model Transform": "895.6675,354.33,0,0,0,0,0,-2.515,-177.165",
+    "Fuseholder Type": "支座型",
+    "Number of Circuits": "1",
+    "Voltage Rating": "250V",
+    "Current Rating": "6.3A",
+    "Fuse Type": "圆柱",
+    "Fuse Diameter (φD)": "5mm",
+    "Fuse Length": "20mm",
+    "Fuse Width": "-",
+    "Fuse Height": "-",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "4a7469fe5e5a48e4bb021cf61312d7ca"
+  },
+  "C5472816": null
+ },
+ "pins": {
+  "C2941075": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 20,
+    "y": 0,
+    "pinId": "4e1d0c1599961041-e4"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": -20,
+    "y": 0,
+    "pinId": "4e1d0c1599961041-e8"
+   }
+  ],
+  "C333626": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 140,
+    "y": 0,
+    "pinId": "31990bf43fd328cd-e4"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 100,
+    "y": 0,
+    "pinId": "31990bf43fd328cd-e8"
+   }
+  ],
+  "C48996": [
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 225,
+    "y": 0,
+    "pinId": "4ada1340c3a71b38-e5"
+   },
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 255,
+    "y": 0,
+    "pinId": "4ada1340c3a71b38-e9"
+   }
+  ],
+  "C75526": [
+   {
+    "n": "1",
+    "nm": "COMP",
+    "side": "left",
+    "x": 310,
+    "y": 30,
+    "pinId": "608d9c926c73f6c7-e3"
+   },
+   {
+    "n": "2",
+    "nm": "VFB",
+    "side": "left",
+    "x": 310,
+    "y": 10,
+    "pinId": "608d9c926c73f6c7-e7"
+   },
+   {
+    "n": "3",
+    "nm": "Isense",
+    "side": "left",
+    "x": 310,
+    "y": -10,
+    "pinId": "608d9c926c73f6c7-e11"
+   },
+   {
+    "n": "4",
+    "nm": "RT/CT",
+    "side": "left",
+    "x": 310,
+    "y": -30,
+    "pinId": "608d9c926c73f6c7-e15"
+   },
+   {
+    "n": "5",
+    "nm": "GND",
+    "side": "right",
+    "x": 410,
+    "y": -30,
+    "pinId": "608d9c926c73f6c7-e19"
+   },
+   {
+    "n": "6",
+    "nm": "OUT",
+    "side": "right",
+    "x": 410,
+    "y": -10,
+    "pinId": "608d9c926c73f6c7-e23"
+   },
+   {
+    "n": "7",
+    "nm": "VCC",
+    "side": "right",
+    "x": 410,
+    "y": 10,
+    "pinId": "608d9c926c73f6c7-e27"
+   },
+   {
+    "n": "8",
+    "nm": "VREF",
+    "side": "right",
+    "x": 410,
+    "y": 30,
+    "pinId": "608d9c926c73f6c7-e31"
+   }
+  ],
+  "C23892": [
+   {
+    "n": "3",
+    "nm": "ANODE",
+    "side": "left",
+    "x": 445,
+    "y": -10,
+    "pinId": "689d414dd92f670f-e4"
+   },
+   {
+    "n": "2",
+    "nm": "REF",
+    "side": "top",
+    "x": 480,
+    "y": 15,
+    "pinId": "689d414dd92f670f-e8"
+   },
+   {
+    "n": "1",
+    "nm": "CATHODE",
+    "side": "right",
+    "x": 510,
+    "y": -10,
+    "pinId": "689d414dd92f670f-e12"
+   }
+  ],
+  "C7472816": [
+   {
+    "n": "1",
+    "nm": "AN",
+    "side": "left",
+    "x": 550,
+    "y": 10,
+    "pinId": "ac20651ec2ea82da-e4"
+   },
+   {
+    "n": "2",
+    "nm": "CAT",
+    "side": "left",
+    "x": 550,
+    "y": -10,
+    "pinId": "ac20651ec2ea82da-e8"
+   },
+   {
+    "n": "3",
+    "nm": "EMI",
+    "side": "right",
+    "x": 640,
+    "y": -10,
+    "pinId": "ac20651ec2ea82da-e12"
+   },
+   {
+    "n": "4",
+    "nm": "COL",
+    "side": "right",
+    "x": 640,
+    "y": 10,
+    "pinId": "ac20651ec2ea82da-e16"
+   }
+  ],
+  "C2103766": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 740,
+    "y": 0,
+    "pinId": "f630104c4c1b3660-e4"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 700,
+    "y": 0,
+    "pinId": "f630104c4c1b3660-e8"
+   }
+  ],
+  "C103370": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 860,
+    "y": 0,
+    "pinId": "139316785317e682-e3"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 820,
+    "y": 0,
+    "pinId": "139316785317e682-e7"
+   }
+  ],
+  "C4190": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 20,
+    "y": -100,
+    "pinId": "abd096cd21c4b3f2-e3"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": -20,
+    "y": -100,
+    "pinId": "abd096cd21c4b3f2-e7"
+   }
+  ],
+  "C23162": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 140,
+    "y": -100,
+    "pinId": "47df442c25e1a836-e3"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 100,
+    "y": -100,
+    "pinId": "47df442c25e1a836-e7"
+   }
+  ],
+  "C206887": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 260,
+    "y": -100,
+    "pinId": "b14c1e3ce7c41bbd-e4"
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": 220,
+    "y": -100,
+    "pinId": "b14c1e3ce7c41bbd-e8"
+   }
+  ]
+ }
+}

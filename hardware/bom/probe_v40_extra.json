@@ -1,0 +1,94 @@
+{
+ "devices": {
+  "C273769": {
+   "name": "RC0603FR-0716K5L",
+   "footprint": "",
+   "other": {
+    "LCSC Part Name": "厚膜电阻 16.5kΩ ±1% 100mW",
+    "Supplier Part": "C273769",
+    "Manufacturer": "YAGEO(国巨)",
+    "Manufacturer Part": "RC0603FR-0716K5L",
+    "Supplier Footprint": "0603",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/RC0603FR-0716K5L/262184.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "9cb7b21304e943e5a8999569329aa890",
+    "Designator": "R?",
+    "Footprint": "50b4943912284dab97752312e589e9e2",
+    "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+    "3D Model Title": "R0603",
+    "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+    "Type": "厚膜电阻",
+    "Value": "16.5kΩ",
+    "Tolerance": "±1%",
+    "Power(Watts)": "100mW",
+    "Voltage-Supply(Max)": "75V",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Operating Temperature": "-55℃~+155℃",
+    "Name": "={Value}"
+   },
+   "uuid": "fe93cea835564693b637e3b87be9ff25"
+  },
+  "C5273828": {
+   "name": "PSPMAA1270H-221M-CBF",
+   "footprint": "",
+   "other": {
+    "LCSC Part Name": "220uH ±20%",
+    "Supplier Part": "C5273828",
+    "Manufacturer": "PROD(谱罗德)",
+    "Manufacturer Part": "PSPMAA1270H-221M-CBF",
+    "Supplier Footprint": "SMD,13.2x12.8mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/PSPMAA1270H-221M-CBF/6003678.html",
+    "Supplier": "LCSC",
+    "Add into BOM": "yes",
+    "Convert to PCB": "yes",
+    "Symbol": "abad099022af45e795d9f97f0c913984",
+    "Designator": "L?",
+    "Footprint": "d8e6bfbd780e4313a17dd7ad94655a1d",
+    "3D Model": "5c578ce9ca874a3b943defc480849896",
+    "3D Model Title": "IND-SMD_L13.4-W12.6-H6.5",
+    "3D Model Transform": "529.5265,496.062,0,0,0,0,0,0,0",
+    "Name": "={Manufacturer Part}"
+   },
+   "uuid": "4eda4aa465674c6496a443770a90060c"
+  }
+ },
+ "pins": {
+  "C273769": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 20,
+    "y": 0
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": -20,
+    "y": 0
+   }
+  ],
+  "C5273828": [
+   {
+    "n": "2",
+    "nm": "2",
+    "side": "right",
+    "x": 20,
+    "y": 0
+   },
+   {
+    "n": "1",
+    "nm": "1",
+    "side": "left",
+    "x": -20,
+    "y": 0
+   }
+  ]
+ },
+ "note": "probe of C273769 (16.5k 0603) and C5273828 (220uH inductor) not present in probe_v20/v30/v40"
+}
