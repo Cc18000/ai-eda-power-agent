@@ -1,20 +1,32 @@
 {
   "source": "hardware/eda/main_power/Netlist_main_power.net",
   "schematic": {
-    "uuid": "bf6cddf3b9405f73",
+    "uuid": "7b56c2f5da55f890",
     "name": "Schematic_main_power",
     "pages": [
-      "01_Input_Inv_T1",
-      "02_Rect_Boost_Buck_Out",
-      "03_Aux_Isolated_Power",
-      "04_Sense_Protect_MCU"
+      "00_Block_Diagram",
+      "01_Input_Protection",
+      "02_FullBridge_Power",
+      "03_GateDriver_IR2104",
+      "04_Transformer_Rectifier_LC",
+      "05_Boost_Stage",
+      "06_Buck_Stage",
+      "07_Sense_Protection",
+      "08_Aux_Power_Isolation",
+      "09_MCU_HMI"
     ]
   },
   "pages": [
-    "01_Input_Inv_T1",
-    "02_Rect_Boost_Buck_Out",
-    "03_Aux_Isolated_Power",
-    "04_Sense_Protect_MCU"
+    "00_Block_Diagram",
+    "01_Input_Protection",
+    "02_FullBridge_Power",
+    "03_GateDriver_IR2104",
+    "04_Transformer_Rectifier_LC",
+    "05_Boost_Stage",
+    "06_Buck_Stage",
+    "07_Sense_Protection",
+    "08_Aux_Power_Isolation",
+    "09_MCU_HMI"
   ],
   "components": 139,
   "nets_total": 74,
@@ -110,20 +122,44 @@
   },
   "svgs": [
     {
-      "file": "Schematic_main_power_01_Input_Inv_T1.svg",
-      "bytes": 197801
+      "file": "Schematic_main_power_00_Block_Diagram.svg",
+      "bytes": 81056
     },
     {
-      "file": "Schematic_main_power_02_Rect_Boost_Buck_Out.svg",
-      "bytes": 210865
+      "file": "Schematic_main_power_01_Input_Protection.svg",
+      "bytes": 95109
     },
     {
-      "file": "Schematic_main_power_03_Aux_Isolated_Power.svg",
-      "bytes": 141420
+      "file": "Schematic_main_power_02_FullBridge_Power.svg",
+      "bytes": 109436
     },
     {
-      "file": "Schematic_main_power_04_Sense_Protect_MCU.svg",
-      "bytes": 245219
+      "file": "Schematic_main_power_03_GateDriver_IR2104.svg",
+      "bytes": 125132
+    },
+    {
+      "file": "Schematic_main_power_04_Transformer_Rectifier_LC.svg",
+      "bytes": 121118
+    },
+    {
+      "file": "Schematic_main_power_05_Boost_Stage.svg",
+      "bytes": 118130
+    },
+    {
+      "file": "Schematic_main_power_06_Buck_Stage.svg",
+      "bytes": 137932
+    },
+    {
+      "file": "Schematic_main_power_07_Sense_Protection.svg",
+      "bytes": 136668
+    },
+    {
+      "file": "Schematic_main_power_08_Aux_Power_Isolation.svg",
+      "bytes": 149778
+    },
+    {
+      "file": "Schematic_main_power_09_MCU_HMI.svg",
+      "bytes": 172710
     }
   ],
   "nets": {

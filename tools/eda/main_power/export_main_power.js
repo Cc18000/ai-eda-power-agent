@@ -1,5 +1,6 @@
 // Export real artifacts from the generated MainPower schematic:
-// Protel2 netlist, multi-page SVG bundle (zip), DRC (full + summary), BOM attempt.
+// Protel2 netlist, multi-page SVG bundle (zip; works for any page count), DRC (full + summary), BOM attempt.
+// v1.7 (ECO-008): 10 pages (00_Block_Diagram .. 09_MCU_HMI); extract_svgs.py unpacks all of them.
 const base = 'D:/work/AI_EDA/hardware/eda/main_power/';
 const svgTmp = 'D:/work/AI_EDA/tools/eda/main_power/logs/svg_bundle_tmp.zip'; // temp only; extract_svgs.py writes 4 standalone SVGs and removes it (E6-08)
 const out = { files: [], drc: null, drcSummary: null, bom: null, errs: [], pages: [] };

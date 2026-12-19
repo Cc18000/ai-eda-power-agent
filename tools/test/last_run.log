@@ -55,7 +55,7 @@ rule_check: 23/23 PASS
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/skill/power-design-skill/tests -p test_*.py ===
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.013s
+Ran 8 tests in 0.015s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/bom/gen_bom.py ===
@@ -512,6 +512,33 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=800mA BOOST_SOFT_K_MULT=18
 === syntax_check (非真实 HAL 桩，仅语法检查) ===
 === syntax_check (非真实 HAL 桩，仅语法检查；不等价于 ARM 真实 HAL 编译/上板) ===
 syntax_check: PASS (非真实 HAL，仅语法检查)
+=== pcb 前置（封装锁实表重建 + 占位核算/摆位/骑跨审计校验） ===
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/pcb/build_lock.py ===
+lock written: D:\work\AI_EDA\hardware\pcb\footprint_lock_v16.json
+items=142 (EDA 139 + mech 3); counted(L0)=139; merged_into=['F1-SOCKET->F1', 'H1->U1', 'H2->U1']
+  PRI-A  10 件  env 合计    725.7 mm2  max h=22.0
+  PRI-B  31 件  env 合计   1908.0 mm2  max h=20.5
+  PRI-C   7 件  env 合计    283.4 mm2  max h=2.6
+  SEC-D  13 件  env 合计   1427.4 mm2  max h=17.5
+  SEC-E  11 件  env 合计   2906.8 mm2  max h=20.5
+  SEC-F  18 件  env 合计   3522.6 mm2  max h=20.5
+  SEC-G  38 件  env 合计   2073.9 mm2  max h=13.0
+  SEC-H   8 件  env 合计    197.8 mm2  max h=4.2
+  BAND    3 件  env 合计   1149.8 mm2  max h=18.0
+src: {'eda_lib': 123, 'override': 16}
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_pcb_place.py ===
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+OK
+=== pcb 探针（EDA CLI 建板副本产物校验：链接导入/4层/板框/粗摆/网表） ===
+=== D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_pcb_probe.py ===
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 0.010s
+
+OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_loops.py ===
 Bode pass 65/65; Step pass 13/13
 written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, eco007_report.md, eco007_results.json, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json

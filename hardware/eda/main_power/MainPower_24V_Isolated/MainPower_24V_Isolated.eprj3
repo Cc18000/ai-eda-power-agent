@@ -26,51 +26,105 @@
       }
     },
     "schematics": {
-      "bf6cddf3b9405f73": {
-        "uuid": "bf6cddf3b9405f73",
+      "7b56c2f5da55f890": {
+        "uuid": "7b56c2f5da55f890",
         "name": "Schematic_main_power",
         "board": "",
         "source": "",
-        "version": "1797622925205",
-        "updateTime": 1797622925205
+        "version": "1797646654838",
+        "updateTime": 1797646654838
       }
     },
     "sheets": {
-      "7c600a6bce8ea181": {
-        "uuid": "7c600a6bce8ea181",
-        "title": "01_Input_Inv_T1",
-        "schematic_uuid": "bf6cddf3b9405f73",
+      "5af32f0ea85f0202": {
+        "uuid": "5af32f0ea85f0202",
+        "title": "00_Block_Diagram",
+        "schematic_uuid": "7b56c2f5da55f890",
         "zIndex": 1,
         "source": "",
-        "version": "1797622922114",
-        "updateTime": 1797622922114
+        "version": "1797646646277",
+        "updateTime": 1797646646277
       },
-      "06efafcd7710b3aa": {
-        "uuid": "06efafcd7710b3aa",
-        "title": "02_Rect_Boost_Buck_Out",
-        "schematic_uuid": "bf6cddf3b9405f73",
+      "351df7fe57aa8aea": {
+        "uuid": "351df7fe57aa8aea",
+        "title": "01_Input_Protection",
+        "schematic_uuid": "7b56c2f5da55f890",
         "zIndex": 2,
         "source": "",
-        "version": "1797622923651",
-        "updateTime": 1797622923651
+        "version": "1797646653973",
+        "updateTime": 1797646653973
       },
-      "2d276ec2a5b8e7e9": {
-        "uuid": "2d276ec2a5b8e7e9",
-        "title": "03_Aux_Isolated_Power",
-        "schematic_uuid": "bf6cddf3b9405f73",
+      "18cf006fe1a4b932": {
+        "uuid": "18cf006fe1a4b932",
+        "title": "02_FullBridge_Power",
+        "schematic_uuid": "7b56c2f5da55f890",
         "zIndex": 3,
         "source": "",
-        "version": "1797622924062",
-        "updateTime": 1797622924062
+        "version": "1797646653154",
+        "updateTime": 1797646653154
       },
-      "1bd55e454abd5f6a": {
-        "uuid": "1bd55e454abd5f6a",
-        "title": "04_Sense_Protect_MCU",
-        "schematic_uuid": "bf6cddf3b9405f73",
+      "0ff3737a431a9660": {
+        "uuid": "0ff3737a431a9660",
+        "title": "03_GateDriver_IR2104",
+        "schematic_uuid": "7b56c2f5da55f890",
         "zIndex": 4,
         "source": "",
-        "version": "1797622925205",
-        "updateTime": 1797622925205
+        "version": "1797646653122",
+        "updateTime": 1797646653122
+      },
+      "81c0a1eb4fbcea79": {
+        "uuid": "81c0a1eb4fbcea79",
+        "title": "04_Transformer_Rectifier_LC",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797646654236",
+        "updateTime": 1797646654236
+      },
+      "403a3c300e1a1622": {
+        "uuid": "403a3c300e1a1622",
+        "title": "05_Boost_Stage",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797646654283",
+        "updateTime": 1797646654283
+      },
+      "4c670862862d96fc": {
+        "uuid": "4c670862862d96fc",
+        "title": "06_Buck_Stage",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797646653824",
+        "updateTime": 1797646653824
+      },
+      "220fd5742139077a": {
+        "uuid": "220fd5742139077a",
+        "title": "07_Sense_Protection",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797646654838",
+        "updateTime": 1797646654838
+      },
+      "3c9e5543f2114742": {
+        "uuid": "3c9e5543f2114742",
+        "title": "08_Aux_Power_Isolation",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 9,
+        "source": "",
+        "version": "1797646654149",
+        "updateTime": 1797646654149
+      },
+      "4771aedf0813c7c4": {
+        "uuid": "4771aedf0813c7c4",
+        "title": "09_MCU_HMI",
+        "schematic_uuid": "7b56c2f5da55f890",
+        "zIndex": 10,
+        "source": "",
+        "version": "1797646654817",
+        "updateTime": 1797646654817
       }
     },
     "pcbs": {

@@ -643,6 +643,138 @@ C49678
 ]
 [
 DESIGNATOR
+C8
+FOOTPRINT
+C1206
+PARTTYPE
+CL31B106KBHNNNE
+DESCRIPTION
+容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CL31B106KBHNNNE
+PCB Layer
+Default
+Symbol
+CL31B106KBHNNNE
+Designator
+C8
+Unique ID
+gge90
+LCSC Part Name
+10uF ±10% 50V
+Supplier Part
+C89632
+Manufacturer
+SAMSUNG(三星)
+Manufacturer Part
+CL31B106KBHNNNE（SAMSUNG 三星）
+Supplier Footprint
+1206
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html
+Supplier
+LCSC
+3D Model Title
+C1206_L3.2-W1.6-H1.3
+Value
+10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
+Description
+容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C89632
+
+*
+]
+[
+DESIGNATOR
+C_A7
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB104
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB104
+Designator
+C_A7
+Unique ID
+gge92
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C49678
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB104
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C49678
+
+*
+]
+[
+DESIGNATOR
 Q1
 FOOTPRINT
 TO-220-3_L10.0-W4.5-P2.54-L
@@ -990,294 +1122,6 @@ Value
 IRF540NPBF（100V/33A N-MOS，逆变全桥 ×4）
 LCSC
 C2566
-
-*
-]
-[
-DESIGNATOR
-RG1
-FOOTPRINT
-R0805
-PARTTYPE
-RC0805FR-0710RL
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-RC0805FR-0710RL
-PCB Layer
-Default
-Symbol
-RC0805FR-0710RL
-Designator
-RG1
-Unique ID
-gge13
-LCSC Part Name
-厚膜电阻 10Ω ±1% 125mW
-Supplier Part
-C96347
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-RC0805FR-0710RL
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±200ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Description
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C96347
-
-*
-]
-[
-DESIGNATOR
-RG2
-FOOTPRINT
-R0805
-PARTTYPE
-RC0805FR-0710RL
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-RC0805FR-0710RL
-PCB Layer
-Default
-Symbol
-RC0805FR-0710RL
-Designator
-RG2
-Unique ID
-gge14
-LCSC Part Name
-厚膜电阻 10Ω ±1% 125mW
-Supplier Part
-C96347
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-RC0805FR-0710RL
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±200ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Description
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C96347
-
-*
-]
-[
-DESIGNATOR
-RG3
-FOOTPRINT
-R0805
-PARTTYPE
-RC0805FR-0710RL
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-RC0805FR-0710RL
-PCB Layer
-Default
-Symbol
-RC0805FR-0710RL
-Designator
-RG3
-Unique ID
-gge15
-LCSC Part Name
-厚膜电阻 10Ω ±1% 125mW
-Supplier Part
-C96347
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-RC0805FR-0710RL
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±200ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Description
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C96347
-
-*
-]
-[
-DESIGNATOR
-RG4
-FOOTPRINT
-R0805
-PARTTYPE
-RC0805FR-0710RL
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-RC0805FR-0710RL
-PCB Layer
-Default
-Symbol
-RC0805FR-0710RL
-Designator
-RG4
-Unique ID
-gge16
-LCSC Part Name
-厚膜电阻 10Ω ±1% 125mW
-Supplier Part
-C96347
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-RC0805FR-0710RL
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±200ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10Ω ±1% 0805（栅极串联电阻 ×6）
-Description
-电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C96347
 
 *
 ]
@@ -1878,6 +1722,502 @@ Value
 SMAJ33A（单向 TVS，33V 截止，SMA ×4：TVS2–TVS5 逆变钳位，ECO-006 起不含 TVS6）
 LCSC
 C143131
+
+*
+]
+[
+DESIGNATOR
+C_DC1
+FOOTPRINT
+CAP-TH_L18.0-W7.0-P15.00-D0.9
+PARTTYPE
+B32522C0475M189
+DESCRIPTION
+容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B32522C0475M189
+PCB Layer
+Default
+Symbol
+B32522C0475M189
+Designator
+C_DC1
+Unique ID
+gge35
+LCSC Part Name
+4.7uF ±20% 63V
+Supplier Part
+C3775356
+Manufacturer
+TDK
+Manufacturer Part
+R60DN44705030J（KEMET 基美）
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20230606/0D4BA1D0C1F61A2752D1DB31D095DD59.pdf
+Supplier
+LCSC
+3D Model Title
+CAP-TH_L18.0-W7.0-H12.5-P15.0
+Value
+4.7µF/63V film（±5%，P=22.5mm）
+Tolerance
+±20%
+Voltage Rated
+63V
+Dielectric Material
+金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯
+Operating Temperature
+-55℃~+125℃
+Name
+4.7µF/63V film（±5%，P=22.5mm）
+Description
+容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C3775356
+
+*
+]
+[
+DESIGNATOR
+C_DC2
+FOOTPRINT
+CAP-TH_L18.0-W7.0-P15.00-D0.9
+PARTTYPE
+B32522C0475M189
+DESCRIPTION
+容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B32522C0475M189
+PCB Layer
+Default
+Symbol
+B32522C0475M189
+Designator
+C_DC2
+Unique ID
+gge36
+LCSC Part Name
+4.7uF ±20% 63V
+Supplier Part
+C3775356
+Manufacturer
+TDK
+Manufacturer Part
+R60DN44705030J（KEMET 基美）
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20230606/0D4BA1D0C1F61A2752D1DB31D095DD59.pdf
+Supplier
+LCSC
+3D Model Title
+CAP-TH_L18.0-W7.0-H12.5-P15.0
+Value
+4.7µF/63V film（±5%，P=22.5mm）
+Tolerance
+±20%
+Voltage Rated
+63V
+Dielectric Material
+金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯
+Operating Temperature
+-55℃~+125℃
+Name
+4.7µF/63V film（±5%，P=22.5mm）
+Description
+容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C3775356
+
+*
+]
+[
+DESIGNATOR
+R_DC
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1003T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1003T5E
+PCB Layer
+Default
+Symbol
+0805W8F1003T5E_C149504
+Designator
+R_DC
+Unique ID
+gge37
+LCSC Part Name
+100kΩ ±1% 125mW 厚膜电阻
+Supplier Part
+C149504
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1003T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Description
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C149504
+
+*
+]
+[
+DESIGNATOR
+RG1
+FOOTPRINT
+R0805
+PARTTYPE
+RC0805FR-0710RL
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+RC0805FR-0710RL
+PCB Layer
+Default
+Symbol
+RC0805FR-0710RL
+Designator
+RG1
+Unique ID
+gge13
+LCSC Part Name
+厚膜电阻 10Ω ±1% 125mW
+Supplier Part
+C96347
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RC0805FR-0710RL
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±200ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Description
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C96347
+
+*
+]
+[
+DESIGNATOR
+RG2
+FOOTPRINT
+R0805
+PARTTYPE
+RC0805FR-0710RL
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+RC0805FR-0710RL
+PCB Layer
+Default
+Symbol
+RC0805FR-0710RL
+Designator
+RG2
+Unique ID
+gge14
+LCSC Part Name
+厚膜电阻 10Ω ±1% 125mW
+Supplier Part
+C96347
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RC0805FR-0710RL
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±200ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Description
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C96347
+
+*
+]
+[
+DESIGNATOR
+RG3
+FOOTPRINT
+R0805
+PARTTYPE
+RC0805FR-0710RL
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+RC0805FR-0710RL
+PCB Layer
+Default
+Symbol
+RC0805FR-0710RL
+Designator
+RG3
+Unique ID
+gge15
+LCSC Part Name
+厚膜电阻 10Ω ±1% 125mW
+Supplier Part
+C96347
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RC0805FR-0710RL
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±200ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Description
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C96347
+
+*
+]
+[
+DESIGNATOR
+RG4
+FOOTPRINT
+R0805
+PARTTYPE
+RC0805FR-0710RL
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+RC0805FR-0710RL
+PCB Layer
+Default
+Symbol
+RC0805FR-0710RL
+Designator
+RG4
+Unique ID
+gge16
+LCSC Part Name
+厚膜电阻 10Ω ±1% 125mW
+Supplier Part
+C96347
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RC0805FR-0710RL
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RC0805FR-0710RL/97551.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±200ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10Ω ±1% 0805（栅极串联电阻 ×6）
+Description
+电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:125mW;工作电压:150V;温度系数:±200ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C96347
 
 *
 ]
@@ -2634,214 +2974,6 @@ Channel ID
 
 LCSC
 C17414
-
-*
-]
-[
-DESIGNATOR
-C_DC1
-FOOTPRINT
-CAP-TH_L18.0-W7.0-P15.00-D0.9
-PARTTYPE
-B32522C0475M189
-DESCRIPTION
-容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-B32522C0475M189
-PCB Layer
-Default
-Symbol
-B32522C0475M189
-Designator
-C_DC1
-Unique ID
-gge35
-LCSC Part Name
-4.7uF ±20% 63V
-Supplier Part
-C3775356
-Manufacturer
-TDK
-Manufacturer Part
-R60DN44705030J（KEMET 基美）
-Supplier Footprint
--
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20230606/0D4BA1D0C1F61A2752D1DB31D095DD59.pdf
-Supplier
-LCSC
-3D Model Title
-CAP-TH_L18.0-W7.0-H12.5-P15.0
-Value
-4.7µF/63V film（±5%，P=22.5mm）
-Tolerance
-±20%
-Voltage Rated
-63V
-Dielectric Material
-金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯
-Operating Temperature
--55℃~+125℃
-Name
-4.7µF/63V film（±5%，P=22.5mm）
-Description
-容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C3775356
-
-*
-]
-[
-DESIGNATOR
-C_DC2
-FOOTPRINT
-CAP-TH_L18.0-W7.0-P15.00-D0.9
-PARTTYPE
-B32522C0475M189
-DESCRIPTION
-容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-B32522C0475M189
-PCB Layer
-Default
-Symbol
-B32522C0475M189
-Designator
-C_DC2
-Unique ID
-gge36
-LCSC Part Name
-4.7uF ±20% 63V
-Supplier Part
-C3775356
-Manufacturer
-TDK
-Manufacturer Part
-R60DN44705030J（KEMET 基美）
-Supplier Footprint
--
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20230606/0D4BA1D0C1F61A2752D1DB31D095DD59.pdf
-Supplier
-LCSC
-3D Model Title
-CAP-TH_L18.0-W7.0-H12.5-P15.0
-Value
-4.7µF/63V film（±5%，P=22.5mm）
-Tolerance
-±20%
-Voltage Rated
-63V
-Dielectric Material
-金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯
-Operating Temperature
--55℃~+125℃
-Name
-4.7µF/63V film（±5%，P=22.5mm）
-Description
-容值:4.7uF;精度:±20%;额定电压:63V;介电材料:金属化聚对苯二甲酸乙二醇酯(PET)；金属化聚酯;工作温度:-55℃~+125℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C3775356
-
-*
-]
-[
-DESIGNATOR
-R_DC
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1003T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1003T5E
-PCB Layer
-Default
-Symbol
-0805W8F1003T5E_C149504
-Designator
-R_DC
-Unique ID
-gge37
-LCSC Part Name
-100kΩ ±1% 125mW 厚膜电阻
-Supplier Part
-C149504
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1003T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Description
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C149504
 
 *
 ]
@@ -3917,6 +4049,288 @@ C46550472
 ]
 [
 DESIGNATOR
+R2
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1003T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1003T5E
+PCB Layer
+Default
+Symbol
+0805W8F1003T5E_C149504
+Designator
+R2
+Unique ID
+gge107
+LCSC Part Name
+100kΩ ±1% 125mW 厚膜电阻
+Supplier Part
+C149504
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1003T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Description
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C149504
+
+*
+]
+[
+DESIGNATOR
+R7
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1002T5E_C17414
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1002T5E_C17414
+PCB Layer
+Default
+Symbol
+0805W8F1002T5E
+Designator
+R7
+Unique ID
+gge108
+LCSC Part Name
+厚膜电阻 10kΩ ±1%
+Supplier Part
+C17414
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1002T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Description
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17414
+
+*
+]
+[
+DESIGNATOR
+RS2
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1000T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1000T5E
+PCB Layer
+Default
+Symbol
+0805W8F1000T5E
+Designator
+RS2
+Unique ID
+gge109
+LCSC Part Name
+100Ω ±1% 125mW 厚膜电阻
+Supplier Part
+C17408
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1000T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Overload Voltage (Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Description
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17408
+
+*
+]
+[
+DESIGNATOR
+C32
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB103
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB103
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB103
+Designator
+C32
+Unique ID
+gge110
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C83170
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB103
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C83170
+
+*
+]
+[
+DESIGNATOR
 L2
 FOOTPRINT
 IND-TH_BD11.4-L22.9-P26.90-D0.8
@@ -4599,6 +5013,426 @@ C5804606
 ]
 [
 DESIGNATOR
+RBP1
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1002T5E_C17414
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1002T5E_C17414
+PCB Layer
+Default
+Symbol
+0805W8F1002T5E
+Designator
+RBP1
+Unique ID
+gge76
+LCSC Part Name
+厚膜电阻 10kΩ ±1%
+Supplier Part
+C17414
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1002T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Description
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17414
+
+*
+]
+[
+DESIGNATOR
+C_DEC_U6
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB104
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB104
+Designator
+C_DEC_U6
+Unique ID
+gge77
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C49678
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB104
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C49678
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1003T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1003T5E
+PCB Layer
+Default
+Symbol
+0805W8F1003T5E_C149504
+Designator
+R3
+Unique ID
+gge111
+LCSC Part Name
+100kΩ ±1% 125mW 厚膜电阻
+Supplier Part
+C149504
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1003T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Description
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C149504
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F4301T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F4301T5E
+PCB Layer
+Default
+Symbol
+0805W8F4301T5E
+Designator
+R8
+Unique ID
+gge112
+LCSC Part Name
+厚膜电阻 4.3kΩ ±1%
+Supplier Part
+C17667
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F4301T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F4301T5E/18355.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
+Description
+电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17667
+
+*
+]
+[
+DESIGNATOR
+RS3
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1000T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1000T5E
+PCB Layer
+Default
+Symbol
+0805W8F1000T5E
+Designator
+RS3
+Unique ID
+gge113
+LCSC Part Name
+100Ω ±1% 125mW 厚膜电阻
+Supplier Part
+C17408
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1000T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Overload Voltage (Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Description
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17408
+
+*
+]
+[
+DESIGNATOR
+C33
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB103
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB103
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB103
+Designator
+C33
+Unique ID
+gge114
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C83170
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB103
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C83170
+
+*
+]
+[
+DESIGNATOR
 C3
 FOOTPRINT
 CAP-TH_BD16.0-P7.50-D1.2-FD
@@ -4750,78 +5584,6 @@ Channel ID
 
 LCSC
 C55565695
-
-*
-]
-[
-DESIGNATOR
-Rsh
-FOOTPRINT
-R2512
-PARTTYPE
-HoRR2512-1W-50mR-1%
-DESCRIPTION
-电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-HoRR2512-1W-50mR-1%
-PCB Layer
-Default
-Symbol
-HORR2512-1W-50MR-1%
-Designator
-Rsh
-Unique ID
-gge63
-LCSC Part Name
-合金电阻 50mΩ ±1% 1W
-Supplier Part
-C5127854
-Manufacturer
-Milliohm(毫欧)
-Manufacturer Part
-HoRR2512-1W-50mR-1%（Milliohm 毫欧）
-Supplier Footprint
-2512
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/HoRR2512-1W-50mR-1%2525/5730004.html
-Supplier
-LCSC
-3D Model Title
-R2512_L6.3-W3.2-H0.6
-Type
--
-Value
-0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
-Tolerance
-±1%
-Power(Watts)
-1W
-Voltage-Supply(Max)
--
-Temperature Coefficient
-±15ppm/℃
-Operating Temperature
--55℃~+170℃
-Name
-0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
-Description
-电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C5127854
 
 *
 ]
@@ -5743,144 +6505,6 @@ C17414
 ]
 [
 DESIGNATOR
-RBP1
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1002T5E_C17414
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1002T5E_C17414
-PCB Layer
-Default
-Symbol
-0805W8F1002T5E
-Designator
-RBP1
-Unique ID
-gge76
-LCSC Part Name
-厚膜电阻 10kΩ ±1%
-Supplier Part
-C17414
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1002T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Description
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17414
-
-*
-]
-[
-DESIGNATOR
-C_DEC_U6
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB104
-DESCRIPTION
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB104
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB104
-Designator
-C_DEC_U6
-Unique ID
-gge77
-LCSC Part Name
-100nF ±10% 50V
-Supplier Part
-C49678
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB104
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Description
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C49678
-
-*
-]
-[
-DESIGNATOR
 RGS6
 FOOTPRINT
 R0805
@@ -6170,6 +6794,1238 @@ Channel ID
 
 LCSC
 C49678
+
+*
+]
+[
+DESIGNATOR
+Rsh
+FOOTPRINT
+R2512
+PARTTYPE
+HoRR2512-1W-50mR-1%
+DESCRIPTION
+电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HoRR2512-1W-50mR-1%
+PCB Layer
+Default
+Symbol
+HORR2512-1W-50MR-1%
+Designator
+Rsh
+Unique ID
+gge63
+LCSC Part Name
+合金电阻 50mΩ ±1% 1W
+Supplier Part
+C5127854
+Manufacturer
+Milliohm(毫欧)
+Manufacturer Part
+HoRR2512-1W-50mR-1%（Milliohm 毫欧）
+Supplier Footprint
+2512
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/HoRR2512-1W-50mR-1%2525/5730004.html
+Supplier
+LCSC
+3D Model Title
+R2512_L6.3-W3.2-H0.6
+Type
+-
+Value
+0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
+Tolerance
+±1%
+Power(Watts)
+1W
+Voltage-Supply(Max)
+-
+Temperature Coefficient
+±15ppm/℃
+Operating Temperature
+-55℃~+170℃
+Name
+0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）
+Description
+电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C5127854
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1003T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1003T5E
+PCB Layer
+Default
+Symbol
+0805W8F1003T5E_C149504
+Designator
+R1
+Unique ID
+gge103
+LCSC Part Name
+100kΩ ±1% 125mW 厚膜电阻
+Supplier Part
+C149504
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1003T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
+Description
+电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C149504
+
+*
+]
+[
+DESIGNATOR
+R6
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F5101T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F5101T5E
+PCB Layer
+Default
+Symbol
+0805W8F5101T5E
+Designator
+R6
+Unique ID
+gge104
+LCSC Part Name
+厚膜电阻 5.1kΩ ±1%
+Supplier Part
+C27834
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F5101T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F5101T5E/28584.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+5.1kΩ ±1% 0805（Vout 分压下臂）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+5.1kΩ ±1% 0805（Vout 分压下臂）
+Description
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C27834
+
+*
+]
+[
+DESIGNATOR
+RS1
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1000T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1000T5E
+PCB Layer
+Default
+Symbol
+0805W8F1000T5E
+Designator
+RS1
+Unique ID
+gge105
+LCSC Part Name
+100Ω ±1% 125mW 厚膜电阻
+Supplier Part
+C17408
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1000T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Overload Voltage (Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Description
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17408
+
+*
+]
+[
+DESIGNATOR
+C31
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB103
+DESCRIPTION
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB103
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB103
+Designator
+C31
+Unique ID
+gge106
+LCSC Part Name
+10nF ±10% 50V
+Supplier Part
+C83170
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB103
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
+Description
+容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C83170
+
+*
+]
+[
+DESIGNATOR
+U7
+FOOTPRINT
+SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL
+PARTTYPE
+INA240A2DR
+DESCRIPTION
+放大器数:1;共模电压:-4V~80V;增益:50V/V;带宽(-3db):400kHz;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+INA240A2DR
+PCB Layer
+Default
+Symbol
+INA240A2DR
+Designator
+U7
+Unique ID
+gge115
+LCSC Part Name
+电流检测放大器指南
+Supplier Part
+C2060768
+Manufacturer
+TI(德州仪器)
+Manufacturer Part
+INA240A2DR
+Supplier Footprint
+SOIC-8
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://www.ti.com/cn/lit/ds/symlink/ina240.pdf
+Supplier
+LCSC
+3D Model Title
+SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27
+Number of Channels
+1
+Vcm - Common Mode Voltage
+-4V~80V
+Gain
+50V/V
+Bandwidth
+400kHz
+Ib - Input Bias Current
+90uA
+Vos - Input Offset Voltage
+5uV
+Operating Temperature
+-40℃~+125℃
+Differential Voltage
+±80V
+Single Supply
+2.7V~5.5V
+Dual Supply
+-
+Quiescent Current
+1.8mA
+Output Current
+-
+Input Offset Voltage Drift(Vos TC)
+250nV/℃
+Slew Rate
+2V/us
+Common Mode Rejection Ratio (CMRR)
+132dB
+Noise density(eN)
+40nV/√Hz@1kHz
+Features
+模拟输出接口；双向检测；零漂移/自动稳零；可编程输出基准电平
+Name
+INA240A2DR
+Description
+放大器数:1;共模电压:-4V~80V;增益:50V/V;带宽(-3db):400kHz;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+INA240A2DR（电流检测放大器，增益 50）
+LCSC
+C2060768
+
+*
+]
+[
+DESIGNATOR
+RS4
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1000T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1000T5E
+PCB Layer
+Default
+Symbol
+0805W8F1000T5E
+Designator
+RS4
+Unique ID
+gge116
+LCSC Part Name
+100Ω ±1% 125mW 厚膜电阻
+Supplier Part
+C17408
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1000T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Overload Voltage (Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+100Ω ±1% 0805（采样滤波电阻 ×4）
+Description
+电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17408
+
+*
+]
+[
+DESIGNATOR
+C34
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB102
+DESCRIPTION
+容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB102
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB102
+Designator
+C34
+Unique ID
+gge117
+LCSC Part Name
+1nF ±10% 50V
+Supplier Part
+C94121
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB102
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB102/95319.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+1nF/50V X7R 0805（Iout 采样滤波）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+1nF/50V X7R 0805（Iout 采样滤波）
+Description
+容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C94121
+
+*
+]
+[
+DESIGNATOR
+U8
+FOOTPRINT
+SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
+PARTTYPE
+LM393DR
+DESCRIPTION
+比较器数:双路;输入失调电压(Vos):2mV;输入偏置电流(Ib):25nA;轨到轨:-;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LM393DR
+PCB Layer
+Default
+Symbol
+LM393DR
+Designator
+U8
+Unique ID
+gge118
+LCSC Part Name
+双通道差分比较器
+Supplier Part
+C67470
+Manufacturer
+TI(德州仪器)
+Manufacturer Part
+LM393DR
+Supplier Footprint
+SOIC-8
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://www.ti.com/cn/lit/ds/symlink/lm393.pdf
+Supplier
+LCSC
+3D Model Title
+SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
+Number of Channels
+双路
+Vos - Input Offset Voltage
+2mV
+Ib - Input Bias Current
+25nA
+Propagation Delay Time
+1.3us
+Input Hysteresis Voltage (Vhys)
+-
+Common Mode Rejection Ratio(CMRR)
+-
+Output Type
+开漏
+Output Mode
+TTL；CMOS
+Rail to Rail
+-
+Quiescent Current
+400uA
+Operating Temperature
+0℃~+70℃
+Maximum Power Supply Range (Vdd-Vss)
+36V
+Single Supply
+2V~36V
+Dual Supply
+-
+Input Offset Voltage Drift(Vos TC)
+-
+Input Offset Current(Ios)
+3nA
+Input Offset Current Drift (Ios TC)
+-
+Response Time (tr)
+1.3us
+Features
+-
+Name
+LM393DR
+Description
+比较器数:双路;输入失调电压(Vos):2mV;输入偏置电流(Ib):25nA;轨到轨:-;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+LM393DR（双路开漏比较器）
+LCSC
+C67470
+
+*
+]
+[
+DESIGNATOR
+RP1
+FOOTPRINT
+RES-ADJ-TH_3296W
+PARTTYPE
+3296W-103
+DESCRIPTION
+阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+3296W-103
+PCB Layer
+Default
+Symbol
+3296W-103
+Designator
+RP1
+Unique ID
+gge119
+LCSC Part Name
+3296W 10KΩ±10%
+Supplier Part
+C48641779
+Manufacturer
+BAOTER(宝特)
+Manufacturer Part
+3296W-103
+Supplier Footprint
+插件-3P,9.5x4.8mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/3296W-103/50920041.html
+Supplier
+LCSC
+3D Model Title
+RES-ADJ-TH_3296W
+Value
+3296W-103（10kΩ 多圈可调电阻，直插）
+Tolerance
+±10%
+Power(Watts)
+500mW
+Temperature Coefficient
+±250ppm/℃
+Number of Turns
+28
+Name
+3296W-103（10kΩ 多圈可调电阻，直插）
+Description
+阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C48641779
+
+*
+]
+[
+DESIGNATOR
+C_OCP
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB104
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB104
+Designator
+C_OCP
+Unique ID
+gge120
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C49678
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB104
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C49678
+
+*
+]
+[
+DESIGNATOR
+R_OCP
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1002T5E_C17414
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1002T5E_C17414
+PCB Layer
+Default
+Symbol
+0805W8F1002T5E
+Designator
+R_OCP
+Unique ID
+gge121
+LCSC Part Name
+厚膜电阻 10kΩ ±1%
+Supplier Part
+C17414
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1002T5E
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
+Description
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17414
+
+*
+]
+[
+DESIGNATOR
+C_BKIN
+FOOTPRINT
+C0805
+PARTTYPE
+08055A101J4T2A
+DESCRIPTION
+容值:100pF;精度:±5%;额定电压:50V;材质(温度系数):NP0;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+08055A101J4T2A
+PCB Layer
+Default
+Symbol
+08055A101J4T2A
+Designator
+C_BKIN
+Unique ID
+gge122
+LCSC Part Name
+100pF ±5% 50V
+Supplier Part
+C273672
+Manufacturer
+Kyocera AVX
+Manufacturer Part
+08055A101J4T2A（Kyocera AVX）
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20180906/C273675_652A3AE2F5514A774548F08BD7994A74.pdf
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
+Tolerance
+±5%
+Voltage Rated
+50V
+Temperature Coefficient
+NP0
+Name
+100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
+Description
+容值:100pF;精度:±5%;额定电压:50V;材质(温度系数):NP0;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C273672
+
+*
+]
+[
+DESIGNATOR
+C_DEC_U7
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB104
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB104
+Designator
+C_DEC_U7
+Unique ID
+gge127
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C49678
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB104
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C49678
+
+*
+]
+[
+DESIGNATOR
+C_DEC_U8
+FOOTPRINT
+C0805
+PARTTYPE
+CC0805KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0805KRX7R9BB104
+PCB Layer
+Default
+Symbol
+CC0805KRX7R9BB104
+Designator
+C_DEC_U8
+Unique ID
+gge128
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C49678
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0805KRX7R9BB104
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+Supplier
+LCSC
+3D Model Title
+C0805_L2.0-W1.3-H1.3
+Value
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C49678
+
+*
+]
+[
+DESIGNATOR
+R10
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1741T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1741T5E
+PCB Layer
+Default
+Symbol
+0805W8F1741T5E
+Designator
+R10
+Unique ID
+gge138
+LCSC Part Name
+厚膜电阻 1.74kΩ ±1%
+Supplier Part
+C17395
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1741T5E（UNI-ROYAL 厚声）
+Supplier Footprint
+0805
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1741T5E/18083.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+1.74kΩ ±1% 0805（OVP 分压上臂）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+1.74kΩ ±1% 0805（OVP 分压上臂）
+Description
+电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17395
+
+*
+]
+[
+DESIGNATOR
+R11
+FOOTPRINT
+R0805
+PARTTYPE
+0805W8F1002T5E_C17414
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0805W8F1002T5E_C17414
+PCB Layer
+Default
+Symbol
+0805W8F1002T5E
+Designator
+R11
+Unique ID
+gge139
+LCSC Part Name
+厚膜电阻 10kΩ ±1%
+Supplier Part
+C17414
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0805W8F1002T5E（UNI-ROYAL 厚声）
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+Supplier
+LCSC
+3D Model Title
+R0805_L2.0-W1.3-H0.6
+Type
+厚膜电阻
+Value
+10kΩ ±1% 0805（OVP 分压下臂）
+Tolerance
+±1%
+Power(Watts)
+125mW
+Voltage-Supply(Max)
+150V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ ±1% 0805（OVP 分压下臂）
+Description
+电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+LCSC
+C17414
 
 *
 ]
@@ -6763,72 +8619,6 @@ C15850
 ]
 [
 DESIGNATOR
-C8
-FOOTPRINT
-C1206
-PARTTYPE
-CL31B106KBHNNNE
-DESCRIPTION
-容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CL31B106KBHNNNE
-PCB Layer
-Default
-Symbol
-CL31B106KBHNNNE
-Designator
-C8
-Unique ID
-gge90
-LCSC Part Name
-10uF ±10% 50V
-Supplier Part
-C89632
-Manufacturer
-SAMSUNG(三星)
-Manufacturer Part
-CL31B106KBHNNNE（SAMSUNG 三星）
-Supplier Footprint
-1206
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html
-Supplier
-LCSC
-3D Model Title
-C1206_L3.2-W1.6-H1.3
-Value
-10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）
-Description
-容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C89632
-
-*
-]
-[
-DESIGNATOR
 PS1
 FOOTPRINT
 PWRM-TH_BXXXXS-2WR3
@@ -6918,72 +8708,6 @@ Channel ID
 
 LCSC
 C970829
-
-*
-]
-[
-DESIGNATOR
-C_A7
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB104
-DESCRIPTION
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB104
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB104
-Designator
-C_A7
-Unique ID
-gge92
-LCSC Part Name
-100nF ±10% 50V
-Supplier Part
-C49678
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB104
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Description
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C49678
 
 *
 ]
@@ -7689,1454 +9413,6 @@ C49678
 ]
 [
 DESIGNATOR
-R1
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1003T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1003T5E
-PCB Layer
-Default
-Symbol
-0805W8F1003T5E_C149504
-Designator
-R1
-Unique ID
-gge103
-LCSC Part Name
-100kΩ ±1% 125mW 厚膜电阻
-Supplier Part
-C149504
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1003T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Description
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C149504
-
-*
-]
-[
-DESIGNATOR
-R6
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F5101T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F5101T5E
-PCB Layer
-Default
-Symbol
-0805W8F5101T5E
-Designator
-R6
-Unique ID
-gge104
-LCSC Part Name
-厚膜电阻 5.1kΩ ±1%
-Supplier Part
-C27834
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F5101T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F5101T5E/28584.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-5.1kΩ ±1% 0805（Vout 分压下臂）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-5.1kΩ ±1% 0805（Vout 分压下臂）
-Description
-电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C27834
-
-*
-]
-[
-DESIGNATOR
-RS1
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1000T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1000T5E
-PCB Layer
-Default
-Symbol
-0805W8F1000T5E
-Designator
-RS1
-Unique ID
-gge105
-LCSC Part Name
-100Ω ±1% 125mW 厚膜电阻
-Supplier Part
-C17408
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1000T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Overload Voltage (Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature Range
--55℃~+155℃
-Name
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Description
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17408
-
-*
-]
-[
-DESIGNATOR
-C31
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB103
-DESCRIPTION
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB103
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB103
-Designator
-C31
-Unique ID
-gge106
-LCSC Part Name
-10nF ±10% 50V
-Supplier Part
-C83170
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB103
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Description
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C83170
-
-*
-]
-[
-DESIGNATOR
-R2
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1003T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1003T5E
-PCB Layer
-Default
-Symbol
-0805W8F1003T5E_C149504
-Designator
-R2
-Unique ID
-gge107
-LCSC Part Name
-100kΩ ±1% 125mW 厚膜电阻
-Supplier Part
-C149504
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1003T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Description
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C149504
-
-*
-]
-[
-DESIGNATOR
-R7
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1002T5E_C17414
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1002T5E_C17414
-PCB Layer
-Default
-Symbol
-0805W8F1002T5E
-Designator
-R7
-Unique ID
-gge108
-LCSC Part Name
-厚膜电阻 10kΩ ±1%
-Supplier Part
-C17414
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1002T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Description
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17414
-
-*
-]
-[
-DESIGNATOR
-RS2
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1000T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1000T5E
-PCB Layer
-Default
-Symbol
-0805W8F1000T5E
-Designator
-RS2
-Unique ID
-gge109
-LCSC Part Name
-100Ω ±1% 125mW 厚膜电阻
-Supplier Part
-C17408
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1000T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Overload Voltage (Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature Range
--55℃~+155℃
-Name
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Description
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17408
-
-*
-]
-[
-DESIGNATOR
-C32
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB103
-DESCRIPTION
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB103
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB103
-Designator
-C32
-Unique ID
-gge110
-LCSC Part Name
-10nF ±10% 50V
-Supplier Part
-C83170
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB103
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Description
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C83170
-
-*
-]
-[
-DESIGNATOR
-R3
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1003T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1003T5E
-PCB Layer
-Default
-Symbol
-0805W8F1003T5E_C149504
-Designator
-R3
-Unique ID
-gge111
-LCSC Part Name
-100kΩ ±1% 125mW 厚膜电阻
-Supplier Part
-C149504
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1003T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-100kΩ ±1% 0805（分压上臂 R1–R3 + Q9 下拉 RQ9PD + 隔直电阻 R_DC）
-Description
-电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C149504
-
-*
-]
-[
-DESIGNATOR
-R8
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F4301T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F4301T5E
-PCB Layer
-Default
-Symbol
-0805W8F4301T5E
-Designator
-R8
-Unique ID
-gge112
-LCSC Part Name
-厚膜电阻 4.3kΩ ±1%
-Supplier Part
-C17667
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F4301T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F4301T5E/18355.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-4.3kΩ ±1% 0805（Vboost 分压下臂，ECO-005 E5-11）
-Description
-电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17667
-
-*
-]
-[
-DESIGNATOR
-RS3
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1000T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1000T5E
-PCB Layer
-Default
-Symbol
-0805W8F1000T5E
-Designator
-RS3
-Unique ID
-gge113
-LCSC Part Name
-100Ω ±1% 125mW 厚膜电阻
-Supplier Part
-C17408
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1000T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Overload Voltage (Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature Range
--55℃~+155℃
-Name
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Description
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17408
-
-*
-]
-[
-DESIGNATOR
-C33
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB103
-DESCRIPTION
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB103
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB103
-Designator
-C33
-Unique ID
-gge114
-LCSC Part Name
-10nF ±10% 50V
-Supplier Part
-C83170
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB103
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB103/84334.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-10nF/50V X7R 0805（电压采样滤波，ECO-001 E7）
-Description
-容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C83170
-
-*
-]
-[
-DESIGNATOR
-U7
-FOOTPRINT
-SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL
-PARTTYPE
-INA240A2DR
-DESCRIPTION
-放大器数:1;共模电压:-4V~80V;增益:50V/V;带宽(-3db):400kHz;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-INA240A2DR
-PCB Layer
-Default
-Symbol
-INA240A2DR
-Designator
-U7
-Unique ID
-gge115
-LCSC Part Name
-电流检测放大器指南
-Supplier Part
-C2060768
-Manufacturer
-TI(德州仪器)
-Manufacturer Part
-INA240A2DR
-Supplier Footprint
-SOIC-8
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://www.ti.com/cn/lit/ds/symlink/ina240.pdf
-Supplier
-LCSC
-3D Model Title
-SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27
-Number of Channels
-1
-Vcm - Common Mode Voltage
--4V~80V
-Gain
-50V/V
-Bandwidth
-400kHz
-Ib - Input Bias Current
-90uA
-Vos - Input Offset Voltage
-5uV
-Operating Temperature
--40℃~+125℃
-Differential Voltage
-±80V
-Single Supply
-2.7V~5.5V
-Dual Supply
--
-Quiescent Current
-1.8mA
-Output Current
--
-Input Offset Voltage Drift(Vos TC)
-250nV/℃
-Slew Rate
-2V/us
-Common Mode Rejection Ratio (CMRR)
-132dB
-Noise density(eN)
-40nV/√Hz@1kHz
-Features
-模拟输出接口；双向检测；零漂移/自动稳零；可编程输出基准电平
-Name
-INA240A2DR
-Description
-放大器数:1;共模电压:-4V~80V;增益:50V/V;带宽(-3db):400kHz;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Value
-INA240A2DR（电流检测放大器，增益 50）
-LCSC
-C2060768
-
-*
-]
-[
-DESIGNATOR
-RS4
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1000T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1000T5E
-PCB Layer
-Default
-Symbol
-0805W8F1000T5E
-Designator
-RS4
-Unique ID
-gge116
-LCSC Part Name
-100Ω ±1% 125mW 厚膜电阻
-Supplier Part
-C17408
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1000T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Overload Voltage (Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature Range
--55℃~+155℃
-Name
-100Ω ±1% 0805（采样滤波电阻 ×4）
-Description
-电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17408
-
-*
-]
-[
-DESIGNATOR
-C34
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB102
-DESCRIPTION
-容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB102
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB102
-Designator
-C34
-Unique ID
-gge117
-LCSC Part Name
-1nF ±10% 50V
-Supplier Part
-C94121
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB102
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB102/95319.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-1nF/50V X7R 0805（Iout 采样滤波）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-1nF/50V X7R 0805（Iout 采样滤波）
-Description
-容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C94121
-
-*
-]
-[
-DESIGNATOR
-U8
-FOOTPRINT
-SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
-PARTTYPE
-LM393DR
-DESCRIPTION
-比较器数:双路;输入失调电压(Vos):2mV;输入偏置电流(Ib):25nA;轨到轨:-;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-LM393DR
-PCB Layer
-Default
-Symbol
-LM393DR
-Designator
-U8
-Unique ID
-gge118
-LCSC Part Name
-双通道差分比较器
-Supplier Part
-C67470
-Manufacturer
-TI(德州仪器)
-Manufacturer Part
-LM393DR
-Supplier Footprint
-SOIC-8
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://www.ti.com/cn/lit/ds/symlink/lm393.pdf
-Supplier
-LCSC
-3D Model Title
-SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
-Number of Channels
-双路
-Vos - Input Offset Voltage
-2mV
-Ib - Input Bias Current
-25nA
-Propagation Delay Time
-1.3us
-Input Hysteresis Voltage (Vhys)
--
-Common Mode Rejection Ratio(CMRR)
--
-Output Type
-开漏
-Output Mode
-TTL；CMOS
-Rail to Rail
--
-Quiescent Current
-400uA
-Operating Temperature
-0℃~+70℃
-Maximum Power Supply Range (Vdd-Vss)
-36V
-Single Supply
-2V~36V
-Dual Supply
--
-Input Offset Voltage Drift(Vos TC)
--
-Input Offset Current(Ios)
-3nA
-Input Offset Current Drift (Ios TC)
--
-Response Time (tr)
-1.3us
-Features
--
-Name
-LM393DR
-Description
-比较器数:双路;输入失调电压(Vos):2mV;输入偏置电流(Ib):25nA;轨到轨:-;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Value
-LM393DR（双路开漏比较器）
-LCSC
-C67470
-
-*
-]
-[
-DESIGNATOR
-RP1
-FOOTPRINT
-RES-ADJ-TH_3296W
-PARTTYPE
-3296W-103
-DESCRIPTION
-阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-3296W-103
-PCB Layer
-Default
-Symbol
-3296W-103
-Designator
-RP1
-Unique ID
-gge119
-LCSC Part Name
-3296W 10KΩ±10%
-Supplier Part
-C48641779
-Manufacturer
-BAOTER(宝特)
-Manufacturer Part
-3296W-103
-Supplier Footprint
-插件-3P,9.5x4.8mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/3296W-103/50920041.html
-Supplier
-LCSC
-3D Model Title
-RES-ADJ-TH_3296W
-Value
-3296W-103（10kΩ 多圈可调电阻，直插）
-Tolerance
-±10%
-Power(Watts)
-500mW
-Temperature Coefficient
-±250ppm/℃
-Number of Turns
-28
-Name
-3296W-103（10kΩ 多圈可调电阻，直插）
-Description
-阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C48641779
-
-*
-]
-[
-DESIGNATOR
-C_OCP
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB104
-DESCRIPTION
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB104
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB104
-Designator
-C_OCP
-Unique ID
-gge120
-LCSC Part Name
-100nF ±10% 50V
-Supplier Part
-C49678
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB104
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Description
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C49678
-
-*
-]
-[
-DESIGNATOR
-R_OCP
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1002T5E_C17414
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1002T5E_C17414
-PCB Layer
-Default
-Symbol
-0805W8F1002T5E
-Designator
-R_OCP
-Unique ID
-gge121
-LCSC Part Name
-厚膜电阻 10kΩ ±1%
-Supplier Part
-C17414
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1002T5E
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10kΩ ±1% 0805（18 位：栅极/使能偏置、分压、ECO-005 改值 RQ7G/RQ8GS/RSD3）
-Description
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17414
-
-*
-]
-[
-DESIGNATOR
-C_BKIN
-FOOTPRINT
-C0805
-PARTTYPE
-08055A101J4T2A
-DESCRIPTION
-容值:100pF;精度:±5%;额定电压:50V;材质(温度系数):NP0;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-08055A101J4T2A
-PCB Layer
-Default
-Symbol
-08055A101J4T2A
-Designator
-C_BKIN
-Unique ID
-gge122
-LCSC Part Name
-100pF ±5% 50V
-Supplier Part
-C273672
-Manufacturer
-Kyocera AVX
-Manufacturer Part
-08055A101J4T2A（Kyocera AVX）
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20180906/C273675_652A3AE2F5514A774548F08BD7994A74.pdf
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
-Tolerance
-±5%
-Voltage Rated
-50V
-Temperature Coefficient
-NP0
-Name
-100pF/50V C0G 0805（BKIN 封波滤波，靠 U8-1）
-Description
-容值:100pF;精度:±5%;额定电压:50V;材质(温度系数):NP0;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C273672
-
-*
-]
-[
-DESIGNATOR
 RL10
 FOOTPRINT
 R0805
@@ -9424,138 +9700,6 @@ Value
 LED 绿色 0805（运行指示灯）
 LCSC
 C2297
-
-*
-]
-[
-DESIGNATOR
-C_DEC_U7
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB104
-DESCRIPTION
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB104
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB104
-Designator
-C_DEC_U7
-Unique ID
-gge127
-LCSC Part Name
-100nF ±10% 50V
-Supplier Part
-C49678
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB104
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Description
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C49678
-
-*
-]
-[
-DESIGNATOR
-C_DEC_U8
-FOOTPRINT
-C0805
-PARTTYPE
-CC0805KRX7R9BB104
-DESCRIPTION
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-CC0805KRX7R9BB104
-PCB Layer
-Default
-Symbol
-CC0805KRX7R9BB104
-Designator
-C_DEC_U8
-Unique ID
-gge128
-LCSC Part Name
-100nF ±10% 50V
-Supplier Part
-C49678
-Manufacturer
-YAGEO(国巨)
-Manufacturer Part
-CC0805KRX7R9BB104
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
-Supplier
-LCSC
-3D Model Title
-C0805_L2.0-W1.3-H1.3
-Value
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Tolerance
-±10%
-Voltage Rating
-50V
-Temperature Coefficient
-X7R
-Name
-100nF/50V X7R 0805（去耦，16 位：C0B + KIT-C1 15 位）
-Description
-容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C49678
 
 *
 ]
@@ -10213,150 +10357,6 @@ C22396880
 
 *
 ]
-[
-DESIGNATOR
-R10
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1741T5E
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1741T5E
-PCB Layer
-Default
-Symbol
-0805W8F1741T5E
-Designator
-R10
-Unique ID
-gge138
-LCSC Part Name
-厚膜电阻 1.74kΩ ±1%
-Supplier Part
-C17395
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1741T5E（UNI-ROYAL 厚声）
-Supplier Footprint
-0805
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1741T5E/18083.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-1.74kΩ ±1% 0805（OVP 分压上臂）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-1.74kΩ ±1% 0805（OVP 分压上臂）
-Description
-电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17395
-
-*
-]
-[
-DESIGNATOR
-R11
-FOOTPRINT
-R0805
-PARTTYPE
-0805W8F1002T5E_C17414
-DESCRIPTION
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-0805W8F1002T5E_C17414
-PCB Layer
-Default
-Symbol
-0805W8F1002T5E
-Designator
-R11
-Unique ID
-gge139
-LCSC Part Name
-厚膜电阻 10kΩ ±1%
-Supplier Part
-C17414
-Manufacturer
-UNI-ROYAL(厚声)
-Manufacturer Part
-0805W8F1002T5E（UNI-ROYAL 厚声）
-Supplier Footprint
-0805
-JLCPCB Part Class
-Basic Part
-Datasheet
-https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
-Supplier
-LCSC
-3D Model Title
-R0805_L2.0-W1.3-H0.6
-Type
-厚膜电阻
-Value
-10kΩ ±1% 0805（OVP 分压下臂）
-Tolerance
-±1%
-Power(Watts)
-125mW
-Voltage-Supply(Max)
-150V
-Temperature Coefficient
-±100ppm/℃
-Operating Temperature
--55℃~+155℃
-Name
-10kΩ ±1% 0805（OVP 分压下臂）
-Description
-电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
-Reuse Block
-
-Group ID
-
-Channel ID
-
-LCSC
-C17414
-
-*
-]
 (
 VIN 
 J1-1 DB2EVC-5.08-2P-BK-1 Passive 
@@ -10369,6 +10369,8 @@ TVS1-2 SMBJ28A_C178227-A Passive
 RQ7G-2 0805W8F1002T5E_C17414-2 Input   
 C0-2 SVZ1HM221GCRE00RAXXX-2 Passive 
 C0B-2 CC0805KRX7R9BB104-2 Passive 
+C8-2 CL31B106KBHNNNE-2 Passive 
+C_A7-2 CC0805KRX7R9BB104-2 Passive 
 Q2-3 IRF540NPBF-S Passive 
 Q4-3 IRF540NPBF-S Passive 
 RGS2-2 0805W8F1002T5E_C17414-2 Input   
@@ -10386,9 +10388,7 @@ C_A2-2 CL21A106KAYNNNE_C15850-2 Passive
 C_A3-2 CC0805KRX7R9BB104-2 Passive 
 U10-2 78M05-GND Passive 
 C_A4-2 CL21A106KAYNNNE_C15850-2 Passive 
-C8-2 CL31B106KBHNNNE-2 Passive 
 PS1-2 B2412S-2WR3-GND Passive 
-C_A7-2 CC0805KRX7R9BB104-2 Passive 
 U4-5 ADUM1200ARZ-RL7-GND2 Passive 
 C_A6-2 CC0805KRX7R9BB104-2 Passive 
 )
@@ -10404,14 +10404,14 @@ Q7-3 AOD4185_C400894-S Passive
 D12-1 BZT52C12_C541639-C Passive 
 C0-1 SVZ1HM221GCRE00RAXXX-1 Passive 
 C0B-1 CC0805KRX7R9BB104-1 Passive 
+C8-1 CL31B106KBHNNNE-1 Passive 
+C_A7-1 CC0805KRX7R9BB104-1 Passive 
 Q1-2 IRF540NPBF-D Passive 
 Q3-2 IRF540NPBF-D Passive 
 TVS2-1 SMAJ33A-K Passive 
 TVS4-1 SMAJ33A-K Passive 
 R9-1 CRH2512F22R0E04Z-1 Passive 
-C8-1 CL31B106KBHNNNE-1 Passive 
 PS1-1 B2412S-2WR3-Vin Passive 
-C_A7-1 CC0805KRX7R9BB104-1 Passive 
 )
 (
 Q7_G 
@@ -10422,8 +10422,8 @@ RQ7G-1 0805W8F1002T5E_C17414-1 Input
 (
 G1 
 Q1-1 IRF540NPBF-G Passive 
-RG1-2 RC0805FR-0710RL-2 Input   
 RGS1-1 0805W8F1002T5E_C17414-1 Input   
+RG1-2 RC0805FR-0710RL-2 Input   
 )
 (
 SW_A 
@@ -10432,23 +10432,23 @@ Q2-2 IRF540NPBF-D Passive
 RGS1-2 0805W8F1002T5E_C17414-2 Input   
 TVS2-2 SMAJ33A-A Passive 
 TVS3-1 SMAJ33A-K Passive 
-U2-6 IR2104STRPBF-VS Passive 
-C4-2 CT41G-0805-2X1-50V-1uF-K(N)-2 Passive 
 C_DC1-1 B32522C0475M189-1 Passive 
 C_DC2-1 B32522C0475M189-1 Passive 
 R_DC-2 0805W8F1003T5E-2 Passive 
+U2-6 IR2104STRPBF-VS Passive 
+C4-2 CT41G-0805-2X1-50V-1uF-K(N)-2 Passive 
 )
 (
 G2 
 Q2-1 IRF540NPBF-G Passive 
-RG2-2 RC0805FR-0710RL-2 Input   
 RGS2-1 0805W8F1002T5E_C17414-1 Input   
+RG2-2 RC0805FR-0710RL-2 Input   
 )
 (
 G3 
 Q3-1 IRF540NPBF-G Passive 
-RG3-2 RC0805FR-0710RL-2 Input   
 RGS3-1 0805W8F1002T5E_C17414-1 Input   
+RG3-2 RC0805FR-0710RL-2 Input   
 )
 (
 SW_B 
@@ -10464,8 +10464,15 @@ T1-3 EE19-600:600-3+3-3 Passive
 (
 G4 
 Q4-1 IRF540NPBF-G Passive 
-RG4-2 RC0805FR-0710RL-2 Input   
 RGS4-1 0805W8F1002T5E_C17414-1 Input   
+RG4-2 RC0805FR-0710RL-2 Input   
+)
+(
+T1_P 
+C_DC1-2 B32522C0475M189-2 Passive 
+C_DC2-2 B32522C0475M189-2 Passive 
+R_DC-1 0805W8F1003T5E-1 Passive 
+T1-1 EE19-600:600-3+3-1 Passive 
 )
 (
 HO_A 
@@ -10535,13 +10542,6 @@ D8-2 1N4148_C7437620-C Passive
 C5-1 CT41G-0805-2X1-50V-1uF-K(N)-1 Passive 
 )
 (
-T1_P 
-C_DC1-2 B32522C0475M189-2 Passive 
-C_DC2-2 B32522C0475M189-2 Passive 
-R_DC-1 0805W8F1003T5E-1 Passive 
-T1-1 EE19-600:600-3+3-1 Passive 
-)
-(
 SEC_A 
 T1-4 EE19-600:600-3+3-4 Passive 
 D1-2 SS36_C52191496-A Passive 
@@ -10569,6 +10569,8 @@ D4-2 SS36_C52191496-A Passive
 Q9-2 2N7002-S Passive 
 RQ9PD-2 0805W8F1003T5E-2 Passive 
 C1-2 MA35V470M10X13-2 Input   
+R7-2 0805W8F1002T5E_C17414-2 Input   
+C32-2 CC0805KRX7R9BB103-2 Passive 
 Q5-3 IRF540NPBF-S Passive 
 RGS5-2 0805W8F1002T5E_C17414-2 Input   
 C2-2 PXB100V220UF16*25-2 Input   
@@ -10576,6 +10578,10 @@ C2B-2 10uF100V5x11KM-2 Input
 R4-2 CRH2512F22K0E04Z-2 Passive 
 U6-3 TC4427AEOA713-JSM-GND Passive 
 U6-4 TC4427AEOA713-JSM-INB Passive 
+RBP1-2 0805W8F1002T5E_C17414-2 Input   
+C_DEC_U6-2 CC0805KRX7R9BB104-2 Passive 
+R8-2 0805W8F4301T5E-2 Input   
+C33-2 CC0805KRX7R9BB103-2 Passive 
 C3-2 PXB100V220UF16*25-2 Input   
 C3B-2 10uF100V5x11KM-2 Input   
 C3C-2 10uF100V5x11KM-2 Input   
@@ -10585,12 +10591,23 @@ R5-2 CRH2512F10K0E04Z-2 Passive
 D6-2 SS310_C142454-A Passive 
 RSD3-1 0805W8F1002T5E_C17414-1 Input   
 RIN3-2 0805W8F1002T5E_C17414-2 Input   
-RBP1-2 0805W8F1002T5E_C17414-2 Input   
-C_DEC_U6-2 CC0805KRX7R9BB104-2 Passive 
 U5-2 IR2110PBF-COM Passive 
 U5-12 IR2110PBF-LIN Passive 
 U5-13 IR2110PBF-VSS Passive 
 C_DEC_U5-2 CC0805KRX7R9BB104-2 Passive 
+R6-2 0805W8F5101T5E-2 Input   
+C31-2 CC0805KRX7R9BB103-2 Passive 
+U7-2 INA240A2DR-GND Passive 
+U7-3 INA240A2DR-REF2 Passive 
+U7-7 INA240A2DR-REF1 Passive 
+C34-2 CC0805KRX7R9BB102-2 Passive 
+U8-4 LM393DR-GND Passive 
+RP1-3 3296W-103-3 Passive 
+C_OCP-2 CC0805KRX7R9BB104-2 Passive 
+C_BKIN-2 08055A101J4T2A-2 Passive 
+C_DEC_U7-2 CC0805KRX7R9BB104-2 Passive 
+C_DEC_U8-2 CC0805KRX7R9BB104-2 Passive 
+R11-2 0805W8F1002T5E_C17414-2 Input   
 PS1-4 B2412S-2WR3-0V Passive 
 C7-2 CL21A106KAYNNNE_C15850-2 Passive 
 C_A8-2 CC0805KRX7R9BB104-2 Passive 
@@ -10600,24 +10617,8 @@ C_A11-2 CL21A106KAYNNNE_C15850-2 Passive
 C_A12-2 CC0805KRX7R9BB104-2 Passive 
 C_A5-2 CC0805KRX7R9BB104-2 Passive 
 U4-4 ADUM1200ARZ-RL7-GND1 Passive 
-R6-2 0805W8F5101T5E-2 Input   
-C31-2 CC0805KRX7R9BB103-2 Passive 
-R7-2 0805W8F1002T5E_C17414-2 Input   
-C32-2 CC0805KRX7R9BB103-2 Passive 
-R8-2 0805W8F4301T5E-2 Input   
-C33-2 CC0805KRX7R9BB103-2 Passive 
-U7-2 INA240A2DR-GND Passive 
-U7-3 INA240A2DR-REF2 Passive 
-U7-7 INA240A2DR-REF1 Passive 
-C34-2 CC0805KRX7R9BB102-2 Passive 
-U8-4 LM393DR-GND Passive 
-RP1-3 3296W-103-3 Passive 
-C_OCP-2 CC0805KRX7R9BB104-2 Passive 
-C_BKIN-2 08055A101J4T2A-2 Passive 
 D10-2 KT-0805R-K Passive 
 D11-2 KT-0805G-K Passive 
-C_DEC_U7-2 CC0805KRX7R9BB104-2 Passive 
-C_DEC_U8-2 CC0805KRX7R9BB104-2 Passive 
 C_D1-2 CC0805KRX7R9BB104-2 Passive 
 C_D2-2 CC0805KRX7R9BB104-2 Passive 
 C_D3-2 CL21A106KAYNNNE_C15850-2 Passive 
@@ -10629,7 +10630,6 @@ K2-2 TS-1187UWS-6x6x5-160-2 Passive
 U1-19 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-39 LCKFB-DKX-STM32F103C8T6-GND Passive 
 U1-40 LCKFB-DKX-STM32F103C8T6-GND Passive 
-R11-2 0805W8F1002T5E_C17414-2 Input   
 )
 (
 V_NTC 
@@ -10659,8 +10659,20 @@ U1-3 LCKFB-DKX-STM32F103C8T6-PB14 Passive
 VBUS 
 L1-2 CDRR157NP-221MC-2 Passive 
 C1-1 MA35V470M10X13-1 Input   
-L2-1 AIAP-03-102K-1 Passive 
 R2-1 0805W8F1003T5E-1 Passive 
+L2-1 AIAP-03-102K-1 Passive 
+)
+(
+VBUS_DIV 
+R2-2 0805W8F1003T5E-2 Passive 
+R7-1 0805W8F1002T5E_C17414-1 Input   
+RS2-1 0805W8F1000T5E-1 Input   
+)
+(
+VBUS_ADC 
+RS2-2 0805W8F1000T5E-2 Input   
+C32-1 CC0805KRX7R9BB103-1 Passive 
+U1-29 LCKFB-DKX-STM32F103C8T6-PA4 Passive 
 )
 (
 SW_BOOST 
@@ -10685,8 +10697,8 @@ D5-1 SS310_C142454-K Passive
 C2-1 PXB100V220UF16*25-1 Input   
 C2B-1 10uF100V5x11KM-1 Input   
 R4-1 CRH2512F22K0E04Z-1 Passive 
-Q6-2 IRF540NPBF-D Passive 
 R3-1 0805W8F1003T5E-1 Passive 
+Q6-2 IRF540NPBF-D Passive 
 )
 (
 PWM_BOOST 
@@ -10697,8 +10709,8 @@ U1-8 LCKFB-DKX-STM32F103C8T6-PA11 Passive
 (
 12V_SEC 
 U6-6 TC4427AEOA713-JSM-VDD Passive 
-D9-1 1N4148_C7437620-A Passive 
 C_DEC_U6-1 CC0805KRX7R9BB104-1 Passive 
+D9-1 1N4148_C7437620-A Passive 
 U5-3 IR2110PBF-VCC Passive 
 C_DEC_U5-1 CC0805KRX7R9BB104-1 Passive 
 L4-2 SWPA5040S100MT-2 Passive 
@@ -10708,27 +10720,39 @@ C_A10-1 CC0805KRX7R9BB104-1 Passive
 U11-1 78M05-IN Passive 
 )
 (
+VBOOST_DIV 
+R3-2 0805W8F1003T5E-2 Passive 
+R8-1 0805W8F4301T5E-1 Input   
+RS3-1 0805W8F1000T5E-1 Input   
+)
+(
+VBOOST_ADC 
+RS3-2 0805W8F1000T5E-2 Input   
+C33-1 CC0805KRX7R9BB103-1 Passive 
+U1-30 LCKFB-DKX-STM32F103C8T6-PA5 Passive 
+)
+(
 VOUT_F 
 C3-1 PXB100V220UF16*25-1 Input   
 C3B-1 10uF100V5x11KM-1 Input   
-Rsh-1 HoRR2512-1W-50mR-1%-1 Passive 
 C3C-1 10uF100V5x11KM-1 Input   
 C3D-1 CL21B104KCFNNNE-1 Input   
 L3-2 LGA0410-222KP52E-2 Passive 
+Rsh-1 HoRR2512-1W-50mR-1%-1 Passive 
 U7-8 INA240A2DR-IN+ Passive 
-)
-(
-VOUT 
-Rsh-2 HoRR2512-1W-50mR-1%-2 Passive 
-F2-1 2920L200/60GR-1 Passive 
-R5-1 CRH2512F10K0E04Z-1 Passive 
-R1-1 0805W8F1003T5E-1 Passive 
-U7-1 INA240A2DR-IN- Passive 
 )
 (
 VOUT_TERM 
 F2-2 2920L200/60GR-2 Passive 
 J2-1 DB2EVC-5.08-2P-BK-1 Passive 
+)
+(
+VOUT 
+F2-1 2920L200/60GR-1 Passive 
+R5-1 CRH2512F10K0E04Z-1 Passive 
+Rsh-2 HoRR2512-1W-50mR-1%-2 Passive 
+R1-1 0805W8F1003T5E-1 Passive 
+U7-1 INA240A2DR-IN- Passive 
 )
 (
 SW_BUCK 
@@ -10770,10 +10794,11 @@ U1-7 LCKFB-DKX-STM32F103C8T6-PA10 Passive
 (
 3V3 
 U5-9 IR2110PBF-VDD Passive 
-C_A5-1 CC0805KRX7R9BB104-1 Passive 
-U4-1 ADUM1200ARZ-RL7-VDD1 Passive 
 RP1-1 3296W-103-1 Passive 
 R_OCP-1 0805W8F1002T5E_C17414-1 Input   
+R10-1 0805W8F1741T5E-1 Input   
+C_A5-1 CC0805KRX7R9BB104-1 Passive 
+U4-1 ADUM1200ARZ-RL7-VDD1 Passive 
 RL10-1 0805W8F1001T5E-1 Input   
 C_D2-1 CC0805KRX7R9BB104-1 Passive 
 C_D3-1 CL21A106KAYNNNE_C15850-1 Passive 
@@ -10781,49 +10806,6 @@ J3-4 PZ254V-11-04P-4 Passive
 J5-1 PZ254V-11-04P-1 Passive 
 U1-20 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
 U1-38 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
-R10-1 0805W8F1741T5E-1 Input   
-)
-(
-VIN_U9 
-C_A1-1 CC0805KRX7R9BB104-1 Passive 
-R9-2 CRH2512F22R0E04Z-2 Passive 
-TVS6-1 SMAJ26A_C283898-1 Passive 
-U9-1 78M12-IN Passive 
-)
-(
-5V_PRI 
-U10-3 78M05-OUT Passive 
-C_A4-1 CL21A106KAYNNNE_C15850-1 Passive 
-U4-8 ADUM1200ARZ-RL7-VDD2 Passive 
-C_A6-1 CC0805KRX7R9BB104-1 Passive 
-)
-(
-12V_RAW 
-PS1-6 B2412S-2WR3-+VO Passive 
-L4-1 SWPA5040S100MT-1 Passive 
-)
-(
-5V_SEC 
-U11-3 78M05-OUT Passive 
-C_A11-1 CL21A106KAYNNNE_C15850-1 Passive 
-C_A12-1 CC0805KRX7R9BB104-1 Passive 
-U7-6 INA240A2DR-VS Passive 
-U8-8 LM393DR-VCC Passive 
-C_DEC_U7-1 CC0805KRX7R9BB104-1 Passive 
-C_DEC_U8-1 CC0805KRX7R9BB104-1 Passive 
-C_D1-1 CC0805KRX7R9BB104-1 Passive 
-J4-4 PZ254V-11-04P-4 Passive 
-U1-18 LCKFB-DKX-STM32F103C8T6-+5V Passive 
-)
-(
-PWM_A_MCU 
-U4-2 ADUM1200ARZ-RL7-VIA Passive 
-U1-5 LCKFB-DKX-STM32F103C8T6-PA8 Passive 
-)
-(
-PWM_B_MCU 
-U4-3 ADUM1200ARZ-RL7-VIB Passive 
-U1-6 LCKFB-DKX-STM32F103C8T6-PA9 Passive 
 )
 (
 VOUT_DIV 
@@ -10839,33 +10821,22 @@ U8-5 LM393DR-2IN+ Passive
 U1-25 LCKFB-DKX-STM32F103C8T6-PA0 Passive 
 )
 (
-VBUS_DIV 
-R2-2 0805W8F1003T5E-2 Passive 
-R7-1 0805W8F1002T5E_C17414-1 Input   
-RS2-1 0805W8F1000T5E-1 Input   
-)
-(
-VBUS_ADC 
-RS2-2 0805W8F1000T5E-2 Input   
-C32-1 CC0805KRX7R9BB103-1 Passive 
-U1-29 LCKFB-DKX-STM32F103C8T6-PA4 Passive 
-)
-(
-VBOOST_DIV 
-R3-2 0805W8F1003T5E-2 Passive 
-R8-1 0805W8F4301T5E-1 Input   
-RS3-1 0805W8F1000T5E-1 Input   
-)
-(
-VBOOST_ADC 
-RS3-2 0805W8F1000T5E-2 Input   
-C33-1 CC0805KRX7R9BB103-1 Passive 
-U1-30 LCKFB-DKX-STM32F103C8T6-PA5 Passive 
-)
-(
 I_SENSE 
 U7-5 INA240A2DR-OUT Passive 
 RS4-1 0805W8F1000T5E-1 Input   
+)
+(
+5V_SEC 
+U7-6 INA240A2DR-VS Passive 
+U8-8 LM393DR-VCC Passive 
+C_DEC_U7-1 CC0805KRX7R9BB104-1 Passive 
+C_DEC_U8-1 CC0805KRX7R9BB104-1 Passive 
+U11-3 78M05-OUT Passive 
+C_A11-1 CL21A106KAYNNNE_C15850-1 Passive 
+C_A12-1 CC0805KRX7R9BB104-1 Passive 
+C_D1-1 CC0805KRX7R9BB104-1 Passive 
+J4-4 PZ254V-11-04P-4 Passive 
+U1-18 LCKFB-DKX-STM32F103C8T6-+5V Passive 
 )
 (
 IOUT_ADC 
@@ -10894,6 +10865,35 @@ OVP_REF
 U8-6 LM393DR-2IN- Passive 
 R10-2 0805W8F1741T5E-2 Input   
 R11-1 0805W8F1002T5E_C17414-1 Input   
+)
+(
+VIN_U9 
+C_A1-1 CC0805KRX7R9BB104-1 Passive 
+R9-2 CRH2512F22R0E04Z-2 Passive 
+TVS6-1 SMAJ26A_C283898-1 Passive 
+U9-1 78M12-IN Passive 
+)
+(
+5V_PRI 
+U10-3 78M05-OUT Passive 
+C_A4-1 CL21A106KAYNNNE_C15850-1 Passive 
+U4-8 ADUM1200ARZ-RL7-VDD2 Passive 
+C_A6-1 CC0805KRX7R9BB104-1 Passive 
+)
+(
+12V_RAW 
+PS1-6 B2412S-2WR3-+VO Passive 
+L4-1 SWPA5040S100MT-1 Passive 
+)
+(
+PWM_A_MCU 
+U4-2 ADUM1200ARZ-RL7-VIA Passive 
+U1-5 LCKFB-DKX-STM32F103C8T6-PA8 Passive 
+)
+(
+PWM_B_MCU 
+U4-3 ADUM1200ARZ-RL7-VIB Passive 
+U1-6 LCKFB-DKX-STM32F103C8T6-PA9 Passive 
 )
 (
 LED10_A 

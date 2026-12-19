@@ -30,4 +30,5 @@ CLI="D:/tool/soft/lceda/lceda-pro/lceda-pro.exe"
 ## 目录
 
 - `case1_555/`：555 呼吸灯生成/导出/校验脚本（产物在 `hardware/eda/case1_555/`）
-- `main_power/`：主电源模块化原理图生成/导出/校验脚本（**已交付 v1.6**：4 页 / **139 器件 / 74 网 / 361 连接**，`verify_main.py` **64/64**，DRC 0 error/5 warn（96 件+28 脚 NC），`BOM_main_power.csv` ↔ BOM v1.6 LCSC **139/139**；含 `sync_lcsc_from_map.py`、`diff_eco007.py`、`diff_netlist_versions.py`、`extract_svgs.py`；说明见 `tools/eda/main_power/README.md` 与 `hardware/eda/main_power/README.md`）
+- `main_power/`：主电源模块化原理图生成/导出/校验脚本（**已交付 v1.7 / ECO-009 图纸规范化，电气同 v1.6**：**10 页**（`00_Block_Diagram` 封面/框图 + `01`–`09` 内容页）/ **139 器件 / 74 网 / 361 连接**，`verify_main.py` **64/64**，DRC 0 error/5 warn（96 件+28 脚 NC，无新增告警），`BOM_main_power.csv` ↔ BOM v1.6 LCSC **139/139**；`diff_v16_v17.py` 证明 v1.6↔v1.7 网表逐网络/逐器件属性等价；含 `sync_lcsc_from_map.py`、`diff_eco007.py`、`diff_netlist_versions.py`、`extract_svgs.py`、`reopen_check.js`；说明见 `tools/eda/main_power/README.md` 与 `hardware/eda/main_power/README.md`）
+- 图纸版式 API（v1.7 新增实测）：`sch_SourcePrimitiveText.add`（中文正常，默认 7px）、`sch_SourcePrimitiveRectangle.add`（左下角，细线框）、`sch_SourcePrimitiveComponent.addNetFlag`（Power/Ground/ProtectGround 网络符号，锚点=引脚点、rotation 0 电源朝上/地朝下、180 反向）、`addNetLabel(mirror:true)` 文字向左、`updateAttribute(valueVisible:false)` 仅隐藏属性显示不改值；旧图元 API `sch_PrimitiveText/Rectangle.create` 不落盘，不用。详见 `.workbuddy/overnight/SCHEMA_V17.md`。

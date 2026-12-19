@@ -3,7 +3,7 @@
 
 Inputs (all produced by the real client, no hand editing):
   hardware/eda/main_power/Netlist_main_power.net      Protel2 netlist (sch_ManufactureData.getNetlistFile)
-  hardware/eda/main_power/Schematic_main_power_<page>.svg  4 standalone page SVGs (ECO-006 E6-08: no zip dependency)
+  hardware/eda/main_power/Schematic_main_power_<page>.svg  10 standalone page SVGs (ECO-008 v1.7: no zip dependency)
   tools/eda/main_power/gen_report.json                  generator report (placed parts + resolved pin->net + lcsc_sync)
   tools/eda/main_power/export_report.json               export/DRC report
   hardware/bom/BOM_v1.6.csv                             BOM v1.6 authoritative (139 designators)
@@ -29,7 +29,9 @@ OUT_DIR = REPO / "hardware" / "eda" / "main_power"
 NETLIST = OUT_DIR / "Netlist_main_power.net"
 BOM_V16 = REPO / "hardware" / "bom" / "BOM_v1.6.csv"
 LCSC_MAP = REPO / "hardware" / "bom" / "LCSC_MAP_v1.6.json"
-PAGES = ["01_Input_Inv_T1", "02_Rect_Boost_Buck_Out", "03_Aux_Isolated_Power", "04_Sense_Protect_MCU"]
+PAGES = ["00_Block_Diagram", "01_Input_Protection", "02_FullBridge_Power", "03_GateDriver_IR2104",
+         "04_Transformer_Rectifier_LC", "05_Boost_Stage", "06_Buck_Stage", "07_Sense_Protection",
+         "08_Aux_Power_Isolation", "09_MCU_HMI"]
 
 # ---------------------------------------------------------------------------
 # Hand-written key-net expectations (pin numbers verified against symbol pin
@@ -189,7 +191,7 @@ def expand_designators(cell: str) -> set[str]:
 
 
 def check_svgs() -> tuple[list[dict], list[str]]:
-    """ECO-006 E6-08: read the 4 standalone SVG files (never depends on any zip bundle)."""
+    """ECO-006 E6-08 / ECO-008: read the 10 standalone SVG files (never depends on any zip bundle)."""
     svgs = []
     errors = []
     for pg in PAGES:
@@ -239,7 +241,7 @@ def main() -> int:
                "items": drc.get("items"), "errors": (drc.get("byType") or {}).get("error", 0)}
     (OUT_DIR / "drc_summary.json").write_text(json.dumps(drc_out, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # --- 4. SVG check (4 standalone files; ECO-006 E6-08) -------------------
+    # --- 4. SVG check (10 standalone files; ECO-006 E6-08 / ECO-008 v1.7) ---
     svgs, svg_errors = check_svgs()
 
     # --- 5. BOM from real netlist -------------------------------------------

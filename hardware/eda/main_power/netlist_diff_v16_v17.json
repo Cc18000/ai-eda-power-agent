@@ -1,0 +1,111 @@
+{
+  "old_rev": "7e84171",
+  "purpose": "ECO-008 / v1.7 drawing normalization: electrical equivalence proof vs v1.6 (order-ready-v1.6)",
+  "new_source": "hardware/eda/main_power/Netlist_main_power.net (v1.7, 10-page schematic)",
+  "counts": {
+    "v16": {
+      "components": 139,
+      "nets": 74,
+      "pin_connections": 361
+    },
+    "v17": {
+      "components": 139,
+      "nets": 74,
+      "pin_connections": 361
+    },
+    "expected": {
+      "components": 139,
+      "nets": 74,
+      "pin_connections": 361,
+      "nc_pins": 28
+    }
+  },
+  "nets": {
+    "identical": true,
+    "removed": [],
+    "added": [],
+    "changed": {},
+    "single_pin_nets": []
+  },
+  "components": {
+    "identical": true,
+    "removed": [],
+    "added": [],
+    "attribute_changes": {},
+    "compared_keys": [
+      "DESCRIPTION",
+      "DESIGNATOR",
+      "FOOTPRINT",
+      "JLCPCB Part Class",
+      "LCSC Part Name",
+      "Manufacturer",
+      "Manufacturer Part",
+      "Name",
+      "PARTTYPE",
+      "PCB Layer",
+      "Supplier Footprint",
+      "Supplier Part",
+      "Value"
+    ]
+  },
+  "generator": {
+    "identical": true,
+    "v16_page_names": [
+      "01_Input_Inv_T1",
+      "02_Rect_Boost_Buck_Out",
+      "03_Aux_Isolated_Power",
+      "04_Sense_Protect_MCU"
+    ],
+    "v17_page_names": [
+      "00_Block_Diagram",
+      "01_Input_Protection",
+      "02_FullBridge_Power",
+      "03_GateDriver_IR2104",
+      "04_Transformer_Rectifier_LC",
+      "05_Boost_Stage",
+      "06_Buck_Stage",
+      "07_Sense_Protection",
+      "08_Aux_Power_Isolation",
+      "09_MCU_HMI"
+    ],
+    "attribute_changes": {},
+    "pin_net_changes": {},
+    "nc_pins_identical": true,
+    "nc_pins": [
+      "J3.1(1)",
+      "J3.2(2)",
+      "T1.2(2)",
+      "T1.5(5)",
+      "U1.10(PA15)",
+      "U1.11(PB3)",
+      "U1.12(PB4)",
+      "U1.13(PB5)",
+      "U1.16(PB8)",
+      "U1.17(PB9)",
+      "U1.21(VBAT)",
+      "U1.23(PC14)",
+      "U1.24(PC15)",
+      "U1.31(PA6)",
+      "U1.32(PA7)",
+      "U1.34(PB1)",
+      "U1.35(PB10)",
+      "U1.36(PB11)",
+      "U1.4(PB15)",
+      "U1.9(PA12)",
+      "U5.1(LO)",
+      "U5.14(NC)",
+      "U5.4(NC)",
+      "U5.8(NC)",
+      "U6.1(NC)",
+      "U6.5(OUTB#)",
+      "U6.8(NC)",
+      "U7.4(NC)"
+    ]
+  },
+  "netlist_byte_size": {
+    "v16_worktree_lf": 148701,
+    "v17": 148701,
+    "note": "component blocks may be re-ordered and line endings may differ; connectivity and attributes are compared semantically"
+  },
+  "pass": true
+}

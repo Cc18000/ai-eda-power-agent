@@ -13,11 +13,11 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 30,
       "sample": [
-        "J1($1I2)",
-        "TVS1($1I4)",
-        "RQ7G($1I7)",
-        "C0($1I8)",
-        "C0B($1I9)"
+        "J1($2I2)",
+        "TVS1($2I4)",
+        "RQ7G($2I7)",
+        "C0($2I8)",
+        "C0B($2I9)"
       ]
     },
     {
@@ -25,11 +25,11 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 30,
       "sample": [
-        "RG5($2I17)",
-        "RGS5($2I18)",
-        "C2B($2I21)",
-        "R4($2I22)",
-        "C3B($2I25)"
+        "RQ9PD($5I12)",
+        "C1($5I15)",
+        "R2($5I16)",
+        "R7($5I17)",
+        "RS2($5I18)"
       ]
     },
     {
@@ -37,11 +37,11 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 30,
       "sample": [
-        "C7($3I14)",
-        "C_A8($3I15)",
-        "C_A10($3I16)",
-        "C_A11($3I18)",
-        "C_A12($3I19)"
+        "R1($8I3)",
+        "R6($8I4)",
+        "RS1($8I5)",
+        "C31($8I6)",
+        "RS4($8I8)"
       ]
     },
     {
@@ -49,11 +49,11 @@
       "rule": "ATTRMATCHCODE",
       "nPrimitives": 6,
       "sample": [
-        "C_DEC_U8($4I27)",
-        "C_D1($4I28)",
-        "C_D2($4I29)",
-        "C_D3($4I30)",
-        "R10($4I37)"
+        "D10($10I3)",
+        "RL11($10I4)",
+        "D11($10I5)",
+        "C_D1($10I6)",
+        "C_D2($10I7)"
       ]
     },
     {
