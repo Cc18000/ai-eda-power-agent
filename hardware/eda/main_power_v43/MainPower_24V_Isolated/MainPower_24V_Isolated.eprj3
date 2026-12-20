@@ -1,0 +1,159 @@
+{
+  "name": "MainPower_24V_Isolated",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-19 19:44:16",
+  "updated_at": "2026-12-19 19:44:16",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI_EDA main power schematic v4.3 (ECO-019: U8 LM393 input polarity fix (OCP/OVP active-low BKIN), otherwise identical to v4.2; 8 pages, 129 parts)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "f6946f575e879b4d",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "be3f6351675b3fa1": {
+        "uuid": "be3f6351675b3fa1",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "5df394f3d1d76b5b": {
+        "uuid": "5df394f3d1d76b5b",
+        "name": "Schematic_main_power",
+        "board": "be3f6351675b3fa1",
+        "source": "",
+        "version": "1797738888578",
+        "updateTime": 1797738888578
+      }
+    },
+    "sheets": {
+      "c22dd12fa6cf7188": {
+        "uuid": "c22dd12fa6cf7188",
+        "title": "00_Block_Diagram",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797738829189",
+        "updateTime": 1797738829189
+      },
+      "e8e84872b149a425": {
+        "uuid": "e8e84872b149a425",
+        "title": "01_Input_Protection",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797738887603",
+        "updateTime": 1797738887603
+      },
+      "092ca76fbf4a4c0b": {
+        "uuid": "092ca76fbf4a4c0b",
+        "title": "02_Flyback_Primary",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797738888578",
+        "updateTime": 1797738888578
+      },
+      "4e91118222dbc9dd": {
+        "uuid": "4e91118222dbc9dd",
+        "title": "03_Flyback_Secondary",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797738888124",
+        "updateTime": 1797738888124
+      },
+      "6063dfea039c5fc5": {
+        "uuid": "6063dfea039c5fc5",
+        "title": "04_Boost_Stage",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797738888366",
+        "updateTime": 1797738888366
+      },
+      "ab7bc767355a8ad2": {
+        "uuid": "ab7bc767355a8ad2",
+        "title": "05_Buck_Output",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797738888309",
+        "updateTime": 1797738888309
+      },
+      "e886ff1367757b55": {
+        "uuid": "e886ff1367757b55",
+        "title": "06_Sense_Protection",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797738888541",
+        "updateTime": 1797738888541
+      },
+      "b216c187032be8b8": {
+        "uuid": "b216c187032be8b8",
+        "title": "07_Aux_MCU_HMI",
+        "schematic_uuid": "5df394f3d1d76b5b",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797738887966",
+        "updateTime": 1797738887966
+      }
+    },
+    "pcbs": {
+      "f2b0046a688d85bf": {
+        "uuid": "f2b0046a688d85bf",
+        "title": "PCB1",
+        "board": "be3f6351675b3fa1",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797738792454",
+        "updateTime": 1797738792454
+      }
+    },
+    "panels": {
+      "ec8ab53d61ab1b0a": {
+        "uuid": "ec8ab53d61ab1b0a",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "f6946f575e879b4d",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
