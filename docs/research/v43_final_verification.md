@@ -1,3 +1,5 @@
+> **最终基线（2026-12-20 23:00）**：模型已补 INA240（400 kHz/2 V/µs）与 LM393（1.3 µs）真实动态并按新模型重跑 26 工况，**26/26 PASS**；结果见 `tools/sim/ltspice/v42/cir/final_v43/final_v43_summary.md` 与 `docs/learn_v43/data.json`。变化：效率 12 V 75.5% / 24 V 81.4% / 55 V 82.0%；`step_up` ±0.2 V 2.73 ms；SW OVP 0.17 ms；OCP 实测 1.56 µs（过载）/ 1.97 µs（短路），见 `docs/research/pr09_hardware_ocp_delay.md`。**范围按 14 W、PR-09 偏差已接受、25 W（ECO-023）挂起**（见 `docs/09` §16）。以下为 ECO-022 时期报告原文，供追溯。
+
 > **注（2026-12-20 晚）**：本文为 ECO-021 基线（25 PASS / 1 边缘 FAIL）。随后 **ECO-022**（CC 进入/退出比例门槛，仅固件+模型）修复 `step_up_12v_0p2_1p0`（±0.2 V 恢复 5.40→**2.65 ms**），同一 26 工况矩阵重跑 **26/26 PASS**，最新结果见 `tools/sim/ltspice/v42/cir/final_v43/final_v43_summary.md` 与 `docs/research/v43_requirement_gap_analysis.md`（含对甲方需求的完整判定与 ECO-023 硬件差距）。
 
 # 整机 LTspice 完整仿真验证报告（v4.3 + ECO-021 基线，26 工况）

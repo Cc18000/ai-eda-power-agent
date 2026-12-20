@@ -1,27 +1,7 @@
 {
- "w25_22v_lmmin": {
+ "e23_ocp_5v_2ohm": {
   "rc": 0,
-  "wall_s": 551.8,
-  "done": true
- },
- "w25_22v": {
-  "rc": 0,
-  "wall_s": 576.0,
-  "done": true
- },
- "w25_24v": {
-  "rc": 0,
-  "wall_s": 584.5,
-  "done": true
- },
- "w25_55v": {
-  "rc": 0,
-  "wall_s": 637.5,
-  "done": true
- },
- "w25_36v": {
-  "rc": 0,
-  "wall_s": 676.4,
+  "wall_s": 960.3,
   "done": true
  }
 }

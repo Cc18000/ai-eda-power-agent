@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24V 隔离宽输出数控电源 · 原理动画讲解（v4.3 · 14W 交付版）</title>
+<style>
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --ink:#1b2733; --muted:#5d6d7e; --line:#dce4ee;
+  --blue:#1f6feb; --orange:#e67e22; --green:#2e9e5b; --red:#d0453a; --purple:#7b5cd6; --teal:#0f9b8e;
+  --ch:#1f6feb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#123a63,#1f6feb);color:#fff;
+  padding:12px 22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.5px}
+header.top .tag{font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:2px 9px;border-radius:20px;white-space:nowrap}
+header.top .links{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+header.top a{color:#dcecff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.45)}
+header.top a:hover{color:#fff}
+.app{display:flex;gap:20px;align-items:flex-start;padding:18px 22px 46px;max-width:1640px;margin:0 auto}
+nav.toc{position:sticky;top:78px;width:238px;flex:0 0 238px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:12px 10px;box-shadow:0 3px 14px rgba(20,40,70,.06)}
+nav.toc h3{font-size:12px;color:var(--muted);margin:4px 8px 8px;letter-spacing:1px}
+nav.toc button{display:flex;width:100%;gap:8px;align-items:flex-start;text-align:left;background:none;border:0;
+  border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;line-height:1.45}
+nav.toc button .n{font-weight:700;color:var(--ch);min-width:18px}
+nav.toc button:hover{background:#eef4fd}
+nav.toc button.active{background:#e7f0fd;color:#0d3b78;font-weight:700;box-shadow:inset 3px 0 0 var(--blue)}
+main{flex:1 1 auto;min-width:0}
+.chapter{display:none;animation:fade .35s ease}
+.chapter.active{display:block}
+body.noanim .chapter.active{animation:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:12.5px;color:var(--muted);letter-spacing:1px;margin:2px 0 2px}
+.chapter h2{font-size:24px;margin:0 0 6px;color:#0f2f55}
+.lead{font-size:15px;color:#334;background:#fff7ea;border-left:4px solid var(--orange);padding:10px 14px;border-radius:8px;margin:10px 0 14px}
+.stage{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 6px;box-shadow:0 4px 18px rgba(20,40,70,.07);margin-bottom:8px}
+.stage svg{width:100%;height:auto;display:block}
+.stage .cap{font-size:12.5px;color:var(--muted);text-align:center;padding:2px 4px 4px}
+.blk rect{fill:#fff;stroke:#9fb2c8;stroke-width:1.6}
+.blk text{fill:var(--ink);font-family:inherit}
+.blk .t1{font-size:14px;font-weight:700}
+.blk .t2{font-size:9.9px;fill:var(--muted)}
+.blk.hl rect{stroke:var(--ch);stroke-width:2.8;filter:drop-shadow(0 0 7px rgba(31,111,235,.35))}
+.pill rect{fill:#eef6ff;stroke:#7fb3f0;stroke-width:1.4}
+.pill text{font-size:13px;font-weight:700;fill:#0d3b78}
+.wire{stroke:#7f93a8;stroke-width:2.2;fill:none;marker-end:url(#arr)}
+.wire.dash{stroke-dasharray:6 5}
+.wlab{font-size:11.5px;fill:#46586c}
+.dot{stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(0,0,0,.3))}
+.grid2{display:grid;grid-template-columns:1.25fr .95fr;gap:16px;margin:14px 0}
+@media (max-width:1080px){.grid2{grid-template-columns:1fr}.app{flex-direction:column}nav.toc{position:static;width:100%;flex:auto;display:flex;flex-wrap:wrap;gap:4px}nav.toc h3{width:100%}nav.toc button{width:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 3px 14px rgba(20,40,70,.05)}
+.card h4{margin:0 0 8px;font-size:15px;color:#123a63}
+.card ul{margin:6px 0 0 1.05em;padding:0}
+.card li{margin:6px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fact{background:#f8fbff;border:1px solid #d9e7f7;border-radius:10px;padding:8px 10px}
+.fact b{display:block;font-size:18px;color:#0d3b78;line-height:1.3}
+.fact span{font-size:11.5px;color:var(--muted);line-height:1.35;display:block}
+.terms{display:flex;flex-direction:column;gap:8px}
+.term{background:#fbfaf6;border:1px solid #eee4cf;border-radius:10px;padding:8px 12px;font-size:13px}
+.term b{color:#8a5a12}
+.figs{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 3px 14px rgba(20,40,70,.05)}
+.fig img{width:100%;height:auto;border-radius:8px;display:block;background:#fff}
+.fig .fc{font-size:12.5px;color:var(--muted);padding:6px 4px 0}
+.twoimg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.twoimg{grid-template-columns:1fr}}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.pillrow span{font-size:12px;padding:2px 10px;border-radius:20px;background:#eef4fd;border:1px solid #cfe0f7;color:#123a63}
+.phase{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.phase .p{border-radius:12px;padding:10px 14px;font-size:13.5px;border:1px solid var(--line);background:#fff}
+.phase .p b{display:block;font-size:14px;margin-bottom:3px}
+.phase .on{border-color:#f3c08a;background:#fff8f0}
+.phase .off{border-color:#a9d7bd;background:#f3fbf6}
+.timeline{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.tl{display:flex;gap:12px;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;transition:.25s}
+.tl .tt{min-width:86px;font-weight:700;color:#0d3b78;font-variant-numeric:tabular-nums}
+.tl .tx{font-size:13.5px}
+.tl.active{border-color:var(--orange);background:#fff6ea;box-shadow:0 0 0 3px rgba(230,126,34,.12)}
+.playbtn{background:var(--orange);border:0;color:#fff;font:inherit;font-size:13.5px;padding:7px 16px;border-radius:20px;cursor:pointer}
+.playbtn:hover{filter:brightness(1.06)}
+table.t{width:100%;border-collapse:collapse;font-size:13.2px;margin:8px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:#f3f7fc;color:#123a63}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+footer{padding:20px 24px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>24 V 隔离宽输出数控电源 · 原理动画讲解</h1>
+  <span class="tag">原理图 v4.3</span><span class="tag">14 W 交付版</span><span class="tag">0.5–55 V / 0–1 A</span>
+  <span class="links">
+    <a href="manual.md">文字手册</a>
+    <a href="ltspice_readcard.md">LTspice 读图卡</a>
+    <a href="../../hardware/sim_v43/README.md">演示工程说明</a>
+    <a href="data.json">数据 JSON</a>
+  </span>
+</header>
+
+<div class="app">
+<nav class="toc" id="toc">
+  <h3>目录</h3>
+</nav>
+
+<main id="main">
+
+<!-- ======================= CH0 ======================= -->
+<section class="chapter" data-ch="0" data-title="一张图看懂整机" data-color="#1f6feb"
+  data-hl="b-j1,b-f1,b-q7,b-fly,b-rect,b-vbus,b-boost,b-vboost,b-buck,b-rsh,b-f2,b-j2,b-aux,b-mcu,b-prot">
+  <div class="kicker">第 0 章 · 总览</div>
+  <h2>一张图看懂整机：电从 J1 进来，绕四个车间，从 J2 出去</h2>
+  <div class="lead">整块板子只做一件事：把 <b>24 V 输入</b> 变成你设定的 <b>0.5–55 V 输出</b>（14 W 以内）。路上有四个“车间”：<b>反激隔离（→21.2 V）→ Boost 升压（→65 V）→ Buck 降压（→0.5–55 V）</b>，外加<b>辅源（板子自己供电）</b>、<b>大脑（STM32）</b>、<b>保护（LM393→BKIN）</b>。</div>
+  <div class="stage" data-ch="0">
+    <div class="cap">黄点 = 主电流路径（本章走一遍全程）；点击左侧目录逐章深入。</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h4>为什么是这样四段？</h4>
+      <ul>
+        <li><b>为什么需要隔离？</b>输入侧是“市电适配器”出来的 24 V，输出是给用户碰的负载。<b>变压器 T1</b> 把能量用磁场传过去，两侧没有导线直连，安全、也没有地环路噪声。</li>
+        <li><b>为什么反激后面只有 21.2 V？</b>Vbus 不是随便定的：它是反激的“副边母线”，留给后面 Boost 当输入。21.2 V 让反激占空比落在约 0.5，T1 与 Q1 应力最合适。</li>
+        <li><b>为什么先升到 65 V 再降？</b>输入只有 22–26 V，而输出最高要 55 V。降压（Buck）只能“把高的降成低的”，所以必须先造一个比 55 V 更高的中间母线 <b>65 V</b>（留 10 V 裕量），再由 Buck 降到任意 0.5–55 V。</li>
+        <li><b>为什么不是从头到尾一条线？</b>反激适合“隔离 + 稳压在固定 21.2 V”，Boost 适合“造高压母线”，Buck 适合“精确调输出”；三段各干最擅长的事。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值（仿真 24 V → 12 V / 0.98 A）</h4>
+        <div class="facts">
+          <div class="fact"><b>24 V</b><span>J1 输入（实测 24 V）</span></div>
+          <div class="fact"><b>21.21 V</b><span>Vbus 反激副边母线</span></div>
+          <div class="fact"><b>65.00 V</b><span>Vboost 升压母线</span></div>
+          <div class="fact"><b>12.00 V</b><span>J2 输出（目标 12 V）</span></div>
+          <div class="fact"><b>0.981 A</b><span>输出电流（≈0.98 A）</span></div>
+          <div class="fact"><b>≈75%</b><span>整机效率（12 V 输出，10 ms 窗口）</span></div>
+        </div>
+        <div class="pillrow"><span>输入 J1 → F1 → Q7 → VIN_PROT</span><span>隔离反激 253 kHz</span><span>Boost 50 kHz</span><span>Buck 50 kHz</span><span>全部立创现货</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h4>怎么用这份讲解</h4>
+        <ul>
+          <li>左侧目录按“<b>电走过的顺序</b>”排了 9 章；每章有：电路高亮 + 电流动画 + 大白话解释 + 仿真实测数字 + 真实 LTspice 波形。</li>
+          <li>看完想核对：打开 <code>hardware/sim_v43/MainPower_v43_demo.asc</code> 点 Run，或直接打开同名 <code>.raw</code>，按《LTspice 读图卡》看 6 个窗格。</li>
+          <li>文字版（可打印）：<a href="manual.md">manual.md</a>；术语速查：<a href="glossary.md">glossary.md</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fig"><img src="img/00_phases_annotated.png" alt="启动全过程五阶段标注图" onerror="this.parentNode.style.display='none'">
+      <div class="fc">整机启动全过程（0–300 ms，真实仿真）：①反激/辅源起振 → ②Boost 软启 → ②b 稳 65 V/计时 → ③交接 → ④Buck 软启 → ⑤RUN 稳态。</div></div>
+  </div>
+</section>
+
+<!-- ======================= CH1 ======================= -->
+<section class="chapter" data-ch="1" data-title="电从 J1 进来" data-color="#e67e22" data-hl="b-j1,b-f1,b-q7">
+  <div class="kicker">第 1 章 · 输入保护</div>
+  <h2>电从 J1 进来：过三关才到 VIN_PROT</h2>
+  <div class="lead">24 V 从接线端子 <b>J1</b> 进入板子，先过<b>保险丝 F1</b>（过流就熔断，保命），再过 <b>TVS1</b>（瞬间高压钳住，像泄压阀），最后穿过 <b>Q7 防反接</b>（接反了不通，像单向阀），到达内部母线 <b>VIN_PROT</b>。</div>
+  <div class="stage" data-ch="1"><div class="cap">黄点 = 电流从 J1 经 F1、TVS1 支路、Q7 到 VIN_PROT。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>电怎么走、器件在干什么</h4>
+      <ul>
+        <li><b>J1</b>（DB2EVC-5.08-2P）：24 V 输入端子，接外部适配器（LRS-50-24 或可调电源，限流 1.5 A）。</li>
+        <li><b>F1</b>（0218002.MXP，2 A/250 V 慢断）：串联在正极。<b>类比：家里的空气开关</b>——电流异常大时熔断，防止烧线、起火。</li>
+        <li><b>TVS1</b>（SMBJ28A，单向 28 V 截止）：并接在输入端到地。<b>类比：泄压阀</b>——正常 24 V 时它不导通；一旦有 30 V 以上瞬间浪涌（插拔、雷击感应），它立刻导通把电压“削”下来，保护后面。</li>
+        <li><b>Q7</b>（AOD4185，P-MOS）：串在正极的回路上，栅极经 RQ7G 10 kΩ 下拉、D12（BZT52C12，12 V 稳压管）保护栅极。<b>类比：单向阀</b>——输入极性正确时 Q7 导通（压降极小）；接反时它不导通，板子不工作也不会烧。D12 保证 Q7 栅极不会超过 12 V（MOS 栅极怕高电压）。</li>
+        <li>之后就是 <b>VIN_PROT</b>：去反激（T1 原边）、去初级辅源（U9 78M12 给 UC3843）、去隔离辅源 PS1。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值</h4>
+        <div class="facts">
+          <div class="fact"><b>22–26 V</b><span>输入范围（标称 24 V）</span></div>
+          <div class="fact"><b>2 A</b><span>F1 保险丝（慢断）</span></div>
+          <div class="fact"><b>28 V</b><span>TVS1 截止电压</span></div>
+          <div class="fact"><b>≈0.1 V</b><span>Q7 导通压降（很小）</span></div>
+        </div>
+      </div>
+      <div class="terms" style="margin-top:14px">
+        <div class="term"><b>TVS（瞬态电压抑制二极管）</b>：专门瞬间“吃掉”高压尖峰的二极管。类比：水管上的泄压阀。</div>
+        <div class="term"><b>P-MOS 防反接</b>：P 沟道 MOSFET 当“单向阀”用，比串二极管省电（压降小、不发热）。</div>
+        <div class="term"><b>VIN_PROT</b>：经过保护后的输入母线（24 V），板上所有“上游”电路都从这里取电。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CH2 ======================= -->
+<section class="chapter" data-ch="2" data-title="反激隔离级" data-color="#d0453a" data-hl="b-fly,b-rect,b-vbus">
+  <div class="kicker">第 2 章 · 隔离 + 变压 + 整流 + 滤波</div>
+  <h2>反激隔离级：24 V 怎么变成隔离的 21.2 V</h2>
+  <div class="lead">这是整块板子的“心脏”。<b>Q1 以 253 kHz 高速开关</b>（每秒 25.3 万次），把 24 V 斩成一段段脉冲加到 <b>T1 变压器</b>原边；Q1 导通时 T1 把能量存在磁场里，Q1 关断时能量从副边放出来，经 <b>D1/D2 整流</b>、<b>L1/C1 滤波</b>，得到隔离的 <b>Vbus 21.2 V</b>。</div>
+  <div class="stage" data-ch="2"><div class="cap">红点 = Q1 导通时原边电流（能量存入 T1）；蓝点 = Q1 关断时副边电流（能量放出 → Vbus 21.2 V）。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>电怎么走（一个 4 µs 的小回合，重复 25 万次/秒）</h4>
+      <ul>
+        <li><b>第 1 拍 · Q1 导通（约 1.9 µs）</b>：VIN_PROT(24 V) → T1 原边（pin3→pin1）→ 开关点 SW_FLY → <b>Q1</b>（IRF540N）→ 地。T1 原边电流线性上升，<b>把电能变成磁场能</b>（类比：给弹簧上劲）。此时副边整流管反偏，不导通。</li>
+        <li><b>第 2 拍 · Q1 关断（约 2 µs）</b>：原边断开，磁场“塌下来”，在副边感应出电压，<b>D1/D2（SS310）</b>导通，能量从 T1 pin9 → D1/D2 → <b>REC_P</b> → <b>L1 220 µH</b> → <b>C1 + C_RECP 470 µF</b>，最后得到平稳的 <b>Vbus ≈ 21.2 V</b>。</li>
+        <li><b>UC3843 是“油门控制器”</b>：它通过 R_CS（2×0.15 Ω=0.30 Ω）看原边电流，每个周期按“峰值电流”决定 Q1 什么时候关（电流模式 PWM）。R_CS 上 1.0 V 就限流 → 1.0 V / 0.30 Ω = 3.33 A 原边限流。</li>
+        <li><b>RCD 钳位</b>（D_RCD + R_RCD×4 + C_RCD）：Q1 关断瞬间，T1 漏感会放出尖峰，RCD 把它吸收掉，防止 Q1 被高电压击穿。</li>
+        <li><b>为什么 Vbus 是 21.2 V？</b><b>TL431</b>（U3）+ <b>PC817 光耦</b>（U4）：输出经 R_FBU/R_FBL 分压取样 → TL431 与 2.495 V 基准比 → 控制光耦电流 → UC3843 的 COMP 脚 → 调节 Q1 导通时间，把 Vbus 稳在 21.2 V。光耦是把“次级要多少”隔着隔离带传给初级。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值</h4>
+        <div class="facts">
+          <div class="fact"><b>253 kHz</b><span>反激开关频率（RT 6.8 k / CT 1 nF）</span></div>
+          <div class="fact"><b>21.2 V</b><span>Vbus（副边母线）</span></div>
+          <div class="fact"><b>3.33 A</b><span>原边峰值限流（1.0 V / 0.30 Ω）</span></div>
+          <div class="fact"><b>21.2±1 V</b><span>需求窗口（FR-02）</span></div>
+        </div>
+      </div>
+      <div class="terms" style="margin-top:14px">
+        <div class="term"><b>反激（Flyback）</b>：开关导通先“储能”，关断再“放能”给副边。类比：打气筒—先拉（吸能）、再推（放气）。</div>
+        <div class="term"><b>占空比 D</b>：一个周期里开关“开”的时间比例。D=0.5 就是开一半、关一半。</div>
+        <div class="term"><b>整流</b>：把“一会儿正、一会儿零”的脉冲变成单方向脉动。D1/D2 是二极管，只让电流朝一个方向走。</div>
+        <div class="term"><b>滤波</b>：L1 像“飞轮”阻止电流突变，C1 像“水箱”抹平电压波动，合起来把脉动变成平滑直流。</div>
+        <div class="term"><b>TL431</b>：可调“电压尺子 + 比较器”，这里当稳压基准（2.495 V）。</div>
+        <div class="term"><b>光耦隔离</b>：用“光”传信号，两边没有电连接——所以两边地可以分开。</div>
+      </div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fig"><img src="img/06_flyback_cycles.png" alt="反激开关周期细节" onerror="this.parentNode.style.display='none'">
+      <div class="fc">真实仿真（50 ms 附近）：上=SW_FLY（Q1 漏极电压，低=Q1 导通）；中=原边电流 I(L_T1P)（导通时线性上升）；下=副边电流 I(L_T1S)（关断时才有脉冲）。</div></div>
+  </div>
+</section>
+
+<!-- ======================= CH3 ======================= -->
+<section class="chapter" data-ch="3" data-title="辅源：板子自己供电" data-color="#0f9b8e" data-hl="b-aux,b-mcu">
+  <div class="kicker">第 3 章 · 路人：辅助电源</div>
+  <h2>板子自己给自己供电：辅源</h2>
+  <div class="lead">控制芯片、驱动、MCU 都要电。<b>PS1 隔离模块</b>把输入 24 V 变成隔离的 12 V（12V_SEC），再经 <b>U11 78M05</b> 变成 5 V（5V_SEC）；初级侧 <b>U9 78M12</b> 只给 UC3843 供电；MCU 板的 3.3 V 由核心板 LDO 从 5V_MCU 得到。</div>
+  <div class="stage" data-ch="3"><div class="cap">绿点 = 辅源路径：24 V → PS1/78Mxx → 12V/5V/3.3V → MCU/驱动/采样。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>电怎么走、为什么这么设计</h4>
+      <ul>
+        <li><b>次级辅源</b>：VIN_PROT(24 V) → <b>PS1 B2412S-2WR3</b>（隔离 DC/DC 2 W）→ 12V_RAW → L4 10 µH + C7 滤波 → <b>12V_SEC</b>；再经 U11（78M05）→ <b>5V_SEC</b>。12V_SEC 供 U5 IR2110（含自举 C6/D9）与 U6 TC4427 驱动；5V_SEC 供 U7、U8、MCU 板。</li>
+        <li><b>初级辅源</b>：VIN_PROT → R9 22 Ω → U9（78M12）→ 12V_PRI，<b>只给反激控制器 U2 UC3843</b> 供电（其 OUT 脚直接驱 Q1）。v4.3 没有初级 78M05、也没有 5V_PRI。</li>
+        <li><b>为什么用“隔离模块”？</b>PS1 内部就是个小变压器 + 变换电路，把 24 V 隔空送到次级，保证初级地（PGND）与次级地（GND）不连通。</li>
+        <li><b>隔离边界</b>：跨过隔离带的只有三样——T1（功率/磁场）、PC817 光耦（反馈/光）、PS1（辅源/磁场）。<b>v4.3 没有 ADuM1200 数字隔离器</b>：MCU 与 Boost/Buck 驱动同在次级地（SGND），PA10/PA11 直接接 U5/U6。</li>
+        <li><b>MCU 板</b>：Blue Pill（STM32F103C8T6）自带的 3.3 V LDO 把 5V_MCU 变 3.3 V；D14（SS36）防止 USB 5 V 与板载 5 V 互相倒灌，所以 5V_MCU≈4.51 V 是正常压降。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值</h4>
+        <div class="facts">
+          <div class="fact"><b>12 V</b><span>12V_SEC / 12V_PRI（驱动）</span></div>
+          <div class="fact"><b>5 V</b><span>5V_SEC（采样/比较器）</span></div>
+          <div class="fact"><b>3.3 V</b><span>3V3（MCU 逻辑）</span></div>
+          <div class="fact"><b>2 W</b><span>PS1 隔离模块功率</span></div>
+        </div>
+      </div>
+      <div class="terms" style="margin-top:14px">
+        <div class="term"><b>LDO / 78Mxx</b>：三端稳压器。“输入高一点，输出恒定”——像减压阀，多出来的电压变成热量。</div>
+        <div class="term"><b>隔离地 PGND / GND</b>：初级地（输入侧）与次级地（输出侧）是分开的两个“地”，中间靠变压器/隔离模块跨接，保证安全。</div>
+        <div class="term"><b>栅极驱动</b>：MOSFET 的栅极要 10 V 左右才能真正“打开”，所以用 12 V 经驱动芯片（IR2110/TC4427）去推。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CH4 ======================= -->
+<section class="chapter" data-ch="4" data-title="Boost 升压：21.2→65 V" data-color="#e67e22" data-hl="b-vbus,b-boost,b-vboost">
+  <div class="kicker">第 4 章 · 把 21.2 V 升到 65 V</div>
+  <h2>Boost 升压：为什么电感到 65 V</h2>
+  <div class="lead">Boost 是“电感 + 开关 + 二极管”的经典升压：<b>Q5 导通</b>时电感 L2 储能（电流上升），<b>Q5 关断</b>时 L2 把电流“顶”过 D5 充进 C2，电压被抬到比输入更高——按公式 <b>Vout = Vin / (1 − D)</b>。D≈0.674 时，21.2 V / (1−0.674) ≈ 65 V。</div>
+  <div class="stage" data-ch="4"><div class="cap">黄点 = Vbus(21.2 V) 经 L2、Q5、D5 到 Vboost(65 V) 的升压路径。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>电怎么走（同样是一开一关）</h4>
+      <ul>
+        <li><b>Q5 导通</b>（U6 TC4427 驱动，G5 高电平）：21.2 V 加在 L2(1 mH) 两端 → 电流线性上升，<b>电能变磁场能</b>；此时 D5 反偏（Vboost 比 SW_BOOST 高），负载由 C2 供电。</li>
+        <li><b>Q5 关断</b>：L2 电流不能突变（电感“惯性”），会把 SW_BOOST 点电压抬到高于 Vboost，<b>D5（SS310）导通</b>，L2 与输入一起向 C2/负载送电，给 C2 充电、把电压顶高。</li>
+        <li><b>怎么得到 65 V？</b>STM32 用 PA11 输出 50 kHz PWM 给 U6，改变“开的时间比例”D。D 越大，电感存能时间越长，Vboost 越高。D≈0.674 → 65 V。</li>
+        <li><b>为什么要软启？</b>如果一上电就 D=0.674 满功率，电感电流、输入冲击会很大。固件让“目标值”从 22 V 以 <b>0.4 V/ms</b> 慢慢爬升到 65 V（像慢慢拧水龙头），约 110 ms 完成。</li>
+        <li><b>轻载时</b>：用电很少时 Boost 会进入“打嗝/脉冲”模式（burst），只在需要时补一小口电，避免空载电压冲高。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值（仿真）</h4>
+        <div class="facts">
+          <div class="fact"><b>21.2→65 V</b><span>升压比（D≈0.674）</span></div>
+          <div class="fact"><b>50 kHz</b><span>PWM 频率</span></div>
+          <div class="fact"><b>0.4 V/ms</b><span>软启斜坡（约 110 ms）</span></div>
+          <div class="fact"><b>65.00 V</b><span>稳态（纹波 0.34 Vpp）</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="p on"><b>Q5 开</b>L2 蓄能（电流↑）<br>D5 截止，C2 独自供负载</div>
+        <div class="p off"><b>Q5 关</b>L2 通过 D5 放能<br>给 C2 充电，电压抬高</div>
+      </div>
+      <div class="terms" style="margin-top:10px">
+        <div class="term"><b>电感 L2</b>：抗拒电流突变，像有惯性的飞轮。类比：水管里的水轮，突然关阀它还会继续转。</div>
+        <div class="term"><b>续流/释放二极管 D5</b>：开关关断时给电感电流找一条路走（经 D5 去 C2）。</div>
+        <div class="term"><b>软启（Soft-start）</b>：让输出电压/参考值缓慢上升，避免开机冲击。类比：慢慢拧阀门。</div>
+      </div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fig"><img src="img/04_boost_softstart.png" alt="Boost 软启斜坡" onerror="this.parentNode.style.display='none'">
+      <div class="fc">真实仿真：上=参考值 V(m_vbref) 与 Vboost 从 22 V 以 0.4 V/ms 爬升到 65 V；下=Boost 占空比 m_d5 随之升到约 0.674。</div></div>
+    <div class="fig"><img src="img/07_boost_cycles.png" alt="Boost 开关周期" onerror="this.parentNode.style.display='none'">
+      <div class="fc">稳态 297.5 ms 附近：SW_BOOST 在 0 与 Vboost 间切换；L2 电流呈三角波；Vboost 上可见小纹波（约 0.34 Vpp）。</div></div>
+  </div>
+</section>
+
+<!-- ======================= CH5 ======================= -->
+<section class="chapter" data-ch="5" data-title="Buck 降压：65→0.5–55 V" data-color="#2e9e5b" data-hl="b-vboost,b-buck,b-rsh,b-f2,b-j2">
+  <div class="kicker">第 5 章 · 把 65 V 降到要的电压</div>
+  <h2>Buck 降压：0.5–55 V 怎么“要多少给多少”</h2>
+  <div class="lead">Buck 干的是“平均分配”：Q6 开关不停地开、关，开的时间比例叫占空比 D，输出平均电压就是 <b>Vout = D × Vboost</b>。要 12 V 时 D≈0.185（65×0.185≈12），要 55 V 时 D≈0.846，要 0.5 V 时 D≈0.008。</div>
+  <div class="stage" data-ch="5"><div class="cap">绿点 = 电流从 Vboost 经 Q6、L3、Rsh、F2 到 J2 输出（D6 在 Q6 关断时续流）。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>电怎么走（一开一关，四步）</h4>
+      <ul>
+        <li><b>Q6 导通</b>：Vboost(65 V) → Q6（高边，由 U5 IR2110 驱动；高边需要自举电容 C6 + 二极管 D9 给栅极提供比 65 V 更高的驱动电压）→ SW_BUCK → <b>L3 2 mH</b> → 输出电容 <b>C3 220 µF</b> 与负载。此时 L3 电流上升，同时给输出送电。</li>
+        <li><b>Q6 关断</b>：L3 电流不能断，<b>D6（SS310）续流</b>：地从 D6 → SW_BUCK → L3 → 负载。VSW 被钳在约 −0.5 V，输出继续有电。</li>
+        <li><b>输出滤波</b>：L3 + C3 把 SW_BUCK 的方波磨成平稳直流；C3B/C3C/C3D 去高频。纹波约 30–90 mVpp。</li>
+        <li><b>测电流</b>：输出电流穿过的 <b>Rsh（0.05 Ω）</b>上产生 50 mV/A 的小电压，经 <b>U7 INA240A2</b> 放大 50 倍 → 2.5 V/A（再按固件 0.4 A/V 折算）。</li>
+        <li><b>最后过 F2（PTC 自恢复保险）</b>：输出短路/过载时电阻变大限制电流，冷却后自动恢复。J2 就是输出端子。</li>
+        <li><b>为什么软启 0.25 V/ms？</b>前面反激/Boost 已稳，Buck 启动时让参考 Vref 从 0 慢慢升到设定值（12 V 约 48 ms），避免输出电容一下被充电引起过冲。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值（12 V 演示）</h4>
+        <div class="facts">
+          <div class="fact"><b>0.185</b><span>12 V 时 D = 12/65</span></div>
+          <div class="fact"><b>50 kHz</b><span>Buck PWM 频率</span></div>
+          <div class="fact"><b>12.00 V</b><span>output（目标 12 V）</span></div>
+          <div class="fact"><b>59 mVpp</b><span>输出纹波（≤100 mV 达标）</span></div>
+        </div>
+        <div class="note">Vout 上电峰值约 12.08 V（过冲约 81 mV ≤ 0.2 V）。</div>
+      </div>
+      <div class="phase">
+        <div class="p on"><b>Q6 开</b>Vboost 经 Q6→L3 送能量<br>L3 电流↑，输出电容充电</div>
+        <div class="p off"><b>Q6 关</b>D6 续流，L3 电流↓<br>储能在 L3 中释放</div>
+      </div>
+      <div class="terms" style="margin-top:10px">
+        <div class="term"><b>为什么 Q6 要用“高边驱动 + 自举”？</b>Q6 源极接在会跳动的 SW_BUCK 上，要让它导通，栅极必须比源极还高约 10 V。自举电容像“随车小电池”，在 SW 低时充好电，SW 高时把它顶上去。</div>
+        <div class="term"><b>续流二极管 D6</b>：开关关断时为电感电流提供“回头路”。</div>
+        <div class="term"><b>PTC 自恢复保险</b>：过流发热→电阻猛增→限流；冷下来自动恢复，不用换。</div>
+      </div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fig"><img src="img/05_buck_softstart.png" alt="Buck 软启斜坡" onerror="this.parentNode.style.display='none'">
+      <div class="fc">真实仿真 185–270 ms：参考 V(m_vref) 以 0.25 V/ms 从 0 升到 12 V，Vout 紧随；约 235 ms 到 90%，末段几乎无过冲。</div></div>
+    <div class="fig"><img src="img/08_buck_cycles.png" alt="Buck 开关周期" onerror="this.parentNode.style.display='none'">
+      <div class="fc">稳态 297.5 ms：上=SW_BUCK 与 G6（开关节点/栅极）；中=L3 三角波电流；下=V(vout_term) 输出纹波。</div></div>
+  </div>
+</section>
+
+<!-- ======================= CH6 ======================= -->
+<section class="chapter" data-ch="6" data-title="大脑与神经：采样·控制" data-color="#7b5cd6" data-hl="b-mcu">
+  <div class="kicker">第 6 章 · 控制回路</div>
+  <h2>大脑与神经：MCU 怎么“看着”输出调占空比</h2>
+  <div class="lead">STM32 每 100 µs（10 kHz 控制节拍）做一次循环：<b>用 4 路 ADC 量出输出电压、电流、Vbus、Vboost → 和设定值比较算误差 → 用控制算法（Type III/PI）算出新的占空比 → 更新 PWM 给 Boost/Buck</b>。像一个盯着水位计、不停微调阀门的操作员。</div>
+  <div class="stage" data-ch="6"><div class="cap">蓝点 = 采样信号（ADC）；橙点 = 控制输出 PWM。MCU 是闭环的中心。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>怎么测、怎么算、怎么调</h4>
+      <ul>
+        <li><b>4 路采样（分压/运放 → ADC）</b>：Vout 用 R1 100k/R6 5.1k 分压 20.6:1；Vbus 用 R2/R7 11:1；Vboost 用 R3/R8 24.26:1；Iout 用 Rsh 0.05 Ω + INA240 ×50。每路都有 RC 低通（如 100 Ω+10 nF，滤掉开关噪声）再进 MCU PA0/PA1/PA4/PA5。</li>
+        <li><b>电压环（CV）</b>：算 Vref − Vout 的误差，经 Type III 补偿（有积分、有零极点，相当于“反应快但不振荡的调节器”）得到 Buck 占空比。稳态时误差≈0，输出=设定值。</li>
+        <li><b>电流环（CC）</b>：如果 Iout 超过限流值（Iset 或 14 W/Vout 或 1 A 取最小），就改由电流环接管，把占空比压下来；电流回落后再平滑交还电压环。<b>类比：限流阀</b>。</li>
+        <li><b>Boost 环</b>：把 Vboost 稳到 65 V（也可设 30/45/60 V）。轻载时进 burst，重载时用前馈+PI；交接给 Buck 前会先稳住 65 V、计时确认。</li>
+        <li><b>状态机（5 个阶段）</b>：上电 → BOOST_SOFT → 稳 65 V/交接 → BUCK_SOFT → RUN。每个阶段有明确进入条件，确保“先有 65 V，再开 Buck”。</li>
+        <li><b>硬件刹车</b>：BKIN 低电平时 STM32 的定时器硬件立刻关掉所有 PWM，不需要软件参与。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>关键数值</h4>
+        <div class="facts">
+          <div class="fact"><b>10 kHz</b><span>控制节拍（100 µs 一次）</span></div>
+          <div class="fact"><b>50 kHz</b><span>PWM 周期（20 µs）</span></div>
+          <div class="fact"><b>2.90 V</b><span>OCP 阈值 ↔ ≈1.16 A</span></div>
+          <div class="fact"><b>0.17 ms</b><span>软件 OVP 动作（≤0.2 ms）</span></div>
+        </div>
+      </div>
+      <div class="terms" style="margin-top:14px">
+        <div class="term"><b>ADC（模数转换）</b>：把“电压/电流大小”变成 MCU 能算的数字（0–4095）。类比：把水表读数抄进账本。</div>
+        <div class="term"><b>闭环反馈</b>：用输出反回来纠正输入。类比：看水位计调阀门，而不是“按经验拧几分钟”。</div>
+        <div class="term"><b>误差放大器 / 补偿</b>：决定“看到误差后调多猛、多快”的规则；调太猛会来回振荡，太慢又跟不上。</div>
+        <div class="term"><b>前馈（feed-forward）</b>：不等误差出现，先按已知的输入/输出关系把占空比给到大概对的位置。类比：看到水压大了先把阀门关小一点。</div>
+        <div class="term"><b>CC / CV</b>：恒流（电流到限值后稳住电流）/ 恒压（稳住电压）。电源两种状态自动切换。</div>
+        <div class="term"><b>状态机</b>：把“开机流程”拆成几个状态，每个状态满足条件才进下一步。类比：开机自检步骤。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CH7 ======================= -->
+<section class="chapter" data-ch="7" data-title="保护怎么保命" data-color="#d0453a" data-hl="b-prot,b-mcu">
+  <div class="kicker">第 7 章 · 硬件快保护 + 软件慢保护</div>
+  <h2>保护怎么保命：两条线，快的拉闸、慢的锁存</h2>
+  <div class="lead">两块“保镖”：<b>硬件保镖（U8 LM393 比较器）</b>不靠软件，一发现过流/过压立刻把 <b>BKIN</b> 拉低，STM32 定时器硬件当场关掉所有 PWM；<b>软件保镖（STM32）</b>每 100 µs 看一眼，超限就锁存故障（m_flt=1）并封波，需要复位才能重来。</div>
+  <div class="stage" data-ch="7"><div class="cap">红点 = 过流/过压信号送到 U8 → 拉低 BKIN → 关断 PWM。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>各种保护分别防什么</h4>
+      <table class="t">
+        <tr><th>保护</th><th>触发条件</th><th>动作</th></tr>
+        <tr><td>硬件 OCP</td><td>输出电流 ≈1.16 A（IOUT_ADC 2.9 V &gt; OCP_TH）</td><td>U8 拉低 BKIN → 全封波 + 固件锁存（仿真 <b>1.56 µs</b> 渐变过载 / <b>1.97 µs</b> 短路；<i>已知偏差：PR-09 要求 ≤1 µs</i>）</td></tr>
+        <tr><td>硬件 OVP</td><td>Vout ≈57.9 V（VOUT_ADC &gt; OVP_REF 2.81 V）</td><td>U8 拉低 BKIN → 锁存（实测峰值 57.94 V 即动作）</td></tr>
+        <tr><td>软件 OVP</td><td>Vout &gt; Vset+2 V（或 58 V 取小）</td><td>固件 1 个 tick 确认即锁存（仿真 0.17 ms ≤0.2 ms）</td></tr>
+        <tr><td>Vboost OVP</td><td>Vboost &gt; 72 V</td><td>锁存（仿真 0.15 ms）</td></tr>
+        <tr><td>Boost 守卫</td><td>Vboost &gt; 66.5 V</td><td>立刻封 Boost 脉冲（66.3 V 释放）</td></tr>
+        <tr><td>Buck 过冲封波</td><td>Vout &gt; Vref + 0.30 V</td><td>暂停 Buck 开关（回到 +0.10 V 内恢复）</td></tr>
+        <tr><td>短路</td><td>输出短路（电流冲过阈值）</td><td>OCP 封波 + 锁存</td></tr>
+      </table>
+      <div class="note">仿真工况：OCP（5 V/2 Ω 过载）、硬件 OVP（Vset 59 V，软件 OVP 关闭）、软件 OVP（12 V 设定、外灌把输出抬过 14 V）、Vboost 72 V（VBOOST 外灌）、短路（12 V 设定、0.4 Ω 负载）。</div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>为什么有“硬件”还要“软件”？</h4>
+        <ul>
+          <li><b>硬件快</b>：比较器+逻辑不经过程序，微秒级反应，防短路炸管。</li>
+          <li><b>软件灵</b>：能判断“设定值+2 V”“Vboost 72 V”这种可配置阈值，还能记下故障码、决定是否锁存、控制屏幕/串口提示。</li>
+          <li><b>BKIN 是“总闸”</b>：U8 两路开漏输出“线与”到 BKIN（R_OCP 10 kΩ 上拉到 3.3 V）；任何一路拉低 → BKIN 低 → STM32 TIM1 硬件刹车 → 4 路 PWM 全关。</li>
+          <li><b>复位后</b>：清除故障后固件重新走软启（先 65 V 再 Buck），不会直接满压输出。</li>
+        </ul>
+      </div>
+      <div class="terms" style="margin-top:14px">
+        <div class="term"><b>比较器（LM393）</b>：比大小。IN+ 比 IN− 高输出就“松开”（高阻），低就“拉低”。类比：自动闸门——水位超过标线就关闸。</div>
+        <div class="term"><b>开漏 + 线与</b>：两个输出都只负责“拉低”，谁都能把同一条线拽低；没人拉时由电阻上拉成高。像两个人都能按“急停按钮”。</div>
+        <div class="term"><b>BKIN / 刹车</b>：STM32 定时器的硬件刹车输入，低电平立即输出全关，软件来不及也挡得住。</div>
+        <div class="term"><b>锁存（latch）</b>：故障后保持“已故障”状态，即使条件消失也不自动恢复，要重新上电/复位，防止反复打嗝。</div>
+        <div class="term"><b>OCP / OVP</b>：过流保护 / 过压保护。</div>
+      </div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="twoimg">
+      <div class="fig"><img src="img/09_ocp_trip.png" alt="硬件 OCP 触发" onerror="this.parentNode.style.display='none'">
+        <div class="fc">硬件 OCP：输出电流 I(Rsh) 冲过阈值 → INA240 输出 IOUT_ADC 上升 → 与 OCP_TH 比较 → BKIN 拉低（此过程约 1.6 µs = 0.0016 ms，即已知偏差项）。</div></div>
+      <div class="fig"><img src="img/10_swovp_trip.png" alt="软件 OVP 触发" onerror="this.parentNode.style.display='none'">
+        <div class="fc">软件 OVP：Vout 被外灌抬过 14 V → m_flt 锁存 → Buck 占空比清零，输出回落。</div></div>
+    </div>
+    <div class="fig"><img src="img/11_hwovp_trip.png" alt="硬件 OVP 触发" onerror="this.parentNode.style.display='none'">
+      <div class="fc">硬件 OVP（Vset=59 V、软件 OVP 关闭）：Vout 升到约 57.8 V 时 U8-7 拉低 BKIN，占空比立刻归零并锁存。</div></div>
+  </div>
+</section>
+
+<!-- ======================= CH8 ======================= -->
+<section class="chapter" data-ch="8" data-title="全过程回放 0–300 ms" data-color="#7b5cd6"
+  data-hl="b-j1,b-f1,b-q7,b-fly,b-rect,b-vbus,b-boost,b-vboost,b-buck,b-rsh,b-f2,b-j2,b-aux,b-mcu,b-prot">
+  <div class="kicker">第 8 章 · 把全过程串起来</div>
+  <h2>全过程回放：0 → 300 ms 发生了什么</h2>
+  <div class="lead">这一章用真实仿真的时间轴，把前面所有章节串成一部“电影”：上电 → 反激起振 → Boost 爬坡 → 交接 → Buck 软启 → 稳态输出 12 V。点击“播放”可以自动逐幕高亮。</div>
+  <div class="stage" data-ch="8"><div class="cap">紫点 = 电流在主功率链路上的完整旅程（从 J1 到 J2）。</div></div>
+  <div class="card">
+    <h4>时间轴（24 V → 12 V / 0.98 A 演示工程，来自 LTspice 实跑）</h4>
+    <div class="timeline" id="tl">
+      <div class="tl" data-i="0"><div class="tt">0–≈21.9 ms</div><div class="tx"><b>① 上电/反激+辅源起振</b>：VIN 0→24 V；反激起振，Vbus 从 0 升到 <b>21.21 V</b>；12V/5V/3.3V 辅源建立；此时 Vboost≈Vbus、Vout=0、占空比全为 0。</div></div>
+      <div class="tl" data-i="1"><div class="tt">21.9–131.3 ms</div><div class="tx"><b>② Boost 软启</b>：参考以 0.4 V/ms 从 22 V 爬到 65 V；Vboost 跟随到 64.5 V；Boost 占空比升到约 <b>0.673</b>（此时 Buck 未开，只有 22 kΩ 泄放电阻）。</div></div>
+      <div class="tl" data-i="2"><div class="tt">131.3–181.4 ms</div><div class="tx"><b>②b 稳 65 V / 交接计时</b>：Vboost 稳在 65 V（纹波约 0.34 Vpp），固件确认后于 181.4 ms 完成交接（m_hoff=1）。</div></div>
+      <div class="tl" data-i="3"><div class="tt">191.4–235.2 ms</div><div class="tx"><b>④ Buck 软启</b>：参考以 0.25 V/ms 从 0 升到 12 V；Vout 跟随上升，Iout 升到 0.98 A；235.2 ms 到 90%。</div></div>
+      <div class="tl" data-i="4"><div class="tt">235.2–261.5 ms</div><div class="tx"><b>④b 到 12 V / 稳住</b>：Vout_term 峰值约 12.08 V（过冲 +81 mV），随后稳到 12 V；261.5 ms 确认进入 RUN。</div></div>
+      <div class="tl" data-i="5"><div class="tt">261.5–300 ms</div><div class="tx"><b>⑤ RUN 稳态</b>：Vout_term=<b>12.00 V</b>、Vboost=<b>65.00 V</b>、Vbus=<b>21.21 V</b>、Iout=<b>0.981 A</b>、BKIN=3.30 V、m_flt=0；效率约 74–77%（随 10 ms 窗口略有差异）。</div></div>
+    </div>
+    <button class="playbtn" id="playbtn">▶ 自动播放全过程</button>
+  </div>
+  <div class="figs">
+    <div class="fig"><img src="img/01_startup_overview.png" alt="启动总览" onerror="this.parentNode.style.display='none'">
+      <div class="fc">LTspice 演示工程 6 个窗格的核心 4 个：VIN/VBUS/VBOOST、VOUT/VOUT_TERM、Boost/Buck 占空比、状态位（bst/handoff/buck_en/run/FLT）。</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h4>看完这份讲解，你应该能回答的 6 个问题</h4>
+    <ul>
+      <li>24 V 从哪个端子进？经过了哪些保护器件？→ J1 → F1 → TVS1 → Q7 → VIN_PROT。</li>
+      <li>反激级为什么能“隔离”？Vbus 为什么是 21.2 V？→ T1 用磁场传能，两侧没有导线直连；TL431+光耦把 Vbus 稳在 21.2 V 作为 Boost 输入。</li>
+      <li>为什么要 65 V？→ Buck 只能降压，要得到 0.5–55 V 必须有一个 ≥55 V 的中间母线（65 V 留裕量）。</li>
+      <li>占空比是什么？12 V 和 55 V 时各多少？→ 开的时间比例；D=Vout/Vboost：12 V→0.185，55 V→0.846。</li>
+      <li>软启为什么慢？→ 让参考缓慢斜坡上升，限制冲击电流/过冲；Boost 0.4 V/ms、Buck 0.25 V/ms。</li>
+      <li>过流/过压时谁保护？→ 硬件 LM393 拉低 BKIN 立即全封波（µs 级）+ 固件锁存；软件 OVP 0.17 ms；复位后重走软启。</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>v4.3 · 14 W 交付基线（原理图 v4.3 + BOM v4.2 + 固件 ECO-022）· 数值来自 LTspice 整机开关级仿真 · 2026-12-20</footer>
+
+<!-- ============ 共享主电路 SVG（每个章节舞台里复用） ============ -->
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const CH=[
+    {t:'0 · 一张图看懂整机', c:'#1f6feb', flows:[[[20,150],[1100,150]]]},
+    {t:'1 · 电从 J1 进来（输入保护）', c:'#e67e22', flows:[[[20,150],[236,150]],[[141,150],[141,210]]]},
+    {t:'2 · 隔离反激级（24→21.2 V）', c:'#d0453a', flows:[[[236,150],[420,150]],[[420,150],[560,150]]]},
+    {t:'3 · 辅源：板子自己供电', c:'#0f9b8e', flows:[[[228,150],[228,258],[188,258],[188,292]],[[276,330],[404,330]]]},
+    {t:'4 · Boost 升压（21.2→65 V）', c:'#e67e22', flows:[[[604,150],[775,150]]]},
+    {t:'5 · Buck 降压（65→0.5–55 V）', c:'#2e9e5b', flows:[[[802,150],[1100,150]]]},
+    {t:'6 · 大脑与神经（采样/控制）', c:'#7b5cd6', flows:[[[579,172],[579,232],[520,232],[520,292]],[[470,292],[470,262],[860,262],[860,194]]]},
+    {t:'7 · 保护怎么保命（BKIN 封波）', c:'#d0453a', flows:[[[954,194],[954,240],[954,292]],[[760,330],[640,330]]]},
+    {t:'8 · 全过程回放 0–300 ms', c:'#7b5cd6', flows:[[[20,150],[1100,150]]]}
+  ];
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function blk(id,x,y,w,h,t1,t2){
+    const lines = t2 ? (Array.isArray(t2)?t2:[t2]) : [];
+    const t1y = y + (lines.length ? 32 : 50);
+    const ls = lines.map((ln,i)=>`<text class="t2" x="${x+w/2}" y="${y+50+i*14}" text-anchor="middle">${esc(ln)}</text>`).join('');
+    return `<g class="blk" id="${id}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>
+      <text class="t1" x="${x+w/2}" y="${t1y}" text-anchor="middle">${esc(t1)}</text>
+      ${ls}
+    </g>`;
+  }
+  function pill(id,x,y,w,t1,t2){
+    return `<g class="pill" id="${id}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="10"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" font-size="11.5" font-weight="700">${esc(t1)}</text><text x="${x+w/2}" y="${y+33}" text-anchor="middle" font-size="11.5" font-weight="700">${esc(t2)}</text></g>`;
+  }
+  function mkSVG(){
+    const main=[];
+    main.push(`<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#7f93a8"/></marker></defs>`);
+    // ---- main chain blocks ----
+    main.push(blk('b-j1',10,106,60,88,'J1','24 V 输入'));
+    main.push(blk('b-f1',80,106,46,88,'F1','保险丝'));
+    main.push(blk('b-q7',156,106,64,88,'Q7','防反接'));
+    main.push(blk('b-fly',236,106,184,88,'② 反激隔离级',['Q1 · T1 · UC3843 253 kHz','RCD 钳位 · TL431+PC817 稳压']));
+    main.push(blk('b-rect',434,106,110,88,'③ 整流滤波',['D1/D2 整流','L1 220µH · C1 470µF']));
+    main.push(pill('b-vbus',550,128,56,'Vbus','21.2 V'));
+    main.push(blk('b-boost',618,106,126,88,'④ Boost 升压',['L2 1mH · Q5 · D5 · C2','把 21.2 V 升到 65 V']));
+    main.push(pill('b-vboost',748,128,56,'Vboost','65 V'));
+    main.push(blk('b-buck',816,106,114,88,'⑤ Buck 降压',['Q6 高边 · D6 续流','L3 2mH · C3 滤波']));
+    main.push(blk('b-rsh',944,106,40,88,'Rsh','0.05Ω'));
+    main.push(blk('b-f2',994,106,34,88,'F2','PTC'));
+    main.push(blk('b-j2',1040,106,60,88,'J2','0.5–55 V'));
+    // wires
+    [[70,150,80,150],[126,150,156,150],[220,150,236,150],[420,150,434,150],[544,150,554,150],
+     [604,150,618,150],[744,150,752,150],[802,150,816,150],[930,150,944,150],[984,150,994,150],[1028,150,1040,150]]
+      .forEach(([x1,y1,x2,y2])=>{main.push(`<line class="wire" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);});
+    // TVS stub
+    main.push(`<line x1="141" y1="150" x2="141" y2="202" stroke="#7f93a8" stroke-width="2"/>`);
+    main.push(`<rect x="132" y="202" width="18" height="20" rx="3" fill="#fff" stroke="#7f93a8" stroke-width="1.4"/>`);
+    main.push(`<text class="wlab" x="155" y="216">TVS1</text>`);
+    main.push(`<line x1="128" y1="228" x2="154" y2="228" stroke="#7f93a8" stroke-width="2"/>`);
+    // labels under main chain
+    main.push(`<text class="wlab" x="300" y="98">VIN_PROT 24 V</text>`);
+    main.push(`<text class="wlab" x="700" y="98">Boost 软启 0.4 V/ms</text>`);
+    main.push(`<text class="wlab" x="862" y="98">PWM 50kHz ← PA10</text>`);
+
+    // ---- row 2 blocks ----
+    main.push(blk('b-aux',100,292,176,78,'⑥ 辅源（自供电）',['PS1 隔离 24V→12V','78M12/78M05 · 3V3']));
+    main.push(blk('b-mcu',404,292,236,78,'⑦ 大脑：U1 STM32F103',['PA11→Boost · PA10→Buck PWM','PA0/1/4/5 ← 4 路 ADC 采样']));
+    main.push(blk('b-prot',760,292,264,78,'⑧ 保护：U8 LM393 → BKIN',['OCP 1.16 A（2.90 V）· 硬件 OVP 57.9 V（2.81 V）','开漏线与 → BKIN 低 = 全部 PWM 立刻关']));
+    // aux feed from input
+    main.push(`<polyline class="wire" points="228,194 228,258 188,258 188,292" stroke="#2e9e5b" marker-end="url(#arr)"/>`);
+    main.push(`<text class="wlab" x="60" y="252" fill="#2e9e5b">24 V → 辅源</text>`);
+    // aux -> mcu / drivers
+    main.push(`<line class="wire" x1="276" y1="330" x2="404" y2="330" stroke="#2e9e5b" marker-end="url(#arr)"/>`);
+    main.push(`<text class="wlab" x="284" y="322" fill="#2e9e5b">12V_SEC / 5V_SEC / 3V3</text>`);
+    // sense bus (blue dashed)
+    main.push(`<polyline class="wire dash" points="954,194 954,240 520,240 520,292" stroke="#1f6feb" marker-end="url(#arr)"/>`);
+    main.push(`<polyline class="wire dash" points="579,172 579,240" stroke="#1f6feb"/>`);
+    main.push(`<polyline class="wire dash" points="777,172 777,240" stroke="#1f6feb"/>`);
+    main.push(`<polyline class="wire dash" points="954,240 954,292" stroke="#1f6feb" marker-end="url(#arr)"/>`);
+    main.push(`<text class="wlab" x="250" y="226" fill="#1f6feb">4 路采样 → ADC：Vout / Iout / Vbus / Vboost（并送保护比较器）</text>`);
+    // PWM (orange dashed)
+    main.push(`<polyline class="wire dash" points="470,292 470,262 860,262 860,194" stroke="#e67e22" marker-end="url(#arr)"/>`);
+    main.push(`<polyline class="wire dash" points="681,262 681,194" stroke="#e67e22" marker-end="url(#arr)"/>`);
+    main.push(`<text class="wlab" x="486" y="276" fill="#e67e22">2 路 PWM（Boost PA11 / Buck PA10）</text>`);
+    // prot -> mcu (BKIN red dashed)
+    main.push(`<line class="wire dash" x1="760" y1="330" x2="640" y2="330" stroke="#d0453a" marker-end="url(#arr)"/>`);
+    main.push(`<text class="wlab" x="652" y="322" fill="#d0453a">BKIN（低 = 全封波）</text>`);
+    // top note
+    main.push(`<text x="12" y="26" font-size="13" fill="#5d6d7e">主功率链（上排）：J1 → 保护 → 反激隔离(21.2 V) → 整流滤波 → Boost(65 V) → Buck(0.5–55 V) → Rsh → F2 → J2</text>`);
+    main.push(`<text x="12" y="46" font-size="13" fill="#5d6d7e">支撑系统（下排）：辅源供电 · 大脑采样与 PWM · 保护比较器 → BKIN</text>`);
+    return main.join('');
+  }
+
+  // build nav + inject svg into every stage
+  const toc=document.getElementById('toc');
+  const secs=[...document.querySelectorAll('.chapter')];
+  secs.forEach((sec,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML=`<span class="n">${sec.dataset.ch}</span><span>${sec.dataset.title}</span>`;
+    b.onclick=()=>show(+sec.dataset.ch);
+    toc.appendChild(b);
+    const st=sec.querySelector('.stage');
+    const svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 1160 396'); svg.setAttribute('id','svg-'+sec.dataset.ch);
+    svg.innerHTML=mkSVG()+`<g id="dots-${sec.dataset.ch}"></g>`;
+    st.insertBefore(svg, st.firstChild);
+  });
+
+  // animated dots state
+  let raf=null, dots=[], current=0, accent='#1f6feb';
+  function segPoint(pts,s){
+    let total=0; const lens=[];
+    for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);lens.push(d);total+=d;}
+    let target=s*total;
+    for(let i=0;i<lens.length;i++){
+      if(target<=lens[i]||i===lens.length-1){
+        const f=lens[i]?Math.max(0,Math.min(1,target/lens[i])):0;
+        return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f, pts[i][1]+(pts[i+1][1]-pts[i][1])*f];
+      }
+      target-=lens[i];
+    }
+    return pts[pts.length-1];
+  }
+  function buildDots(ch){
+    const g=document.getElementById('dots-'+ch); g.innerHTML=''; dots=[];
+    const conf=CH[ch];
+    conf.flows.forEach((pts,fi)=>{
+      const n=Math.max(2,Math.min(6,Math.round(pts.length>0?3:0)+2));
+      for(let k=0;k<n;k++){
+        const c=document.createElementNS(NS,'circle');
+        c.setAttribute('r', k===0?6.5:3.6);
+        c.setAttribute('fill', '#ffffff'); c.setAttribute('stroke', conf.c); c.setAttribute('stroke-width', k===0?2.8:2.0);
+        c.setAttribute('opacity', k===0?1:0.6);
+        c.setAttribute('class','dot');
+        g.appendChild(c);
+        dots.push({el:c, pts, s:(k/n + fi*0.13)%1, speed:55+fi*8, L:null});
+      }
+    });
+  }
+  let lastT=0;
+  function tick(ts){
+    const dt=Math.min(0.05,(ts-lastT)/1000||0.016); lastT=ts;
+    dots.forEach(d=>{
+      // path length
+      let L=0; for(let i=0;i<d.pts.length-1;i++) L+=Math.hypot(d.pts[i+1][0]-d.pts[i][0], d.pts[i+1][1]-d.pts[i][1]);
+      d.s+=dt*d.speed/Math.max(L,1);
+      if(d.s>1) d.s-=1;
+      const [x,y]=segPoint(d.pts,d.s);
+      d.el.setAttribute('cx',x.toFixed(1)); d.el.setAttribute('cy',y.toFixed(1));
+    });
+    raf=requestAnimationFrame(tick);
+  }
+  function show(ch){
+    if(ch===current && document.querySelector('.chapter.active')){ /* still update */ }
+    current=ch;
+    secs.forEach(s=>s.classList.toggle('active', +s.dataset.ch===ch));
+    [...toc.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('active', i===ch));
+    const sec=secs[ch]; const hl=(sec.dataset.hl||'').split(',').filter(Boolean);
+    sec.querySelectorAll('.blk').forEach(b=>b.classList.toggle('hl', hl.includes(b.id)));
+    // accent
+    sec.style.setProperty('--ch', CH[ch].c);
+    buildDots(ch);
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(!raf){ lastT=performance.now(); raf=requestAnimationFrame(tick); }
+    stopTimelinePlay();
+  }
+  // timeline play (ch8)
+  let tlTimer=null;
+  function stopTimelinePlay(){ if(tlTimer){clearInterval(tlTimer); tlTimer=null;} const b=document.getElementById('playbtn'); if(b) b.textContent='▶ 自动播放全过程'; }
+  function startTimeline(){
+    const items=[...document.querySelectorAll('#tl .tl')];
+    let i=0;
+    const step=()=>{
+      items.forEach(x=>x.classList.remove('active'));
+      if(i>=items.length){ clearInterval(tlTimer); tlTimer=null; document.getElementById('playbtn').textContent='▶ 重播全过程'; return; }
+      items[i].classList.add('active');
+      items[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+      i++;
+    };
+    stopTimelinePlay();
+    step();
+    tlTimer=setInterval(step,2400);
+    document.getElementById('playbtn').textContent='■ 停止';
+  }
+  document.getElementById('playbtn').onclick=()=>{
+    if(tlTimer){ stopTimelinePlay(); } else { startTimeline(); }
+  };
+  // keyboard left/right
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      let n=current+(e.key==='ArrowRight'?1:-1);
+      if(n>=0&&n<secs.length) show(n);
+    }
+  });
+  if(/noanim/.test(location.search)) document.body.classList.add('noanim');
+  const hh=(location.hash||'').match(/ch(\d)/);
+  show(hh?+hh[1]:0);
+})();
+</script>
+</body>
+</html>

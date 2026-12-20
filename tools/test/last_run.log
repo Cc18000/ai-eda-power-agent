@@ -560,14 +560,14 @@ OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_pcb_dir_pref.py ===
 .............
 ----------------------------------------------------------------------
-Ran 13 tests in 0.002s
+Ran 13 tests in 0.001s
 
 OK
 === BOM v2.0 产物校验（ECO-012 全立创现货化：88 器件/0603 化/L2L3 锁型/F1·C2C3 库可解析替换/E12-01） ===
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_bom_v20.py ===
 ........................
 ----------------------------------------------------------------------
-Ran 24 tests in 0.024s
+Ran 24 tests in 0.025s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_loops.py ===
@@ -654,3 +654,4 @@ report written: D:\work\AI_EDA\tools\sim\out\eco005_vbus_recheck.md
 report written: D:\work\AI_EDA\tools\sim\out\eco006_report.md
 report written: D:\work\AI_EDA\tools\sim\out\eco007_report.md
 ================ RESULT: ALL_PASS ================
+EXIT=0

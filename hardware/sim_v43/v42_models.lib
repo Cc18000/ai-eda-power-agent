@@ -30,9 +30,12 @@
 
 * ---------------- U2 UC3843 current-mode controller (switch-level behavioural) ----------------
 * terminals: COMP VFB ISENSE RTCT GND OUT VCC VREF ; fixed 253 kHz clock (external RT=6.8k / CT=1nF set the real f)
-.subckt UC3843_V42 COMP VFB ISENSE RTCT GND OUT VCC VREF
+.subckt UC3843_V42 COMP VFB ISENSE RTCT GND OUT VCC VREF PARAMS: SLPP=0
 V_clk clk GND PULSE(0 5 0 10n 10n 50n 3.95257u)
 V_blk blk GND PULSE(0 1 0 10n 10n 150n 3.95257u)
+* ECO-023 D3 slope compensation: buffered CT sawtooth summed into ISENSE via R_slope/C_slope.
+* Effective injection at ISENSE = SLPP volts peak-to-peak, rising during on-time (amount SLPP; 0 = disabled, v4.3 baseline).
+V_slp slp GND PULSE(0 {SLPP} 0 3.93u 10n 10n 3.95257u)
 * VREF 5V after UVLO (8.5V on); supply current 0.5mA startup + 11mA operating + ~18mA gate-drive average
 B_vref VREF GND V=5*0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))
 B_icc VCC GND I=0.5m+29m*0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))
@@ -44,7 +47,7 @@ B_th th GND V=0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))*if(V(COMP,GND)>4.4,1,if(V(COMP,
 D_set clk on DSET
 C_on on GND 200p
 R_on on GND 10Meg
-B_rst on GND I=40m*0.5*(1+tanh((V(ISENSE,GND)-V(th,GND))/0.004))*0.5*(1-tanh((V(blk,GND)-0.5)/0.02))
+B_rst on GND I=40m*0.5*(1+tanh((V(ISENSE,GND)+V(slp,GND)-V(th,GND))/0.004))*0.5*(1-tanh((V(blk,GND)-0.5)/0.02))
 * latch -> gate propagation (effective CS total delay ~150ns incl. external 1k/100pF filter)
 R_del on ond 1k
 C_del ond GND 150p
@@ -89,26 +92,79 @@ B_out OUTI GND V=max(0,V(VDD,GND))*0.5*(1+tanh((V(INA,GND)-1.6)/0.08))
 R_out OUTI OUTA 4
 .ends TC4427_V42
 
-* ---------------- U7 INA240A2 (gain 50 V/V, REF1=REF2=GND) ----------------
+* ---------------- U7 INA241A3 (ECO-023 D5: gain 50, 1.1 MHz, 8 V/us slew; same terminal order as INA240_V42) ----------------
 * terminals: INP INN GND VS REF2 REF1 OUT
-.subckt INA240_V42 INP INN GND VS REF2 REF1 OUT PARAMS: GAIN=50
+.subckt INA241_V42 INP INN GND VS REF2 REF1 OUT PARAMS: GAIN=50
 R_inp INP GND 1Meg
 R_inn INN GND 1Meg
 B_iv VS GND I=2.5m
-B_out OUT GND V=min(V(VS,GND)-0.08, max(0.001, {GAIN}*(V(INP,GND)-V(INN,GND))+0.5*(V(REF1,GND)+V(REF2,GND))))
+B_outi OUTI GND V=min(V(VS,GND)-0.08, max(0.001, {GAIN}*(V(INP,GND)-V(INN,GND))+0.5*(V(REF1,GND)+V(REF2,GND))))
+* 1st-order lag tau = 1/(2*pi*1.1MHz) = 145 ns (R=100 ohm, C=1.45 nF); slew limit 8 V/us = 11.6 mA into 1.45 nF
+B_out OUT GND I=limit((V(OUT,GND)-V(OUTI,GND))/100, -11.6m, 11.6m)
+C_out OUT GND 1.45n
+R_out OUT GND 1G
+.ends INA241_V42
+
+* ---------------- U7 INA240A2 (gain 50 V/V, REF1=REF2=GND) ----------------
+* terminals: INP INN GND VS REF2 REF1 OUT
+* 2026-12-20 PR-09 deviation study: output dynamics added -> SR=2 V/us, BW=400 kHz (1st order).
+* C_o=1nF, G=C*2*pi*BW, current limit = C*SR = 2mA
+.subckt INA240_V42 INP INN GND VS REF2 REF1 OUT PARAMS: GAIN=50 BW=400e3
+R_inp INP GND 1Meg
+R_inn INN GND 1Meg
+B_iv VS GND I=2.5m
+B_id IN_ID GND V=min(V(VS,GND)-0.08, max(0.001, {GAIN}*(V(INP,GND)-V(INN,GND))+0.5*(V(REF1,GND)+V(REF2,GND))))
+C_o o_int GND 1n
+R_o o_int GND 1T
+B_o 0 o_int I=limit({1e-9}*6.283185*{BW}*(V(IN_ID,GND)-V(o_int,GND)), -2m, 2m)
+B_out OUT GND V=max(0,V(o_int,GND))
+R_out OUT GND 1G
 .ends INA240_V42
 
 * ---------------- U8 LM393 dual open-collector comparator ----------------
 * terminals: OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+* 2026-12-20 PR-09 deviation study: tpd = 1.3 us typ (TI LM393DR) added.
+* decision RC: crossing 0.5 at tau*ln2 = 1.3us -> tau=1.875us (C_d=1n, G=0.5333m)
 .subckt LM393_V42 OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
 B_iv VCC GND I=0.8m*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
 * open-collector: output transistor sinks current when V(IN+) < V(IN-); unpowered = high-Z
-* open-collector sink with saturation (~0.1V low): sinks only while output node is above ~0.1V
-B_o1 OUT1 GND I=20m*(0.5*(1-tanh((V(IN1P,GND)-V(IN1M,GND))/0.002)))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT1,GND)-0.12)/0.04))
-B_o2 OUT2 GND I=20m*(0.5*(1-tanh((V(IN2P,GND)-V(IN2M,GND))/0.002)))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT2,GND)-0.12)/0.04))
+B_dec1 dec1 GND V=0.5*(1-tanh((V(IN1P,GND)-V(IN1M,GND))/0.002))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+B_dec2 dec2 GND V=0.5*(1-tanh((V(IN2P,GND)-V(IN2M,GND))/0.002))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+R_dec1 dec1 GND 1G
+R_dec2 dec2 GND 1G
+C_d1 d1 GND 1n
+R_d1 d1 GND 1G
+B_d1 d1 GND I=0.5333m*(V(d1,GND)-V(dec1,GND))
+C_d2 d2 GND 1n
+R_d2 d2 GND 1G
+B_d2 d2 GND I=0.5333m*(V(d2,GND)-V(dec2,GND))
+B_o1 OUT1 GND I=20m*0.5*(1+tanh((V(d1,GND)-0.5)/0.02))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT1,GND)-0.12)/0.04))
+B_o2 OUT2 GND I=20m*0.5*(1+tanh((V(d2,GND)-0.5)/0.02))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT2,GND)-0.12)/0.04))
 C_o1 OUT1 GND 5p
 C_o2 OUT2 GND 5p
 .ends LM393_V42
+
+* ---------------- U8 LMV393 (ECO-023 D5: same pinout as LM393, tpd ~0.35 us) ----------------
+* terminals: OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+* comparator decision (1 = output should sink) when IN+ < IN-; unpowered -> 0.
+* tpd model: 2 mA into 1 nF slews 2 V/us; decision crossing 0.5 after tau*ln2 = 0.35 us (tau = 0.5 us).
+.subckt LMV393_V42 OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+B_iv VCC GND I=0.8m*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+B_dec1 dec1 GND V=0.5*(1-tanh((V(IN1P,GND)-V(IN1M,GND))/0.004))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+B_dec2 dec2 GND V=0.5*(1-tanh((V(IN2P,GND)-V(IN2M,GND))/0.004))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+R_dec1 dec1 GND 1G
+R_dec2 dec2 GND 1G
+C_d1 d1 GND 1n
+R_d1 d1 GND 1G
+B_d1 d1 GND I=2m*(V(d1,GND)-V(dec1,GND))
+C_d2 d2 GND 1n
+R_d2 d2 GND 1G
+B_d2 d2 GND I=2m*(V(d2,GND)-V(dec2,GND))
+B_o1 OUT1 GND I=20m*0.5*(1+tanh((V(d1,GND)-0.5)/0.02))*0.5*(1+tanh((V(OUT1,GND)-0.12)/0.04))
+B_o2 OUT2 GND I=20m*0.5*(1+tanh((V(d2,GND)-0.5)/0.02))*0.5*(1+tanh((V(OUT2,GND)-0.12)/0.04))
+C_o1 OUT1 GND 5p
+C_o2 OUT2 GND 5p
+.ends LMV393_V42
 
 * ---------------- U9/U11 78M12 / 78M05 linear regulators ----------------
 * terminals: IN GND OUT ; VOUT nominal, Rpass, quiescent current IQ, dropout 1.5V

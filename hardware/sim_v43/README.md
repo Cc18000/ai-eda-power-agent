@@ -31,14 +31,14 @@
 | 0–≈22 ms | `V(vin)` 0→24 V（0.2 ms 斜坡）；反激起振并自然软启，`V(vbus)` 从 0 升到 **21.2 V**（约 22 ms 到位，纹波 0.09 Vpp）；`12V_PRI`=12 V、`12V_SEC`=11.97 V、`5V_SEC`=5 V、`5V_MCU`=4.51 V、`3V3`=3.30 V 建立；此时 `Vboost≈Vbus`，`Vout=0` |
 | **21.9 ms** | `m_alive=1` 且 `tboot` 2 ms 到，`m_bst=1` 进入 BOOST_SOFT |
 | 21.9–131.3 ms | Boost 软启：`m_vbref` 以 0.4 V/ms 斜坡 22.2→65 V，`V(vboost)` 跟随到 64.5 V；`m_d5` 升到约 0.67（Buck 未开、仅 22 k 泄放负载，所以 `I(L2)` 很小，≈0.1–0.4 A） |
-| 131.3–181.3 ms | `V(vboost)` 稳在 65 V（纹波 0.3–0.4 Vpp），等待 Boost→Buck 交接条件（`m_hoff` 延时 10 ms 等） |
-| **181.3 ms** | `m_hoff=1`：交接完成，Boost 环路切到 CCM 前馈 + DCM 感知前馈（ECO-020），待 `Vboost≥63.5 V` 持续 10 ms |
+| 131.3–181.4 ms | `V(vboost)` 稳在 65 V（纹波 0.34 Vpp），等待 Boost→Buck 交接条件（`m_hoff` 延时 10 ms 等） |
+| **181.4 ms** | `m_hoff=1`：交接完成，Boost 环路切到 CCM 前馈 + DCM 感知前馈（ECO-020），待 `Vboost≥63.5 V` 持续 10 ms |
 | **191.4 ms** | `m_ben=1` 进入 BUCK_SOFT：`m_vref` 以 **0.25 V/ms（ECO-021）** 从 0 升到 12 V（48 ms）；`m_d6` 0→≈0.19；`I(L3)`/`I(Rsh)` 升到 ≈0.98 A |
-| **235.1 / 239.6 ms** | `V(vout)` 到 10.8 V（90%）/ 11.88 V（99%）；`V(vout_term)` 峰值 12.102 V（过冲 +0.102 V，≤0.2 V 目标） |
-| **261.6 ms** | `m_run=1`（12 V 保持 20 ms 后确认进入 RUN） |
-| 262–300 ms | 稳态：`V(vout_term)=12.0036 V`（末值 11.987 V，纹波 44 mVpp）、`V(vout)=12.102 V`（F2 前）、`V(vboost)=65.016 V`（纹波 0.359 Vpp，最大 65.47 V）、`V(vbus)=21.21 V`（0.119 Vpp）、`I(rsh)=0.982 A`、`I(L2)` 峰值 0.84 A、`I(L3)` 峰值 1.10 A、`V(bkin)=3.30 V`、`m_flt=0` |
+| **235.2 / 239.7 ms** | `V(vout)` 到 10.8 V（90%）/ 11.88 V（99%）；`V(vout_term)` 峰值 12.081 V（过冲 +0.081 V，≤0.2 V 目标；F2 前 `V(vout)` 峰值 12.180 V） |
+| **261.5 ms** | `m_run=1`（12 V 保持 20 ms 后确认进入 RUN） |
+| 262–300 ms | 稳态：`V(vout_term)=12.002 V`（末值 11.996 V，纹波 59 mVpp）、`V(vout)=12.100 V`（F2 前，含 PTC 补偿）、`V(vboost)=65.00 V`（纹波 0.340 Vpp，最大 65.47 V）、`V(vbus)=21.21 V`（0.069 Vpp）、`I(rsh)=0.981 A`、`I(L2)` 峰值 0.82 A、`I(L3)` 峰值 1.10 A、`V(bkin)=3.30 V`、`m_flt=0` |
 
-> 本目录 `.raw` 已用 **ECO-021 最终模型**重跑（0–300 ms）。若你之前打开过旧窗口，请关闭后重新打开 `.asc` 点 Run 或直接打开 `.raw`；注意 Buck 软启现在是 0.25 V/ms（≈235 ms 到 90%），属正常现象。
+> 本目录 `.raw` 已用 **ECO-022 最终模型 + INA240/LM393 真实动态**重跑（0–300 ms）；正常启动/稳态数值不变。若你之前打开过旧窗口，请关闭后重新打开 `.asc` 点 Run 或直接打开 `.raw`；注意 Buck 软启现在是 0.25 V/ms（≈235 ms 到 90%），属正常现象。
 
 `figures/` 内有由该 `.raw` 渲染的 5 张图：**`00_phases_annotated.png`（推荐先看：5 个阶段带中文标注的总览，ECO-021 最终模型）**、`01_startup_overview.png`（VIN/VBUS/VBOOST、VOUT、占空比、状态机）、`02_sense_protection.png`、`03_switching_startup.png`（≈235 ms 开关周期细节）、`03_switching_steady.png`（299 ms 附近开关周期细节）。
 

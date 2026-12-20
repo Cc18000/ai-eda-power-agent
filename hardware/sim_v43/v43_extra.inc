@@ -8,7 +8,7 @@ B_LOAD VOUT_TERM SGND I=V(VOUT_TERM)/(12.2449+(0)*1)
 * SGND (secondary GND) tied to SPICE ground 0 by 0V source (same common-ground convention as ECO-015/016/017; isolation parasitics NOT modelled)
 V_SGND SGND 0 0
 * ---------------- components emitted from the v4.2 netlist ----------------
-* T1 Coilcraft POE40Q-24ED: Lm=27.8uH (corner 27.8), Lk=0.14uH, 1:1, DCR pri 35m / sec 34.5m
+* T1 Coilcraft POE40Q-24ED: Lm=27.8uH, Lk=0.14uH, 1:1, DCR pri 35m / sec 34.5m (sim overrides: Lm=27.8u Lk=0.14u pri 35m / sec 34.5m)
 .param Lm=27.8u Lk=0.14u
 .param Lw={Lm+Lk}
 .param Kc={Lm/(Lm+Lk)}

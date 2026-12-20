@@ -1,0 +1,170 @@
+* v42_models.lib - device + behavioural models for the whole-circuit v4.2 LTspice simulation
+* Every element here is referenced from tools/sim/ltspice/v42/build_v42_full.py.
+* Behavioural IC models are switch-level functional equivalents (no foundry transistor-level models);
+* see docs for the fidelity table and the parts that MUST be confirmed on EVT.
+
+* ---------------- discrete semiconductors (v4.2 parts) ----------------
+* SS310 100V/3A Schottky (C15874, D1/D2/D5/D6/D_RCD)
+.model SS310 D(Is=2e-8 N=1.06 Rs=0.05 Bv=100 Ibv=10u Cjo=220p M=0.42 Vj=0.45 Tt=1n Eg=0.69 Xti=2)
+* 1N4148 (D9 bootstrap)
+.model 1N4148_V42 D(Is=4.5n N=1.8 Rs=0.6 Cjo=4p Bv=100 Ibv=10u)
+* SS36 60V/3A Schottky (D14)
+.model SS36 D(Is=5e-7 N=1.05 Rs=0.028 Cjo=250p M=0.4 Eg=0.69 Xti=2 Bv=60 Ibv=10u)
+* BZT52C12 12V zener (D12, Q7 gate clamp)
+.model BZT52C12 D(Is=1e-14 N=1.05 Rs=5 Cjo=30p Bv=12.0 Ibv=1m)
+* LEDs (D10 red always-on power LED, D11 green run LED)
+.model LED_RED D(Is=1e-20 N=1.8 Rs=8 Eg=1.90 Cjo=10p)
+.model LED_GREEN D(Is=1e-20 N=1.8 Rs=8 Eg=2.05 Cjo=10p)
+* TVS (TVS1 SMBJ28A at VIN_F, TVS6 SMAJ26A at VIN_U9: normal input 22-26V -> no conduction)
+.model TVS_SMBJ28A D(Is=1e-12 N=1.1 Rs=1.5 Cjo=1500p Bv=31.1 Ibv=1m)
+.model TVS_SMAJ26A D(Is=1e-12 N=1.1 Rs=2.0 Cjo=800p Bv=28.9 Ibv=1m)
+* Q7 AOD4185 P-MOS reverse-protection (switch + body diode D=pin2 VIN_F -> S=pin3 VIN_PROT)
+.model SW_PMOS SW(Ron=0.015 Roff=1e9 Vt=2.0 Vh=0.5)
+.model DBODY_PMOS D(Is=1e-7 N=1.3 Rs=0.01 Bv=40 Ibv=10u)
+* Q1/Q5/Q6 IRF540N (same VDMOS model as ECO-015/016/017)
+.model IRF540N_V42 VDMOS(Rg=2.0 Vto=3.3 Kp=22 Lambda=0.01 Rd=45m Rs=25m Rb=5m
++ Cgs=1.4n Cgdmax=0.9n Cgdmin=30p A=0.5 Cjo=1.0n Is=1e-12 N=1.05)
+.model PC817_LED D(Is=2e-19 N=1.9 Rs=8 Cjo=20p)
+.model DSET D(Is=1e-9 N=1 Rs=10 Cjo=5p)
+.model SW_SMP SW(Ron=500 Roff=1G Vt=0.5 Vh=0.1)
+
+* ---------------- U2 UC3843 current-mode controller (switch-level behavioural) ----------------
+* terminals: COMP VFB ISENSE RTCT GND OUT VCC VREF ; fixed 253 kHz clock (external RT=6.8k / CT=1nF set the real f)
+.subckt UC3843_V42 COMP VFB ISENSE RTCT GND OUT VCC VREF PARAMS: SLPP=0
+V_clk clk GND PULSE(0 5 0 10n 10n 50n 3.95257u)
+V_blk blk GND PULSE(0 1 0 10n 10n 150n 3.95257u)
+* ECO-023 D3 slope compensation: buffered CT sawtooth summed into ISENSE via R_slope/C_slope.
+* Effective injection at ISENSE = SLPP volts peak-to-peak, rising during on-time (amount SLPP; 0 = disabled, v4.3 baseline).
+V_slp slp GND PULSE(0 {SLPP} 0 3.93u 10n 10n 3.95257u)
+* VREF 5V after UVLO (8.5V on); supply current 0.5mA startup + 11mA operating + ~18mA gate-drive average
+B_vref VREF GND V=5*0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))
+B_icc VCC GND I=0.5m+29m*0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))
+* error amp saturated (VFB tied to PGND externally): 1mA source into COMP, compliance 4.4V
+B_comp VREF COMP I=1m*tanh((4.4-V(COMP,GND))/0.2)
+* peak-current threshold: Vth = clamp((Vcomp-1.4)/3, 0, 1.0), enabled only when VREF is up
+B_th th GND V=0.5*(1+tanh((V(VCC,GND)-8.5)/0.2))*if(V(COMP,GND)>4.4,1,if(V(COMP,GND)<1.4,0,(V(COMP,GND)-1.4)/3))
+* PWM latch: set by clock pulse, reset when filtered CS > Vth after 150ns blanking
+D_set clk on DSET
+C_on on GND 200p
+R_on on GND 10Meg
+B_rst on GND I=40m*0.5*(1+tanh((V(ISENSE,GND)+V(slp,GND)-V(th,GND))/0.004))*0.5*(1-tanh((V(blk,GND)-0.5)/0.02))
+* latch -> gate propagation (effective CS total delay ~150ns incl. external 1k/100pF filter)
+R_del on ond 1k
+C_del ond GND 150p
+* gate driver output: high = VCC-1.5V (0 when UVLO)
+B_gate gout GND V=max(0,V(VCC,GND)-1.5)*0.5*(1+tanh((V(ond,GND)-2.5)/0.06))
+R_out gout OUT 5
+.ends UC3843_V42
+
+* ---------------- U3 TL431 (TL431A, Ik_min=1mA soft cutoff) ----------------
+.subckt TL431_V42 K REF A PARAMS: GM=0.5 IKB=1m
+B_tl K A I=(0.5*(1+tanh((V(K,A)-2.5)/0.05)))*(GM*tanh(5*(V(REF,A)-2.495+sqrt((V(REF,A)-2.495)*(V(REF,A)-2.495)+1e-10))))*(0.5*(1+tanh(((GM*tanh(5*(V(REF,A)-2.495+sqrt((V(REF,A)-2.495)*(V(REF,A)-2.495)+1e-10))))-IKB)/(0.2*IKB))))
+.ends TL431_V42
+
+* ---------------- U4 PC817C optocoupler (CTR parameter, default 250%) ----------------
+.subckt PC817_V42 AN CAT EMI COL PARAMS: CTR=2.5
+D_led AN CAT PC817_LED
+B_pt COL EMI I={CTR}*I(D_led)*tanh(V(COL,EMI)/0.15)
+C_ce COL EMI 5p
+.ends PC817_V42
+
+* ---------------- U5 IR2110 high/low side driver (only HO channel used) ----------------
+* terminals: VDD VCC COM VSS HIN SD LIN VB VS HO
+.subckt IR2110_V42 VDD VCC COM VSS HIN SD LIN VB VS HO PARAMS: VDD_UV=2.6
+R_hin HIN VSS 1Meg
+R_sd SD VSS 200k
+B_ivdd VDD VSS I=0.5m
+B_ivcc VCC COM I=0.4m
+* high-side gate: on when VCC ok, VB-VS ok, HIN high, SD low
+B_ho HOI COM V=V(VS,COM)+max(0,V(VCC,COM)-1.2)*0.5*(1+tanh((V(HIN,VSS)-2.0)/0.05))*0.5*(1-tanh((V(SD,VSS)-0.8)/0.05))*0.5*(1+tanh((V(VB,VS)-6.0)/0.4))*0.5*(1+tanh((V(VCC,COM)-8.0)/0.3))
+R_ho HOI HO 5
+* high-side quiescent + switching charge from bootstrap (Qg*fsw ~ 3.55mA at 50kHz)
+B_ivb VB VS I=0.1m+3.55m*0.5*(1+tanh((V(HIN,VSS)-2.0)/0.05))
+.ends IR2110_V42
+
+* ---------------- U6 TC4427 dual low-side driver (only OUTA used) ----------------
+* terminals: INA INB VDD GND OUTA
+.subckt TC4427_V42 INA INB VDD GND OUTA
+R_ina INA GND 1Meg
+R_inb INB GND 1Meg
+B_ivdd VDD GND I=2m+4.2m*0.5*(1+tanh((V(INA,GND)-1.6)/0.08))
+B_out OUTI GND V=max(0,V(VDD,GND))*0.5*(1+tanh((V(INA,GND)-1.6)/0.08))
+R_out OUTI OUTA 4
+.ends TC4427_V42
+
+* ---------------- U7 INA241A3 (ECO-023 D5: gain 50, 1.1 MHz, 8 V/us slew; same terminal order as INA240_V42) ----------------
+* terminals: INP INN GND VS REF2 REF1 OUT
+.subckt INA241_V42 INP INN GND VS REF2 REF1 OUT PARAMS: GAIN=50
+R_inp INP GND 1Meg
+R_inn INN GND 1Meg
+B_iv VS GND I=2.5m
+B_outi OUTI GND V=min(V(VS,GND)-0.08, max(0.001, {GAIN}*(V(INP,GND)-V(INN,GND))+0.5*(V(REF1,GND)+V(REF2,GND))))
+* 1st-order lag tau = 1/(2*pi*1.1MHz) = 145 ns (R=100 ohm, C=1.45 nF); slew limit 8 V/us = 11.6 mA into 1.45 nF
+B_out OUT GND I=limit((V(OUT,GND)-V(OUTI,GND))/100, -11.6m, 11.6m)
+C_out OUT GND 1.45n
+R_out OUT GND 1G
+.ends INA241_V42
+
+* ---------------- U7 INA240A2 (gain 50 V/V, REF1=REF2=GND) ----------------
+* terminals: INP INN GND VS REF2 REF1 OUT
+.subckt INA240_V42 INP INN GND VS REF2 REF1 OUT PARAMS: GAIN=50
+R_inp INP GND 1Meg
+R_inn INN GND 1Meg
+B_iv VS GND I=2.5m
+B_out OUT GND V=min(V(VS,GND)-0.08, max(0.001, {GAIN}*(V(INP,GND)-V(INN,GND))+0.5*(V(REF1,GND)+V(REF2,GND))))
+.ends INA240_V42
+
+* ---------------- U8 LM393 dual open-collector comparator ----------------
+* terminals: OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+.subckt LM393_V42 OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+B_iv VCC GND I=0.8m*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+* open-collector: output transistor sinks current when V(IN+) < V(IN-); unpowered = high-Z
+* open-collector sink with saturation (~0.1V low): sinks only while output node is above ~0.1V
+B_o1 OUT1 GND I=20m*(0.5*(1-tanh((V(IN1P,GND)-V(IN1M,GND))/0.002)))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT1,GND)-0.12)/0.04))
+B_o2 OUT2 GND I=20m*(0.5*(1-tanh((V(IN2P,GND)-V(IN2M,GND))/0.002)))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))*0.5*(1+tanh((V(OUT2,GND)-0.12)/0.04))
+C_o1 OUT1 GND 5p
+C_o2 OUT2 GND 5p
+.ends LM393_V42
+
+* ---------------- U8 LMV393 (ECO-023 D5: same pinout as LM393, tpd ~0.35 us) ----------------
+* terminals: OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+* comparator decision (1 = output should sink) when IN+ < IN-; unpowered -> 0.
+* tpd model: 2 mA into 1 nF slews 2 V/us; decision crossing 0.5 after tau*ln2 = 0.35 us (tau = 0.5 us).
+.subckt LMV393_V42 OUT1 IN1M IN1P GND IN2P IN2M OUT2 VCC
+B_iv VCC GND I=0.8m*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+B_dec1 dec1 GND V=0.5*(1-tanh((V(IN1P,GND)-V(IN1M,GND))/0.004))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+B_dec2 dec2 GND V=0.5*(1-tanh((V(IN2P,GND)-V(IN2M,GND))/0.004))*0.5*(1+tanh((V(VCC,GND)-2.5)/0.3))
+R_dec1 dec1 GND 1G
+R_dec2 dec2 GND 1G
+C_d1 d1 GND 1n
+R_d1 d1 GND 1G
+B_d1 d1 GND I=2m*(V(d1,GND)-V(dec1,GND))
+C_d2 d2 GND 1n
+R_d2 d2 GND 1G
+B_d2 d2 GND I=2m*(V(d2,GND)-V(dec2,GND))
+B_o1 OUT1 GND I=20m*0.5*(1+tanh((V(d1,GND)-0.5)/0.02))*0.5*(1+tanh((V(OUT1,GND)-0.12)/0.04))
+B_o2 OUT2 GND I=20m*0.5*(1+tanh((V(d2,GND)-0.5)/0.02))*0.5*(1+tanh((V(OUT2,GND)-0.12)/0.04))
+C_o1 OUT1 GND 5p
+C_o2 OUT2 GND 5p
+.ends LMV393_V42
+
+* ---------------- U9/U11 78M12 / 78M05 linear regulators ----------------
+* terminals: IN GND OUT ; VOUT nominal, Rpass, quiescent current IQ, dropout 1.5V
+.subckt REG78_V42 IN GND OUT PARAMS: VOUT=12 RPASS=0.5 IQ=5m
+* ideal 3-terminal regulator: OUT = min(VOUT, VIN-1.5V); input current copies load current + Iq (no back-feed)
+B_out OUTS GND V=min({VOUT}, max(0, V(IN,GND)-1.5))
+V_sns OUT OUTS 0
+B_in IN GND I=max(0, I(V_sns))+{IQ}*0.5*(1+tanh((V(IN,GND)-2.0)/0.5))
+C_out OUT GND 1u Rser=0.01
+R_out OUT GND 1G
+.ends REG78_V42
+
+* ---------------- PS1 B2412S-2WR3 isolated 24V->12V 2W DC-DC ----------------
+* terminals: VIN PGND SGND VO (pin1 VIN, pin2 PGND, pin4 0V=SGND, pin6 +VO)
+* unregulated: Vout ~ 0.5*Vin, Rout 1.5 ohm, input power = Pout/0.8 + 5mA no-load
+.subckt B2412S_V42 VIN PGND SGND VO
+B_src VOI SGND V=min(13.5, 0.5*V(VIN,PGND))
+R_out VOI VO 1.5
+C_out VO SGND 1u
+B_in VIN PGND I=5m + max(0,I(R_out))*max(0,V(VO,SGND))/(0.8*max(V(VIN,PGND),2))
+.ends B2412S_V42
