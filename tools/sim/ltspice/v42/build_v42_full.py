@@ -180,15 +180,18 @@ class Netlist:
 
     def emit_magnetics(self, cfg):
         lm = cfg.get("lm_uH", 27.8)
-        lk = 0.14
+        lk = cfg.get("lk_uH", 0.14)
+        dcr_p = cfg.get("dcr_pri_mohm", 35.0)
+        dcr_s = cfg.get("dcr_sec_mohm", 34.5)
+        tag = cfg.get("t1_label", "Coilcraft POE40Q-24ED: Lm=27.8uH, Lk=0.14uH, 1:1, DCR pri 35m / sec 34.5m")
         out = [
-            "* T1 Coilcraft POE40Q-24ED: Lm=27.8uH (corner %g), Lk=0.14uH, 1:1, DCR pri 35m / sec 34.5m" % lm,
-            ".param Lm=%gu Lk=%.4gu" % (lm, 0.14),
+            "* T1 %s (sim overrides: Lm=%gu Lk=%gu pri %gm / sec %gm)" % (tag, lm, lk, dcr_p, dcr_s),
+            ".param Lm=%gu Lk=%.4gu" % (lm, lk),
             ".param Lw={Lm+Lk}",
             ".param Kc={Lm/(Lm+Lk)}",
-            f"L_T1P {self.n('T1',1)} {self.n('T1',3)} {{Lw}} Rser=0.035 Rpar=1Meg",
+            f"L_T1P {self.n('T1',1)} {self.n('T1',3)} {{Lw}} Rser={fmt(dcr_p * 1e-3)} Rpar=1Meg",
             f"* T1 secondary: dot pins 9/10 -> SEC_A, return pins 6/7 -> GND (secondary SGND)",
-            f"L_T1S {self.n('T1',9)} {self.n('T1',6)} {{Lw}} Rser=0.0345 Rpar=1Meg",
+            f"L_T1S {self.n('T1',9)} {self.n('T1',6)} {{Lw}} Rser={fmt(dcr_s * 1e-3)} Rpar=1Meg",
             "K_T1 L_T1P L_T1S {Kc}",
         ]
         return out
@@ -197,12 +200,24 @@ class Netlist:
         out = []
         ctr = cfg.get("ctr", 2.5)
         for des, (sub, pins) in IC_PINS.items():
-            nodes = " ".join(self.n(des, p) for p in pins)
+            if des == "U7":
+                sub = cfg.get("u7_model", sub)
+            if des == "U8":
+                sub = cfg.get("u8_model", sub)
+            if des == "U2":
+                sub = cfg.get("u2_model", sub)
+            plist = list(pins)
+            if des == "U8" and cfg.get("ocp_fast"):
+                # ECO-023 D5: OCP comparator senses pre-RS4/C34 I_SENSE (pin2 = IN1-)
+                plist = [("I_SENSE" if p == 2 else p) for p in plist]
+            nodes = " ".join((node(p) if isinstance(p, str) else self.n(des, p)) for p in plist)
             par = IC_PARAMS.get(des, "")
             if des == "U4":
                 par = f"CTR={ctr}"
             if des == "U3":
                 par = DEFAULT_IC_PARAMS["U3"]
+            if des == "U2" and cfg.get("slope_comp_pp"):
+                par = (par + " SLPP=%g" % cfg["slope_comp_pp"]).strip()
             line = f"X{des} {nodes} {sub}"
             if par:
                 line += " PARAMS: " + par
