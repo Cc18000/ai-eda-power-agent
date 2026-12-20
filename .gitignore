@@ -30,5 +30,9 @@ build/
 # test temp outputs (skill unit tests)
 tools/skill/power-design-skill/cases/ut_*/
 
+# LTspice 仿真大二进制产物（瞬态 .raw / 状态 .db 可达数 GB；脚本/网表/json 仍可提交）
+tools/sim/ltspice/**/*.raw
+tools/sim/ltspice/**/*.db
+
 # regression evidence log (tracked despite *.log)
 !tools/test/last_run.log
