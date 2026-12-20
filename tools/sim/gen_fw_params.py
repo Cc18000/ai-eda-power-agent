@@ -93,7 +93,7 @@ def main() -> int:
     L.append("#define PRECHARGE_TIMEOUT_MS    300u")
     L.append("#define BYPASS_SETTLE_MS        20u")
     L.append("#define BOOST_SOFT_RAMP_MV_PER_MS   400u  /**< 0.4V/ms，约 109ms 到 65V */")
-    L.append("#define BUCK_SOFT_RAMP_MV_PER_MS    500u  /**< ECO-003 D2：0.5V/ms（原 1V/ms） */")
+    L.append("#define BUCK_SOFT_RAMP_MV_PER_MS    250u  /**< ECO-021：0.25V/ms（原 ECO-003 D2 0.5V/ms）抑制启动过冲 */")
     L.append("#define BUCK_SET_RAMP_MV_PER_MS     500u  /**< RUN 内设定斜坡 0.5V/ms */")
     L.append("#define VBOOST_SET_RAMP_MV_PER_MS   100u  /**< RUN 内 VB 斜坡 0.1V/ms */")
     L.append(f"#define BUCK_SOFT_ILIM_MA       {BUCK_SOFT_ILIM_MA}u      /**< ECO-003 D2 + ECO-017：软启限流上限 1.0A（12V/5V 1A 冷启，R-03 关闭）；总限流 min(Iset, 1A, 14W/Vout) */")

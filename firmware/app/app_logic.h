@@ -98,7 +98,7 @@ typedef enum {
 #define BOOST_SOFT_RAMP_MV_PER_MS 400u       /**< Boost 软启参考斜率 0.4V/ms */
 #endif
 #ifndef BUCK_SOFT_RAMP_MV_PER_MS
-#define BUCK_SOFT_RAMP_MV_PER_MS 500u        /**< Buck 软启参考斜率（ECO-003 D2：0.5V/ms） */
+#define BUCK_SOFT_RAMP_MV_PER_MS 250u        /**< Buck 软启参考斜率（ECO-021：0.25V/ms；原 ECO-003 D2 0.5V/ms） */
 #endif
 #ifndef BUCK_SET_RAMP_MV_PER_MS
 #define BUCK_SET_RAMP_MV_PER_MS 500u         /**< RUN 内 Vset 斜坡 0.5V/ms */
@@ -265,7 +265,7 @@ typedef enum {
 #endif
 
 /* 保护连续计数（10kHz tick） */
-#define APP_VOUT_OVP_COUNT      2u           /**< Vout OVP 连续 2 次（200us） */
+#define APP_VOUT_OVP_COUNT      1u           /**< ECO-021：Vout OVP 连续 1 次（100us）——满足 PR-09 软件 OVP 动作≤200µs（含 ADC 滤波） */
 #define APP_VBOOST_OVP_COUNT    3u           /**< Vboost OVP 连续 3 次（300us） */
 #define APP_VBUS_FLT_COUNT      10u          /**< Vbus UVLO/OVP 连续 10 次（1ms） */
 #define APP_OCP_SW_COUNT        50u          /**< 软件 OCP >1.25A 连续 50 次（5ms） */
@@ -302,7 +302,7 @@ typedef enum {
 #define BUCK_OVERSHOOT_GUARD_MV   300u       /**< Vout > vref_comp + 300mV → 立即 duty=0（抑制 burst），锁存 ovs_suspend */
 #endif
 #ifndef BUCK_OVERSHOOT_RELEASE_MV
-#define BUCK_OVERSHOOT_RELEASE_MV 100u       /**< Vout < vref_comp + 100mV → 解除 ovs_suspend，恢复 Type III（回差 200mV） */
+#define BUCK_OVERSHOOT_RELEASE_MV 20u        /**< ECO-021：Vout < vref_comp + 20mV 才解除 ovs（原 100mV）；避免 ADC 滤波滞后导致卸负载时 OVS 反复触发极限环 */
 #endif
 
 /* CC 电流环 PI（增量式）：d_i += (KP_Q8·Δe + KI_Q8·e)/256，e 单位 mA，d 单位 Q16
@@ -311,10 +311,11 @@ typedef enum {
  *   KI = 0.03*65536/1000 = 1.97 Q16/mA/tick → Q8 = 503
  * ⚠ 仅按仿真取值移植，EVT 实测需复核（CC 带宽 100–200Hz） */
 #ifndef APP_CC_KP_Q8
-#define APP_CC_KP_Q8 2516
+/* ECO-022: CC 进入/退出阈值（比例 1.5%×Ilim，下限 2mA；退出为 2/3 阈值）：避免负载恰为限流点时 CC/CV 抖动、CV 环被冻结导致 LC 振铃恢复慢 */
+#define APP_CC_KP_Q8 503
 #endif
 #ifndef APP_CC_KI_Q8
-#define APP_CC_KI_Q8 503
+#define APP_CC_KI_Q8 42
 #endif
 
 /* ====================================================================== */
@@ -419,6 +420,7 @@ typedef struct {
     int32_t cc_duty_q16;           /**< CC 环当前占空比（Q16） */
     int32_t cc_e_prev_ma;          /**< CC 环上一拍误差（mA） */
     uint8_t buck_in_cc;            /**< 1=CC 接管中（电压环冻结） */
+    uint16_t cc_hyst_ma;           /**< ECO-022：本 tick CC 进入门槛（1.5%×Ilim，≥2mA）；退出阈值 = 2/3 */
     uint8_t buck_burst;            /**< 1=轻载 burst 模式 */
     uint8_t buck_suspend;          /**< 1=burst 内暂停脉冲 */
     uint8_t buck_ovs_suspend;      /**< 1=E7-10 CV 输出过冲封波（RUN/BUCK_SOFT；Vout>vref_comp+300mV） */

@@ -215,6 +215,9 @@ static void enter_state(app_logic_ctx_t *c, app_state_t s)
         break;
     case APP_ST_BUCK_SOFT:
         c->vref_mv = 0;
+        /* ECO-020: 交接后 Boost 在空载 DCM 下积分器已卷到负值（≈-0.5 duty），进入 BUCK_SOFT 时清零使其回到
+         * CCM 前馈占空比（d_ff），避免带载软启时 Vboost 崩塌/恢复过冲误触软件 OVP（整机 LTspice 发现） */
+        ps_biquad_reset(&c->boost_v);
         ps_biquad_reset(&c->buck_v);
         c->buck_y_q16 = 0;
         c->buck_bias_q16 = 0;
@@ -521,6 +524,25 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         uint64_t ff = (((uint64_t)vref_comp) << 16) / (uint64_t)in->vboost_mv;
         d_ff = (ff > APP_BUCK_FF_MAX_Q16) ? APP_BUCK_FF_MAX_Q16 : (uint32_t)ff;
     }
+    /* ---- ECO-021：DCM 感知前馈 d_ff_loop = min(d_ff_CCM, D_dcm(i_load_est + 软启电容电流)) ----
+     * 空载/轻载下 CCM 前馈 vref/Vboost 远大于 DCM 所需占空比（空载 0.185 vs ≈0.03），软启结束
+     * 积分器无法瞬间退饱和 → 输出过冲 0.3V 触发 OVS，OVS 封波期间自举电容失电死锁。
+     * 与 Boost ECO-020 同法：D_dcm = sqrt(200·I_mA·Vout_mV / (Vboost_mV−Vout_mV)^2)（L=2mH, f=50kHz）。
+     * 重载时 D_dcm>d_ff，自动回到 CCM 前馈；软启斜坡期间计入 C3 充电 60mA（240µF×0.25V/ms）。 */
+    uint32_t d_ff_loop = d_ff;
+    {
+        uint32_t iload_ma = (uint32_t)((c->buck_i_load_est_q8 > 0 ? c->buck_i_load_est_q8 : 0) + 128) >> 8;
+        uint32_t i_eff = iload_ma;
+        if (c->state == APP_ST_BUCK_SOFT && c->vref_mv < vset) i_eff += 60u;
+        if (in->vboost_mv > in->vout_mv + 1000u && i_eff > 0u) {
+            uint64_t dv = (uint64_t)(in->vboost_mv - in->vout_mv);
+            uint64_t num = (uint64_t)200u * (uint64_t)i_eff * (uint64_t)in->vout_mv;
+            uint64_t d2q16 = (num << 16) / (dv * dv);
+            if (d2q16 > 65536ULL) d2q16 = 65536ULL;
+            uint32_t ddcm = (uint32_t)isqrt_u64(d2q16 << 16);
+            if (ddcm < d_ff_loop) d_ff_loop = ddcm;
+        }
+    }
 
     /* ---- E7-10 输出过冲封波（仅在 CV 路径；RUN 与 BUCK_SOFT 共用 buck_control）----
      * vout > vref_comp + 300mV → 立即封波 duty=0（抑制 burst 小脉冲）并锁存 ovs_suspend；
@@ -586,7 +608,12 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
     o->buck_ovs_suspend = c->buck_ovs_suspend;
 
     if (c->buck_ovs_suspend) {
-        /* E7-10：立即封波（不经 slew，抑制 burst 脉冲）；冻结 biquad，解除后继续 Type III */
+        /* E7-10：立即封波（不经 slew，抑制 burst 脉冲）；
+         * ECO-021：封波期间复位电压环积分（buck_v/bias/y），解除后从 d_ff 重新起步。
+         * 原"冻结 biquad"会在轻载 0.1A 卸负载/空载启动时保留过高的积分量，解除后再次过冲 → 约 1kHz 极限环。 */
+        ps_biquad_reset(&c->buck_v);
+        c->buck_bias_q16 = 0u;
+        c->buck_y_q16 = 0u;
         c->buck_duty_prev_q16 = 0u;
         o->buck_duty_q16 = 0u;
         o->mode_cv = 1u;
@@ -613,12 +640,23 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
     err_mv = (int32_t)vref_comp - (int32_t)in->vout_mv;   /* E7-03：CV 误差用补偿后参考 */
     e_i = (int32_t)ilim_ma - (int32_t)in->iout_ma;
 
+    /* ECO-022：CC 进出阈值（1.5%×Ilim，下限 2mA；退出阈值 2/3）
+     * 负载恰为限流点（如 12V/1.0A、Iset=1.0A）时，若无门槛，iout 纹波会使 CC/CV 每拍切换：
+     * CC 期间 CV 环被冻结，LC 谐振（Q≈4）无阻尼 -> ±0.2V 恢复 5.4ms（PR-07 目标 ≤5ms）。
+     * 加 1.5% 进入门槛后，稳态仍在 Ilim（CC 环 PI 把 e_i 调回 0，PR-08 精度不变），
+     * 仅抑制边界抖动；1A 阶跃恢复降到 2.6ms。 */
+    {
+        int32_t cc_h = (int32_t)(((uint32_t)ilim_ma * 3u) / 200u);
+        if (cc_h < 2) cc_h = 2;
+        c->cc_hyst_ma = (uint16_t)cc_h;   /* 供本 tick 判据使用（进入 -cc_h，退出 +2/3·cc_h） */
+    }
+
     if (!c->buck_in_cc) {
         /* ---- 电压环：Type III；饱和时条件冻结（条件积分抗饱和） ---- */
         ps_biquad_t backup = c->buck_v;
         int32_t e_in = q16_mul((int32_t)k, mv_to_q16(err_mv));
         int32_t y = ps_biquad_step_q31(&c->buck_v, e_in);
-        int64_t raw = (int64_t)d_ff + (int64_t)c->buck_bias_q16 + (int64_t)y;
+        int64_t raw = (int64_t)d_ff_loop + (int64_t)c->buck_bias_q16 + (int64_t)y;
         int32_t d_v;
 
         if (raw > (int64_t)dmax) {
@@ -631,14 +669,14 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
             d_v = (int32_t)raw;
         }
         /* 记录有效环路输出，供 CC 冻结期间重构 d_v */
-        c->buck_y_q16 = sat_i32((int64_t)d_v - (int64_t)d_ff - (int64_t)c->buck_bias_q16);
+        c->buck_y_q16 = sat_i32((int64_t)d_v - (int64_t)d_ff_loop - (int64_t)c->buck_bias_q16);
 
         /* CC 环跟踪（bumpless）：CV 时 d_i 跟随 d_v */
         c->cc_duty_q16 = d_v;
         c->cc_e_prev_ma = e_i;
 
-        if (e_i < 0) {
-            /* 电流超过限值：进入 CC，电压环冻结 */
+        if (e_i < -(int32_t)c->cc_hyst_ma) {
+            /* 电流超过限值+门槛：进入 CC，电压环冻结 */
             c->buck_in_cc = 1;
             int32_t delta = (int32_t)(((int64_t)APP_CC_KI_Q8 * (int64_t)e_i) / 256);
             int32_t nd = clamp_i32(sat_i32((int64_t)d_v + (int64_t)delta), 0, dmax);
@@ -650,7 +688,7 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         }
     } else {
         /* ---- CC 模式：电压环冻结；增量式 PI ---- */
-        int32_t d_v = clamp_i32(sat_i32((int64_t)d_ff + (int64_t)c->buck_bias_q16 + (int64_t)c->buck_y_q16), 0, dmax);
+        int32_t d_v = clamp_i32(sat_i32((int64_t)d_ff_loop + (int64_t)c->buck_bias_q16 + (int64_t)c->buck_y_q16), 0, dmax);
         int32_t de = e_i - c->cc_e_prev_ma;
         int32_t delta = (int32_t)(((int64_t)APP_CC_KP_Q8 * (int64_t)de +
                                    (int64_t)APP_CC_KI_Q8 * (int64_t)e_i) / 256);
@@ -658,12 +696,13 @@ static void buck_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logic
         c->cc_duty_q16 = nd;
         c->cc_e_prev_ma = e_i;
 
-        if (e_i >= 0 && nd >= d_v) {
+        if (e_i >= (int32_t)((c->cc_hyst_ma * 2u) / 3u) && nd >= d_v) {
+            /* ECO-022：退出 CC 需电流回落到限值以下 2/3 门槛（1A 时 10mA） */
             /* 电流回落且 CC 不再要求更低占空比：无扰回 CV（从当前占空比起步） */
             c->buck_in_cc = 0;
             ps_biquad_reset(&c->buck_v);
             c->buck_y_q16 = 0;
-            c->buck_bias_q16 = sat_i32((int64_t)nd - (int64_t)d_ff);
+            c->buck_bias_q16 = sat_i32((int64_t)nd - (int64_t)d_ff_loop);
             d_cmd = nd;
         } else {
             d_cmd = nd;
@@ -736,6 +775,32 @@ static uint32_t boost_burst_dp_q16(uint32_t vbref, uint32_t vbset, uint32_t vbus
 }
 
 /**
+ * @brief ECO-020：DCM 感知的 Boost 前馈占空比上限（min(d_ff_CCM, sqrt(p_inst/kp))）
+ * @details 与 boost_burst_dp_q16 同一功率-占空比模型（kp=0.5·vv/(vv−vbus)·vbus²·TSW/L），
+ *          但直接用瞬时负载功率 p_inst（含 ECO-020 Buck 损耗项），不乘 2、不做 0.35/2.0W 限幅。
+ *          轻载 DCM 时给出正确的低占空比（≈0.17@空载），CCM 重载时 sqrt 项>d_ff_CCM，取 d_ff_CCM。
+ */
+static uint32_t boost_dcm_dff_q16(uint32_t vbref_mv, uint32_t vbus_mv, uint32_t p_inst_q8, uint32_t dff)
+{
+    uint32_t vv, vb;
+    uint64_t num, den, ratio_q16;
+    uint32_t dp;
+
+    if (p_inst_q8 < 6553u) p_inst_q8 = 6553u;       /* 下限 0.1W，避免除零/抖动 */
+    vv = (vbref_mv < APP_BOOST_K_SCHED_MIN_MV) ? APP_BOOST_K_SCHED_MIN_MV : vbref_mv;
+    vb = (vbus_mv < 1000u) ? 1000u : vbus_mv;
+    if (vv <= vb + 100u) return dff;
+    num = (uint64_t)p_inst_q8 * (uint64_t)(vv - vb) * 25600000ULL;
+    den = (uint64_t)vv * (uint64_t)vb * (uint64_t)vb;
+    if (den == 0u) return dff;
+    ratio_q16 = num / den;
+    if (ratio_q16 > 65536ULL) ratio_q16 = 65536ULL;
+    dp = isqrt_u64(ratio_q16 << 16);
+    if (dp > dff) dp = dff;
+    return dp;
+}
+
+/**
  * @brief Boost 单 tick 控制：计算 CH4 占空比/守卫/burst，写入 out
  * @param c           逻辑上下文
  * @param in          输入（Vbus/Vboost/Vout/Iout）
@@ -756,6 +821,7 @@ static void boost_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logi
     uint32_t k_eff;
     uint32_t vbbase;
     uint32_t dp_q16 = 0;
+    int32_t p_inst_q8 = 0;      /* ECO-020: 瞬时负载功率估计（含 Buck 损耗），供 DCM 感知前馈用 */
 
     /* ---- E5-29 负载功率估计：p_inst = Vboost²/R4(22k) + Vout×Iout ----
      * sim：p_inst = vo²/rtot = vo²/rpre + vo²/rload（22k 泄放 + 负载功率）；
@@ -764,8 +830,15 @@ static void boost_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logi
         uint64_t vb = (uint64_t)in->vboost_mv;
         uint64_t p_bleed_mw = (vb * vb) / ((uint64_t)APP_BOOST_BLEED_R_OHM * 1000ULL);
         uint64_t p_out_mw = ((uint64_t)in->vout_mv * (uint64_t)in->iout_ma) / 1000u;
-        uint64_t p_sum = p_bleed_mw + p_out_mw;
-        int32_t p_inst_q8;
+        /* ECO-020: Buck 导通损耗估计（D6 续流 Vf≈0.5V + 回路 0.55Ω）。0.5V/1A 时 Buck 效率仅约 30%，
+         * 原 p_inst=vout*iout 低估约 1W，Boost 误判<1.0W 留在 burst 且 p_tgt 偏低 -> Vboost 缓降 */
+        uint64_t iout = (uint64_t)in->iout_ma;
+        uint64_t p_loss_mw = (iout * 500ULL) / 1000ULL + (iout * iout * 550ULL) / 1000000ULL;
+        /* ECO-020/021: BUCK_SOFT 斜坡期 Buck 输出电容充电功率 Vout·C3·(0.25V/ms)（C3≈240µF → 0.06A），
+         * 否则 Boost 前馈/负载估计漏算该功率，高设定（55V/59V）带载软启时 Vboost 下陷并激起 L2 电流尖峰 */
+        uint64_t p_cap_mw = (c->state == APP_ST_BUCK_SOFT)
+                                ? (((uint64_t)in->vout_mv * 60ULL) / 1000ULL) : 0ULL;
+        uint64_t p_sum = p_bleed_mw + p_out_mw + p_loss_mw + p_cap_mw;
         if (p_sum > 60000ULL) p_sum = 60000ULL;      /* 限幅防溢出（远大于 14W 量程） */
         p_inst_q8 = (int32_t)(p_sum << 8);
         c->boost_p_est_q8 = ema_q8(c->boost_p_est_q8, p_inst_q8, APP_BOOST_LOAD_EMA_ALPHA_Q16);
@@ -869,6 +942,11 @@ static void boost_control(app_logic_ctx_t *c, const app_logic_in_t *in, app_logi
         if (c->vbref_mv > in->vbus_mv) {
             uint64_t ff = (((uint64_t)(c->vbref_mv - in->vbus_mv)) << 16) / (uint64_t)c->vbref_mv;
             d_ff = (ff > APP_BOOST_FF_MAX_Q16) ? APP_BOOST_FF_MAX_Q16 : (uint32_t)ff;
+        }
+        /* ECO-020: 交接后（soft_gain=0）前馈取 CCM 前馈与 DCM 功率前馈的较小值，避免空载/轻载 DCM 下
+         * 前馈过大导致积分器卷负、带载时 Vboost 崩塌；重载时 sqrt 项 > d_ff，自动回到 CCM 前馈 */
+        if (!soft_gain) {
+            d_ff = boost_dcm_dff_q16(c->vbref_mv, in->vbus_mv, (uint32_t)(p_inst_q8 > 0 ? p_inst_q8 : 0), d_ff);
         }
 #endif
         e_in = q16_mul((int32_t)k_eff, mv_to_q16(err_mv));
@@ -1059,6 +1137,9 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
                 if (ms_tick && c->boost_handoff_ms < 0xFFFFu) c->boost_handoff_ms++;
                 if (c->boost_handoff_ms >= BOOST_HANDOFF_TIME_MS) {
                     c->boost_handoff_done = 1u;   /* soft_gain_off：k_eff 回调度 K_nom */
+                    /* ECO-020: 交接瞬间同时复位 Boost 环路（切换 K×18→K_nom 且前馈切到 DCM 感知 d_ff），
+                     * 否则软启段 DCM 卷下的负积分在 K 段/带载后被带入造成 Vboost 崩塌 */
+                    ps_biquad_reset(&c->boost_v);
                     c->stable_ms = 0u;
                     just_handoff = 1u;
                 }
@@ -1095,6 +1176,7 @@ void app_logic_step(app_logic_ctx_t *ctx, const app_logic_in_t *in, app_logic_ou
         o->bypass = 1;
         o->boost_en = 1;
         o->buck_en = 1;
+        /* ECO-021：BUCK_SOFT 全程 0.25V/ms（宏 BUCK_SOFT_RAMP_MV_PER_MS） */
         ramp_toward(&c->vref_mv, vset, BUCK_SOFT_RAMP_MV_PER_MS, &c->ramp_acc_v);
         ramp_toward(&c->vbref_mv, vbset, VBOOST_SET_RAMP_MV_PER_MS, &c->ramp_acc_vb);
         boost_control(c, in, o, vbset, 0u, 0u);
