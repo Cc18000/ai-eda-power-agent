@@ -55,7 +55,7 @@ rule_check: 23/23 PASS
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/skill/power-design-skill/tests -p test_*.py ===
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 0.033s
+Ran 8 tests in 0.010s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/bom/gen_bom.py ===
@@ -104,7 +104,7 @@ written D:\work\AI_EDA\firmware\app\app_ctrl_params.h
 == 27 checks, 0 failed ==
 === compile & run app logic host test ===
 == app_logic host tests (ECO-003 D1-D4 + ECO-005 E5-28..31 + ECO-006 E6-02/03 + ECO-007 E7-03/04/05/10) ==
-macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
+macros: BUCK_SOFT_RAMP=250mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
 [PASS] INIT: 4ms 时仍在 INIT（自检 50ms 未到）
 [PASS] INIT: 全部输出关闭、PB14=0
 [PASS] INIT: 49.9ms 仍未进入 INV_START
@@ -135,10 +135,7 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
 [PASS] BYPASS 复核失败: 逆变/MOE/PB14 全关
 [PASS] Vout OVP 用例: 到达 RUN
 [PASS] Vout OVP: Vout==Vset+2.0V 不触发（严格大于）
-[PASS] Vout OVP: 第 1 次越限仅计数
-[PASS] Vout OVP: 恢复到阈值内计数清零
-[PASS] Vout OVP: 连续第 1 次不触发
-[PASS] Vout OVP: 连续 2 次（200us）-> FAULT(VOUT_OVP)
+[PASS] Vout OVP: 1 次越限（100us）-> FAULT(VOUT_OVP)
 [PASS] Vout OVP: FAULT 立即关 Buck/Boost/逆变、PB14=0（含回调）
 [PASS] Vboost OVP 用例: 到达 RUN
 [PASS] Vboost OVP: Vboost==Vbset+3V 不触发
@@ -250,13 +247,13 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
 [PASS] D4: Vboost=Vset+300mV -> 暂停 Boost 脉冲（duty=0，回调写0）
 [PASS] D4: Vboost=Vset-299mV 仍在滞回带内，保持封波
 [PASS] D4: Vboost=Vset-300mV -> 恢复 burst 脉冲（duty>0）
-[PASS] D4: p_est=1.512W（含 22k 泄放 0.192W）> 1.5W -> 退出 Boost burst 回 Type III
-[PASS] D4 边界: p_est=1.500W 保持 burst（严格大于 1.5W 才退出）
-[PASS] D4 边界: p_est=1.008W 不进入 burst（严格小于 1.0W）
-[PASS] D4: p_est=0.996W < 1.0W -> 进入 Boost burst
+[PASS] D4: p_est=1.511W（含 22k 泄放+Buck 损耗）> 1.5W -> 退出 Boost burst 回 Type III
+[PASS] D4 边界: p_est≈1.498W 保持 burst（严格大于 1.5W 才退出）
+[PASS] D4 边界: p_est≈1.007W 不进入 burst（严格小于 1.0W）
+[PASS] D4: p_est≈0.994W < 1.0W -> 进入 Boost burst
 [PASS] Boost EMA 用例: 到达 RUN
 [PASS] D4 EMA: τ=2ms，1ms(0.5τ) 后 p_est≈549mW（450..650mW）
-[PASS] D4 EMA: 20ms(10τ) 后 p_est 收敛到 1.392W ±1%
+[PASS] D4 EMA: 20ms(10τ) 后 p_est 收敛到 1.448W ±1%
 [PASS] D4 脉冲: p_est≈0 -> p_tgt clamp 下限 0.35W，dp=sqrt(0.35/kp)
 [PASS] D4 脉冲: p_est=1.2W -> p_tgt clamp 上限 2.0W，dp=sqrt(2.0/kp)
 [PASS] 包络用例: 30V 到达 RUN
@@ -378,7 +375,7 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
 [PASS] E7-05 阈值边界用例2: 到达 RUN
 [PASS] E7-05 边界: BKIN + Vout=56001mV（>56V）-> HW_OVP
 [PASS] E7-05 跨 tick 用例: 到达 RUN
-[PASS] E7-05: 前 1 tick Vout=57V 无 BKIN -> 仅累计软件 Vout OVP 1 次（未锁存）
+[PASS] E7-05: 前 1 tick Vout=12V 无 BKIN -> 不触发软件 Vout OVP（计数=1）
 [PASS] E7-05: BKIN tick 最近 Vout=57V -> HW_OVP(0x0D)（优先于软件 Vout OVP）
 [PASS] E7-05 跨 tick 用例2: 到达 RUN
 [PASS] E7-05: BKIN tick 最新 Vout=12V -> HW_OCP(0x01)（用最近 tick 采样，不复用旧高值）
@@ -423,7 +420,7 @@ macros: BUCK_SOFT_RAMP=500mV/ms BUCK_SOFT_ILIM=1000mA BOOST_SOFT_K_MULT=18
 [PASS] app_logic_fault: 外部置 FAULT 并锁存故障码
 [PASS] app_logic_fault: 回调立即全关
 [PASS] app_logic_fault: 已锁存时保留原故障码
-== 318 checks, 0 failed ==
+== 315 checks, 0 failed ==
 === compile & run bsp/cmd/control/adc host test (HAL 桩: 非真实 HAL) ===
 == bsp/cmd/control/adc host tests (ECO-005 E5-27/32/33/34) ==
 [PASS] bsp_uart_parse: 33 例边界/非法值全部匹配（GET/SET V/I/VB/RATE/OUT/CSV/空行/超精度）
@@ -542,7 +539,7 @@ OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_pcb_probe.py ===
 .............................
 ----------------------------------------------------------------------
-Ran 29 tests in 0.003s
+Ran 29 tests in 0.002s
 
 OK
 === pcb 探针 Step 2.8（官方极速自动布线器 ULTRA_FAST 作业模型产物校验） ===
@@ -570,12 +567,12 @@ OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe -m unittest discover -s tools/test -p test_bom_v20.py ===
 ........................
 ----------------------------------------------------------------------
-Ran 24 tests in 0.033s
+Ran 24 tests in 0.024s
 
 OK
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_loops.py ===
 Bode pass 65/65; Step pass 13/13
-written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, eco007_report.md, eco007_results.json, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json
+written: _prelim_design.json, bode_boost.png, bode_buck.png, boost_burst_waveforms.png, buck_boost_ripple.png, eco003_params.json, eco003_report.md, eco005_vbus_recheck.md, eco006_report.md, eco006_results.json, eco007_report.md, eco007_results.json, l2_tol_check.json, l2_tol_report.md, loop_params.json, loop_params_discrete.json, sim_report.md, sim_results.json, startup_waveforms.png, step_responses.png, system_report.md, system_results.json
 === D:/work/date/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/sim/sim_system.py ===
 [precharge] 1.4433333333333331 32.5509619223214
 [envelope] True
