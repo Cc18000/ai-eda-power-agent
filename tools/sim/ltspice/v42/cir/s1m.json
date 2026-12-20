@@ -1,0 +1,38 @@
+{
+ "name": "s1m",
+ "cfg": {
+  "vin": 24.0,
+  "vset": 12.0,
+  "iset": 1.0,
+  "iload": 1.0,
+  "mode": "steady",
+  "tstop": 0.001,
+  "maxstep": "50n",
+  "ctr": 2.5,
+  "l2_scale": 1.0,
+  "lm_uH": 27.8,
+  "legacy_start": 0,
+  "ic": [
+   "V(FB_REF)=2.495",
+   "V(OPTO_K)=3.2",
+   "V(OPTO_A)=3.9",
+   "V(UC_COMP)=2.2",
+   "V(m_tboot)=21",
+   "V(m_bst)=1",
+   "V(m_vbr)=42.8",
+   "V(m_vbref)=65",
+   "V(m_ht)=11",
+   "V(m_hoff)=1",
+   "V(m_bt)=11",
+   "V(m_ben)=1",
+   "V(m_vr)=12",
+   "V(m_vref)=12",
+   "V(m_vrefc)=12.1"
+  ],
+  "precharge": true,
+  "alive_delay": 0.0015,
+  "load_en_time": 0.0015
+ },
+ "netjson": "hardware/eda/main_power_v42/Netlist_main_power.net",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\s1m.cir"
+}

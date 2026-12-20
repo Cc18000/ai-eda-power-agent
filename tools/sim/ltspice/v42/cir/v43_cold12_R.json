@@ -1,0 +1,20 @@
+{
+ "name": "v43_cold12_R",
+ "cfg": {
+  "vin": 24,
+  "vset": 12,
+  "iset": 1.0,
+  "iload": 0.98,
+  "mode": "cold",
+  "tstop": 0.42,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "netjson": "../netlist_v43_u8fix.json",
+  "save_set": "gate",
+  "tboot_ms": 2.0,
+  "load_resistive": true
+ },
+ "netjson": "../netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\v43_cold12_R.cir"
+}

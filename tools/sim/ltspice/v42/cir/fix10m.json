@@ -1,0 +1,35 @@
+{
+ "name": "fix10m",
+ "cfg": {
+  "vin": 24,
+  "vset": 12,
+  "iset": 1,
+  "iload": 1,
+  "mode": "steady",
+  "tstop": 0.01,
+  "maxstep": "100n",
+  "netjson": "../netlist_v43_u8fix.json",
+  "ic": [
+   "V(FB_REF)=2.495",
+   "V(OPTO_K)=3.2",
+   "V(OPTO_A)=3.9",
+   "V(UC_COMP)=2.2",
+   "V(m_tboot)=21",
+   "V(m_bst)=1",
+   "V(m_vbr)=42.8",
+   "V(m_vbref)=65",
+   "V(m_ht)=11",
+   "V(m_hoff)=1",
+   "V(m_bt)=11",
+   "V(m_ben)=1",
+   "V(m_vr)=12",
+   "V(m_vref)=12",
+   "V(m_vrefc)=12.1"
+  ],
+  "precharge": true,
+  "alive_delay": 0.0015,
+  "load_en_time": 0.0015
+ },
+ "netjson": "../netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\fix10m.cir"
+}

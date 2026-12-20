@@ -1,0 +1,17 @@
+{
+ "name": "i_vbus_nouic",
+ "cfg": {
+  "vin": 24,
+  "vset": 12,
+  "iset": 1,
+  "iload": 1,
+  "mode": "steady",
+  "tstop": 0.0005,
+  "maxstep": "50n",
+  "ic": [
+   "V(VBUS)=21.2"
+  ]
+ },
+ "netjson": "hardware/eda/main_power_v42/Netlist_main_power.net",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\i_vbus_nouic.cir"
+}

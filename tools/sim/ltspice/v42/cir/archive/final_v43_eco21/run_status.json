@@ -1,0 +1,132 @@
+{
+ "cold_0p5v_R": {
+  "rc": 0,
+  "wall_s": 478.0,
+  "done": true
+ },
+ "cold_5v_R": {
+  "rc": 0,
+  "wall_s": 479.1,
+  "done": true
+ },
+ "cold_12v_R": {
+  "rc": 0,
+  "wall_s": 511.2,
+  "done": true
+ },
+ "cold_1v_R": {
+  "rc": 0,
+  "wall_s": 648.6,
+  "done": true
+ },
+ "cold_24v_R": {
+  "rc": 0,
+  "wall_s": 674.6,
+  "done": true
+ },
+ "cold_36v_R": {
+  "rc": 0,
+  "wall_s": 798.9,
+  "done": true
+ },
+ "cold_48v_R": {
+  "rc": 0,
+  "wall_s": 956.8,
+  "done": true
+ },
+ "boost30_12v": {
+  "rc": 0,
+  "wall_s": 506.6,
+  "done": true
+ },
+ "cold_55v_R": {
+  "rc": 0,
+  "wall_s": 1067.3,
+  "done": true
+ },
+ "cold_22v_24v_R": {
+  "rc": 0,
+  "wall_s": 614.1,
+  "done": true
+ },
+ "cold_26v_24v_R": {
+  "rc": 0,
+  "wall_s": 636.4,
+  "done": true
+ },
+ "boost60_12v": {
+  "rc": 0,
+  "wall_s": 524.5,
+  "done": true
+ },
+ "boost45_12v": {
+  "rc": 0,
+  "wall_s": 576.5,
+  "done": true
+ },
+ "cc_5v_0p2a": {
+  "rc": 0,
+  "wall_s": 602.2,
+  "done": true
+ },
+ "cc_12v_0p5a": {
+  "rc": 0,
+  "wall_s": 699.7,
+  "done": true
+ },
+ "cc_24v_env": {
+  "rc": 0,
+  "wall_s": 873.7,
+  "done": true
+ },
+ "ocp_5v_2ohm": {
+  "rc": 0,
+  "wall_s": 607.6,
+  "done": true
+ },
+ "step_up_12v_0p2_1p0": {
+  "rc": 0,
+  "wall_s": 906.2,
+  "done": true
+ },
+ "line_step_22_26": {
+  "rc": 0,
+  "wall_s": 1019.8,
+  "done": true
+ },
+ "step_down_12v_1p0_0p2": {
+  "rc": 0,
+  "wall_s": 1101.4,
+  "done": true
+ },
+ "noload_12v": {
+  "rc": 0,
+  "wall_s": 1296.5,
+  "done": true
+ },
+ "cc_55v_env": {
+  "rc": 0,
+  "wall_s": 1473.8,
+  "done": true
+ },
+ "short_12v": {
+  "rc": 0,
+  "wall_s": 520.0,
+  "done": true
+ },
+ "swovp_12v": {
+  "rc": 0,
+  "wall_s": 650.4,
+  "done": true
+ },
+ "vbo72_ovp": {
+  "rc": 0,
+  "wall_s": 565.5,
+  "done": true
+ },
+ "ovp_59v_hw": {
+  "rc": 0,
+  "wall_s": 967.1,
+  "done": true
+ }
+}

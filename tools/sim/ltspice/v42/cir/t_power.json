@@ -1,0 +1,22 @@
+{
+ "name": "t_power",
+ "cfg": {
+  "vin": 24,
+  "vset": 12,
+  "iset": 1,
+  "iload": 1,
+  "mode": "steady",
+  "tstop": 0.002,
+  "maxstep": "50n",
+  "ic": [
+   "V(VBUS)=21.2",
+   "V(REC_P)=21.2",
+   "V(VBOOST)=65",
+   "V(VOUT_F)=12.1",
+   "V(VOUT)=12.1",
+   "V(VOUT_TERM)=12"
+  ]
+ },
+ "netjson": "hardware/eda/main_power_v42/Netlist_main_power.net",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\t_power.cir"
+}

@@ -1,0 +1,20 @@
+{
+ "name": "_demo_tmp",
+ "cfg": {
+  "vin": 24.0,
+  "vset": 12.0,
+  "iset": 1.0,
+  "iload": 0.98,
+  "mode": "cold",
+  "tstop": 0.3,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+  "save_set": "demo",
+  "tboot_ms": 2.0,
+  "load_resistive": true
+ },
+ "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\_demo_tmp.cir"
+}

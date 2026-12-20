@@ -1,0 +1,21 @@
+{
+ "name": "boost60_12v",
+ "cfg": {
+  "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+  "save_set": "gate",
+  "tboot_ms": 2.0,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "mode": "cold",
+  "iset": 1.0,
+  "load_resistive": true,
+  "vin": 24,
+  "vset": 12.0,
+  "iload": 0.95,
+  "vbset": 60.0,
+  "tstop": 0.3
+ },
+ "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\boost60_12v.cir"
+}

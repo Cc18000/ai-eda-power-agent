@@ -1,0 +1,20 @@
+{
+ "name": "test_fw2",
+ "cfg": {
+  "vin": 24,
+  "vset": 12.0,
+  "iset": 1.0,
+  "iload": 0.98,
+  "load_resistive": true,
+  "mode": "cold",
+  "tstop": 0.15,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "tboot_ms": 2.0,
+  "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+  "save_set": "gate"
+ },
+ "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\test_fw2.cir"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "t_bq5",
+ "cfg": {
+  "vin": 24,
+  "vset": 12,
+  "iset": 1,
+  "iload": 1,
+  "mode": "cold",
+  "tstop": 0.06,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "netjson": "../netlist_v43_u8fix.json",
+  "save_set": "gate",
+  "tboot_ms": 2.0
+ },
+ "netjson": "../netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\t_bq5.cir"
+}

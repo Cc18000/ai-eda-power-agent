@@ -1,0 +1,3910 @@
+{
+ "source": "hardware/eda/main_power_v42/Netlist_main_power.net",
+ "components": {
+  "C0": {
+   "FOOTPRINT": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD",
+   "PARTTYPE": "SVZ1HM221GCRE00RAXXX",
+   "DESCRIPTION": "容值:220uF;精度:±20%;额定电压:50V;纹波电流:2.3A@100kHz;等效串联电阻(ESR):30mΩ@100kHz;类型:聚合物;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "220uF ±20% 50V",
+   "Supplier Part": "C3291472",
+   "Manufacturer": "AISHI(艾华集团)",
+   "Manufacturer Part": "SVZ1HM221GCRE00RAXXX",
+   "Supplier Footprint": "SMD,D10xL12.5mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "220uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "50V",
+   "Equivalent Series Resistance(ESR)": "30mΩ@100kHz",
+   "Pin Spacing": "4.5mm",
+   "Name": "220uF",
+   "Spec_Note": "220µF/50V 固态聚合物电容（低 ESR 高频低阻，105℃，D10×12.5mm）"
+  },
+  "C0B": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C8": {
+   "FOOTPRINT": "C1206",
+   "PARTTYPE": "CL31B106KBHNNNE",
+   "DESCRIPTION": "容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±10% 50V",
+   "Supplier Part": "C89632",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL31B106KBHNNNE",
+   "Supplier Footprint": "1206",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10uF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "10uF",
+   "Spec_Note": "10µF/50V X7R 1206 多层陶瓷电容（CL31B106KBHNNNE；ECO-006 E6-06 由 C3040898 改）"
+  },
+  "C_A7": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "D12": {
+   "FOOTPRINT": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+   "PARTTYPE": "BZT52C12_C541639",
+   "DESCRIPTION": "二极管配置:1个独立式;稳压值(标称值):12V;稳压值(范围值):11.4V~12.7V;稳压值(范围值):11.4V~12.7V;耗散功率(Pd):350mW;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "500mW 表面贴装齐纳二极管",
+   "Supplier Part": "C541639",
+   "Manufacturer": "AnBon(安邦)",
+   "Manufacturer Part": "BZT52C12",
+   "Supplier Footprint": "SOD-123",
+   "JLCPCB Part Class": "Extended Part",
+   "Tolerance": "-",
+   "Name": "BZT52C12",
+   "Spec_Note": "BZT52C12（12V 稳压二极管，SOD-123，350mW 页面值/规格书 500mW；仅 D12 1 只）"
+  },
+  "F1": {
+   "FOOTPRINT": "64600001003",
+   "PARTTYPE": "64600001003",
+   "DESCRIPTION": "保险丝座类型:支座型;通道数:1;保险丝类型:圆柱;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "6.3A 250V 支座型",
+   "Supplier Part": "C206887",
+   "Manufacturer": "Littelfuse(美国力特)",
+   "Manufacturer Part": "64600001003",
+   "Supplier Footprint": "插件",
+   "JLCPCB Part Class": "Extended Part",
+   "Voltage Rating": "250V",
+   "Current Rating": "6.3A",
+   "Name": "64600001003",
+   "Spec_Note": "5×20mm 保险丝座（Littelfuse 64600001003，250V/6.3A 支座型，插件；配 2A/250V 慢断保险管 C142702，BOM 列 F1-FUSE 配件，不上板）"
+  },
+  "J1": {
+   "FOOTPRINT": "CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK",
+   "PARTTYPE": "DB2EVC-5.08-2P-BK",
+   "DESCRIPTION": "连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "无固定装置 1x2P 5.08mm 排数:1 每排P数:2",
+   "Supplier Part": "C430457",
+   "Manufacturer": "DORABO(地博电气)",
+   "Manufacturer Part": "DB2EVC-5.08-2P-BK",
+   "Supplier Footprint": "插件,P=5.08mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Number of Pins": "2P",
+   "Current Rating": "15A",
+   "Name": "DB2EVC-5.08-2P-BK",
+   "Spec_Note": "DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）"
+  },
+  "Q7": {
+   "FOOTPRINT": "TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+   "PARTTYPE": "AOD4185_C400894",
+   "DESCRIPTION": "数量:1个P沟道;漏源电压(Vdss):40V;连续漏极电流(Id):40A;导通电阻(RDS(on)):15mΩ@10V;耗散功率(Pd):62.5W;阈值电压(Vgs(th)):3V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1个P沟道 耐压:40V 电流:40A",
+   "Supplier Part": "C400894",
+   "Manufacturer": "AOS",
+   "Manufacturer Part": "AOD4185",
+   "Supplier Footprint": "TO-252(DPAK)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "AOD4185",
+   "Spec_Note": "AOD4185（P-MOS −40V/40A/15mΩ，TO-252，AOS 原厂；仅 Q7 1 只）"
+  },
+  "RQ7G": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "TVS1": {
+   "FOOTPRINT": "SMB_L4.6-W3.6-LS5.3-RD",
+   "PARTTYPE": "SMBJ28A_C178227",
+   "DESCRIPTION": "极性:单向;反向截止电压(Vrwm):28V;钳位电压:45.4V;峰值脉冲电流(Ipp):13.3A@10/1000us;峰值脉冲功率(Ppp):600W@10/1000us;击穿电压(VBR):34.4V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "单向TVS 28V截止 峰值浪涌电流：13.3A@10/1000us",
+   "Supplier Part": "C178227",
+   "Manufacturer": "Littelfuse(美国力特)",
+   "Manufacturer Part": "SMBJ28A",
+   "Supplier Footprint": "DO-214AA",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SMBJ28A",
+   "Spec_Note": "SMBJ28A（单向 TVS，28V 截止，SMB/DO-214AA，600W）"
+  },
+  "C_A1": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF ±10% 50V X7R 0603（CC0603KRX7R9BB104，VIN_U9 去耦）"
+  },
+  "C_A2": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A106MA8NRNC",
+   "DESCRIPTION": "容值:10uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±20% 25V",
+   "Supplier Part": "C96446",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A106MA8NRNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "25V",
+   "Name": "10uF",
+   "Spec_Note": "10µF ±20% 25V X5R 0603（CL10A106MA8NRNC，12V_PRI 输出去耦）"
+  },
+  "C_A3": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF ±10% 50V X7R 0603（CC0603KRX7R9BB104，VIN_U9 去耦）"
+  },
+  "C_COMP": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A475KO8NNNC",
+   "DESCRIPTION": "容值:4.7uF;精度:±10%;额定电压:16V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "4.7uF ±10% 16V",
+   "Supplier Part": "C19666",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A475KO8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "4.7uF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "16V",
+   "Name": "4.7uF",
+   "Spec_Note": "4.7µF ±10% 16V X5R 0603（CL10A475KO8NNNC，U2 COMP 补偿电容：COMP_MID→PGND，替代原 10nF；与 R_COMP 1k 串联，并作自然软启电容；ECO-016 P2）"
+  },
+  "C_CS": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10C101JB8NNNC",
+   "DESCRIPTION": "容值:100pF;精度:±5%;额定电压:50V;温度系数:C0G;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100pF ±5% 50V",
+   "Supplier Part": "C14858",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10C101JB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100pF",
+   "Tolerance": "±5%",
+   "Voltage Rating": "50V",
+   "Name": "100pF",
+   "Spec_Note": "100pF ±5% 50V C0G 0603（CL10C101JB8NNNC，CS 前沿滤波电容）"
+  },
+  "C_CT": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10B102KB8NNNC",
+   "DESCRIPTION": "容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1nF ±10% 50V",
+   "Supplier Part": "C1588",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10B102KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "1nF",
+   "Spec_Note": "1nF ±10% 50V X7R 0603（CL10B102KB8NNNC，UC3843 CT）"
+  },
+  "C_RCD": {
+   "FOOTPRINT": "C1206",
+   "PARTTYPE": "1206B223K101NT",
+   "DESCRIPTION": "容值:22nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "22nF ±10% 100V",
+   "Supplier Part": "C48996",
+   "Manufacturer": "FH(风华)",
+   "Manufacturer Part": "1206B223K101NT",
+   "Supplier Footprint": "1206",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "22nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "100V",
+   "Name": "22nF",
+   "Spec_Note": "22nF ±10% 100V X7R 1206（1206B223K101NT，RCD 钳位电容）"
+  },
+  "C_VCC": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF ±10% 50V X7R 0603（CC0603KRX7R9BB104，U2 VCC 去耦）"
+  },
+  "C_VCC2": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A106MA8NRNC",
+   "DESCRIPTION": "容值:10uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±20% 25V",
+   "Supplier Part": "C96446",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A106MA8NRNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "25V",
+   "Name": "10uF",
+   "Spec_Note": "10µF ±20% 25V X5R 0603（CL10A106MA8NRNC，U2 VCC 储能去耦）"
+  },
+  "C_VREF": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF ±10% 50V X7R 0603（CC0603KRX7R9BB104，UC3843 VREF 去耦）"
+  },
+  "D_RCD": {
+   "FOOTPRINT": "SMA_L4.3-W2.6-LS5.2-RD",
+   "PARTTYPE": "SS310_C15874",
+   "DESCRIPTION": "二极管配置:独立式;正向压降(Vf):850mV@3A;直流反向耐压(Vr):100V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "电压:100V 电流:3A",
+   "Supplier Part": "C15874",
+   "Manufacturer": "MDD(辰达半导体)",
+   "Manufacturer Part": "SS310",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SS310",
+   "Spec_Note": "SS310（100V/3A 肖特基，SMA；MDD 辰达，ECO-018 替代元基 C142454；RCD 钳位二极管）"
+  },
+  "PS1": {
+   "FOOTPRINT": "PWRM-TH_YLPTEC_BXXXXS-2WR3",
+   "PARTTYPE": "B2412S-2WR3_C2992384",
+   "DESCRIPTION": "B2412S-2WR3是专门针对板上电源系统中需要产生一组与输入电源隔离的电压的应用场合而设计的。该产品适用于：1）输入电源的电压比较稳定（电压变化范围±10%Vin）；2）输入输出之间要求隔离（隔离电压≤1500VDC）；3）对输出电压稳定度要求不高；4）典型应用：纯数字电路场合，一般低频模拟电路场合，继电器驱动电路，数据交换电路场合等特点：定电压输入，隔离非稳压输出，2W，隔离电压：1500VDC，效率：高达 84%，",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "2W定电压输入隔离非稳压单路输出DC/DC电源模块",
+   "Supplier Part": "C2992384",
+   "Manufacturer": "YLPTEC(易川)",
+   "Manufacturer Part": "B2412S-2WR3",
+   "Supplier Footprint": "SIP,19.5x7mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "100kHz",
+   "Name": "100kHz",
+   "Spec_Note": "B2412S-2WR3（YLPTEC 易川 24V→12V 2W 隔离辅助电源 SIP-4；ECO-018 替代金升阳 C970829；1=Vin 2=GND 4=0V 6=+VO）"
+  },
+  "Q1": {
+   "FOOTPRINT": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "PARTTYPE": "IRF540NPBF",
+   "DESCRIPTION": "数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):33A;导通电阻(RDS(on)):44mΩ@10V;耗散功率(Pd):130W;阈值电压(Vgs(th)):4V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1个N沟道 耐压:100V 电流:33A",
+   "Supplier Part": "C2566",
+   "Manufacturer": "Infineon(英飞凌)",
+   "Manufacturer Part": "IRF540NPBF",
+   "Supplier Footprint": "TO-220AB",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "IRF540NPBF",
+   "Spec_Note": "IRF540NPBF（100V/33A N-MOS，TO-220AB；反激主开关，低边）"
+  },
+  "R9": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "CRH2512F22R0E04Z",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:22Ω;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 22Ω ±1% 2W",
+   "Supplier Part": "C175252",
+   "Manufacturer": "EVER OHMS(天二科技)",
+   "Manufacturer Part": "CRH2512F22R0E04Z",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "22Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "2W",
+   "Name": "22Ω",
+   "Spec_Note": "22Ω ±1% 1W 2512（CRH2512F22R0E04Z，U9 输入限流）"
+  },
+  "RGS_F": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（0603WAF1002T5E，Q1 栅-源下拉）"
+  },
+  "R_COMP": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1001T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C21190",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1001T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "1kΩ",
+   "Spec_Note": "1kΩ ±1% 0603（0603WAF1001T5E，U2 COMP 补偿串联电阻：UC_COMP→COMP_MID；ECO-016 P2）"
+  },
+  "R_CS1": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "LR122WF150LT4E",
+   "DESCRIPTION": "电阻类型:采样电阻;阻值:150mΩ;精度:±1%;精度:±1%;功率:2W;温度系数:±50ppm/℃;温度系数:±50ppm/℃;安装方式:贴片;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "150mΩ ±1% 2W",
+   "Supplier Part": "C2941075",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "LR122WF150LT4E",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "150mΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "2W",
+   "Name": "150mΩ",
+   "Spec_Note": "0.15Ω ±1% 2W 2512（LR122WF150LT4E，电流采样串联 1/2）"
+  },
+  "R_CS2": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "LR122WF150LT4E",
+   "DESCRIPTION": "电阻类型:采样电阻;阻值:150mΩ;精度:±1%;精度:±1%;功率:2W;温度系数:±50ppm/℃;温度系数:±50ppm/℃;安装方式:贴片;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "150mΩ ±1% 2W",
+   "Supplier Part": "C2941075",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "LR122WF150LT4E",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "150mΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "2W",
+   "Name": "150mΩ",
+   "Spec_Note": "0.15Ω ±1% 2W 2512（LR122WF150LT4E，电流采样串联 2/2 → 0.30Ω 总，限流 3.33A）"
+  },
+  "R_CSF": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1001T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C21190",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1001T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "1kΩ",
+   "Spec_Note": "1kΩ ±1% 0603（0603WAF1001T5E，CS 前沿滤波电阻）"
+  },
+  "R_G": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF100JT5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:±400ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22859",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF100JT5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10Ω",
+   "Spec_Note": "10Ω ±1% 0603（0603WAF100JT5E，Q1 栅极串联电阻）"
+  },
+  "R_RCD1": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "RTT254701FTE",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:1W;最大工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+   "Supplier Part": "C333626",
+   "Manufacturer": "RALEC(旺诠)",
+   "Manufacturer Part": "RTT254701FTE",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 1W 2512（RTT254701FTE，RCD 泄放电阻并联 1/4）"
+  },
+  "R_RCD2": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "RTT254701FTE",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:1W;最大工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+   "Supplier Part": "C333626",
+   "Manufacturer": "RALEC(旺诠)",
+   "Manufacturer Part": "RTT254701FTE",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 1W 2512（RTT254701FTE，RCD 泄放电阻并联 2/4）"
+  },
+  "R_RCD3": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "RTT254701FTE",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:1W;最大工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+   "Supplier Part": "C333626",
+   "Manufacturer": "RALEC(旺诠)",
+   "Manufacturer Part": "RTT254701FTE",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 1W 2512（RTT254701FTE，RCD 泄放电阻并联 3/4）"
+  },
+  "R_RCD4": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "RTT254701FTE",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:1W;最大工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+   "Supplier Part": "C333626",
+   "Manufacturer": "RALEC(旺诠)",
+   "Manufacturer Part": "RTT254701FTE",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 1W 2512（RTT254701FTE，RCD 泄放电阻并联 4/4；1.175k/4W）"
+  },
+  "R_RT": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF6801T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:6.8kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 6.8kΩ ±1%",
+   "Supplier Part": "C23212",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF6801T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "6.8kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "6.8kΩ",
+   "Spec_Note": "6.8kΩ ±1% 0603（0603WAF6801T5E，UNI-ROYAL 厚声；ECO-018 替代 ROHM C2103766；UC3843 RT）"
+  },
+  "T1": {
+   "FOOTPRINT": "XFMR-SMD_L14.5-W13.0-P2.50",
+   "PARTTYPE": "POE40Q-24ED",
+   "DESCRIPTION": "POE40Q-24ED PoE Flyback Transformer 40W 1:1:0.5 Lm 27.8uH Lk 0.14uH Isat 3.7A 1500Vrms",
+   "PCB Layer": "Default",
+   "Name": "POE40Q-24ED",
+   "Manufacturer": "Coilcraft",
+   "Manufacturer Part": "POE40Q-24ED",
+   "Supplier Part": "C39327599",
+   "Value": "POE40Q-24ED PoE Flyback Transformer 40W 1:1:0.5 Lm 27.8uH Lk 0.14uH Isat 3.7A 1500Vrms",
+   "Supplier Footprint": "SMD-10P_14.5x13.0mm_P2.50mm",
+   "Spec_Note": "POE40Q-24ED（Coilcraft 40W PoE 反激变压器；Lm 27.8µH ±15%，Lk≤0.14µH，Isat 3.7A typ，1:1:0.5，1500Vrms，SMD-10P 14.5×13×14mm；ECO-015）"
+  },
+  "TVS6": {
+   "FOOTPRINT": "SMA_L4.4-W2.8-LS5.4-RD",
+   "PARTTYPE": "SMAJ26A_C283898",
+   "DESCRIPTION": "极性:单向;反向工作电压(Vrwm):26V;钳位电压:42.1V;峰值脉冲电流(Ipp):9.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):28.9V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "单向TVS 26V截止 峰值脉冲电流：9.5A",
+   "Supplier Part": "C283898",
+   "Manufacturer": "DOWO(东沃)",
+   "Manufacturer Part": "SMAJ26A",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SMAJ26A",
+   "Spec_Note": "SMAJ26A（单向 TVS，26V 截止，SMA，400W；U9 输入钳位）"
+  },
+  "U2": {
+   "FOOTPRINT": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "PARTTYPE": "UC3843BP-SO8-R",
+   "DESCRIPTION": "工作电压:7.6V~8.4V;开关频率:225kHz~275kHz;输出电流:1A;晶体管耐压:-;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "7.6V~8.4V",
+   "Supplier Part": "C75526",
+   "Manufacturer": "UTC(友顺)",
+   "Manufacturer Part": "UC3843BP-SO8-R",
+   "Supplier Footprint": "SOIC-8",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "UC3843BP-SO8-R",
+   "Spec_Note": "UC3843BP-SO8-R（电流模式 PWM 控制器，SOIC-8；RT/CT=6.8k/1nF→253kHz）"
+  },
+  "U9": {
+   "FOOTPRINT": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+   "PARTTYPE": "78M12",
+   "DESCRIPTION": "输出极性:正极;工作电压:35V;输出电压:12V;输出电流:1A;电源纹波抑制比(PSRR):80dB@(120Hz);输出类型:固定;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "12V 35V",
+   "Supplier Part": "C347282",
+   "Manufacturer": "UMW(友台半导体)",
+   "Manufacturer Part": "78M12",
+   "Supplier Footprint": "TO-252",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "78M12",
+   "Spec_Note": "78M12（TO-252，12V/0.5A 线性稳压；初级偏置 12V_PRI）"
+  },
+  "C1": {
+   "FOOTPRINT": "CAP-SMD_BD10.0-L10.3-W10.3-FD-LS11.0",
+   "PARTTYPE": "MA35V470M10X13",
+   "DESCRIPTION": "容值:470uF;精度:±20%;额定电压:35V;纹波电流:3.8A@100kHz;等效串联电阻(ESR):16mΩ@100kHz;类型:聚合物;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "470uF ±20% 35V",
+   "Supplier Part": "C46550472",
+   "Manufacturer": "JIERR(捷而瑞)",
+   "Manufacturer Part": "MA35V470M10X13",
+   "Supplier Footprint": "SMD,D10xL13mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "470uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "35V",
+   "Equivalent Series Resistance(ESR)": "16mΩ@100kHz",
+   "Name": "470uF",
+   "Spec_Note": "470µF/35V 固态聚合物电容（低 ESR 高频低阻，105℃，EDA 占位 10×10 → 实料 Ø10×13）"
+  },
+  "C_HF": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "0603B472K500NT",
+   "DESCRIPTION": "容值:4.7nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "4.7nF ±10% 50V",
+   "Supplier Part": "C53987",
+   "Manufacturer": "FH(风华)",
+   "Manufacturer Part": "0603B472K500NT",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "4.7nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "4.7nF",
+   "Spec_Note": "4.7nF ±10% 50V X7R 0603（0603B472K500NT，跨 OPTO_K–FB_REF 高频极点电容；ECO-016 P2）"
+  },
+  "C_RECP": {
+   "FOOTPRINT": "CAP-SMD_BD10.0-L10.3-W10.3-FD-LS11.0",
+   "PARTTYPE": "MA35V470M10X13",
+   "DESCRIPTION": "容值:470uF;精度:±20%;额定电压:35V;纹波电流:3.8A@100kHz;等效串联电阻(ESR):16mΩ@100kHz;类型:聚合物;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "470uF ±20% 35V",
+   "Supplier Part": "C46550472",
+   "Manufacturer": "JIERR(捷而瑞)",
+   "Manufacturer Part": "MA35V470M10X13",
+   "Supplier Footprint": "SMD,D10xL13mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "470uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "35V",
+   "Equivalent Series Resistance(ESR)": "16mΩ@100kHz",
+   "Name": "470uF",
+   "Spec_Note": "470µF/35V 固态聚合物电容（低 ESR 高频低阻，105℃；与 C1 同料；REC_P→GND，与 L1 220µH + C1 470µF 构成 π 滤波，ECO-016 P1）"
+  },
+  "C_TL": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF ±10% 50V X7R 0603（CC0603KRX7R9BB104，TL431 补偿串联电容：TL_MID→FB_REF，与 R_TL 47k 串联；ECO-016 P2）"
+  },
+  "D1": {
+   "FOOTPRINT": "SMA_L4.3-W2.6-LS5.2-RD",
+   "PARTTYPE": "SS310_C15874",
+   "DESCRIPTION": "二极管配置:独立式;正向压降(Vf):850mV@3A;直流反向耐压(Vr):100V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "电压:100V 电流:3A",
+   "Supplier Part": "C15874",
+   "Manufacturer": "MDD(辰达半导体)",
+   "Manufacturer Part": "SS310",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SS310",
+   "Spec_Note": "SS310（100V/3A 肖特基，SMA；MDD 辰达，ECO-018；副边整流并联 1/2）"
+  },
+  "D2": {
+   "FOOTPRINT": "SMA_L4.3-W2.6-LS5.2-RD",
+   "PARTTYPE": "SS310_C15874",
+   "DESCRIPTION": "二极管配置:独立式;正向压降(Vf):850mV@3A;直流反向耐压(Vr):100V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "电压:100V 电流:3A",
+   "Supplier Part": "C15874",
+   "Manufacturer": "MDD(辰达半导体)",
+   "Manufacturer Part": "SS310",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SS310",
+   "Spec_Note": "SS310（100V/3A 肖特基，SMA；MDD 辰达，ECO-018；副边整流并联 2/2）"
+  },
+  "L1": {
+   "FOOTPRINT": "IND-SMD_L13.4-W12.6",
+   "PARTTYPE": "PSPMAA1270H-221M-CBF",
+   "DESCRIPTION": "特性：更低的直流阻抗(DCR),更高的额定电流。一体式结构有效避免电感啸叫。闭磁结构有效降低电磁干扰。超小超薄的结构减少PCB的占用面积",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "220uH ±20%",
+   "Supplier Part": "C5273828",
+   "Manufacturer": "PROD(谱罗德)",
+   "Manufacturer Part": "PSPMAA1270H-221M-CBF",
+   "Supplier Footprint": "SMD,13.2x12.8mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "PSPMAA1270H-221M-CBF",
+   "Spec_Note": "220µH ±20% 3A（Isat 5A，DCR 0.32Ω）屏蔽贴片功率电感 13.2×12.8mm（PSPMAA1270H-221M-CBF）"
+  },
+  "R_BIAS": {
+   "FOOTPRINT": "R0805",
+   "PARTTYPE": "0805W8F3301T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:3.3kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "3.3kΩ ±1% 125mW 厚膜电阻",
+   "Supplier Part": "C26010",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0805W8F3301T5E",
+   "Supplier Footprint": "0805",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "3.3kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "125mW",
+   "Name": "3.3kΩ",
+   "Spec_Note": "3.3kΩ ±1% 0805（0805W8F3301T5E，VBUS→OPTO_K，TL431 阴极偏置电阻：Ik 最小 1.03mA≥1mA；ECO-017）"
+  },
+  "R_BLEED": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "RTT254701FTE",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:1W;最大工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1% 1W",
+   "Supplier Part": "C333626",
+   "Manufacturer": "RALEC(旺诠)",
+   "Manufacturer Part": "RTT254701FTE",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 1W 2512（RTT254701FTE，Vbus 泄放/最小负载）"
+  },
+  "R_FBL": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF2201T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 2.2kΩ ±1%",
+   "Supplier Part": "C4190",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF2201T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "2.2kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "2.2kΩ",
+   "Spec_Note": "2.2kΩ ±1% 0603（0603WAF2201T5E，Vbus 反馈分压下臂 → 21.21V）"
+  },
+  "R_FBU": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "RC0603FR-0716K5L",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:16.5kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 16.5kΩ ±1% 100mW",
+   "Supplier Part": "C273769",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "RC0603FR-0716K5L",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "16.5kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "16.5kΩ",
+   "Spec_Note": "16.5kΩ ±1% 0603（RC0603FR-0716K5L，Vbus 反馈分压上臂）"
+  },
+  "R_LED": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF4701T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.7kΩ ±1%",
+   "Supplier Part": "C23162",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF4701T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "4.7kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "4.7kΩ",
+   "Spec_Note": "4.7kΩ ±1% 0603（0603WAF4701T5E，光耦 LED 限流；I_LED≈3.56mA）"
+  },
+  "R_TL": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF4702T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 47kΩ ±1%",
+   "Supplier Part": "C25819",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF4702T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "47kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "47kΩ",
+   "Spec_Note": "47kΩ ±1% 0603（0603WAF4702T5E，TL431 补偿串联电阻：OPTO_K→TL_MID；ECO-016 P2）"
+  },
+  "U3": {
+   "FOOTPRINT": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "PARTTYPE": "TL431AIDBZR",
+   "DESCRIPTION": "输出类型:可调;工作电压:-;输出电压:2.495V~36V;输出电流:100mA;精度:±1%;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "并联",
+   "Supplier Part": "C23892",
+   "Manufacturer": "TI(德州仪器)",
+   "Manufacturer Part": "TL431AIDBZR",
+   "Supplier Footprint": "SOT-23-3",
+   "JLCPCB Part Class": "Extended Part",
+   "Tolerance": "±1%",
+   "Name": "TL431AIDBZR",
+   "Spec_Note": "TL431AIDBZR（可调精密并联稳压器，SOT-23-3；Vref 2.495V）"
+  },
+  "U4": {
+   "FOOTPRINT": "SOP-4_L6.5-W4.6-P2.54-LS10.0",
+   "PARTTYPE": "PC817C-MS",
+   "DESCRIPTION": "输入类型:DC;正向压降(Vf):1.2V;输出电流:150nA;隔离电压(Vrms):5kV;直流反向耐压(Vr):6V;负载电压:35V;输出通道数:1;集射极饱和电压(VCE(sat)):200mV@20mA,1mA;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "DC 5kV",
+   "Supplier Part": "C7472816",
+   "Manufacturer": "MSKSEMI(美森科)",
+   "Manufacturer Part": "PC817C-MS",
+   "Supplier Footprint": "SOP-4",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "PC817C-MS",
+   "Spec_Note": "PC817C-MS（光电耦合器，CTR 200–400%，SOP-4）"
+  },
+  "C2": {
+   "FOOTPRINT": "CAP-TH_BD16.0-P7.50-D1.2-FD",
+   "PARTTYPE": "PXB100V220UF16*25",
+   "DESCRIPTION": "容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "220uF ±20% 100V",
+   "Supplier Part": "C150382",
+   "Manufacturer": "SAMYOUNG(韩国三莹)",
+   "Manufacturer Part": "PXB100V220UF16*25",
+   "Supplier Footprint": "插件,D16xL25mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "220uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "100V",
+   "Equivalent Series Resistance(ESR)": "140mΩ@100kHz",
+   "Pin Spacing": "7.5mm",
+   "Name": "220uF",
+   "Spec_Note": "220µF/100V 105℃ 高频低阻电解（D16×25，P=7.5mm；ECO-012：原料号 客户端库缺失 → 改库内可解析 C150382）"
+  },
+  "C2B": {
+   "FOOTPRINT": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+   "PARTTYPE": "10uF100V5x11KM",
+   "DESCRIPTION": "容值:10uF;精度:±20%;精度:±20%;额定电压:100V;",
+   "PCB Layer": "Default",
+   "Name": "10uF",
+   "LCSC Part Name": "10uF ±20% 100V",
+   "Supplier Part": "C55565695",
+   "Manufacturer": "Econd(米朗电子)",
+   "Manufacturer Part": "10uF100V5x11KM",
+   "Supplier Footprint": "插件,D5xL11mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "100V",
+   "Pin Spacing": "2mm",
+   "Spec_Note": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）"
+  },
+  "C_DEC_U6": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "D5": {
+   "FOOTPRINT": "SMA_L4.3-W2.6-LS5.2-RD",
+   "PARTTYPE": "SS310_C15874",
+   "DESCRIPTION": "二极管配置:独立式;正向压降(Vf):850mV@3A;直流反向耐压(Vr):100V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "电压:100V 电流:3A",
+   "Supplier Part": "C15874",
+   "Manufacturer": "MDD(辰达半导体)",
+   "Manufacturer Part": "SS310",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SS310",
+   "Spec_Note": "SS310（100V/3A 肖特基，SMA；MDD 辰达，ECO-018 替代元基 C142454；Boost 续流）"
+  },
+  "L2": {
+   "FOOTPRINT": "IND-TH_L33.0-W21.0-P15.3-D1.0",
+   "PARTTYPE": "PDMTAT3321-102MLG",
+   "DESCRIPTION": "电感值:1mH;精度:±20%;精度:±20%;额定电流:5A;类型:绕线电感;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1mH 5A",
+   "Supplier Part": "C53190548",
+   "Manufacturer": "PROD(谱罗德)",
+   "Manufacturer Part": "PDMTAT3321-102MLG",
+   "Supplier Footprint": "插件,D=13mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "1mH",
+   "Tolerance": "±20%",
+   "Current Rating": "5A",
+   "Name": "1mH",
+   "Spec_Note": "1.0mH ±20% 5A DCR 80mΩ 插件电感 D=13mm（PROD Tech PDMTAT3321-102MLG；ECO-018 替代 XR 33mm 环形 C51484194；Boost 储能）"
+  },
+  "Q5": {
+   "FOOTPRINT": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "PARTTYPE": "IRF540NPBF",
+   "DESCRIPTION": "数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):33A;导通电阻(RDS(on)):44mΩ@10V;耗散功率(Pd):130W;阈值电压(Vgs(th)):4V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1个N沟道 耐压:100V 电流:33A",
+   "Supplier Part": "C2566",
+   "Manufacturer": "Infineon(英飞凌)",
+   "Manufacturer Part": "IRF540NPBF",
+   "Supplier Footprint": "TO-220AB",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "IRF540NPBF",
+   "Spec_Note": "IRF540NPBF（100V/33A N-MOS）"
+  },
+  "R4": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "CRH2512F22K0E04Z",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:22kΩ;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 22kΩ ±1% 2W",
+   "Supplier Part": "C175352",
+   "Manufacturer": "EVER OHMS(天二科技)",
+   "Manufacturer Part": "CRH2512F22K0E04Z",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "22kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "2W",
+   "Name": "22kΩ",
+   "Spec_Note": "22kΩ/1W（2512 贴片，Vboost 泄放/预负载，ECO-001 E5）"
+  },
+  "RBP1": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "RG5": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF100JT5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:±400ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22859",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF100JT5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10Ω",
+   "Spec_Note": "10Ω ±1% 0603（栅极串联电阻 ×2：RG5→Q5、RG6→Q6；ECO-012 0603 化）"
+  },
+  "RGS5": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "U6": {
+   "FOOTPRINT": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "PARTTYPE": "TC4427AEOA713-JSM",
+   "DESCRIPTION": "驱动配置:低边;负载类型:MOSFET；IGBT;驱动通道数:2;灌电流(IOL):2A;拉电流(IOH):2A;工作电压:4.5V~20V;上升时间(tr):30ns;下降时间(tf):30ns;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "双通道2A超高速功率开关驱动器",
+   "Supplier Part": "C5804606",
+   "Manufacturer": "JSMSEMI(杰盛微)",
+   "Manufacturer Part": "TC4427AEOA713-JSM",
+   "Supplier Footprint": "SOP-8",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "TC4427AEOA713-JSM",
+   "Spec_Note": "TC4427AEOA713-JSM（双路低边驱动）"
+  },
+  "C3": {
+   "FOOTPRINT": "CAP-TH_BD16.0-P7.50-D1.2-FD",
+   "PARTTYPE": "PXB100V220UF16*25",
+   "DESCRIPTION": "容值:220uF;精度:±20%;精度:±20%;额定电压:100V;纹波电流:1.32A@100kHz;等效串联电阻(ESR):140mΩ@100kHz;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "220uF ±20% 100V",
+   "Supplier Part": "C150382",
+   "Manufacturer": "SAMYOUNG(韩国三莹)",
+   "Manufacturer Part": "PXB100V220UF16*25",
+   "Supplier Footprint": "插件,D16xL25mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "220uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "100V",
+   "Equivalent Series Resistance(ESR)": "140mΩ@100kHz",
+   "Pin Spacing": "7.5mm",
+   "Name": "220uF",
+   "Spec_Note": "220µF/100V 105℃ 高频低阻电解（D16×25，P=7.5mm；ECO-012：原料号 客户端库缺失 → 改库内可解析 C150382）"
+  },
+  "C3B": {
+   "FOOTPRINT": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+   "PARTTYPE": "10uF100V5x11KM",
+   "DESCRIPTION": "容值:10uF;精度:±20%;精度:±20%;额定电压:100V;",
+   "PCB Layer": "Default",
+   "Name": "10uF",
+   "LCSC Part Name": "10uF ±20% 100V",
+   "Supplier Part": "C55565695",
+   "Manufacturer": "Econd(米朗电子)",
+   "Manufacturer Part": "10uF100V5x11KM",
+   "Supplier Footprint": "插件,D5xL11mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "100V",
+   "Pin Spacing": "2mm",
+   "Spec_Note": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）"
+  },
+  "C3C": {
+   "FOOTPRINT": "CAP-TH_BD5.0-P2.00-D0.5-FD_H11.0",
+   "PARTTYPE": "10uF100V5x11KM",
+   "DESCRIPTION": "容值:10uF;精度:±20%;精度:±20%;额定电压:100V;",
+   "PCB Layer": "Default",
+   "Name": "10uF",
+   "LCSC Part Name": "10uF ±20% 100V",
+   "Supplier Part": "C55565695",
+   "Manufacturer": "Econd(米朗电子)",
+   "Manufacturer Part": "10uF100V5x11KM",
+   "Supplier Footprint": "插件,D5xL11mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "100V",
+   "Pin Spacing": "2mm",
+   "Spec_Note": "10µF/100V（EDA 实产直插 5×11mm；BOM 原 1210 MLCC）"
+  },
+  "C3D": {
+   "FOOTPRINT": "C0805",
+   "PARTTYPE": "CL21B104KCFNNNE",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:100V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100nF ±10% 100V",
+   "Supplier Part": "C28233",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL21B104KCFNNNE",
+   "Supplier Footprint": "0805",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "100V",
+   "Name": "100nF",
+   "Spec_Note": "100nF/100V X7R 0805（输出高频去耦）"
+  },
+  "C6": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A105KB8NNNC",
+   "DESCRIPTION": "容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1uF ±10% 50V",
+   "Supplier Part": "C15849",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A105KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1uF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "1uF",
+   "Spec_Note": "1µF/50V X5R 0603（C6 = U5 IR2110 自举电容；ECO-012 0603 化）"
+  },
+  "C_DEC_U5": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "D6": {
+   "FOOTPRINT": "SMA_L4.3-W2.6-LS5.2-RD",
+   "PARTTYPE": "SS310_C15874",
+   "DESCRIPTION": "二极管配置:独立式;正向压降(Vf):850mV@3A;直流反向耐压(Vr):100V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "电压:100V 电流:3A",
+   "Supplier Part": "C15874",
+   "Manufacturer": "MDD(辰达半导体)",
+   "Manufacturer Part": "SS310",
+   "Supplier Footprint": "SMA(DO-214AC)",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "SS310",
+   "Spec_Note": "SS310（100V/3A 肖特基，SMA；MDD 辰达，ECO-018 替代元基 C142454；Buck 续流）"
+  },
+  "D9": {
+   "FOOTPRINT": "DO-35_BD2.2-L4.0-D0.50_1N4148",
+   "PARTTYPE": "1N4148_C7437620",
+   "DESCRIPTION": "二极管配置:-;整流电流:150mA;直流反向耐压(Vr):100V;正向压降(Vf):1V;反向恢复时间(Trr):4ns;",
+   "PCB Layer": "Default",
+   "Name": "1N4148",
+   "LCSC Part Name": "1N4148",
+   "Supplier Part": "C7437620",
+   "Manufacturer": "XCH(旭昌辉)",
+   "Manufacturer Part": "1N4148",
+   "Supplier Footprint": "DO-35",
+   "JLCPCB Part Class": "Extended Part",
+   "Spec_Note": "1N4148（快恢复开关二极管，DO-35）"
+  },
+  "F2": {
+   "FOOTPRINT": "F2920",
+   "PARTTYPE": "2920L200/60GR",
+   "DESCRIPTION": "耐压(Vmax):60V;最大电流(Imax):40A;保持电流(Ihold):2A;跳闸电流(Itrip):4A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "60V 2.00A 2920 自恢复",
+   "Supplier Part": "C49326266",
+   "Manufacturer": "LUTE(陆特)",
+   "Manufacturer Part": "2920L200/60GR",
+   "Supplier Footprint": "2920",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "2920L200/60GR",
+   "Spec_Note": "2920L200/60GR（60V 档自恢复 PTC，Ihold 2.0A@25℃，Itrip 4A，2920 贴片，LUTE 陆特）"
+  },
+  "J2": {
+   "FOOTPRINT": "CONN-TH_2P-P5.08_DB2EVC-5.08-2P-BK",
+   "PARTTYPE": "DB2EVC-5.08-2P-BK",
+   "DESCRIPTION": "连接器类型:板端/插座-闭口;固定方式:无固定装置;结构:1x2P;间距:5.08mm;颜色:黑色;安装方式:直插;排数:1;每排PIN数:2;额定电流:15A;额定电压:630V;线规 - AWG:-;线规 - 平方毫米:-;工作温度:-40℃~+105℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "无固定装置 1x2P 5.08mm 排数:1 每排P数:2",
+   "Supplier Part": "C430457",
+   "Manufacturer": "DORABO(地博电气)",
+   "Manufacturer Part": "DB2EVC-5.08-2P-BK",
+   "Supplier Footprint": "插件,P=5.08mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Number of Pins": "2P",
+   "Current Rating": "15A",
+   "Name": "DB2EVC-5.08-2P-BK",
+   "Spec_Note": "DB2EVC-5.08-2P-BK（5.08mm 2P 板端针座，闭口，黑色，15A/630V）"
+  },
+  "L3": {
+   "FOOTPRINT": "IND-TH_L32.0-W28.0-P28.00-D1.1",
+   "PARTTYPE": "XR106125T202MV1L-2S",
+   "DESCRIPTION": "电感值:2mH;精度:±20%;额定电流:5A;饱和电流(Isat):8A;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "XR106125T202MV1L-2S",
+   "Supplier Part": "C52128410",
+   "Manufacturer": "XR(祥如)",
+   "Manufacturer Part": "XR106125T202MV1L-2S",
+   "Supplier Footprint": "插件,D=32mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "2mH",
+   "Tolerance": "±20%",
+   "Current Rating": "5A",
+   "Name": "2mH",
+   "Spec_Note": "2.0mH ±20% 5A/Isat 8A 插件环形电感（XR106125T202MV1L-2S，祥如；ECO-012 立创现货锁型，替代 EE30 自绕）"
+  },
+  "Q6": {
+   "FOOTPRINT": "TO-220-3_L10.0-W4.5-P2.54-L",
+   "PARTTYPE": "IRF540NPBF",
+   "DESCRIPTION": "数量:1个N沟道;漏源电压(Vdss):100V;连续漏极电流(Id):33A;导通电阻(RDS(on)):44mΩ@10V;耗散功率(Pd):130W;阈值电压(Vgs(th)):4V;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1个N沟道 耐压:100V 电流:33A",
+   "Supplier Part": "C2566",
+   "Manufacturer": "Infineon(英飞凌)",
+   "Manufacturer Part": "IRF540NPBF",
+   "Supplier Footprint": "TO-220AB",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "IRF540NPBF",
+   "Spec_Note": "IRF540NPBF（100V/33A N-MOS）"
+  },
+  "R5": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "CRH2512F10K0E04Z",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:2W;工作电压:200V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 2W",
+   "Supplier Part": "C175347",
+   "Manufacturer": "EVER OHMS(天二科技)",
+   "Manufacturer Part": "CRH2512F10K0E04Z",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "2W",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ/1W（2512 贴片，输出泄放/预负载）"
+  },
+  "RG6": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF100JT5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10Ω;精度:±1%;功率:100mW;工作电压:75V;温度系数:±400ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22859",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF100JT5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10Ω",
+   "Spec_Note": "10Ω ±1% 0603（栅极串联电阻 ×2：RG5→Q5、RG6→Q6；ECO-012 0603 化）"
+  },
+  "RGS6": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "RIN3": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "RSD3": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "Rsh": {
+   "FOOTPRINT": "R2512",
+   "PARTTYPE": "HoRR2512-1W-50mR-1%",
+   "DESCRIPTION": "电阻类型:-;阻值:50mΩ;精度:±1%;功率:1W;工作电压:-;温度系数:±15ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "合金电阻 50mΩ ±1% 1W",
+   "Supplier Part": "C5127854",
+   "Manufacturer": "Milliohm(毫欧)",
+   "Manufacturer Part": "HoRR2512-1W-50mR-1%",
+   "Supplier Footprint": "2512",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "50mΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "1W",
+   "Name": "50mΩ",
+   "Spec_Note": "0.05Ω ±1% 1W 2512 合金采样电阻（温漂 ±15ppm/℃，≤50ppm）"
+  },
+  "U5": {
+   "FOOTPRINT": "DIP-14_L20.0-W7.6-P2.54-LS7.6-BL",
+   "PARTTYPE": "IR2110PBF",
+   "DESCRIPTION": "驱动配置:半桥;负载类型:IGBT；MOSFET;驱动通道数:2;灌电流(IOL):2A;拉电流(IOH):2A;工作电压:10V~20V;上升时间(tr):110ns;下降时间(tf):25ns;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "高端和低端驱动器",
+   "Supplier Part": "C2967",
+   "Manufacturer": "Infineon(英飞凌)",
+   "Manufacturer Part": "IR2110PBF",
+   "Supplier Footprint": "DIP-14",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "IR2110PBF",
+   "Spec_Note": "IR2110PBF（Buck 高边驱动，ECO-001 E1）"
+  },
+  "C31": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10B103KB8NNNC",
+   "DESCRIPTION": "容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10nF ±10% 50V",
+   "Supplier Part": "C1589",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10B103KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "10nF",
+   "Spec_Note": "10nF ±10% 50V X7R 0603（CL10B103KB8NNNC，Samsung 三星；ECO-018 替代 FH C57112；VOUT_ADC 滤波）"
+  },
+  "C32": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10B103KB8NNNC",
+   "DESCRIPTION": "容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10nF ±10% 50V",
+   "Supplier Part": "C1589",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10B103KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "10nF",
+   "Spec_Note": "10nF ±10% 50V X7R 0603（CL10B103KB8NNNC，Samsung 三星；ECO-018；VBUS_ADC 滤波）"
+  },
+  "C33": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10B103KB8NNNC",
+   "DESCRIPTION": "容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10nF ±10% 50V",
+   "Supplier Part": "C1589",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10B103KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "10nF",
+   "Spec_Note": "10nF ±10% 50V X7R 0603（CL10B103KB8NNNC，Samsung 三星；ECO-018；VBOOST_ADC 滤波）"
+  },
+  "C34": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10B102KB8NNNC",
+   "DESCRIPTION": "容值:1nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1nF ±10% 50V",
+   "Supplier Part": "C1588",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10B102KB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Name": "1nF",
+   "Spec_Note": "1nF/50V X7R 0603（Iout 采样滤波；ECO-012 0603 化）"
+  },
+  "C_BKIN": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10C101JB8NNNC",
+   "DESCRIPTION": "容值:100pF;精度:±5%;额定电压:50V;温度系数:C0G;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100pF ±5% 50V",
+   "Supplier Part": "C14858",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10C101JB8NNNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100pF",
+   "Tolerance": "±5%",
+   "Voltage Rating": "50V",
+   "Name": "100pF",
+   "Spec_Note": "100pF/50V C0G 0603（BKIN 封波滤波，靠 U8-1；ECO-012 0603 化）"
+  },
+  "C_DEC_U7": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_DEC_U8": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_OCP": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "R1": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1003T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "Name": "100kΩ",
+   "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+   "Supplier Part": "C25803",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1003T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Spec_Note": "100kΩ ±1% 0603（分压上臂 R1–R3；ECO-012 0603 化）"
+  },
+  "R10": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1741T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:1.74kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 1.74kΩ ±1%",
+   "Supplier Part": "C22848",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1741T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "1.74kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "1.74kΩ",
+   "Spec_Note": "1.74kΩ ±1% 0603（硬件 Vout OVP 分压上臂，ECO-007 E7-05 新增；ECO-012 0603 化）"
+  },
+  "R11": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "R2": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1003T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "Name": "100kΩ",
+   "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+   "Supplier Part": "C25803",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1003T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Spec_Note": "100kΩ ±1% 0603（分压上臂 R1–R3；ECO-012 0603 化）"
+  },
+  "R3": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1003T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "Name": "100kΩ",
+   "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+   "Supplier Part": "C25803",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1003T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Spec_Note": "100kΩ ±1% 0603（分压上臂 R1–R3；ECO-012 0603 化）"
+  },
+  "R6": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF5101T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
+   "Supplier Part": "C23186",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF5101T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "5.1kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "5.1kΩ",
+   "Spec_Note": "5.1kΩ ±1% 0603（Vout 分压下臂；ECO-012 0603 化）"
+  },
+  "R7": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "R8": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF4301T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:4.3kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 4.3kΩ ±1%",
+   "Supplier Part": "C23159",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF4301T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "4.3kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "4.3kΩ",
+   "Spec_Note": "4.3kΩ ±1% 0603（Vboost 分压下臂，ECO-005 E5-11；ECO-012 0603 化）"
+  },
+  "RP1": {
+   "FOOTPRINT": "RES-ADJ-TH_3296W",
+   "PARTTYPE": "3296W-103",
+   "DESCRIPTION": "阻值:10kΩ;精度:±10%;功率:500mW;温度系数:±250ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "3296W 10KΩ±10%",
+   "Supplier Part": "C48641779",
+   "Manufacturer": "BAOTER(宝特)",
+   "Manufacturer Part": "3296W-103",
+   "Supplier Footprint": "插件-3P,9.5x4.8mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10kΩ",
+   "Tolerance": "±10%",
+   "Power(Watts)": "500mW",
+   "Name": "10kΩ",
+   "Spec_Note": "3296W-103（10kΩ 多圈可调电阻，直插）"
+  },
+  "RS1": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1000T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±200ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22775",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1000T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "100Ω",
+   "Spec_Note": "100Ω ±1% 0603（采样滤波电阻 ×4；ECO-012 0603 化）"
+  },
+  "RS2": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1000T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±200ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22775",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1000T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "100Ω",
+   "Spec_Note": "100Ω ±1% 0603（采样滤波电阻 ×4；ECO-012 0603 化）"
+  },
+  "RS3": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1000T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±200ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22775",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1000T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "100Ω",
+   "Spec_Note": "100Ω ±1% 0603（采样滤波电阻 ×4；ECO-012 0603 化）"
+  },
+  "RS4": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1000T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±200ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "100Ω ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C22775",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1000T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100Ω",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "100Ω",
+   "Spec_Note": "100Ω ±1% 0603（采样滤波电阻 ×4；ECO-012 0603 化）"
+  },
+  "R_OCP": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1002T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+   "Supplier Part": "C25804",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1002T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "10kΩ",
+   "Spec_Note": "10kΩ ±1% 0603（9 位：栅极/使能偏置、分压、R11 并入；ECO-012 0603 化）"
+  },
+  "U7": {
+   "FOOTPRINT": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL",
+   "PARTTYPE": "INA240A2QPWRQ1",
+   "DESCRIPTION": "放大器数:1;共模电压:-4V~80V;增益:50V/V;带宽(-3db):400kHz;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "4V至80V、具有增强型PWM抑制的双向、超精密电流检测放大器",
+   "Supplier Part": "C544529",
+   "Manufacturer": "TI(德州仪器)",
+   "Manufacturer Part": "INA240A2QPWRQ1",
+   "Supplier Footprint": "TSSOP-8",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "INA240A2QPWRQ1",
+   "Spec_Note": "INA240A2QPWRQ1（TI 电流检测放大器，增益 50V/V，TSSOP-8，车规 Q1；ECO-018 替代 SOIC-8 C2060768；2=IN+ 3=IN− 4=GND 5=VS 6=REF2 7=REF1 8=OUT）"
+  },
+  "U8": {
+   "FOOTPRINT": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "PARTTYPE": "LM393DR",
+   "DESCRIPTION": "比较器数:双路;输入失调电压(Vos):2mV;输入偏置电流(Ib):25nA;轨到轨:-;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "双通道差分比较器",
+   "Supplier Part": "C67470",
+   "Manufacturer": "TI(德州仪器)",
+   "Manufacturer Part": "LM393DR",
+   "Supplier Footprint": "SOIC-8",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "LM393DR",
+   "Spec_Note": "LM393DR（双路开漏比较器）"
+  },
+  "C7": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A106MA8NRNC",
+   "DESCRIPTION": "容值:10uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±20% 25V",
+   "Supplier Part": "C96446",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A106MA8NRNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "25V",
+   "Name": "10uF",
+   "Spec_Note": "10µF/25V X5R 0603（局部储能/去耦 ×3；ECO-012 0603 化，勘误 E12-01）"
+  },
+  "C_A10": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_A11": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A106MA8NRNC",
+   "DESCRIPTION": "容值:10uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±20% 25V",
+   "Supplier Part": "C96446",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A106MA8NRNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "25V",
+   "Name": "10uF",
+   "Spec_Note": "10µF/25V X5R 0603（局部储能/去耦 ×3；ECO-012 0603 化，勘误 E12-01）"
+  },
+  "C_A12": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_A8": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_D1": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_D2": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CC0603KRX7R9BB104",
+   "DESCRIPTION": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+   "PCB Layer": "Default",
+   "Name": "100nF",
+   "LCSC Part Name": "100nF ±10% 50V",
+   "Supplier Part": "C14663",
+   "Manufacturer": "YAGEO(国巨)",
+   "Manufacturer Part": "CC0603KRX7R9BB104",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "100nF",
+   "Tolerance": "±10%",
+   "Voltage Rating": "50V",
+   "Spec_Note": "100nF/50V X7R 0603（去耦，12 位：C0B + C_A7/C_A8/C_A10/C_A12/C_D1/C_D2/C_DEC_U5/U6/U7/U8/C_OCP；ECO-012 0603 化）"
+  },
+  "C_D3": {
+   "FOOTPRINT": "C0603",
+   "PARTTYPE": "CL10A106MA8NRNC",
+   "DESCRIPTION": "容值:10uF;精度:±20%;额定电压:25V;温度系数:X5R;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uF ±20% 25V",
+   "Supplier Part": "C96446",
+   "Manufacturer": "SAMSUNG(三星)",
+   "Manufacturer Part": "CL10A106MA8NRNC",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "10uF",
+   "Tolerance": "±20%",
+   "Voltage Rating": "25V",
+   "Name": "10uF",
+   "Spec_Note": "10µF/25V X5R 0603（局部储能/去耦 ×3；ECO-012 0603 化，勘误 E12-01）"
+  },
+  "D10": {
+   "FOOTPRINT": "LED0805-R-RD",
+   "PARTTYPE": "KT-0805R",
+   "DESCRIPTION": "亮度值 Iv=90~100mcd @IF=20mA",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "0805 红灯 高亮",
+   "Supplier Part": "C2295",
+   "Manufacturer": "KENTO",
+   "Manufacturer Part": "KT-0805R",
+   "Supplier Footprint": "0805",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "KT-0805R",
+   "Spec_Note": "LED 红色 0805（电源指示灯）"
+  },
+  "D11": {
+   "FOOTPRINT": "LED0805-R-RD",
+   "PARTTYPE": "KT-0805G",
+   "DESCRIPTION": "灯头类型:2mmx1.25mm方形灯头;发光颜色:翠绿色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:513nm~528nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:430mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "0805 翠绿 高亮",
+   "Supplier Part": "C2297",
+   "Manufacturer": "KENTO",
+   "Manufacturer Part": "KT-0805G",
+   "Supplier Footprint": "0805",
+   "JLCPCB Part Class": "Basic Part",
+   "Power(Watts)": "100mW",
+   "Name": "KT-0805G",
+   "Spec_Note": "LED 绿色 0805（运行指示灯）"
+  },
+  "D14": {
+   "FOOTPRINT": "SMA-SMD_L4.4-W2.7-LS5.4-RD",
+   "PARTTYPE": "SS36_C52191496",
+   "DESCRIPTION": "二极管配置:1个独立式;正向压降(Vf):700mV@3A;直流反向耐压(Vr):60V;整流电流:3A;",
+   "PCB Layer": "Default",
+   "Name": "SS36",
+   "LCSC Part Name": "60V 3A",
+   "Supplier Part": "C52191496",
+   "Manufacturer": "CBI(创基)",
+   "Manufacturer Part": "SS36",
+   "Supplier Footprint": "SMA",
+   "JLCPCB Part Class": "Extended Part",
+   "Spec_Note": "SS36（60V/3A 肖特基，SMA，5V 防倒灌串联二极管，ECO-010 新增；ECO-012 仅 D14 1 只）",
+   "Value": "SS36"
+  },
+  "J3": {
+   "FOOTPRINT": "HDR-TH_4P-P2.54-V-M",
+   "PARTTYPE": "PZ254V-11-04P",
+   "DESCRIPTION": "插针结构:1x4P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:4P;额定电流:3A;额定电压:250V;配合针长度:6.1mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+   "Supplier Part": "C2691448",
+   "Manufacturer": "XFCN(兴飞)",
+   "Manufacturer Part": "PZ254V-11-04P",
+   "Supplier Footprint": "插件,P=2.54mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Number of Pins": "4P",
+   "Current Rating": "3A",
+   "Name": "PZ254V-11-04P",
+   "Spec_Note": "PZ254V-11-04P（1×4P 2.54mm 直插排针）"
+  },
+  "J4": {
+   "FOOTPRINT": "HDR-TH_4P-P2.54-V-M",
+   "PARTTYPE": "PZ254V-11-04P",
+   "DESCRIPTION": "插针结构:1x4P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:4P;额定电流:3A;额定电压:250V;配合针长度:6.1mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+   "Supplier Part": "C2691448",
+   "Manufacturer": "XFCN(兴飞)",
+   "Manufacturer Part": "PZ254V-11-04P",
+   "Supplier Footprint": "插件,P=2.54mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Number of Pins": "4P",
+   "Current Rating": "3A",
+   "Name": "PZ254V-11-04P",
+   "Spec_Note": "PZ254V-11-04P（1×4P 2.54mm 直插排针）"
+  },
+  "J5": {
+   "FOOTPRINT": "HDR-TH_4P-P2.54-V-M",
+   "PARTTYPE": "PZ254V-11-04P",
+   "DESCRIPTION": "插针结构:1x4P;间距:2.54mm;行距:-;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:4P;额定电流:3A;额定电压:250V;配合针长度:6.1mm;塑高:2.5mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;颜色:黑色;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+   "Supplier Part": "C2691448",
+   "Manufacturer": "XFCN(兴飞)",
+   "Manufacturer Part": "PZ254V-11-04P",
+   "Supplier Footprint": "插件,P=2.54mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Number of Pins": "4P",
+   "Current Rating": "3A",
+   "Name": "PZ254V-11-04P",
+   "Spec_Note": "PZ254V-11-04P（1×4P 2.54mm 直插排针）"
+  },
+  "K1": {
+   "FOOTPRINT": "SW-SMD_L6.0-W6.0-P6.00-LS6.6",
+   "PARTTYPE": "TS-1187UWS-6x6x5-160",
+   "DESCRIPTION": "高寿命6*6*5无声海绵开关，160G",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "轻触开关",
+   "Supplier Part": "C49023391",
+   "Manufacturer": "CAX(创都)",
+   "Manufacturer Part": "TS-1187UWS-6x6x5-160",
+   "Supplier Footprint": "SMD",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "TS-1187UWS-6x6x5-160",
+   "Spec_Note": "TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）"
+  },
+  "K2": {
+   "FOOTPRINT": "SW-SMD_L6.0-W6.0-P6.00-LS6.6",
+   "PARTTYPE": "TS-1187UWS-6x6x5-160",
+   "DESCRIPTION": "高寿命6*6*5无声海绵开关，160G",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "轻触开关",
+   "Supplier Part": "C49023391",
+   "Manufacturer": "CAX(创都)",
+   "Manufacturer Part": "TS-1187UWS-6x6x5-160",
+   "Supplier Footprint": "SMD",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "TS-1187UWS-6x6x5-160",
+   "Spec_Note": "TS-1187UWS-6x6x5-160（轻触开关 6×6×5mm 贴片 160gf 无声海绵，CAX 创都）"
+  },
+  "L4": {
+   "FOOTPRINT": "IND-SMD_L5.0-W5.0_FNR50XXS",
+   "PARTTYPE": "FNR5040S100MT",
+   "DESCRIPTION": "电感值:10uH;精度:±20%;额定电流:2.35A;饱和电流(Isat):2.7A;类型:磁胶屏蔽绕线合金电感;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "10uH ±20% 2.7A",
+   "Supplier Part": "C167967",
+   "Manufacturer": "cjiang(长江微电)",
+   "Manufacturer Part": "FNR5040S100MT",
+   "Supplier Footprint": "SMD,5x5mm",
+   "JLCPCB Part Class": "Extended Part",
+   "Value": "10uH",
+   "Tolerance": "±20%",
+   "Current Rating": "2.35A",
+   "Name": "10uH",
+   "Spec_Note": "10µH ±20% 2.35A/Isat 2.7A DCR 83mΩ 5×5mm 屏蔽功率电感（cjiang 长江微电 FNR5040S100MT；ECO-018 替代顺络 C84608；12V_RAW→12V_SEC 滤波）"
+  },
+  "RL10": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1001T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C21190",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1001T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "1kΩ",
+   "Spec_Note": "1kΩ ±1% 0603（LED 限流 ×2；ECO-012 0603 化）"
+  },
+  "RL11": {
+   "FOOTPRINT": "R0603",
+   "PARTTYPE": "0603WAF1001T5E",
+   "DESCRIPTION": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+   "Supplier Part": "C21190",
+   "Manufacturer": "UNI-ROYAL(厚声)",
+   "Manufacturer Part": "0603WAF1001T5E",
+   "Supplier Footprint": "0603",
+   "JLCPCB Part Class": "Basic Part",
+   "Value": "1kΩ",
+   "Tolerance": "±1%",
+   "Power(Watts)": "100mW",
+   "Name": "1kΩ",
+   "Spec_Note": "1kΩ ±1% 0603（LED 限流 ×2；ECO-012 0603 化）"
+  },
+  "U1": {
+   "FOOTPRINT": "CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD",
+   "PARTTYPE": "LCKFB-DKX-STM32F103C8T6",
+   "DESCRIPTION": "搭载Contex M3内核,程序存储容量64KB,RAM总容量20KB,最高72MHz主频,提供高效的计算能力和稳定的运行环境。",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "立创·地阔星-STM32F103C8T6开发板",
+   "Supplier Part": "C22396880",
+   "Manufacturer": "立创开发板",
+   "Manufacturer Part": "LCKFB-DKX-STM32F103C8T6",
+   "Supplier Footprint": "-",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "LCKFB-DKX-STM32F103C8T6",
+   "Spec_Note": "STM32F103C8T6 最小系统板（Blue Pill，自备已有，不采购、不计价；EDA 对应保留 C22396880 40P 符号）"
+  },
+  "U11": {
+   "FOOTPRINT": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+   "PARTTYPE": "78M05",
+   "DESCRIPTION": "输出极性:正极;工作电压:35V;输出电压:5V;输出电流:500mA;电源纹波抑制比(PSRR):73dB@(120Hz);输出类型:固定;",
+   "PCB Layer": "Default",
+   "LCSC Part Name": "5V 500mA 35V",
+   "Supplier Part": "C2992579",
+   "Manufacturer": "国芯佳品",
+   "Manufacturer Part": "78M05",
+   "Supplier Footprint": "TO-252-2",
+   "JLCPCB Part Class": "Extended Part",
+   "Name": "78M05",
+   "Spec_Note": "78M05（TO-252，次级 5V 稳压；ECO-012：U10 删除，仅 U11 1 只）"
+  }
+ },
+ "nets": {
+  "VIN_PROT": {
+   "C0-1": {
+    "des": "C0",
+    "num": 1,
+    "name": "SVZ1HM221GCRE00RAXXX-1 Passive"
+   },
+   "C0B-1": {
+    "des": "C0B",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C8-1": {
+    "des": "C8",
+    "num": 1,
+    "name": "CL31B106KBHNNNE-1 Passive"
+   },
+   "C_A7-1": {
+    "des": "C_A7",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "D12-1": {
+    "des": "D12",
+    "num": 1,
+    "name": "BZT52C12_C541639-C Passive"
+   },
+   "Q7-3": {
+    "des": "Q7",
+    "num": 3,
+    "name": "AOD4185_C400894-S Passive"
+   },
+   "C_RCD-2": {
+    "des": "C_RCD",
+    "num": 2,
+    "name": "1206B223K101NT-2 Input"
+   },
+   "PS1-1": {
+    "des": "PS1",
+    "num": 1,
+    "name": "B2412S-2WR3_C2992384-Vin Passive"
+   },
+   "R9-1": {
+    "des": "R9",
+    "num": 1,
+    "name": "CRH2512F22R0E04Z-1 Passive"
+   },
+   "R_RCD1-2": {
+    "des": "R_RCD1",
+    "num": 2,
+    "name": "RTT254701FTE-2 Passive"
+   },
+   "R_RCD2-2": {
+    "des": "R_RCD2",
+    "num": 2,
+    "name": "RTT254701FTE-2 Passive"
+   },
+   "R_RCD3-2": {
+    "des": "R_RCD3",
+    "num": 2,
+    "name": "RTT254701FTE-2 Passive"
+   },
+   "R_RCD4-2": {
+    "des": "R_RCD4",
+    "num": 2,
+    "name": "RTT254701FTE-2 Passive"
+   },
+   "T1-3": {
+    "des": "T1",
+    "num": 3,
+    "name": "POE40Q-24ED-3 Passive"
+   }
+  },
+  "PGND": {
+   "C0-2": {
+    "des": "C0",
+    "num": 2,
+    "name": "SVZ1HM221GCRE00RAXXX-2 Passive"
+   },
+   "C0B-2": {
+    "des": "C0B",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C8-2": {
+    "des": "C8",
+    "num": 2,
+    "name": "CL31B106KBHNNNE-2 Passive"
+   },
+   "C_A7-2": {
+    "des": "C_A7",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "J1-2": {
+    "des": "J1",
+    "num": 2,
+    "name": "DB2EVC-5.08-2P-BK-2 Passive"
+   },
+   "RQ7G-2": {
+    "des": "RQ7G",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "TVS1-2": {
+    "des": "TVS1",
+    "num": 2,
+    "name": "SMBJ28A_C178227-A Passive"
+   },
+   "C_A1-2": {
+    "des": "C_A1",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_A2-2": {
+    "des": "C_A2",
+    "num": 2,
+    "name": "CL10A106MA8NRNC-2 Passive"
+   },
+   "C_A3-2": {
+    "des": "C_A3",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_COMP-2": {
+    "des": "C_COMP",
+    "num": 2,
+    "name": "CL10A475KO8NNNC-2 Passive"
+   },
+   "C_CS-2": {
+    "des": "C_CS",
+    "num": 2,
+    "name": "CL10C101JB8NNNC-2 Input"
+   },
+   "C_CT-2": {
+    "des": "C_CT",
+    "num": 2,
+    "name": "CL10B102KB8NNNC-2 Input"
+   },
+   "C_VCC-2": {
+    "des": "C_VCC",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_VCC2-2": {
+    "des": "C_VCC2",
+    "num": 2,
+    "name": "CL10A106MA8NRNC-2 Passive"
+   },
+   "C_VREF-2": {
+    "des": "C_VREF",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "PS1-2": {
+    "des": "PS1",
+    "num": 2,
+    "name": "B2412S-2WR3_C2992384-GND Passive"
+   },
+   "R_CS2-2": {
+    "des": "R_CS2",
+    "num": 2,
+    "name": "LR122WF150LT4E-2 Passive"
+   },
+   "TVS6-2": {
+    "des": "TVS6",
+    "num": 2,
+    "name": "SMAJ26A_C283898-2 Passive"
+   },
+   "U2-2": {
+    "des": "U2",
+    "num": 2,
+    "name": "UC3843BP-SO8-R-VFB Passive"
+   },
+   "U2-5": {
+    "des": "U2",
+    "num": 5,
+    "name": "UC3843BP-SO8-R-GND Passive"
+   },
+   "U9-2": {
+    "des": "U9",
+    "num": 2,
+    "name": "78M12-GND Passive"
+   },
+   "U4-3": {
+    "des": "U4",
+    "num": 3,
+    "name": "PC817C-MS-EMI Passive"
+   }
+  },
+  "Q7_G": {
+   "D12-2": {
+    "des": "D12",
+    "num": 2,
+    "name": "BZT52C12_C541639-A Passive"
+   },
+   "Q7-1": {
+    "des": "Q7",
+    "num": 1,
+    "name": "AOD4185_C400894-G Passive"
+   },
+   "RQ7G-1": {
+    "des": "RQ7G",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   }
+  },
+  "VIN_F": {
+   "F1-2": {
+    "des": "F1",
+    "num": 2,
+    "name": "64600001003-2 Passive"
+   },
+   "Q7-2": {
+    "des": "Q7",
+    "num": 2,
+    "name": "AOD4185_C400894-D Passive"
+   },
+   "TVS1-1": {
+    "des": "TVS1",
+    "num": 1,
+    "name": "SMBJ28A_C178227-C Passive"
+   }
+  },
+  "VIN": {
+   "F1-1": {
+    "des": "F1",
+    "num": 1,
+    "name": "64600001003-1 Passive"
+   },
+   "J1-1": {
+    "des": "J1",
+    "num": 1,
+    "name": "DB2EVC-5.08-2P-BK-1 Passive"
+   }
+  },
+  "VIN_U9": {
+   "C_A1-1": {
+    "des": "C_A1",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C_A3-1": {
+    "des": "C_A3",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "R9-2": {
+    "des": "R9",
+    "num": 2,
+    "name": "CRH2512F22R0E04Z-2 Passive"
+   },
+   "TVS6-1": {
+    "des": "TVS6",
+    "num": 1,
+    "name": "SMAJ26A_C283898-1 Passive"
+   },
+   "U9-1": {
+    "des": "U9",
+    "num": 1,
+    "name": "78M12-IN Passive"
+   }
+  },
+  "12V_PRI": {
+   "C_A2-1": {
+    "des": "C_A2",
+    "num": 1,
+    "name": "CL10A106MA8NRNC-1 Passive"
+   },
+   "C_VCC-1": {
+    "des": "C_VCC",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C_VCC2-1": {
+    "des": "C_VCC2",
+    "num": 1,
+    "name": "CL10A106MA8NRNC-1 Passive"
+   },
+   "U2-7": {
+    "des": "U2",
+    "num": 7,
+    "name": "UC3843BP-SO8-R-VCC Passive"
+   },
+   "U9-3": {
+    "des": "U9",
+    "num": 3,
+    "name": "78M12-OUT Passive"
+   }
+  },
+  "COMP_MID": {
+   "C_COMP-1": {
+    "des": "C_COMP",
+    "num": 1,
+    "name": "CL10A475KO8NNNC-1 Passive"
+   },
+   "R_COMP-2": {
+    "des": "R_COMP",
+    "num": 2,
+    "name": "0603WAF1001T5E-2 Input"
+   }
+  },
+  "CS_PIN": {
+   "C_CS-1": {
+    "des": "C_CS",
+    "num": 1,
+    "name": "CL10C101JB8NNNC-1 Input"
+   },
+   "R_CSF-2": {
+    "des": "R_CSF",
+    "num": 2,
+    "name": "0603WAF1001T5E-2 Input"
+   },
+   "U2-3": {
+    "des": "U2",
+    "num": 3,
+    "name": "UC3843BP-SO8-R-Isense Passive"
+   }
+  },
+  "UC_RTCT": {
+   "C_CT-1": {
+    "des": "C_CT",
+    "num": 1,
+    "name": "CL10B102KB8NNNC-1 Input"
+   },
+   "R_RT-2": {
+    "des": "R_RT",
+    "num": 2,
+    "name": "0603WAF6801T5E-2 Input"
+   },
+   "U2-4": {
+    "des": "U2",
+    "num": 4,
+    "name": "UC3843BP-SO8-R-RT/CT Passive"
+   }
+  },
+  "CLAMP": {
+   "C_RCD-1": {
+    "des": "C_RCD",
+    "num": 1,
+    "name": "1206B223K101NT-1 Input"
+   },
+   "D_RCD-1": {
+    "des": "D_RCD",
+    "num": 1,
+    "name": "SS310_C15874-K Passive"
+   },
+   "R_RCD1-1": {
+    "des": "R_RCD1",
+    "num": 1,
+    "name": "RTT254701FTE-1 Passive"
+   },
+   "R_RCD2-1": {
+    "des": "R_RCD2",
+    "num": 1,
+    "name": "RTT254701FTE-1 Passive"
+   },
+   "R_RCD3-1": {
+    "des": "R_RCD3",
+    "num": 1,
+    "name": "RTT254701FTE-1 Passive"
+   },
+   "R_RCD4-1": {
+    "des": "R_RCD4",
+    "num": 1,
+    "name": "RTT254701FTE-1 Passive"
+   }
+  },
+  "UC_VREF": {
+   "C_VREF-1": {
+    "des": "C_VREF",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "R_RT-1": {
+    "des": "R_RT",
+    "num": 1,
+    "name": "0603WAF6801T5E-1 Input"
+   },
+   "U2-8": {
+    "des": "U2",
+    "num": 8,
+    "name": "UC3843BP-SO8-R-VREF Passive"
+   }
+  },
+  "SW_FLY": {
+   "D_RCD-2": {
+    "des": "D_RCD",
+    "num": 2,
+    "name": "SS310_C15874-A Passive"
+   },
+   "Q1-2": {
+    "des": "Q1",
+    "num": 2,
+    "name": "IRF540NPBF-D Passive"
+   },
+   "T1-1": {
+    "des": "T1",
+    "num": 1,
+    "name": "POE40Q-24ED-1 Passive"
+   }
+  },
+  "12V_RAW": {
+   "PS1-6": {
+    "des": "PS1",
+    "num": 6,
+    "name": "B2412S-2WR3_C2992384-+VO Passive"
+   },
+   "L4-1": {
+    "des": "L4",
+    "num": 1,
+    "name": "FNR5040S100MT-1 Passive"
+   }
+  },
+  "GND": {
+   "PS1-4": {
+    "des": "PS1",
+    "num": 4,
+    "name": "B2412S-2WR3_C2992384--Vo Passive"
+   },
+   "T1-7": {
+    "des": "T1",
+    "num": 7,
+    "name": "POE40Q-24ED-7 Passive"
+   },
+   "T1-6": {
+    "des": "T1",
+    "num": 6,
+    "name": "POE40Q-24ED-6 Passive"
+   },
+   "C1-2": {
+    "des": "C1",
+    "num": 2,
+    "name": "MA35V470M10X13-2 Input"
+   },
+   "C_RECP-2": {
+    "des": "C_RECP",
+    "num": 2,
+    "name": "MA35V470M10X13-2 Input"
+   },
+   "R_BLEED-2": {
+    "des": "R_BLEED",
+    "num": 2,
+    "name": "RTT254701FTE-2 Passive"
+   },
+   "R_FBL-2": {
+    "des": "R_FBL",
+    "num": 2,
+    "name": "0603WAF2201T5E-2 Input"
+   },
+   "U3-3": {
+    "des": "U3",
+    "num": 3,
+    "name": "TL431AIDBZR-ANODE Passive"
+   },
+   "C2-2": {
+    "des": "C2",
+    "num": 2,
+    "name": "PXB100V220UF16*25-2 Input"
+   },
+   "C2B-2": {
+    "des": "C2B",
+    "num": 2,
+    "name": "10uF100V5x11KM-2 Input"
+   },
+   "C_DEC_U6-2": {
+    "des": "C_DEC_U6",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "Q5-3": {
+    "des": "Q5",
+    "num": 3,
+    "name": "IRF540NPBF-S Passive"
+   },
+   "R4-2": {
+    "des": "R4",
+    "num": 2,
+    "name": "CRH2512F22K0E04Z-2 Passive"
+   },
+   "RBP1-2": {
+    "des": "RBP1",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "RGS5-2": {
+    "des": "RGS5",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "U6-3": {
+    "des": "U6",
+    "num": 3,
+    "name": "TC4427AEOA713-JSM-GND Passive"
+   },
+   "U6-4": {
+    "des": "U6",
+    "num": 4,
+    "name": "TC4427AEOA713-JSM-INB Passive"
+   },
+   "C3-2": {
+    "des": "C3",
+    "num": 2,
+    "name": "PXB100V220UF16*25-2 Input"
+   },
+   "C3B-2": {
+    "des": "C3B",
+    "num": 2,
+    "name": "10uF100V5x11KM-2 Input"
+   },
+   "C3C-2": {
+    "des": "C3C",
+    "num": 2,
+    "name": "10uF100V5x11KM-2 Input"
+   },
+   "C3D-2": {
+    "des": "C3D",
+    "num": 2,
+    "name": "CL21B104KCFNNNE-2 Input"
+   },
+   "C_DEC_U5-2": {
+    "des": "C_DEC_U5",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "D6-2": {
+    "des": "D6",
+    "num": 2,
+    "name": "SS310_C15874-A Passive"
+   },
+   "J2-2": {
+    "des": "J2",
+    "num": 2,
+    "name": "DB2EVC-5.08-2P-BK-2 Passive"
+   },
+   "R5-2": {
+    "des": "R5",
+    "num": 2,
+    "name": "CRH2512F10K0E04Z-2 Passive"
+   },
+   "RIN3-2": {
+    "des": "RIN3",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "RSD3-1": {
+    "des": "RSD3",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "U5-2": {
+    "des": "U5",
+    "num": 2,
+    "name": "IR2110PBF-COM Passive"
+   },
+   "U5-12": {
+    "des": "U5",
+    "num": 12,
+    "name": "IR2110PBF-LIN Passive"
+   },
+   "U5-13": {
+    "des": "U5",
+    "num": 13,
+    "name": "IR2110PBF-VSS Passive"
+   },
+   "C31-2": {
+    "des": "C31",
+    "num": 2,
+    "name": "CL10B103KB8NNNC-2 Input"
+   },
+   "C32-2": {
+    "des": "C32",
+    "num": 2,
+    "name": "CL10B103KB8NNNC-2 Input"
+   },
+   "C33-2": {
+    "des": "C33",
+    "num": 2,
+    "name": "CL10B103KB8NNNC-2 Input"
+   },
+   "C34-2": {
+    "des": "C34",
+    "num": 2,
+    "name": "CL10B102KB8NNNC-2 Input"
+   },
+   "C_BKIN-2": {
+    "des": "C_BKIN",
+    "num": 2,
+    "name": "CL10C101JB8NNNC-2 Input"
+   },
+   "C_DEC_U7-2": {
+    "des": "C_DEC_U7",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_DEC_U8-2": {
+    "des": "C_DEC_U8",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_OCP-2": {
+    "des": "C_OCP",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "R11-2": {
+    "des": "R11",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "R6-2": {
+    "des": "R6",
+    "num": 2,
+    "name": "0603WAF5101T5E-2 Input"
+   },
+   "R7-2": {
+    "des": "R7",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "R8-2": {
+    "des": "R8",
+    "num": 2,
+    "name": "0603WAF4301T5E-2 Input"
+   },
+   "RP1-3": {
+    "des": "RP1",
+    "num": 3,
+    "name": "3296W-103-3 Passive"
+   },
+   "U7-4": {
+    "des": "U7",
+    "num": 4,
+    "name": "INA240A2QPWRQ1-GND Passive"
+   },
+   "U7-6": {
+    "des": "U7",
+    "num": 6,
+    "name": "INA240A2QPWRQ1-REF2 Passive"
+   },
+   "U7-7": {
+    "des": "U7",
+    "num": 7,
+    "name": "INA240A2QPWRQ1-REF1 Passive"
+   },
+   "U8-4": {
+    "des": "U8",
+    "num": 4,
+    "name": "LM393DR-GND Passive"
+   },
+   "C7-2": {
+    "des": "C7",
+    "num": 2,
+    "name": "CL10A106MA8NRNC-2 Passive"
+   },
+   "C_A10-2": {
+    "des": "C_A10",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_A11-2": {
+    "des": "C_A11",
+    "num": 2,
+    "name": "CL10A106MA8NRNC-2 Passive"
+   },
+   "C_A12-2": {
+    "des": "C_A12",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_A8-2": {
+    "des": "C_A8",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_D1-2": {
+    "des": "C_D1",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_D2-2": {
+    "des": "C_D2",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "C_D3-2": {
+    "des": "C_D3",
+    "num": 2,
+    "name": "CL10A106MA8NRNC-2 Passive"
+   },
+   "D10-2": {
+    "des": "D10",
+    "num": 2,
+    "name": "KT-0805R-K Passive"
+   },
+   "D11-2": {
+    "des": "D11",
+    "num": 2,
+    "name": "KT-0805G-K Passive"
+   },
+   "J3-3": {
+    "des": "J3",
+    "num": 3,
+    "name": "PZ254V-11-04P-3 Passive"
+   },
+   "J4-3": {
+    "des": "J4",
+    "num": 3,
+    "name": "PZ254V-11-04P-3 Passive"
+   },
+   "J5-2": {
+    "des": "J5",
+    "num": 2,
+    "name": "PZ254V-11-04P-2 Passive"
+   },
+   "K1-2": {
+    "des": "K1",
+    "num": 2,
+    "name": "TS-1187UWS-6x6x5-160-2 Passive"
+   },
+   "K2-2": {
+    "des": "K2",
+    "num": 2,
+    "name": "TS-1187UWS-6x6x5-160-2 Passive"
+   },
+   "U1-19": {
+    "des": "U1",
+    "num": 19,
+    "name": "LCKFB-DKX-STM32F103C8T6-GND Passive"
+   },
+   "U1-39": {
+    "des": "U1",
+    "num": 39,
+    "name": "LCKFB-DKX-STM32F103C8T6-GND Passive"
+   },
+   "U1-40": {
+    "des": "U1",
+    "num": 40,
+    "name": "LCKFB-DKX-STM32F103C8T6-GND Passive"
+   },
+   "U11-2": {
+    "des": "U11",
+    "num": 2,
+    "name": "78M05-GND Passive"
+   }
+  },
+  "GATE_FLY": {
+   "Q1-1": {
+    "des": "Q1",
+    "num": 1,
+    "name": "IRF540NPBF-G Passive"
+   },
+   "RGS_F-1": {
+    "des": "RGS_F",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "R_G-2": {
+    "des": "R_G",
+    "num": 2,
+    "name": "0603WAF100JT5E-2 Input"
+   }
+  },
+  "CS_FLY": {
+   "Q1-3": {
+    "des": "Q1",
+    "num": 3,
+    "name": "IRF540NPBF-S Passive"
+   },
+   "RGS_F-2": {
+    "des": "RGS_F",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "R_CS1-1": {
+    "des": "R_CS1",
+    "num": 1,
+    "name": "LR122WF150LT4E-1 Passive"
+   },
+   "R_CSF-1": {
+    "des": "R_CSF",
+    "num": 1,
+    "name": "0603WAF1001T5E-1 Input"
+   }
+  },
+  "UC_COMP": {
+   "R_COMP-1": {
+    "des": "R_COMP",
+    "num": 1,
+    "name": "0603WAF1001T5E-1 Input"
+   },
+   "U2-1": {
+    "des": "U2",
+    "num": 1,
+    "name": "UC3843BP-SO8-R-COMP Passive"
+   },
+   "U4-4": {
+    "des": "U4",
+    "num": 4,
+    "name": "PC817C-MS-COL Passive"
+   }
+  },
+  "CS_MID": {
+   "R_CS1-2": {
+    "des": "R_CS1",
+    "num": 2,
+    "name": "LR122WF150LT4E-2 Passive"
+   },
+   "R_CS2-1": {
+    "des": "R_CS2",
+    "num": 1,
+    "name": "LR122WF150LT4E-1 Passive"
+   }
+  },
+  "DRV_FLY": {
+   "R_G-1": {
+    "des": "R_G",
+    "num": 1,
+    "name": "0603WAF100JT5E-1 Input"
+   },
+   "U2-6": {
+    "des": "U2",
+    "num": 6,
+    "name": "UC3843BP-SO8-R-OUT Passive"
+   }
+  },
+  "SEC_A": {
+   "T1-10": {
+    "des": "T1",
+    "num": 10,
+    "name": "POE40Q-24ED-10 Passive"
+   },
+   "T1-9": {
+    "des": "T1",
+    "num": 9,
+    "name": "POE40Q-24ED-9 Passive"
+   },
+   "D1-2": {
+    "des": "D1",
+    "num": 2,
+    "name": "SS310_C15874-A Passive"
+   },
+   "D2-2": {
+    "des": "D2",
+    "num": 2,
+    "name": "SS310_C15874-A Passive"
+   }
+  },
+  "VBUS": {
+   "C1-1": {
+    "des": "C1",
+    "num": 1,
+    "name": "MA35V470M10X13-1 Input"
+   },
+   "L1-2": {
+    "des": "L1",
+    "num": 2,
+    "name": "PSPMAA1270H-221M-CBF-2 Passive"
+   },
+   "R_BIAS-1": {
+    "des": "R_BIAS",
+    "num": 1,
+    "name": "0805W8F3301T5E-1 Input"
+   },
+   "R_BLEED-1": {
+    "des": "R_BLEED",
+    "num": 1,
+    "name": "RTT254701FTE-1 Passive"
+   },
+   "R_FBU-1": {
+    "des": "R_FBU",
+    "num": 1,
+    "name": "RC0603FR-0716K5L-1 Passive"
+   },
+   "R_LED-1": {
+    "des": "R_LED",
+    "num": 1,
+    "name": "0603WAF4701T5E-1 Input"
+   },
+   "L2-1": {
+    "des": "L2",
+    "num": 1,
+    "name": "PDMTAT3321-102MLG-1 Passive"
+   },
+   "R2-1": {
+    "des": "R2",
+    "num": 1,
+    "name": "0603WAF1003T5E-1 Input"
+   }
+  },
+  "OPTO_K": {
+   "C_HF-1": {
+    "des": "C_HF",
+    "num": 1,
+    "name": "0603B472K500NT-1 Input"
+   },
+   "R_BIAS-2": {
+    "des": "R_BIAS",
+    "num": 2,
+    "name": "0805W8F3301T5E-2 Input"
+   },
+   "R_TL-1": {
+    "des": "R_TL",
+    "num": 1,
+    "name": "0603WAF4702T5E-1 Input"
+   },
+   "U3-1": {
+    "des": "U3",
+    "num": 1,
+    "name": "TL431AIDBZR-CATHODE Passive"
+   },
+   "U4-2": {
+    "des": "U4",
+    "num": 2,
+    "name": "PC817C-MS-CAT Passive"
+   }
+  },
+  "FB_REF": {
+   "C_HF-2": {
+    "des": "C_HF",
+    "num": 2,
+    "name": "0603B472K500NT-2 Input"
+   },
+   "C_TL-2": {
+    "des": "C_TL",
+    "num": 2,
+    "name": "CC0603KRX7R9BB104-2 Passive"
+   },
+   "R_FBL-1": {
+    "des": "R_FBL",
+    "num": 1,
+    "name": "0603WAF2201T5E-1 Input"
+   },
+   "R_FBU-2": {
+    "des": "R_FBU",
+    "num": 2,
+    "name": "RC0603FR-0716K5L-2 Passive"
+   },
+   "U3-2": {
+    "des": "U3",
+    "num": 2,
+    "name": "TL431AIDBZR-REF Passive"
+   }
+  },
+  "REC_P": {
+   "C_RECP-1": {
+    "des": "C_RECP",
+    "num": 1,
+    "name": "MA35V470M10X13-1 Input"
+   },
+   "D1-1": {
+    "des": "D1",
+    "num": 1,
+    "name": "SS310_C15874-K Passive"
+   },
+   "D2-1": {
+    "des": "D2",
+    "num": 1,
+    "name": "SS310_C15874-K Passive"
+   },
+   "L1-1": {
+    "des": "L1",
+    "num": 1,
+    "name": "PSPMAA1270H-221M-CBF-1 Passive"
+   }
+  },
+  "TL_MID": {
+   "C_TL-1": {
+    "des": "C_TL",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "R_TL-2": {
+    "des": "R_TL",
+    "num": 2,
+    "name": "0603WAF4702T5E-2 Input"
+   }
+  },
+  "OPTO_A": {
+   "R_LED-2": {
+    "des": "R_LED",
+    "num": 2,
+    "name": "0603WAF4701T5E-2 Input"
+   },
+   "U4-1": {
+    "des": "U4",
+    "num": 1,
+    "name": "PC817C-MS-AN Passive"
+   }
+  },
+  "VBOOST": {
+   "C2-1": {
+    "des": "C2",
+    "num": 1,
+    "name": "PXB100V220UF16*25-1 Input"
+   },
+   "C2B-1": {
+    "des": "C2B",
+    "num": 1,
+    "name": "10uF100V5x11KM-1 Input"
+   },
+   "D5-1": {
+    "des": "D5",
+    "num": 1,
+    "name": "SS310_C15874-K Passive"
+   },
+   "R4-1": {
+    "des": "R4",
+    "num": 1,
+    "name": "CRH2512F22K0E04Z-1 Passive"
+   },
+   "Q6-2": {
+    "des": "Q6",
+    "num": 2,
+    "name": "IRF540NPBF-D Passive"
+   },
+   "R3-1": {
+    "des": "R3",
+    "num": 1,
+    "name": "0603WAF1003T5E-1 Input"
+   }
+  },
+  "12V_SEC": {
+   "C_DEC_U6-1": {
+    "des": "C_DEC_U6",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "U6-6": {
+    "des": "U6",
+    "num": 6,
+    "name": "TC4427AEOA713-JSM-VDD Passive"
+   },
+   "C_DEC_U5-1": {
+    "des": "C_DEC_U5",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "D9-1": {
+    "des": "D9",
+    "num": 1,
+    "name": "1N4148_C7437620-A Passive"
+   },
+   "U5-3": {
+    "des": "U5",
+    "num": 3,
+    "name": "IR2110PBF-VCC Passive"
+   },
+   "C7-1": {
+    "des": "C7",
+    "num": 1,
+    "name": "CL10A106MA8NRNC-1 Passive"
+   },
+   "C_A10-1": {
+    "des": "C_A10",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C_A8-1": {
+    "des": "C_A8",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "L4-2": {
+    "des": "L4",
+    "num": 2,
+    "name": "FNR5040S100MT-2 Passive"
+   },
+   "U11-1": {
+    "des": "U11",
+    "num": 1,
+    "name": "78M05-IN Passive"
+   }
+  },
+  "SW_BOOST": {
+   "D5-2": {
+    "des": "D5",
+    "num": 2,
+    "name": "SS310_C15874-A Passive"
+   },
+   "L2-2": {
+    "des": "L2",
+    "num": 2,
+    "name": "PDMTAT3321-102MLG-2 Passive"
+   },
+   "Q5-2": {
+    "des": "Q5",
+    "num": 2,
+    "name": "IRF540NPBF-D Passive"
+   }
+  },
+  "G5": {
+   "Q5-1": {
+    "des": "Q5",
+    "num": 1,
+    "name": "IRF540NPBF-G Passive"
+   },
+   "RG5-2": {
+    "des": "RG5",
+    "num": 2,
+    "name": "0603WAF100JT5E-2 Input"
+   },
+   "RGS5-1": {
+    "des": "RGS5",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   }
+  },
+  "PWM_BOOST": {
+   "RBP1-1": {
+    "des": "RBP1",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "U6-2": {
+    "des": "U6",
+    "num": 2,
+    "name": "TC4427AEOA713-JSM-INA Passive"
+   },
+   "U1-8": {
+    "des": "U1",
+    "num": 8,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA11 Passive"
+   }
+  },
+  "DRV_BOOST": {
+   "RG5-1": {
+    "des": "RG5",
+    "num": 1,
+    "name": "0603WAF100JT5E-1 Input"
+   },
+   "U6-7": {
+    "des": "U6",
+    "num": 7,
+    "name": "TC4427AEOA713-JSM-OUTA# Passive"
+   }
+  },
+  "VOUT_F": {
+   "C3-1": {
+    "des": "C3",
+    "num": 1,
+    "name": "PXB100V220UF16*25-1 Input"
+   },
+   "C3B-1": {
+    "des": "C3B",
+    "num": 1,
+    "name": "10uF100V5x11KM-1 Input"
+   },
+   "C3C-1": {
+    "des": "C3C",
+    "num": 1,
+    "name": "10uF100V5x11KM-1 Input"
+   },
+   "C3D-1": {
+    "des": "C3D",
+    "num": 1,
+    "name": "CL21B104KCFNNNE-1 Input"
+   },
+   "L3-2": {
+    "des": "L3",
+    "num": 2,
+    "name": "XR106125T202MV1L-2S-2 Passive"
+   },
+   "Rsh-1": {
+    "des": "Rsh",
+    "num": 1,
+    "name": "HoRR2512-1W-50mR-1%-1 Passive"
+   },
+   "U7-2": {
+    "des": "U7",
+    "num": 2,
+    "name": "INA240A2QPWRQ1-IN+ Passive"
+   }
+  },
+  "SW_BUCK": {
+   "C6-2": {
+    "des": "C6",
+    "num": 2,
+    "name": "CL10A105KB8NNNC-2 Passive"
+   },
+   "D6-1": {
+    "des": "D6",
+    "num": 1,
+    "name": "SS310_C15874-K Passive"
+   },
+   "L3-1": {
+    "des": "L3",
+    "num": 1,
+    "name": "XR106125T202MV1L-2S-1 Passive"
+   },
+   "Q6-3": {
+    "des": "Q6",
+    "num": 3,
+    "name": "IRF540NPBF-S Passive"
+   },
+   "RGS6-2": {
+    "des": "RGS6",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "U5-5": {
+    "des": "U5",
+    "num": 5,
+    "name": "IR2110PBF-VS Passive"
+   }
+  },
+  "BST_BUCK": {
+   "C6-1": {
+    "des": "C6",
+    "num": 1,
+    "name": "CL10A105KB8NNNC-1 Passive"
+   },
+   "D9-2": {
+    "des": "D9",
+    "num": 2,
+    "name": "1N4148_C7437620-C Passive"
+   },
+   "U5-6": {
+    "des": "U5",
+    "num": 6,
+    "name": "IR2110PBF-VB Passive"
+   }
+  },
+  "VOUT_TERM": {
+   "F2-2": {
+    "des": "F2",
+    "num": 2,
+    "name": "2920L200/60GR-2 Passive"
+   },
+   "J2-1": {
+    "des": "J2",
+    "num": 1,
+    "name": "DB2EVC-5.08-2P-BK-1 Passive"
+   }
+  },
+  "VOUT": {
+   "F2-1": {
+    "des": "F2",
+    "num": 1,
+    "name": "2920L200/60GR-1 Passive"
+   },
+   "R5-1": {
+    "des": "R5",
+    "num": 1,
+    "name": "CRH2512F10K0E04Z-1 Passive"
+   },
+   "Rsh-2": {
+    "des": "Rsh",
+    "num": 2,
+    "name": "HoRR2512-1W-50mR-1%-2 Passive"
+   },
+   "R1-1": {
+    "des": "R1",
+    "num": 1,
+    "name": "0603WAF1003T5E-1 Input"
+   },
+   "U7-3": {
+    "des": "U7",
+    "num": 3,
+    "name": "INA240A2QPWRQ1-IN- Passive"
+   }
+  },
+  "G6": {
+   "Q6-1": {
+    "des": "Q6",
+    "num": 1,
+    "name": "IRF540NPBF-G Passive"
+   },
+   "RG6-2": {
+    "des": "RG6",
+    "num": 2,
+    "name": "0603WAF100JT5E-2 Input"
+   },
+   "RGS6-1": {
+    "des": "RGS6",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   }
+  },
+  "DRV_BUCK": {
+   "RG6-1": {
+    "des": "RG6",
+    "num": 1,
+    "name": "0603WAF100JT5E-1 Input"
+   },
+   "U5-7": {
+    "des": "U5",
+    "num": 7,
+    "name": "IR2110PBF-HO Passive"
+   }
+  },
+  "PWM_BUCK": {
+   "RIN3-1": {
+    "des": "RIN3",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "U5-10": {
+    "des": "U5",
+    "num": 10,
+    "name": "IR2110PBF-HIN Passive"
+   },
+   "U1-7": {
+    "des": "U1",
+    "num": 7,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA10 Passive"
+   }
+  },
+  "SD_BUCK": {
+   "RSD3-2": {
+    "des": "RSD3",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "U5-11": {
+    "des": "U5",
+    "num": 11,
+    "name": "IR2110PBF-SD Passive"
+   }
+  },
+  "3V3": {
+   "U5-9": {
+    "des": "U5",
+    "num": 9,
+    "name": "IR2110PBF-VDD Passive"
+   },
+   "R10-1": {
+    "des": "R10",
+    "num": 1,
+    "name": "0603WAF1741T5E-1 Input"
+   },
+   "RP1-1": {
+    "des": "RP1",
+    "num": 1,
+    "name": "3296W-103-1 Passive"
+   },
+   "R_OCP-1": {
+    "des": "R_OCP",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "C_D2-1": {
+    "des": "C_D2",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C_D3-1": {
+    "des": "C_D3",
+    "num": 1,
+    "name": "CL10A106MA8NRNC-1 Passive"
+   },
+   "J3-4": {
+    "des": "J3",
+    "num": 4,
+    "name": "PZ254V-11-04P-4 Passive"
+   },
+   "J5-1": {
+    "des": "J5",
+    "num": 1,
+    "name": "PZ254V-11-04P-1 Passive"
+   },
+   "RL10-1": {
+    "des": "RL10",
+    "num": 1,
+    "name": "0603WAF1001T5E-1 Input"
+   },
+   "U1-20": {
+    "des": "U1",
+    "num": 20,
+    "name": "LCKFB-DKX-STM32F103C8T6-+3.3V Passive"
+   },
+   "U1-38": {
+    "des": "U1",
+    "num": 38,
+    "name": "LCKFB-DKX-STM32F103C8T6-+3.3V Passive"
+   }
+  },
+  "VOUT_ADC": {
+   "C31-1": {
+    "des": "C31",
+    "num": 1,
+    "name": "CL10B103KB8NNNC-1 Input"
+   },
+   "RS1-2": {
+    "des": "RS1",
+    "num": 2,
+    "name": "0603WAF1000T5E-2 Input"
+   },
+   "U1-25": {
+    "des": "U1",
+    "num": 25,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA0 Passive"
+   },
+   "U8-6": {
+    "des": "U8",
+    "num": 6,
+    "name": "LM393DR-2IN- Passive"
+   }
+  },
+  "VBUS_ADC": {
+   "C32-1": {
+    "des": "C32",
+    "num": 1,
+    "name": "CL10B103KB8NNNC-1 Input"
+   },
+   "RS2-2": {
+    "des": "RS2",
+    "num": 2,
+    "name": "0603WAF1000T5E-2 Input"
+   },
+   "U1-29": {
+    "des": "U1",
+    "num": 29,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA4 Passive"
+   }
+  },
+  "VBOOST_ADC": {
+   "C33-1": {
+    "des": "C33",
+    "num": 1,
+    "name": "CL10B103KB8NNNC-1 Input"
+   },
+   "RS3-2": {
+    "des": "RS3",
+    "num": 2,
+    "name": "0603WAF1000T5E-2 Input"
+   },
+   "U1-30": {
+    "des": "U1",
+    "num": 30,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA5 Passive"
+   }
+  },
+  "IOUT_ADC": {
+   "C34-1": {
+    "des": "C34",
+    "num": 1,
+    "name": "CL10B102KB8NNNC-1 Input"
+   },
+   "RS4-2": {
+    "des": "RS4",
+    "num": 2,
+    "name": "0603WAF1000T5E-2 Input"
+   },
+   "U1-26": {
+    "des": "U1",
+    "num": 26,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA1 Passive"
+   },
+   "U8-2": {
+    "des": "U8",
+    "num": 2,
+    "name": "LM393DR-1IN- Passive"
+   }
+  },
+  "BKIN": {
+   "C_BKIN-1": {
+    "des": "C_BKIN",
+    "num": 1,
+    "name": "CL10C101JB8NNNC-1 Input"
+   },
+   "R_OCP-2": {
+    "des": "R_OCP",
+    "num": 2,
+    "name": "0603WAF1002T5E-2 Input"
+   },
+   "U8-1": {
+    "des": "U8",
+    "num": 1,
+    "name": "LM393DR-1OUT Passive"
+   },
+   "U8-7": {
+    "des": "U8",
+    "num": 7,
+    "name": "LM393DR-2OUT Passive"
+   },
+   "U1-1": {
+    "des": "U1",
+    "num": 1,
+    "name": "LCKFB-DKX-STM32F103C8T6-PB12 Passive"
+   },
+   "U1-2": {
+    "des": "U1",
+    "num": 2,
+    "name": "LCKFB-DKX-STM32F103C8T6-PB13 Passive"
+   }
+  },
+  "5V_SEC": {
+   "C_DEC_U7-1": {
+    "des": "C_DEC_U7",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "C_DEC_U8-1": {
+    "des": "C_DEC_U8",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "U7-5": {
+    "des": "U7",
+    "num": 5,
+    "name": "INA240A2QPWRQ1-VS Passive"
+   },
+   "U8-8": {
+    "des": "U8",
+    "num": 8,
+    "name": "LM393DR-VCC Passive"
+   },
+   "C_A11-1": {
+    "des": "C_A11",
+    "num": 1,
+    "name": "CL10A106MA8NRNC-1 Passive"
+   },
+   "C_A12-1": {
+    "des": "C_A12",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "D14-2": {
+    "des": "D14",
+    "num": 2,
+    "name": "SS36_C52191496-A Passive"
+   },
+   "J4-4": {
+    "des": "J4",
+    "num": 4,
+    "name": "PZ254V-11-04P-4 Passive"
+   },
+   "U11-3": {
+    "des": "U11",
+    "num": 3,
+    "name": "78M05-OUT Passive"
+   }
+  },
+  "OCP_TH": {
+   "C_OCP-1": {
+    "des": "C_OCP",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "RP1-2": {
+    "des": "RP1",
+    "num": 2,
+    "name": "3296W-103-2 Passive"
+   },
+   "U8-3": {
+    "des": "U8",
+    "num": 3,
+    "name": "LM393DR-1IN+ Passive"
+   }
+  },
+  "VOUT_DIV": {
+   "R1-2": {
+    "des": "R1",
+    "num": 2,
+    "name": "0603WAF1003T5E-2 Input"
+   },
+   "R6-1": {
+    "des": "R6",
+    "num": 1,
+    "name": "0603WAF5101T5E-1 Input"
+   },
+   "RS1-1": {
+    "des": "RS1",
+    "num": 1,
+    "name": "0603WAF1000T5E-1 Input"
+   }
+  },
+  "OVP_REF": {
+   "R10-2": {
+    "des": "R10",
+    "num": 2,
+    "name": "0603WAF1741T5E-2 Input"
+   },
+   "R11-1": {
+    "des": "R11",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "U8-5": {
+    "des": "U8",
+    "num": 5,
+    "name": "LM393DR-2IN+ Passive"
+   }
+  },
+  "VBUS_DIV": {
+   "R2-2": {
+    "des": "R2",
+    "num": 2,
+    "name": "0603WAF1003T5E-2 Input"
+   },
+   "R7-1": {
+    "des": "R7",
+    "num": 1,
+    "name": "0603WAF1002T5E-1 Input"
+   },
+   "RS2-1": {
+    "des": "RS2",
+    "num": 1,
+    "name": "0603WAF1000T5E-1 Input"
+   }
+  },
+  "VBOOST_DIV": {
+   "R3-2": {
+    "des": "R3",
+    "num": 2,
+    "name": "0603WAF1003T5E-2 Input"
+   },
+   "R8-1": {
+    "des": "R8",
+    "num": 1,
+    "name": "0603WAF4301T5E-1 Input"
+   },
+   "RS3-1": {
+    "des": "RS3",
+    "num": 1,
+    "name": "0603WAF1000T5E-1 Input"
+   }
+  },
+  "I_SENSE": {
+   "RS4-1": {
+    "des": "RS4",
+    "num": 1,
+    "name": "0603WAF1000T5E-1 Input"
+   },
+   "U7-8": {
+    "des": "U7",
+    "num": 8,
+    "name": "INA240A2QPWRQ1-OUT Passive"
+   }
+  },
+  "5V_MCU": {
+   "C_D1-1": {
+    "des": "C_D1",
+    "num": 1,
+    "name": "CC0603KRX7R9BB104-1 Passive"
+   },
+   "D14-1": {
+    "des": "D14",
+    "num": 1,
+    "name": "SS36_C52191496-K Passive"
+   },
+   "U1-18": {
+    "des": "U1",
+    "num": 18,
+    "name": "LCKFB-DKX-STM32F103C8T6-+5V Passive"
+   }
+  },
+  "LED10_A": {
+   "D10-1": {
+    "des": "D10",
+    "num": 1,
+    "name": "KT-0805R-A Passive"
+   },
+   "RL10-2": {
+    "des": "RL10",
+    "num": 2,
+    "name": "0603WAF1001T5E-2 Input"
+   }
+  },
+  "LED11_A": {
+   "D11-1": {
+    "des": "D11",
+    "num": 1,
+    "name": "KT-0805G-A Passive"
+   },
+   "RL11-2": {
+    "des": "RL11",
+    "num": 2,
+    "name": "0603WAF1001T5E-2 Input"
+   }
+  },
+  "USART2_TX": {
+   "J4-1": {
+    "des": "J4",
+    "num": 1,
+    "name": "PZ254V-11-04P-1 Passive"
+   },
+   "U1-27": {
+    "des": "U1",
+    "num": 27,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA2 Passive"
+   }
+  },
+  "USART2_RX": {
+   "J4-2": {
+    "des": "J4",
+    "num": 2,
+    "name": "PZ254V-11-04P-2 Passive"
+   },
+   "U1-28": {
+    "des": "U1",
+    "num": 28,
+    "name": "LCKFB-DKX-STM32F103C8T6-PA3 Passive"
+   }
+  },
+  "OLED_SCL": {
+   "J5-3": {
+    "des": "J5",
+    "num": 3,
+    "name": "PZ254V-11-04P-3 Passive"
+   },
+   "U1-14": {
+    "des": "U1",
+    "num": 14,
+    "name": "LCKFB-DKX-STM32F103C8T6-PB6 Passive"
+   }
+  },
+  "OLED_SDA": {
+   "J5-4": {
+    "des": "J5",
+    "num": 4,
+    "name": "PZ254V-11-04P-4 Passive"
+   },
+   "U1-15": {
+    "des": "U1",
+    "num": 15,
+    "name": "LCKFB-DKX-STM32F103C8T6-PB7 Passive"
+   }
+  },
+  "KEY_SET": {
+   "K1-1": {
+    "des": "K1",
+    "num": 1,
+    "name": "TS-1187UWS-6x6x5-160-1 Passive"
+   },
+   "U1-33": {
+    "des": "U1",
+    "num": 33,
+    "name": "LCKFB-DKX-STM32F103C8T6-PB0 Passive"
+   }
+  },
+  "NRST": {
+   "K2-1": {
+    "des": "K2",
+    "num": 1,
+    "name": "TS-1187UWS-6x6x5-160-1 Passive"
+   },
+   "U1-37": {
+    "des": "U1",
+    "num": 37,
+    "name": "LCKFB-DKX-STM32F103C8T6-RESET Passive"
+   }
+  },
+  "PC13": {
+   "RL11-1": {
+    "des": "RL11",
+    "num": 1,
+    "name": "0603WAF1001T5E-1 Input"
+   },
+   "U1-22": {
+    "des": "U1",
+    "num": 22,
+    "name": "LCKFB-DKX-STM32F103C8T6-PC13 Passive"
+   }
+  }
+ },
+ "nc_pins": [
+  "J3.1(1)",
+  "J3.2(2)",
+  "T1.2(2)",
+  "T1.4(4)",
+  "T1.5(5)",
+  "T1.8(8)",
+  "U1.3(PB14)",
+  "U1.4(PB15)",
+  "U1.5(PA8)",
+  "U1.6(PA9)",
+  "U1.9(PA12)",
+  "U1.10(PA15)",
+  "U1.11(PB3)",
+  "U1.12(PB4)",
+  "U1.13(PB5)",
+  "U1.16(PB8)",
+  "U1.17(PB9)",
+  "U1.21(VBAT)",
+  "U1.23(PC14)",
+  "U1.24(PC15)",
+  "U1.31(PA6)",
+  "U1.32(PA7)",
+  "U1.34(PB1)",
+  "U1.35(PB10)",
+  "U1.36(PB11)",
+  "U5.1(LO)",
+  "U5.4(NC)",
+  "U5.8(NC)",
+  "U5.14(NC)",
+  "U6.1(NC)",
+  "U6.5(OUTB#)",
+  "U6.8(NC)",
+  "U7.1(NC)"
+ ],
+ "counts": {
+  "components": 129,
+  "nets": 65,
+  "pins": 325,
+  "nc": 33
+ },
+ "note": "U8 LM393 inputs swapped vs v4.2 (IN+<-reference, IN-<-sense) -> fault = open-collector pulls BKIN LOW; sim-fix candidate for ECO-019"
+}

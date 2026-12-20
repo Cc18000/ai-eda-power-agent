@@ -1,0 +1,24 @@
+{
+ "name": "t2_down",
+ "cfg": {
+  "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+  "save_set": "gate",
+  "tboot_ms": 2.0,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "mode": "cold",
+  "iset": 1.0,
+  "load_resistive": true,
+  "vin": 24,
+  "vset": 12.0,
+  "iload": 1.0,
+  "iload2": 0.2,
+  "tstep": 0.28,
+  "tstop": 0.34,
+  "cc_enter": 0.015,
+  "cc_hyst": 0.01
+ },
+ "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\t2_down.cir"
+}

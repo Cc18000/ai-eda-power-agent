@@ -1,0 +1,26 @@
+{
+ "name": "vbo72_ovp",
+ "cfg": {
+  "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+  "save_set": "gate",
+  "tboot_ms": 2.0,
+  "maxstep": "300n",
+  "reltol": "5e-3",
+  "trtol": 15,
+  "mode": "cold",
+  "iset": 1.0,
+  "load_resistive": true,
+  "vin": 24,
+  "vset": 12.0,
+  "iload": 0.98,
+  "inj": [
+   1.0,
+   0.3,
+   0.0025,
+   "VBOOST"
+  ],
+  "tstop": 0.33
+ },
+ "netjson": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\netlist_v43_u8fix.json",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\vbo72_ovp.cir"
+}

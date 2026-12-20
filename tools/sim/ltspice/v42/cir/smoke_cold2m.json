@@ -1,0 +1,18 @@
+{
+ "name": "smoke_cold2m",
+ "cfg": {
+  "vin": 24.0,
+  "vset": 12.0,
+  "iset": 1.0,
+  "iload": 1.0,
+  "mode": "steady",
+  "tstop": 0.002,
+  "maxstep": "50n",
+  "ctr": 2.5,
+  "l2_scale": 1.0,
+  "lm_uH": 27.8,
+  "legacy_start": 0
+ },
+ "netjson": "hardware/eda/main_power_v42/Netlist_main_power.net",
+ "cir": "D:\\work\\AI_EDA\\tools\\sim\\ltspice\\v42\\cir\\smoke_cold2m.cir"
+}

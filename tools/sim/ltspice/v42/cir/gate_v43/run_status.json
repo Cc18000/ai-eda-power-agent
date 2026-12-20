@@ -1,0 +1,42 @@
+{
+ "cold_0p5v_R": {
+  "rc": 0,
+  "wall_s": 576.8,
+  "done": true
+ },
+ "cold_5v_R": {
+  "rc": 0,
+  "wall_s": 592.1,
+  "done": true
+ },
+ "cold_24v_R": {
+  "rc": 0,
+  "wall_s": 646.4,
+  "done": true
+ },
+ "cold_55v_R": {
+  "rc": 0,
+  "wall_s": 751.1,
+  "done": true
+ },
+ "cold_22v_24v_R": {
+  "rc": 0,
+  "wall_s": 751.1,
+  "done": true
+ },
+ "cold_26v_24v_R": {
+  "rc": 0,
+  "wall_s": 751.1,
+  "done": true
+ },
+ "ocp_5v_2ohm": {
+  "rc": 0,
+  "wall_s": 751.0,
+  "done": true
+ },
+ "ovp_59v_hw": {
+  "rc": 0,
+  "wall_s": 751.0,
+  "done": true
+ }
+}
