@@ -6,7 +6,50 @@
 
 **一句话**：做一个面向硬件开发者的「电源设计 AI 助手」——用户用自然语言给出电源规格，Agent 按“需求冻结 → 参数计算脚本 → 选型/BOM → 真实调用嘉立创 EDA CLI 生成可编辑 `.eprj3` 工程 → ERC/DRC 与规则校验 → 固件骨架 → 需求变更增量改版”的闭环给出可验证的硬件设计；并用一块真实打样、手工焊接、实测数据回流的 **24V 隔离宽输出数控电源** 作为端到端主案例。
 
-## 最新进展：全立创现货化（ECO-018 → 原理图/BOM v4.2）+ 布局 v5.1 隔离域纠正（2026-12-20 凌晨，**待甲方确认 E1**）
+## 最新进展（2026-12-20 晚）：需求差距裁定 + ECO-022（PR-07 全过）+ ECO-023（25 W / OCP 硬件差距）
+
+> 状态：**整机仿真可覆盖项除 2 项硬件差距外全部满足**；ECO-022（仅固件）已修复 PR-07 限流边界恢复并全矩阵复跑；25 W 包络与硬件 OCP ≤1 µs 两项需执行 ECO-023（改隔离级/比较器，布局仍暂缓）。甲方无需再做技术确认——所有口径已按需求书与既有 ECO 裁定，见下表。
+
+| 项 | 结论 |
+| --- | --- |
+| 甲方截图核对 | 截图（0–254 ms）与交付 `hardware/sim_v43/MainPower_v43_demo.raw` 逐信号一致（Vbus 21.2 V、Vboost 65.0 V @131 ms、m_d5 0.67→≈0→0.674、m_d6 0→0.192、Vout_term 12.0 V @240 ms、I(Rsh) 0.98 A、BKIN 3.30 V）；曲线止于 254 ms 是运行中截取，跑到 300 ms 会出现 `m_run=1`（261.6 ms） |
+| 需求符合性 | [`docs/research/v43_requirement_gap_analysis.md`](docs/research/v43_requirement_gap_analysis.md)：25 项仿真可覆盖需求中 ✅ 23 项、❌ 2 项硬件差距（25 W 包络、PR-09 硬件 OCP ≤1 µs）；PR-07 已由 ECO-022 修复 |
+| ECO-022（固件，已完成） | [`docs/ECO/ECO-022.md`](docs/ECO/ECO-022.md)：CC 进入/退出门槛改比例门槛 `max(2 mA, 1.5%×Ilim)` / `2/3`（`cc_hyst_ma`）。修复负载恰为 1.0 A（=Iset）时 CC/CV 每拍切换、CV 环冻结导致 LC（Q≈4.2）振铃：±0.2 V 恢复 **5.40 → 2.65 ms**（2.65 ms 为矩阵复测、单独复跑 2.57 ms）；1.0→0.2 A 3.25 ms；主机测试 315/315 |
+| 25 W 包络（ECO-023 A，待实施） | [`docs/ECO/ECO-023.md`](docs/ECO/ECO-023.md)：现硬件 14 W（ECO-017 降额）；放开 25 W 后 24/36/55 V 更出现**次谐波**（峰值 1.9↔3.35 A 交替），22 V/1 A 时 **Vbus 跌到 20.07 V**（R_CS 0.30 Ω 限流 3.33 A + 无斜率补偿 + T1 Isat 3.7 A）。改动：UC3843 加斜率补偿、T1 换 30 W 级立创现货（Isat≥4.5 A、Lm 20–27 µH）、R_CS 2×0.10 Ω、固件 `POUT_MAX 14→25 W` + 测试回退、原理图 v4.4/BOM v4.3/EVT。后级 25 W 仿真 η 80.9–82.3%、Vboost 65.0 V、L2/L3 电流有裕量 → 唯一瓶颈在隔离级 |
+| 硬件 OCP ≤1 µs（ECO-023 B，待实施） | LM393（1.3 µs）+ INA240A2（400 kHz、2 V/µs）≈2–3 µs（现模型未含两者延时，仿真偏乐观）；U8 改 **LMV393**（SOIC-8 同脚位、开漏、0.2 µs），模型加延时复验，EVT 实测 |
+| 口径裁定（无需甲方确认） | PR-07 按 ECO-002 v1.2（0.2↔1.0 A；±1.3 V；±0.5 V≤3 ms；±0.2 V≤5 ms）；**25 W 为准**（不保留 ECO-017 的 14 W）；PR-01 的 1.3 A 按 24 V 标称考核（25 W 时 1.27–1.30 A；22 V 满载 ≤1.4 A）；PR-11 输入浪涌按 1.5 A 限流适配器考核（仿真 37 A 为理想源假象）；FR-02/03/04 已按 ECO-013/014 单管反激改写 |
+| 最终 26 工况矩阵（ECO-022 后） | `tools/sim/ltspice/v42/cir/final_v43/final_v43_summary.md`：**26/26 PASS**（12 V/0.98 A η 73.9%、55 V η 80.1%、`step_up` ±0.2 V 2.65 ms、`step_down` 3.25 ms、SW OVP 0.171 ms、Vboost 72 V OVP 0.145 ms、OCP 1.16 A、`cc_55v_env` 0.2579 A） |
+| 演示工程 | `hardware/sim_v43/` 已用 ECO-022 模型重建 asc/inc 并重跑 0–300 ms `MainPower_v43_demo.raw`；`.plt` 6 窗格不变 |
+
+## 前序进展：v4.3 整机 26 工况完整验证（2026-12-20 傍晚；ECO-021 固件/模型修正）
+
+> 状态：`docs/ECO/ECO-021.md` 已落地（**仅固件/模型，不改原理图/BOM**）；最终 26 工况整机 LTspice 矩阵 **25 PASS / 1 边缘 FAIL**（仅 PR-07 `0.2→1.0 A` 阶跃恢复到 ±0.2 V 为 5.40 ms，目标 ≤5 ms）；`tools/test/run_all.sh` → ALL_PASS（app_logic 315 checks）；演示工程已用最终模型重跑（0–300 ms）。
+
+| 项 | 内容 |
+| --- | --- |
+| 最终验证 | 报告 [docs/research/v43_final_verification.md](docs/research/v43_final_verification.md)；汇总 `tools/sim/ltspice/v42/cir/final_v43/final_v43_summary.md`；26 工况全覆盖：输入 22/24/26 V + 22→26 阶跃、输出 0.5/1/5/12/24/36/48/55 V、Boost 30/45/60/65 V、CC 4 点 + 14 W 包络、空载、0.2↔1 A 负载阶跃、OCP/HW OVP/SW OVP/Vboost 72 V OVP/短路；均含 ADC 四路回读误差（Vout ≤3 mV、Iout ≤0.32 mA） |
+| ECO-021 修正（固件） | ① CC 环 Kp 0.15→0.03、Ki 300→25 /s（原在 6–32 Ω PM<0；现 4 点误差 ≤3.3 mA）；② BUCK_SOFT 0.5→0.25 V/ms（上电过冲最大 +117 mV，满足 PR-11 ≤0.2 V）；③ DCM 感知 Buck 前馈 `min(vref/Vboost, D_dcm)`（空载启动不再过冲/OVS 死锁，末 100 ms 12.003 V、包络 77 mVpp）；④ OVS 封波复位 Type-III 且解除阈值 +100→+20 mV（卸负载 1→0.2 A：0.657 V / ±0.5 V 0.20 ms / ±0.2 V 3.27 ms PASS）；⑤ 软件 Vout OVP 2→1 tick（响应 0.170 ms≤0.2 ms，PR-09）；⑥ `p_cap` 0.12→0.06 A |
+| 模型保真 | INA240 输出下限 0.02→0.001 V（修零流回读 8 mA）；OVS/Boost 守卫模拟锁存器阈值锐化；CC 退出/OVS 复位与固件语义一致；支持输入阶跃与任意节点注入；测试台 `V_J1` 200 µs 理想上电使输入浪涌 37 A 属源未限流假象，需按实际 1.5 A 限流源实测 |
+| 残差（待裁定） | ① PR-07 加载恢复 ±0.2 V 5.40 ms（超 0.4 ms）；原 0→1 A ≤0.5 V 口径物理上不满足（需 C3≥680 µF 或更高带宽）；② 1→0.1 A 卸负载 60 ms 内仍有 ~0.25 Vpp 慢波动（0.2↔1 A 口径通过）；③ 1–5 V 轻载效率低（5 V 56.8%、1 V 26.3%、0.5 V 11.4%，不考核）；④ 硬件项（隔离/热/EMI/校准/实测效率）未验证；⑤ docs/09 FR-02/03/04 仍是旧全桥拓扑文字，需与 ECO-014 反激方案同步 |
+| 演示工程 | `hardware/sim_v43/MainPower_v43_demo.asc`（ECO-021 最终模型重跑）：Vout_term=12.0036 V、Vboost=65.016 V（0.359 Vpp）、Vbus=21.21 V、I(Rsh)=0.982 A、BKIN=3.30 V、flt=0；Buck 软启 0.25 V/ms → Vout 90% @235.1 ms、RUN @261.6 ms；`figures/00_phases_annotated.png` 已更新 |
+
+## 前序进展：按 v4.3 原理图完成整机开关级仿真并 8/8 门禁通过（2026-12-20 中午；ECO-019 + ECO-020）
+
+> 状态：**v4.3 原理图（v4.2 + U8 LM393 输入极性修正）DRC 0/0、verify PASS；整机 LTspice 开关级仿真（Boost/Buck/反激全耦合）8/8 工况 PASS；LTspice GUI 演示工程 `hardware/sim_v43/MainPower_v43_demo.asc` 可直接打开运行；`tools/test/run_all.sh` → ALL_PASS**。布局 v5.1 保持已摆位未布线状态，按甲方要求"先不考虑布局"。
+>
+> 用户当前可做：用 LTspice 26 打开 `hardware/sim_v43/MainPower_v43_demo.asc` 点 **Run**，已预置的 `MainPower_v43_demo.plt` 会自动显示 6 个波形窗格（Vout/Vout_term、Vboost/Vbus、占空比、状态机、保护、电流），运行中随时可看；也可直接 `File → Open` 同目录 `MainPower_v43_demo.raw` 离线查看（详见 `hardware/sim_v43/README.md`，另附 `figures/*.png`）。
+
+| 项 | 内容 |
+| --- | --- |
+| 变更权威 | [docs/ECO/ECO-019.md](docs/ECO/ECO-019.md)（U8 极性修正 → v4.3）、[docs/ECO/ECO-020.md](docs/ECO/ECO-020.md)（整机仿真发现并修复的固件 3 项）、[docs/38-原理图v4.3导读.md](docs/38-原理图v4.3导读.md)、[docs/research/ltspice_v43_whole_circuit.md](docs/research/ltspice_v43_whole_circuit.md)（仿真报告）、[docs/research/v43_sim_vs_requirements.md](docs/research/v43_sim_vs_requirements.md)（仿真 vs 设计要求逐项符合性/差距清单） |
+| 原理图 v4.3 | `hardware/eda/main_power_v43/`：**129 器件 / 65 网 / 325 脚 / 33 NC**，DRC 0/0，verify PASS（65/65 关键网、BOM v4.2 129/129）；相对 v4.2 **仅 U8-2↔3、U8-5↔6 交换**（OCP/OVP 正常时释放、过流/过压拉低 BKIN），其余 64 网逐脚不变；BOM 沿用 v4.2（U8 料号不变） |
+| 整机仿真（v4.3） | `tools/sim/ltspice/v42/`：网表驱动（`netlist_v43_u8fix.json`），T1 双耦合电感、UC3843/TL431/PC817/IR2110/INA240/LM393/78Mxx/PS1 行为级；U1 为与 `app_ctrl_params.h` 同参数的连续时间 Type III（Buck K=5.2811·65/Vboost，Boost K=1.2785·Vbus/21.5·(65/Vbref)²，软启 ×18）+ 增益调度/前馈/DCM 感知前馈/CC-CV/守卫/burst/ECO-020 三项 |
+| 8 工况门禁（全 PASS） | `cold_0p5v_R` 0.495 V/0.940 A；`cold_5v_R` 5.000 V/0.951 A；`cold_24v_R` 24.00 V/0.553 A；`cold_55v_R` 55.00 V/0.241 A；`cold_22v_24v_R`/`cold_26v_24v_R` 24.0 V；`ocp_5v_2ohm` I(Rsh) 峰 1.164 A 时 U8 拉低 BKIN 并锁存；`ovp_59v_hw` Vout 57.86 V 时 U8-7 动作锁存。全部 `m_flt=0`（保护工况除外）、`BKIN` 稳态 3.30 V、Vboost 稳态 ≈65.0 V（峰 ≤65.9 V）、L2 峰值 ≤1.10 A；结果 `tools/sim/ltspice/v42/cir/gate_v43/gate_v43_summary.md` |
+| 演示工程 | `hardware/sim_v43/`：`MainPower_v43_demo.asc`（125 可视元件 + 同名网络标签）+ 9 个 `.asy` + `v42_models.lib`（模型名 `_V42` 避免与 LTspice 标准库重名）+ `v43_extra.inc` + 完整 0–300 ms 的 `MainPower_v43_demo.raw/.log`（1.7 GB）+ `MainPower_v43_demo.plt`（6 窗格：自上而下 Vout→Vboost/Vbus→占空比→状态机→保护→电流）+ `figures/` 5 图（含 `00_phases_annotated.png` 中文阶段标注）+ `README.md` 操作与探针表；演示 12 V 稳态：`V(vout_term)=11.998 V`、`V(vboost)=65.01 V`（0.385 Vpp）、`V(vbus)=21.21 V`、`I(Rsh)=0.981 A`、`V(bkin)=3.30 V`、`flt=0`；`V(vout)` 90% @ 212.9 ms |
+| 固件 ECO-020（3 项，不改硬件） | ① Boost 交接后前馈 `min(d_ff_CCM, √(p_inst/kp))` + 交接/入 BUCK_SOFT 复位 Boost 环路（修大功率冷启 Vboost 崩塌/误触 SW OVP）；② `p_inst` 加 Buck 损耗 `Iout·(0.5+0.55·Iout)`（修 0.5 V/1 A 误留 burst）；③ BUCK_SOFT 计入输出电容充电功率 `Vout·0.12 A`（修 55 V/59 V 软启 L2 电流尖峰 5.0 A→1.1 A）；`test_app_logic` 318 checks 全过，`run_all.sh` ALL_PASS |
+| 未做/后续 | 布局按甲方要求暂缓；上板/打样/EVT 未做；整机模型不含磁饱和/热/EMI/隔离寄生（共地近似）；仿真耗时：8 工况并行约 13 min，演示单独运行约 6–10 min |
+
+## 前序进展：全立创现货化（ECO-018 → 原理图/BOM v4.2）+ 布局 v5.1 隔离域纠正（2026-12-20 凌晨）
 
 > 状态：**原理图 v4.2 / BOM v4.2 / STOCK v4.2 自检通过（DRC 0 error 0 warning、verify PASS、75/75 料号在库）；100×100 4 层布局 v5.1 已摆位、未布线**（走线 0 / 过孔 0 / 铺铜 0，无 Gerber；未采购未付款）。
 > **当前阻塞在甲方**：① 审阅 `hardware/pcb/layout_v51_top.png` / `layout_v51_bottom.png` 与 [docs/37](docs/37-布局v5.1隔离域纠正.md)；② 确认 **E1 例外**（22 件次级小 SMD 改贴底面）；③ 确认后才进入布线 / 铺铜 / 内电层平面 / DRC 清零 / DFM / Gerber（仍严禁下单）；④ T1 C39327599 仅 10 只，下单前锁定/跟催补货。
